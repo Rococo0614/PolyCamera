@@ -22,6 +22,7 @@ def main() -> None:
     parser.add_argument("--repository", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--zju-manifest", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -35,17 +36,24 @@ def main() -> None:
         for path in (project / "evidence").rglob("*")
         if path.is_file() and path.resolve() != args.output.resolve()
     )
+    external_artifacts = {
+        str(args.metadata): {"bytes": args.metadata.stat().st_size, "sha256": sha256(args.metadata)},
+        str(args.manifest): {"bytes": args.manifest.stat().st_size, "sha256": sha256(args.manifest)},
+    }
+    if args.zju_manifest is not None:
+        external_artifacts[str(args.zju_manifest)] = {
+            "bytes": args.zju_manifest.stat().st_size,
+            "sha256": sha256(args.zju_manifest),
+        }
     result = {
-        "experiment": "polar-representation-p0-p10-evidence-index-v2",
+        "experiment": "polar-representation-p0-p13-evidence-index-v1",
         "source_sha256": {str(path.relative_to(root)): sha256(path) for path in sources},
         "evidence_sha256": {str(path.relative_to(root)): sha256(path) for path in evidence},
-        "external_artifacts": {
-            str(args.metadata): {"bytes": args.metadata.stat().st_size, "sha256": sha256(args.metadata)},
-            str(args.manifest): {"bytes": args.manifest.stat().st_size, "sha256": sha256(args.manifest)},
-        },
+        "external_artifacts": external_artifacts,
         "claim_boundary": (
             "Large images and run records remain outside Git. This index pins the exact release metadata, "
-            "processed manifest, source and compact evidence used by P0-P10. External training checkpoints "
+            "processed and ZJU manifests, source and compact evidence used by P0-P13. External run records and "
+            "training checkpoints "
             "are referenced by their result records and remain outside Git."
         ),
     }

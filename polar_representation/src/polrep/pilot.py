@@ -47,12 +47,13 @@ def capacity_matched_representation(
 ) -> torch.Tensor:
     """Build a fixed 12-channel adapter input for C0--C7 controls."""
 
-    q, u = normalized_qu(angle_images)
-    zeros = torch.zeros_like(angle_images.flatten(-4, -3))
     if mode == "C0_s0":
-        return zeros
+        return torch.zeros_like(angle_images.flatten(-4, -3))
     if mode == "C1_repeat":
         return (2.0 * intensity - 1.0).repeat_interleave(4, dim=-3)
+    if mode == "C6_raw4":
+        return 2.0 * angle_images.flatten(-4, -3) - 1.0
+    q, u = normalized_qu(angle_images)
     if mode == "C2_noise":
         noise = torch.randn(q.shape, dtype=q.dtype, device=q.device, generator=generator) * noise_sigma
         return torch.cat([noise, torch.randn(q.shape, dtype=q.dtype, device=q.device, generator=generator) * noise_sigma, torch.zeros_like(q), torch.zeros_like(q)], dim=-3)
@@ -72,8 +73,6 @@ def capacity_matched_representation(
         return torch.cat([wrong_q, wrong_u, torch.zeros_like(wrong_q), torch.zeros_like(wrong_u)], dim=-3)
     if mode == "C5_qu":
         return torch.cat([q, u, torch.zeros_like(q), torch.zeros_like(u)], dim=-3)
-    if mode == "C6_raw4":
-        return 2.0 * angle_images.flatten(-4, -3) - 1.0
     if mode == "C7_dolp_cossin":
         dolp = torch.sqrt(q.square() + u.square()).clamp(0, 1)
         valid = dolp > 1e-4

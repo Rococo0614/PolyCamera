@@ -1,10 +1,11 @@
-# P0–P10 前置实验与轻量源任务Pilot结果
+# P0–P13 前置实验、源任务表示、时延与冻结迁移结果
 
 **日期：** 2026-11-10；P0--P3于2026-11-26前完成；RAW、全split、官方基线和MiT pilot于2026-11-29至30日完成
 
 **状态：** 数据、RAW/processed测量链、全split物理审计、官方PolarFree、RGB-only参照、
-无学习风险分析和MiT-B0三seed源任务pilot已完成；源任务样本对应增量为条件性通过，方向映射
-特异性、物理正则和跨任务冻结迁移尚未通过
+无学习风险分析、MiT-B0三seed源任务表示test、原生尺寸时延和ZJU七组冻结迁移已完成；额外偏振
+输入Gate通过，raw4唯一表示选择、方向映射特异性、物理正则、四文件前端30 FPS和跨任务冻结
+迁移严格Gate均未通过
 
 ## 1. P0：release 与场景划分
 
@@ -303,7 +304,125 @@ Stokes旋转项在三个seed上均低于task only，平均`−0.284 dB`；相对
 - `configs/mit_b0_regularizer_v1.json`
 - `evidence/polargb_mit_b0_regularizer_v1_validation_summary.json`
 
-## 12. 当前 Gate 判断
+## 12. P11：raw4与周期解析表示的冻结test
+
+C6 raw4与C7 `DoLP/cos2φ/sin2φ`均使用validation已选定的MiT-B0三seed checkpoint，在相同
+188 captures / 8 test场景上补充一次冻结评测。C0--C5沿用既有test证据，不重新选checkpoint。
+
+| 方法 | test scene-macro PSNR（3 seed均值） | SSIM | clean PSNR |
+|---|---:|---:|---:|
+| C0 S0/RGB | 17.960 | 0.8250 | 32.02 |
+| C1 repeat | 18.098 | **0.8261** | 33.41 |
+| C2 noise | 17.879 | **0.8261** | 32.59 |
+| C3 shuffle | 17.992 | 0.8235 | 32.92 |
+| C5 Q/U | 18.226 | 0.8214 | 35.04 |
+| C6 raw4 | 18.374 | 0.8249 | **36.66** |
+| C7 DoLP/cos2φ/sin2φ | **18.387** | 0.8196 | 34.49 |
+
+- C6相对C0/C1/C2/C3的三seed scene-macro差均为正，三seed均值分别为
+  `+0.414/+0.276/+0.496/+0.382 dB`；
+- C7相对相同四类对照也均为3/3 seed正增量，对应均值为
+  `+0.426/+0.289/+0.508/+0.394 dB`；
+- C6相对C7只有`−0.012 dB`，场景聚类区间跨0且seed方向变化。C7的平均PSNR略高，C6的
+  SSIM与clean preservation更好，不能把任一表示写成唯一最优；
+- 因此当前支持“保留额外偏振路径”，并据此把架构改为raw4方向保持支路＋周期/Stokes解析候选
+  支路；**尚未实验混合支路是否优于单支路**。
+
+证据：
+
+- `evidence/polargb_mit_b0_representation_test_v1.json`
+- `evidence/polargb_mit_b0_representation_test_summary_v1.json`
+
+## 13. P12：1224×1024原生尺寸CUDA复测
+
+使用C6 seed 20261130的validation冻结checkpoint，在RTX 5090 D v2上以batch 1、bfloat16、
+10次warmup＋50次计时重复三轮。输入为驻留GPU的合成四方向张量；`*_from_angles`包含四方向均值与
+表示构造，但不含采集、解码、host-to-device传输和应用I/O。复测期间另一个GPU驻留服务存在，
+已在每份证据中记录。
+
+| 模块 | 三轮mean均值 | 三轮最大p95 | 最大进程内峰值显存 |
+|---|---:|---:|---:|
+| 四方向映射 | 0.212 ms | 0.217 ms | 0.294 GB |
+| 含映射raw4输入头 | 0.994 ms | 1.004 ms | 0.324 GB |
+| MiT-B0强度主干 | 12.635 ms | 15.479 ms | 1.162 GB |
+| 含映射融合编码器E | 14.079 ms | 17.020 ms | 1.238 GB |
+| 含映射完整恢复pilot | 14.789 ms | 17.626 ms | 1.238 GB |
+
+adapter为`1.366M`参数，相对`3.319M`参数的MiT-B0主干并非参数可忽略；其平均CUDA时间约为
+强度主干的`7.9%`。完整pilot均值约`67.6 FPS`。按纯计算p95，30 FPS
+预算通过、60 FPS预算未通过。由于相机采集、RAW/processed读取、解码和数据搬运未纳入，
+`end_to_end_camera_realtime_pass`保持`null`，不能把本结果写成端到端实时。
+
+### 13.1 四文件归档前端诊断
+
+补充使用ZJU official validation的50组1224×1024四方向文件，实际执行Pillow解码、NumPy/Torch
+打包、pageable host-to-device复制、raw4表示构造和完整恢复pilot。每轮先warmup 5组，再测50组，
+共重复三轮。ZJU的`.png`实际为JPEG码流；该诊断是当前归档文件路径，不是相机SDK或生产零拷贝链。
+
+| 阶段 | 三轮mean均值 | 三轮最大p95 | mean占总时延 |
+|---|---:|---:|---:|
+| 四文件解码/打包 | 47.722 ms | 56.843 ms | 70.4% |
+| host-to-device | 6.253 ms | 9.400 ms | 9.2% |
+| 表示构造＋完整pilot | 13.812 ms | 15.414 ms | 20.4% |
+| 总链路 | 67.787 ms | **79.833 ms** | 100% |
+
+总链路平均约`14.75 FPS`，30/60 FPS文件前端诊断均未通过。它说明当前网络之外的文件解码和
+搬运是主要瓶颈，但不能替代真实相机曝光、SDK采集、RAW去马赛克、显示与应用I/O测试；
+`camera_end_to_end_realtime_pass`仍为`null`。
+
+证据：
+
+- `evidence/polargb_mit_b0_raw4_native_latency_v1.json`
+- `evidence/polargb_mit_b0_raw4_native_latency_rep2_v1.json`
+- `evidence/polargb_mit_b0_raw4_native_latency_rep3_v1.json`
+- `evidence/polargb_mit_b0_raw4_native_latency_summary_v1.json`
+- `evidence/zju_raw4_file_frontend_latency_v1.json`
+- `evidence/zju_raw4_file_frontend_latency_rep2_v1.json`
+- `evidence/zju_raw4_file_frontend_latency_rep3_v1.json`
+- `evidence/zju_raw4_file_frontend_latency_summary_v1.json`
+
+## 14. P13：ZJU完整编码器冻结迁移pilot
+
+ZJU官方344张train按采集日期冻结为265张fit与79张`20200609`日期留出dev；50张官方validation
+只在dev选定任务头checkpoint后评一次。七组编码器完整冻结，仅训练同一四尺度、宽64的
+181,129参数分割头；随机crop 256²、batch 4、600步、bfloat16、三组配对source/head seed。
+禁止翻转或旋转，以免在没有同步变换偏振坐标时破坏方向含义。
+
+| 冻结编码器 | official validation mIoU均值 | seed标准差 | 三seed值 |
+|---|---:|---:|---|
+| 原始ImageNet E（adapter关闭） | 61.662% | 0.704 pp | 60.670 / 62.222 / 62.095 |
+| C0 S₀＋零偏振adapter | 61.644% | 0.606 pp | 60.850 / 62.320 / 61.762 |
+| C1 repeat-S₀ | 61.675% | 0.615 pp | 61.040 / 62.507 / 61.478 |
+| C6 raw4随机adapter | 61.755% | 0.550 pp | 61.025 / 62.355 / 61.885 |
+| C5 Q/U源任务adapter | **62.006%** | 0.701 pp | 61.014 / 62.508 / 62.495 |
+| C6 raw4源任务adapter | 61.995% | **0.476 pp** | 61.496 / 62.636 / 61.852 |
+| C7周期源任务adapter | 61.968% | 0.888 pp | 60.771 / 62.236 / 62.897 |
+
+配对差值表明：
+
+- raw4相对原始ImageNet E平均`+0.332 pp`，但三seed为`+0.826/+0.414/−0.243 pp`；
+- raw4相对C0和C1平均`+0.351/+0.320 pp`，两组均为3/3 seed正增量；
+- raw4相对随机adapter平均`+0.240 pp`，第三个seed为`−0.033 pp`；
+- raw4相对Q/U与周期表示只有`−0.011/+0.027 pp`，没有唯一表示优势；
+- Q/U相对原始E为3/3 seed正增量、均值`+0.343 pp`，但相对repeat与随机adapter均未保持
+  3/3 seed为正。
+
+因此七组均值总跨度只有`0.361 pp`。raw4主Gate要求同时在三seed上胜过原始E、C0、repeat和
+随机adapter，当前因原始E与随机adapter各有一个seed为负而失败；raw4唯一表示Gate也失败。
+这只留下弱均值趋势，不足以证明PolaRGB源任务学习到了可冻结共享表征。
+
+此外21/21个任务头都在dev选择600步预算上限。固定预算保证比较公平，但不能证明任务头收敛；
+官方validation已经查看，不能据此延长步数或修改头后把同一split继续当最终结果。ZJU无公开blind
+test，最终主张必须使用新场景、设备或独立test。
+
+证据：
+
+- `configs/zju_frozen_transfer_v1.json`
+- `evidence/zju_rgb_p_transfer_split_v1.json`
+- `evidence/zju_frozen_transfer_summary_v1.json`
+- 完整run记录：`/mnt/ssd/polycamera_offline/runs/zju_frozen_transfer_v1/`
+
+## 15. 当前 Gate 判断
 
 | Gate | 状态 | 判断 |
 |---|---|---|
@@ -320,8 +439,16 @@ Stokes旋转项在三个seed上均低于task only，平均`−0.284 dB`；相对
 | P8 方向映射特异性 | 未通过 | 非法映射未在每seed稳定退化 |
 | P9 DINO强底座 | 未通过严格Gate | 优于S0/noise/shuffle，但未在每seed优于repeat；未查看test |
 | P10 Stokes旋转正则 | 未通过 | 三seed均低于task only和同预算generic；未查看test |
+| P11 额外偏振表示 | 通过 | raw4与周期表示均在三seed上胜过S0/repeat/noise/shuffle |
+| P11 raw4唯一选择 | 未通过 | raw4与周期表示PSNR基本打平且seed方向变化；保留双候选支路 |
+| P12 30 FPS计算预算 | 通过 | 原生尺寸完整pilot最大p95 17.626 ms；仅CUDA驻留张量 |
+| P12 60 FPS计算预算 | 未通过 | 最大p95高于16.67 ms |
+| P12 四文件前端30 FPS | 未通过 | 三轮最大p95 79.833 ms；解码占mean的70.4% |
+| P12 相机端到端实时 | 未评估 | 文件诊断不含曝光、SDK、RAW去马赛克、显示与应用I/O |
+| P13 ZJU raw4冻结迁移 | 未通过严格Gate | 平均+0.332 pp，但未在三seed同时胜过原始E和随机adapter |
+| P13 raw4唯一表示 | 未通过 | Q/U、raw4、周期均值基本打平；七组总跨度仅0.361 pp |
 
-强预训练关键组和同预算物理正则对照均已执行，并分别因repeat控制与物理正则退化未通过严格Gate。
-因此不扩大到大型生成模型，不宣称方向物理、通用门控或共享编码器已经成立。UPLight数据许可仍未
-闭环；ZJU可作为许可声明较明确的下游候选。下一步应先修正源任务adapter与物理目标，再决定是否
-开展跨任务冻结迁移。
+源任务补充test支持额外偏振输入，但不唯一选择raw4；CUDA复测只支持30 FPS纯计算预算，实际
+四文件归档链未达到30 FPS；ZJU只呈约0.3 pp弱趋势且严格冻结迁移Gate失败。因此不扩大到大型
+生成模型，不宣称方向物理、端到端实时、通用门控或共享编码器已经成立。UPLight数据许可仍未
+闭环；下一次共享主张必须来自新场景、设备或独立test，而不是继续调整已查看的ZJU validation。

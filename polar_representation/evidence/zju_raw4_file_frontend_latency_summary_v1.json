@@ -1,0 +1,93 @@
+{
+  "claim_boundary": "This is a warm-cache diagnostic over four JPEG-bitstream files stored with .png names. It includes Pillow decode, NumPy/Torch packing, pageable host-to-device copy, representation construction, and the restoration pilot. It does not include camera exposure, SDK acquisition, RAW demosaic, display, or downstream application I/O, and it is not a production-optimized zero-copy pipeline. This summary uses the maximum p95 across three repetitions for the diagnostic thresholds.",
+  "derived": {
+    "compute_fraction_of_total_mean": 0.20375102743645476,
+    "decode_fraction_of_total_mean": 0.7040106480795085,
+    "host_to_device_fraction_of_total_mean": 0.09223832448403661,
+    "throughput_fps_from_total_mean": 14.75219443237633
+  },
+  "diagnostic_gate": {
+    "camera_end_to_end_realtime_pass": null,
+    "file_frontend_30fps_p95_pass": false,
+    "file_frontend_60fps_p95_pass": false
+  },
+  "experiment": "zju-native-four-file-frontend-benchmark-summary-v1",
+  "inputs": [
+    "evidence/zju_raw4_file_frontend_latency_v1.json",
+    "evidence/zju_raw4_file_frontend_latency_rep2_v1.json",
+    "evidence/zju_raw4_file_frontend_latency_rep3_v1.json"
+  ],
+  "protocol": {
+    "concurrent_gpu_processes_recorded": [
+      "pynvml module not found, please install nvidia-ml-py",
+      "pynvml module not found, please install nvidia-ml-py",
+      "pynvml module not found, please install nvidia-ml-py"
+    ],
+    "dataset": "ZJU RGB-P",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "mode": "C6_raw4",
+    "precision": "bfloat16 autocast",
+    "repetitions": 3,
+    "resolution": [
+      1024,
+      1224
+    ],
+    "samples": 50,
+    "split": "validation",
+    "warmup_samples_per_repetition": 5
+  },
+  "stage_summaries": {
+    "compute_ms": {
+      "between_repeat_std_ms": 0.14289664000384936,
+      "max_ms_across_repeats": 25.093815056607127,
+      "mean_ms": 13.811574160742262,
+      "median_ms_mean_across_repeats": 13.103699699665109,
+      "p95_ms_max_across_repeats": 15.414265869185328,
+      "p95_ms_mean_across_repeats": 15.389175538439304,
+      "repeat_mean_ms": [
+        13.896339093334973,
+        13.610319562721997,
+        13.928063826169819
+      ]
+    },
+    "decode_ms": {
+      "between_repeat_std_ms": 1.3555298781431018,
+      "max_ms_across_repeats": 59.24837593920529,
+      "mean_ms": 47.72243555402383,
+      "median_ms_mean_across_repeats": 47.31303967613106,
+      "p95_ms_max_across_repeats": 56.84286487521604,
+      "p95_ms_mean_across_repeats": 55.263448264061786,
+      "repeat_mean_ms": [
+        49.60873303702101,
+        47.075265240855515,
+        46.48330838419497
+      ]
+    },
+    "host_to_device_ms": {
+      "between_repeat_std_ms": 0.1276574866785089,
+      "max_ms_across_repeats": 13.030839036218822,
+      "mean_ms": 6.252515509258956,
+      "median_ms_mean_across_repeats": 5.721319816075265,
+      "p95_ms_max_across_repeats": 9.400417871074747,
+      "p95_ms_mean_across_repeats": 8.806187389806531,
+      "repeat_mean_ms": [
+        6.33487748214975,
+        6.072204979136586,
+        6.350464066490531
+      ]
+    },
+    "total_ms": {
+      "between_repeat_std_ms": 1.4519912494993807,
+      "max_ms_across_repeats": 83.5080030374229,
+      "mean_ms": 67.78652522402506,
+      "median_ms_mean_across_repeats": 67.09345695950712,
+      "p95_ms_max_across_repeats": 79.83303352375513,
+      "p95_ms_mean_across_repeats": 76.5810063710281,
+      "repeat_mean_ms": [
+        69.83994961250573,
+        66.7577897827141,
+        66.76183627685532
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "backbone": "nvidia/mit-b0",
+  "batch_size": 1,
+  "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C6_raw4/seed_20261130/best.pt",
+  "checkpoint_step": 400,
+  "claim_boundary": "CUDA kernel latency on one GPU with synthetic resident four-angle tensors. The *_from_angles rows include four-angle averaging and representation construction, but exclude camera I/O, image decoding, host-to-device transfer, and downstream application logic. Concurrent GPU processes are recorded; full deployment latency must be measured separately.",
+  "concurrent_gpu_processes": "pynvml module not found, please install nvidia-ml-py",
+  "experiment": "polar-feature-head-native-resolution-benchmark-v1",
+  "gpu": "NVIDIA GeForce RTX 5090 D v2",
+  "iterations": 50,
+  "mode": "C6_raw4",
+  "parameters": {
+    "adapter": 1366400,
+    "backbone": 3319392,
+    "head": 403587,
+    "total": 5089383
+  },
+  "precision": "bfloat16 autocast",
+  "resolution": [
+    1024,
+    1224
+  ],
+  "timing": {
+    "adapter_only": {
+      "fps_from_mean": 1217.7102238040559,
+      "mean_ms": 0.8212134385108948,
+      "median_ms": 0.8220160007476807,
+      "p95_ms": 0.8252559989690781,
+      "peak_gpu_memory_bytes": 247893504
+    },
+    "backbone_only": {
+      "fps_from_mean": 79.07992982549159,
+      "mean_ms": 12.645433578491211,
+      "median_ms": 12.048255920410156,
+      "p95_ms": 15.3145920753479,
+      "peak_gpu_memory_bytes": 1162212352
+    },
+    "full_restoration_from_angles": {
+      "fps_from_mean": 67.63884179222295,
+      "mean_ms": 14.784404544830322,
+      "median_ms": 14.166399955749512,
+      "p95_ms": 17.597304344177246,
+      "peak_gpu_memory_bytes": 1238070272
+    },
+    "full_restoration_pilot": {
+      "fps_from_mean": 68.51961870514442,
+      "mean_ms": 14.594360256195069,
+      "median_ms": 14.051360130310059,
+      "p95_ms": 16.930656909942627,
+      "peak_gpu_memory_bytes": 1162212352
+    },
+    "fused_encoder": {
+      "fps_from_mean": 73.26130640735134,
+      "mean_ms": 13.649770240783692,
+      "median_ms": 13.100079536437988,
+      "p95_ms": 16.392986679077147,
+      "peak_gpu_memory_bytes": 1162212352
+    },
+    "fused_encoder_from_angles": {
+      "fps_from_mean": 72.50600527827311,
+      "mean_ms": 13.791961040496826,
+      "median_ms": 13.41217565536499,
+      "p95_ms": 16.68191328048706,
+      "peak_gpu_memory_bytes": 1238070272
+    },
+    "input_head_from_angles": {
+      "fps_from_mean": 1006.2798310490332,
+      "mean_ms": 0.9937593591213226,
+      "median_ms": 0.9933759868144989,
+      "p95_ms": 1.0035103976726532,
+      "peak_gpu_memory_bytes": 323751424
+    },
+    "measurement_mapping": {
+      "fps_from_mean": 4710.681260218178,
+      "mean_ms": 0.21228352010250093,
+      "median_ms": 0.2131360024213791,
+      "p95_ms": 0.21687359660863875,
+      "peak_gpu_memory_bytes": 293745664
+    }
+  },
+  "warmup": 10
+}

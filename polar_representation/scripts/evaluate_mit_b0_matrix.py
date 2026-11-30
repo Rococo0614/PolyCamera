@@ -30,6 +30,7 @@ def main() -> None:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mode", action="append")
+    parser.add_argument("--reference-mode", default="C5_qu")
     parser.add_argument("--bootstrap-iterations", type=int, default=5000)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
@@ -38,6 +39,8 @@ def main() -> None:
     if not validation["gate"]["source_attribution_pass"] and not args.force:
         raise SystemExit("Validation stopping rule did not pass; test evaluation is blocked")
     modes = args.mode or ["C0_s0", "C1_repeat", "C2_noise", "C3_shuffle", "C5_qu", "C4b_illegal"]
+    if args.reference_mode not in modes:
+        raise ValueError(f"Reference mode {args.reference_mode} is not in requested modes {modes}")
     split = json.loads(args.split.read_text(encoding="utf-8"))
     groups = capture_groups(load_metadata(args.metadata))
     test_records = make_records(args.root, groups_for_split(groups, split, "test", side="input"))
@@ -114,24 +117,36 @@ def main() -> None:
         }
 
     paired = {}
-    c5_runs = {int(row["seed"]): row for row in run_rows if row["mode"] == "C5_qu"}
-    for control in ("C0_s0", "C1_repeat", "C2_noise", "C3_shuffle", "C4b_illegal"):
+    reference_runs = {
+        int(row["seed"]): row for row in run_rows if row["mode"] == args.reference_mode
+    }
+    for control in modes:
+        if control == args.reference_mode:
+            continue
         control_runs = {int(row["seed"]): row for row in run_rows if row["mode"] == control}
+        common_seeds = sorted(set(reference_runs) & set(control_runs))
+        if not common_seeds:
+            continue
         seed_results = {}
         pooled_groups = []
         pooled_differences = []
-        for seed in sorted(set(c5_runs) & set(control_runs)):
-            c5_rows = {(row["scene"], row["capture_id"]): row for row in c5_runs[seed]["mixed"]["rows"]}
+        for seed in common_seeds:
+            reference_rows = {
+                (row["scene"], row["capture_id"]): row
+                for row in reference_runs[seed]["mixed"]["rows"]
+            }
             other_rows = {(row["scene"], row["capture_id"]): row for row in control_runs[seed]["mixed"]["rows"]}
-            keys = sorted(set(c5_rows) & set(other_rows))
-            differences = np.asarray([c5_rows[key]["psnr"] - other_rows[key]["psnr"] for key in keys])
+            keys = sorted(set(reference_rows) & set(other_rows))
+            differences = np.asarray(
+                [reference_rows[key]["psnr"] - other_rows[key]["psnr"] for key in keys]
+            )
             groups_for_ci = [key[0] for key in keys]
             seed_results[str(seed)] = summarize_with_interval(
                 groups_for_ci, differences, iterations=args.bootstrap_iterations
             )
             pooled_groups.extend(f"{seed}:{scene}" for scene in groups_for_ci)
             pooled_differences.extend(differences.tolist())
-        paired[f"C5_qu_minus_{control}"] = {
+        paired[f"{args.reference_mode}_minus_{control}"] = {
             "by_seed": seed_results,
             "pooled_seed_scene_cluster": summarize_with_interval(
                 pooled_groups,
@@ -150,6 +165,7 @@ def main() -> None:
             "test_scenes": len({record.scene for record in test_records}),
             "full_resolution_short_side": 1024,
             "modes": modes,
+            "reference_mode": args.reference_mode,
         },
         "mode_summaries": mode_summaries,
         "paired_test_differences": paired,

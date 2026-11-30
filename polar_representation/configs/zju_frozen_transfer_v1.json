@@ -1,0 +1,65 @@
+{
+  "protocol": "zju-frozen-polargb-encoder-transfer-v1",
+  "source_backbone": "nvidia/mit-b0",
+  "source_checkpoint_policy": "reuse each PolaRGB validation-selected source checkpoint without downstream reselection",
+  "encoder_frozen": true,
+  "source_modes": [
+    "C0_s0",
+    "C1_repeat",
+    "C5_qu",
+    "C6_raw4",
+    "C7_dolp_cossin"
+  ],
+  "additional_controls": [
+    "ImageNet_no_adapter",
+    "C6_raw4_random_adapter"
+  ],
+  "seeds": [
+    20261129,
+    20261130,
+    20261201
+  ],
+  "seed_policy": "pair source checkpoint seed and downstream head seed; random-adapter control uses head seed plus 9173 for adapter initialization",
+  "dataset": "ZJU RGB-P",
+  "split": {
+    "official_train": 344,
+    "fit": 265,
+    "development": 79,
+    "development_holdout_date": "20200609",
+    "official_validation": 50,
+    "official_test": null
+  },
+  "head": {
+    "type": "four-scale 1x1 projection plus 3x3 fusion segmentation head",
+    "width": 64,
+    "classes": 9,
+    "trainable_parameters": 181129
+  },
+  "training": {
+    "steps": 600,
+    "batch_size": 4,
+    "patch_size": 256,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "unweighted cross entropy",
+    "precision": "bfloat16 autocast",
+    "augmentation": "aligned random crop only; no flip or rotation because analyzer coordinates would change"
+  },
+  "evaluation": {
+    "development_interval_steps": 100,
+    "development_and_validation_short_side": 512,
+    "checkpoint_selection": "highest internal date-holdout development mIoU",
+    "official_validation_policy": "one evaluation after head checkpoint selection",
+    "metrics": [
+      "mIoU",
+      "pixel accuracy",
+      "per-class IoU"
+    ]
+  },
+  "pilot_gates": {
+    "frozen_transfer_input_advantage": "C6_raw4 official-validation mIoU exceeds ImageNet_no_adapter, C1_repeat, and C6_raw4_random_adapter for all three paired seeds",
+    "raw4_unique_representation": "C6_raw4 official-validation mIoU exceeds C5_qu and C7_dolp_cossin for all three paired seeds"
+  },
+  "claim_boundary": "The three runs pair source and head seeds rather than crossing them factorially. Directional three-seed gates are pilot stopping rules, not multiplicity-adjusted hypothesis tests. ZJU has no public blind test split, so a positive result does not establish broad cross-task generalization."
+}
