@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hash P0-P3 source, evidence and external frozen metadata artifacts."""
+"""Hash source, evidence and external frozen metadata artifacts."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def main() -> None:
         if path.is_file() and path.resolve() != args.output.resolve()
     )
     result = {
-        "experiment": "polar-representation-p0-p3-evidence-index-v1",
+        "experiment": "polar-representation-p0-p10-evidence-index-v2",
         "source_sha256": {str(path.relative_to(root)): sha256(path) for path in sources},
         "evidence_sha256": {str(path.relative_to(root)): sha256(path) for path in evidence},
         "external_artifacts": {
@@ -45,7 +45,8 @@ def main() -> None:
         },
         "claim_boundary": (
             "Large images and run records remain outside Git. This index pins the exact release metadata, "
-            "processed manifest, source and compact evidence used by P0-P3."
+            "processed manifest, source and compact evidence used by P0-P10. External training checkpoints "
+            "are referenced by their result records and remain outside Git."
         ),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

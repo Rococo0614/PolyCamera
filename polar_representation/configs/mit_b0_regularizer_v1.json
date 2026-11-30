@@ -1,0 +1,41 @@
+{
+  "protocol": "polargb-mit-b0-regularizer-v1",
+  "activation_basis": "C5_qu beat C0/C1/C2/C3 on all three frozen validation seeds",
+  "backbone": "nvidia/mit-b0",
+  "freeze_backbone": true,
+  "residual_scale": 0.1,
+  "intensity_input": "stored rgb",
+  "adapter_channels": 12,
+  "patch_size": 256,
+  "batch_size": 16,
+  "num_workers": 8,
+  "steps": 500,
+  "validation_interval": 100,
+  "validation_short_side": 384,
+  "validation_subset": "evidence/polargb_pilot_validation_subset_v1.json",
+  "optimizer": "AdamW",
+  "backbone_lr": 0.0,
+  "adapter_head_lr": 5e-05,
+  "weight_decay": 0.01,
+  "warmup_steps": 100,
+  "gradient_clip_norm": 1.0,
+  "precision": "bfloat16",
+  "loss": "MSE+0.1L1",
+  "regularizer_weight": 0.1,
+  "noise_sigma": 0.08,
+  "clean_sampling_probability": 0.2,
+  "sampler": "80% mixed scene-equal plus 20% clean scene-equal",
+  "augmentation": "aligned random crop only",
+  "checkpoint_selection": "highest validation mixed scene-macro PSNR subject to clean scene-macro PSNR >= 30 dB",
+  "seeds": [20261129, 20261130, 20261201],
+  "modes": {
+    "C5_qu": "correct normalized RGB-wise Q/U"
+  },
+  "regularizers": {
+    "none": "task loss only; reuse frozen v4 C5 runs",
+    "generic_noise": "same second-forward budget; output consistency under small Gaussian adapter perturbation",
+    "stokes_rotation": "same second-forward budget; output invariance under legal (Q,U)->(U,-Q) reference rotation"
+  },
+  "test_policy": "Select regularizer and checkpoint only on validation; test once if physical regularizer beats both none and generic on all seeds.",
+  "claim_boundary": "Tests coordinate-rotation consistency only. It is not a full instrument-reprojection or independent Stokes-ground-truth experiment."
+}

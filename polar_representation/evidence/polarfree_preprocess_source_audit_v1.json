@@ -1,0 +1,12 @@
+{
+  "claim_boundary": "Audit of a public source snapshot; it does not identify the private preprocessing version used to create the release.",
+  "experiment": "polarfree-public-preprocess-source-audit-v1",
+  "findings": [
+    "Public source assigns raw parities 00/01/10/11 to i0/i45/i90/i135, while RAW-to-processed correlation and LUCID layout establish 90/45/135/0.",
+    "Line 142 writes i45_rgb to the _090 output path.",
+    "The observed processed release does not have duplicated 045/090 hashes and matches the corrected physical mapping, so the public script is not evidence that released PNGs contain this copy bug."
+  ],
+  "source_path": "/mnt/ssd/polycamera_offline/cache/polarfree/repo/polarfree/utils/data_preprocess.py",
+  "source_sha256": "a08d021b3fa3563182c745415e6f89112b4b6c8f0cbc95e7421874a0c9418081",
+  "upstream_revision": "f19001e5657306b9f644476a8ce590614754de3c"
+}

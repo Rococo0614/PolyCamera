@@ -8,10 +8,10 @@ import numpy as np
 
 ANALYZER_ANGLES_DEG = (0.0, 45.0, 90.0, 135.0)
 MPFA_OFFSETS = {
-    "000": (0, 0),
+    "090": (0, 0),
     "045": (0, 1),
-    "090": (1, 0),
-    "135": (1, 1),
+    "135": (1, 0),
+    "000": (1, 1),
 }
 
 
@@ -118,9 +118,9 @@ def srgb_decode(values: np.ndarray) -> np.ndarray:
 def make_mpfa_mosaic(measurements: np.ndarray) -> np.ndarray:
     """Sample HxWx4 analyzer images on a 2x2 MPFA pattern.
 
-    The ordering follows PolarFree's public preprocessing code: 0/45 on the first
-    row and 90/135 on the second. This is a monochrome abstraction; Bayer×MPFA is
-    intentionally left for the later raw-data audit.
+    The parity ordering is 90/45 on the first row and 135/0 on the second.  It is
+    confirmed by all 196 PolaRGB RAW test mosaics and matches LUCID's published
+    IMX250MYR layout. This remains a monochrome abstraction of the Bayer×MPFA.
     """
 
     values = np.asarray(measurements, dtype=np.float64)

@@ -1,0 +1,106 @@
+{
+  "experiment": "polargb-fit-validation-test-quality-summary-v1",
+  "groups": {
+    "fit": 5352,
+    "test": 188,
+    "validation": 960
+  },
+  "interpretation": [
+    "Stored-domain orthogonal residual is lower than forced sRGB decoding in every split.",
+    "The release test is materially harder than fit/validation in pair residual, DoLP, and saturation; thresholds must be selected on validation and test reported without tuning.",
+    "These are processed-domain diagnostics, not serial-level camera calibration."
+  ],
+  "primary_domain": {
+    "fit": "stored",
+    "test": "stored",
+    "validation": "stored"
+  },
+  "sample_means": {
+    "fit": {
+      "dolp_median_valid": 0.07510349788012971,
+      "dolp_p90_valid": 0.18916903242318134,
+      "low_s0_share": 0.004846938983605634,
+      "pair_residual_srgb_decoded": 0.0591193757465035,
+      "pair_residual_stored": 0.029779011467348657,
+      "polarized_valid_share": 0.6183810410583008,
+      "reprojection_rmse": 0.008555324867557832,
+      "rgb_mean4_mae": 0.0016593085156738875,
+      "saturated_any_angle_share": 0.05191899600965783,
+      "saturated_share": 0.03724745732386161
+    },
+    "test": {
+      "dolp_median_valid": 0.1271979595219076,
+      "dolp_p90_valid": 0.2842123671691962,
+      "low_s0_share": 0.0036480593779695683,
+      "pair_residual_srgb_decoded": 0.0946434116535874,
+      "pair_residual_stored": 0.048116771607967124,
+      "polarized_valid_share": 0.6575713942988449,
+      "reprojection_rmse": 0.018860964745183287,
+      "rgb_mean4_mae": 0.0016567396771739545,
+      "saturated_any_angle_share": 0.11500760731232688,
+      "saturated_share": 0.06920501131819777
+    },
+    "validation": {
+      "dolp_median_valid": 0.06928366198479521,
+      "dolp_p90_valid": 0.19148395109435015,
+      "low_s0_share": 0.00965232821418136,
+      "pair_residual_srgb_decoded": 0.05502274673846276,
+      "pair_residual_stored": 0.027994260511999054,
+      "polarized_valid_share": 0.5866273302398216,
+      "reprojection_rmse": 0.007414805446777323,
+      "rgb_mean4_mae": 0.0016498758448389597,
+      "saturated_any_angle_share": 0.03907019505054084,
+      "saturated_share": 0.029348070411986858
+    }
+  },
+  "sample_p95": {
+    "fit": {
+      "dolp_median_valid": 0.14084827611422848,
+      "dolp_p90_valid": 0.3574663541148138,
+      "low_s0_share": 0.03194581407866966,
+      "pair_residual_srgb_decoded": 0.08421259051928202,
+      "pair_residual_stored": 0.03931445141213128,
+      "polarized_valid_share": 0.8835992684291598,
+      "reprojection_rmse": 0.017372378344320375,
+      "rgb_mean4_mae": 0.001716233828356117,
+      "saturated_any_angle_share": 0.23273665151824613,
+      "saturated_share": 0.15505743421500526
+    },
+    "test": {
+      "dolp_median_valid": 0.28348317576664367,
+      "dolp_p90_valid": 0.5760784967021709,
+      "low_s0_share": 0.015440431815087146,
+      "pair_residual_srgb_decoded": 0.2318491347063557,
+      "pair_residual_stored": 0.12933915796346415,
+      "polarized_valid_share": 0.9260294729328363,
+      "reprojection_rmse": 0.055970809971446316,
+      "rgb_mean4_mae": 0.0017128785764948544,
+      "saturated_any_angle_share": 0.3326038235932394,
+      "saturated_share": 0.19920981080963202
+    },
+    "validation": {
+      "dolp_median_valid": 0.1334620503324431,
+      "dolp_p90_valid": 0.3321333491148098,
+      "low_s0_share": 0.07133782413790167,
+      "pair_residual_srgb_decoded": 0.07061259143631615,
+      "pair_residual_stored": 0.03480488620437144,
+      "polarized_valid_share": 0.814512537871051,
+      "reprojection_rmse": 0.011082424047574745,
+      "rgb_mean4_mae": 0.0016864666288373363,
+      "saturated_any_angle_share": 0.22623572920921833,
+      "saturated_share": 0.16657394043500642
+    }
+  },
+  "test_minus_fit_mean": {
+    "dolp_median_valid": 0.05209446164177789,
+    "dolp_p90_valid": 0.09504333474601484,
+    "low_s0_share": -0.0011988796056360655,
+    "pair_residual_srgb_decoded": 0.0355240359070839,
+    "pair_residual_stored": 0.018337760140618466,
+    "polarized_valid_share": 0.039190353240544096,
+    "reprojection_rmse": 0.010305639877625455,
+    "rgb_mean4_mae": -2.568838499933e-06,
+    "saturated_any_angle_share": 0.06308861130266905,
+    "saturated_share": 0.03195755399433616
+  }
+}

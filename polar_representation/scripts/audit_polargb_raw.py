@@ -16,6 +16,7 @@ from PIL import Image
 
 KINDS = ("000", "045", "090", "135")
 EXPECTED_OFFSETS = ((0, 0), (0, 1), (1, 0), (1, 1))
+EXPECTED_PARITY_KINDS = ("090", "045", "135", "000")
 
 
 def load_processed(path: Path) -> np.ndarray:
@@ -58,8 +59,32 @@ def main() -> None:
     metrics: dict[str, list[float]] = defaultdict(list)
     mapping_votes: Counter[tuple[str, ...]] = Counter()
     shape_counts: Counter[str] = Counter()
+    raw_to_processed: dict[Path, str] = {}
+    pairing_methods: Counter[str] = Counter()
+    for scene_dir in sorted((args.raw_root / "test" / args.side).iterdir()):
+        if not scene_dir.is_dir():
+            continue
+        raw_scene = sorted(scene_dir.glob("*.[Bb][Mm][Pp]"))
+        processed_scene = args.processed_root / "test" / args.side / scene_dir.name
+        processed_ids = sorted(path.name.removesuffix("_rgb.png") for path in processed_scene.glob("*_rgb.png"))
+        if len(raw_scene) != len(processed_ids):
+            raise ValueError(
+                f"{args.side}/{scene_dir.name}: raw={len(raw_scene)} processed={len(processed_ids)}"
+            )
+        raw_by_stem = {path.stem: path for path in raw_scene}
+        if set(raw_by_stem) == set(processed_ids):
+            for capture_id in processed_ids:
+                raw_to_processed[raw_by_stem[capture_id]] = capture_id
+                pairing_methods["matching_stem"] += 1
+        elif len(raw_scene) == 1:
+            raw_to_processed[raw_scene[0]] = processed_ids[0]
+            pairing_methods["single_file_scene"] += 1
+        else:
+            raise ValueError(
+                f"{args.side}/{scene_dir.name}: ambiguous raw/processed names; no order-only pairing allowed"
+            )
     for index, raw_path in enumerate(files, start=1):
-        scene, capture_id = raw_path.parent.name, raw_path.stem
+        scene, capture_id = raw_path.parent.name, raw_to_processed[raw_path]
         raw = np.asarray(Image.open(raw_path).convert("L"), dtype=np.uint8)
         shape_counts[str(tuple(raw.shape))] += 1
         raw_channels = [demosaic_bayer_rg(raw[row::2, column::2]) for row, column in EXPECTED_OFFSETS]
@@ -67,20 +92,35 @@ def main() -> None:
             load_processed(args.processed_root / "test" / args.side / scene / f"{capture_id}_{kind}.png")
             for kind in KINDS
         ]
-        direct_mae = [float(np.mean(np.abs(first - second))) for first, second in zip(raw_channels, processed)]
-        direct_corr = [correlation(first.mean(axis=-1), second.mean(axis=-1)) for first, second in zip(raw_channels, processed)]
+        expected_processed = [processed[KINDS.index(kind)] for kind in EXPECTED_PARITY_KINDS]
+        direct_mae = [
+            float(np.mean(np.abs(first - second))) for first, second in zip(raw_channels, expected_processed)
+        ]
+        direct_corr = [
+            correlation(first.mean(axis=-1), second.mean(axis=-1))
+            for first, second in zip(raw_channels, expected_processed)
+        ]
         metrics["processed_reconstruction_mae"].append(float(np.mean(direct_mae)))
         metrics["processed_reconstruction_correlation"].append(float(np.mean(direct_corr)))
         metrics["raw_saturated_share"].append(float(np.mean(raw >= 255)))
         metrics["raw_dark_share"].append(float(np.mean(raw <= 1)))
         if index <= args.mapping_limit:
+            correlation_matrix = np.asarray(
+                [
+                    [
+                        correlation(
+                            raw_channel[::4, ::4].mean(axis=-1),
+                            processed_channel[::4, ::4].mean(axis=-1),
+                        )
+                        for processed_channel in processed
+                    ]
+                    for raw_channel in raw_channels
+                ]
+            )
             scores = {}
             for assignment in permutations(KINDS):
                 score = np.mean(
-                    [
-                        correlation(raw_channels[position].mean(axis=-1), processed[KINDS.index(kind)].mean(axis=-1))
-                        for position, kind in enumerate(assignment)
-                    ]
+                    [correlation_matrix[position, KINDS.index(kind)] for position, kind in enumerate(assignment)]
                 )
                 scores[assignment] = float(score)
             mapping_votes[max(scores, key=scores.get)] += 1
@@ -88,11 +128,16 @@ def main() -> None:
             print(f"audited {index}/{len(files)}", flush=True)
 
     result = {
-        "experiment": "polargb-raw-processed-audit-v1",
+        "experiment": "polargb-raw-processed-audit-v2",
         "side": args.side,
         "files": len(files),
         "raw_shapes": dict(shape_counts),
-        "expected_parity_mapping": dict(zip(("00", "01", "10", "11"), KINDS)),
+        "raw_processed_pairing_methods": dict(pairing_methods),
+        "expected_parity_mapping": dict(zip(("00", "01", "10", "11"), EXPECTED_PARITY_KINDS)),
+        "mapping_basis": (
+            "Unanimous raw/processed correlation assignment and LUCID IMX250MYR manufacturer layout; "
+            "this identifies parity channels but is not a serial-specific response calibration."
+        ),
         "mapping_votes": {"/".join(key): value for key, value in mapping_votes.most_common()},
         "metrics": {name: summary(values) for name, values in metrics.items()},
         "claim_boundary": (

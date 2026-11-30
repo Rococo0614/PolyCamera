@@ -1,0 +1,558 @@
+{
+  "claim_boundary": "This is a clean-input preservation diagnostic using the eight release GT scenes, not an upstream reported benchmark or an independent clean dataset.",
+  "experiment": "polarfree-official-clean-preservation-v1",
+  "parameter_counts": {
+    "denoiser": 2629937,
+    "generator": 18855655,
+    "latent_encoder_dm": 613336
+  },
+  "protocol": {
+    "bootstrap_iterations": 5000,
+    "data_root": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test",
+    "images_per_seed": 8,
+    "input_condition": "clean transmission GT directions supplied as both input and target",
+    "metric_primary": "float RGB in stored [0,1] domain",
+    "official_config_scene_issue": "upstream config lists 1..8; current release directories are 00..07",
+    "scenes": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07"
+    ],
+    "seeds": [
+      100,
+      101,
+      102
+    ],
+    "stochastic_note": "Stage-2 inference samples a random latent prior; seeds are evaluated separately."
+  },
+  "rows": [
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 29.831722480496378,
+      "polarfree_psnr_uint8": 29.82660229539085,
+      "polarfree_ssim_float": 0.9910970330238342,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "00",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/00/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 23.366442212706254,
+      "polarfree_psnr_uint8": 23.365207741606394,
+      "polarfree_ssim_float": 0.9868335723876953,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "01",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/01/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 26.903044228809083,
+      "polarfree_psnr_uint8": 26.90056017848255,
+      "polarfree_ssim_float": 0.9899816513061523,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "02",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/02/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 27.907690812064722,
+      "polarfree_psnr_uint8": 27.9041969998,
+      "polarfree_ssim_float": 0.9784366488456726,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "03",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/03/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 20.86470599532945,
+      "polarfree_psnr_uint8": 20.86404931396646,
+      "polarfree_ssim_float": 0.9485306143760681,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "04",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/04/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 25.146251509170682,
+      "polarfree_psnr_uint8": 25.144355819182525,
+      "polarfree_ssim_float": 0.9637014865875244,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "05",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/05/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 26.75263713316483,
+      "polarfree_psnr_uint8": 26.750058370728254,
+      "polarfree_ssim_float": 0.9703865647315979,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "06",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/06/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 30.231109254832788,
+      "polarfree_psnr_uint8": 30.22513780095955,
+      "polarfree_ssim_float": 0.9881106019020081,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "07",
+      "seed": 100,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/07/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 30.101132554011002,
+      "polarfree_psnr_uint8": 30.095583372992934,
+      "polarfree_ssim_float": 0.9915826916694641,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "00",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/00/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 23.421232809678116,
+      "polarfree_psnr_uint8": 23.420006314013566,
+      "polarfree_ssim_float": 0.9871251583099365,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "01",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/01/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 26.90600494445929,
+      "polarfree_psnr_uint8": 26.903393331264105,
+      "polarfree_ssim_float": 0.9898306727409363,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "02",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/02/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 27.891199316406965,
+      "polarfree_psnr_uint8": 27.88775994266111,
+      "polarfree_ssim_float": 0.979171097278595,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "03",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/03/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 20.96022333989452,
+      "polarfree_psnr_uint8": 20.959468937791655,
+      "polarfree_ssim_float": 0.9481728672981262,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "04",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/04/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 25.104833533980504,
+      "polarfree_psnr_uint8": 25.102801388143867,
+      "polarfree_ssim_float": 0.9656160473823547,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "05",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/05/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 26.323553100063563,
+      "polarfree_psnr_uint8": 26.321299831729217,
+      "polarfree_ssim_float": 0.9700108170509338,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "06",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/06/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 30.07503612639895,
+      "polarfree_psnr_uint8": 30.069334824813776,
+      "polarfree_ssim_float": 0.9875850677490234,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "07",
+      "seed": 101,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/07/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 30.109140433555808,
+      "polarfree_psnr_uint8": 30.10333768900708,
+      "polarfree_ssim_float": 0.9913589358329773,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "00",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/00/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 23.40911015516567,
+      "polarfree_psnr_uint8": 23.407761708604017,
+      "polarfree_ssim_float": 0.9872438311576843,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "01",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/01/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 26.884297154089158,
+      "polarfree_psnr_uint8": 26.881759108979047,
+      "polarfree_ssim_float": 0.9898293614387512,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "02",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/02/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 27.654601413305116,
+      "polarfree_psnr_uint8": 27.651425526468635,
+      "polarfree_ssim_float": 0.977830708026886,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "03",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/03/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 20.854476326880427,
+      "polarfree_psnr_uint8": 20.853832309317948,
+      "polarfree_ssim_float": 0.9477238059043884,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "04",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/04/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 25.319882688456072,
+      "polarfree_psnr_uint8": 25.31802381685671,
+      "polarfree_ssim_float": 0.9650830626487732,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "05",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/05/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 26.72245604578488,
+      "polarfree_psnr_uint8": 26.71988445203588,
+      "polarfree_ssim_float": 0.9712779521942139,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "06",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/06/0000_rgb.png"
+    },
+    {
+      "capture_id": "0000",
+      "polarfree_psnr_float": 30.380656756194384,
+      "polarfree_psnr_uint8": 30.374667725917682,
+      "polarfree_ssim_float": 0.9884679913520813,
+      "rgb_psnr_float": 99.0,
+      "rgb_psnr_uint8": 99.0,
+      "rgb_ssim_float": 1.0,
+      "scene": "07",
+      "seed": 102,
+      "source_path": "/mnt/ssd/polycamera_offline/datasets/polargb_clean_test/input/07/0000_rgb.png"
+    }
+  ],
+  "seed_summaries": {
+    "100": {
+      "polarfree_minus_rgb_psnr": {
+        "sample_micro": -72.62454954667822,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          -74.70398212885723,
+          -70.67376021117006
+        ],
+        "scene_macro": -72.62454954667822,
+        "scenes": 8
+      },
+      "polarfree_psnr_float": {
+        "sample_micro": 26.375450453321772,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          24.296017871142773,
+          28.32623978882994
+        ],
+        "scene_macro": 26.375450453321772,
+        "scenes": 8
+      },
+      "polarfree_psnr_uint8": {
+        "sample_micro": 26.37252106501457,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          24.29397928735584,
+          28.322022202244806
+        ],
+        "scene_macro": 26.37252106501457,
+        "scenes": 8
+      },
+      "polarfree_ssim_float": {
+        "sample_micro": 0.9771347716450691,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          0.9668664708733559,
+          0.9863001447170973
+        ],
+        "scene_macro": 0.9771347716450691,
+        "scenes": 8
+      },
+      "rgb_psnr_float": {
+        "sample_micro": 99.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          99.0,
+          99.0
+        ],
+        "scene_macro": 99.0,
+        "scenes": 8
+      },
+      "rgb_psnr_uint8": {
+        "sample_micro": 99.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          99.0,
+          99.0
+        ],
+        "scene_macro": 99.0,
+        "scenes": 8
+      },
+      "rgb_ssim_float": {
+        "sample_micro": 1.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          1.0,
+          1.0
+        ],
+        "scene_macro": 1.0,
+        "scenes": 8
+      }
+    },
+    "101": {
+      "polarfree_minus_rgb_psnr": {
+        "sample_micro": -72.65209803438839,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          -74.70894955118189,
+          -70.68887352424859
+        ],
+        "scene_macro": -72.65209803438839,
+        "scenes": 8
+      },
+      "polarfree_psnr_float": {
+        "sample_micro": 26.347901965611612,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          24.29105044881811,
+          28.31112647575142
+        ],
+        "scene_macro": 26.347901965611612,
+        "scenes": 8
+      },
+      "polarfree_psnr_uint8": {
+        "sample_micro": 26.34495599292628,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          24.2892377126689,
+          28.306993025919873
+        ],
+        "scene_macro": 26.34495599292628,
+        "scenes": 8
+      },
+      "polarfree_ssim_float": {
+        "sample_micro": 0.9773868024349213,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          0.9670902969315648,
+          0.9865427846089005
+        ],
+        "scene_macro": 0.9773868024349213,
+        "scenes": 8
+      },
+      "rgb_psnr_float": {
+        "sample_micro": 99.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          99.0,
+          99.0
+        ],
+        "scene_macro": 99.0,
+        "scenes": 8
+      },
+      "rgb_psnr_uint8": {
+        "sample_micro": 99.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          99.0,
+          99.0
+        ],
+        "scene_macro": 99.0,
+        "scenes": 8
+      },
+      "rgb_ssim_float": {
+        "sample_micro": 1.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          1.0,
+          1.0
+        ],
+        "scene_macro": 1.0,
+        "scenes": 8
+      }
+    },
+    "102": {
+      "polarfree_minus_rgb_psnr": {
+        "sample_micro": -72.58317237832105,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          -74.67550481712297,
+          -70.59422951204932
+        ],
+        "scene_macro": -72.58317237832105,
+        "scenes": 8
+      },
+      "polarfree_psnr_float": {
+        "sample_micro": 26.416827621678937,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          24.32449518287703,
+          28.405770487950697
+        ],
+        "scene_macro": 26.416827621678937,
+        "scenes": 8
+      },
+      "polarfree_psnr_uint8": {
+        "sample_micro": 26.413836542148374,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          24.32257464692764,
+          28.40133859235895
+        ],
+        "scene_macro": 26.413836542148374,
+        "scenes": 8
+      },
+      "polarfree_ssim_float": {
+        "sample_micro": 0.9773519560694695,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          0.9668397922068834,
+          0.986527962423861
+        ],
+        "scene_macro": 0.9773519560694695,
+        "scenes": 8
+      },
+      "rgb_psnr_float": {
+        "sample_micro": 99.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          99.0,
+          99.0
+        ],
+        "scene_macro": 99.0,
+        "scenes": 8
+      },
+      "rgb_psnr_uint8": {
+        "sample_micro": 99.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          99.0,
+          99.0
+        ],
+        "scene_macro": 99.0,
+        "scenes": 8
+      },
+      "rgb_ssim_float": {
+        "sample_micro": 1.0,
+        "samples": 8,
+        "scene_cluster_ci95": [
+          1.0,
+          1.0
+        ],
+        "scene_macro": 1.0,
+        "scenes": 8
+      }
+    }
+  },
+  "stochastic_psnr_std_across_seeds": {
+    "max": 0.19554697236300153,
+    "mean": 0.09234552618867292,
+    "median": 0.10438838982800411,
+    "p95": 0.17223105170595507
+  },
+  "upstream": {
+    "checkpoint_sha256": {
+      "net_d_latest.pth": "f1d0e9acb244480e5d4ba4b5cee7ba35666fb97d41bccf4659f20911f46f1fb3",
+      "net_g_latest.pth": "a230e77fb19827a1ada41e4dc86374dee092e476915d2252841f81dd8c257ca2",
+      "net_le_dm_latest.pth": "6b98bd2a715d3e669acd99582d9ea37594ff4a2ee7786df86764d8efdafd0546"
+    },
+    "config": "/mnt/ssd/polycamera_offline/cache/polarfree/repo/options/test/test.yml",
+    "config_sha256": "aee967c3c83b8fc81abd932ad1d5cc96ac59b58ecd4a2793781043ccffeb51f1",
+    "repository": "https://github.com/mdyao/PolarFree",
+    "revision": "f19001e5657306b9f644476a8ce590614754de3c"
+  }
+}

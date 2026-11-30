@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hash and decode-verify a local PolaRGB release against frozen HF metadata."""
+"""Hash and fully decode a local PolaRGB release against frozen HF metadata."""
 
 from __future__ import annotations
 
@@ -45,7 +45,10 @@ def main() -> None:
             return "hash_mismatch", record.path
         try:
             with Image.open(path) as image:
-                image.verify()
+                # ``Image.verify()`` validates container structure without decoding
+                # pixels.  Loading here makes this an actual end-to-end PNG decode
+                # check in addition to the byte-for-byte release hash check above.
+                image.load()
         except Exception:
             return "decode_error", record.path
         return "ok", record.path

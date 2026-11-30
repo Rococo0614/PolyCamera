@@ -1,0 +1,294 @@
+{
+  "claim_boundary": "All comparisons in this file are on the frozen validation subset. Test remains untouched until the complete matrix and stopping rule are evaluated.",
+  "experiment": "polargb-dinov3-convnext-tiny-attribution-v1-validation-summary",
+  "gate": {
+    "c5_beats_c0_all_seeds": true,
+    "c5_beats_c1_all_seeds": false,
+    "c5_beats_c2_all_seeds": true,
+    "complete_three_seed_core": true,
+    "full_direction_specific_attribution_pass": false,
+    "illegal_direction_mapping_drops_all_seeds": null,
+    "sample_correspondence_attribution_pass": false,
+    "shuffle_drops_all_seeds": true,
+    "source_attribution_pass": false
+  },
+  "missing_results": [],
+  "mode_summaries": {
+    "C0_s0": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 33.61627074137545,
+      "mixed_scene_macro_psnr_mean": 22.502176887554672,
+      "mixed_scene_macro_psnr_seed_std": 0.11990632752678665,
+      "mixed_scene_macro_ssim_mean": 0.8668054115772247,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C0_s0/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 33.29627207112435,
+          "clean_scene_macro_ssim": 0.9784719347953796,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.526623804537767,
+          "mixed_scene_macro_ssim": 0.8668546438217163,
+          "runtime_seconds": 158.8626046180725,
+          "seed": 20261129,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C0_s0/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 34.98144116697715,
+          "clean_scene_macro_ssim": 0.9852178871631623,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.635273944679323,
+          "mixed_scene_macro_ssim": 0.8675270199775695,
+          "runtime_seconds": 159.22181582450867,
+          "seed": 20261130,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C0_s0/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 32.57109898602487,
+          "clean_scene_macro_ssim": 0.9729385614395142,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.344632913446926,
+          "mixed_scene_macro_ssim": 0.8660345709323884,
+          "runtime_seconds": 154.45978784561157,
+          "seed": 20261201,
+          "step": 300
+        }
+      ],
+      "seeds": 3
+    },
+    "C1_repeat": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 34.72217940897598,
+      "mixed_scene_macro_psnr_mean": 22.708853661859195,
+      "mixed_scene_macro_psnr_seed_std": 0.1711771414066437,
+      "mixed_scene_macro_ssim_mean": 0.8681625938415527,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C1_repeat/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 33.30849948051291,
+          "clean_scene_macro_ssim": 0.9773573279380798,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.54355614370509,
+          "mixed_scene_macro_ssim": 0.8667862582206727,
+          "runtime_seconds": 157.30503463745117,
+          "seed": 20261129,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C1_repeat/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 34.957865883481894,
+          "clean_scene_macro_ssim": 0.9848415613174438,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.63833594784472,
+          "mixed_scene_macro_ssim": 0.86756667137146,
+          "runtime_seconds": 164.32251048088074,
+          "seed": 20261130,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C1_repeat/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 35.90017286293314,
+          "clean_scene_macro_ssim": 0.9782773435115815,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.944668894027764,
+          "mixed_scene_macro_ssim": 0.8701348519325256,
+          "runtime_seconds": 153.65420007705688,
+          "seed": 20261201,
+          "step": 200
+        }
+      ],
+      "seeds": 3
+    },
+    "C2_noise": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 34.785595229356694,
+      "mixed_scene_macro_psnr_mean": 22.60459322859551,
+      "mixed_scene_macro_psnr_seed_std": 0.05949473484033092,
+      "mixed_scene_macro_ssim_mean": 0.8676926290988923,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C2_noise/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 34.98561413094599,
+          "clean_scene_macro_ssim": 0.9833950579166413,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.641393459655752,
+          "mixed_scene_macro_ssim": 0.8675926756858825,
+          "runtime_seconds": 173.7837142944336,
+          "seed": 20261129,
+          "step": 200
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C2_noise/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 35.199379277570856,
+          "clean_scene_macro_ssim": 0.9857226550579071,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.65171976761158,
+          "mixed_scene_macro_ssim": 0.8675907528400421,
+          "runtime_seconds": 161.02026438713074,
+          "seed": 20261130,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C2_noise/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 34.17179227955324,
+          "clean_scene_macro_ssim": 0.978812575340271,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.52066645851919,
+          "mixed_scene_macro_ssim": 0.867894458770752,
+          "runtime_seconds": 165.42546892166138,
+          "seed": 20261201,
+          "step": 300
+        }
+      ],
+      "seeds": 3
+    },
+    "C3_shuffle": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 36.6103016069794,
+      "mixed_scene_macro_psnr_mean": 22.684441661743975,
+      "mixed_scene_macro_psnr_seed_std": 0.09730851801178689,
+      "mixed_scene_macro_ssim_mean": 0.864515719016393,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C3_shuffle/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 35.573386838759,
+          "clean_scene_macro_ssim": 0.9726630747318268,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.590022673522455,
+          "mixed_scene_macro_ssim": 0.8577838099002838,
+          "runtime_seconds": 262.91666889190674,
+          "seed": 20261129,
+          "step": 300
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C3_shuffle/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 34.971433233918326,
+          "clean_scene_macro_ssim": 0.9852196335792541,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.644949295932967,
+          "mixed_scene_macro_ssim": 0.8675743174552917,
+          "runtime_seconds": 278.40729427337646,
+          "seed": 20261130,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C3_shuffle/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 39.28608474826088,
+          "clean_scene_macro_ssim": 0.9895570695400238,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.818353015776502,
+          "mixed_scene_macro_ssim": 0.8681890296936035,
+          "runtime_seconds": 309.1478054523468,
+          "seed": 20261201,
+          "step": 200
+        }
+      ],
+      "seeds": 3
+    },
+    "C5_qu": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 37.4814223381488,
+      "mixed_scene_macro_psnr_mean": 22.916999336758433,
+      "mixed_scene_macro_psnr_seed_std": 0.024356657368854857,
+      "mixed_scene_macro_ssim_mean": 0.8680557417869569,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C5_qu/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 38.08767128385744,
+          "clean_scene_macro_ssim": 0.9678950548171997,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.885658387686142,
+          "mixed_scene_macro_ssim": 0.8650041484832764,
+          "runtime_seconds": 172.15689873695374,
+          "seed": 20261129,
+          "step": 300
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C5_qu/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 36.91946397692524,
+          "clean_scene_macro_ssim": 0.9873939692974091,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.945046354459443,
+          "mixed_scene_macro_ssim": 0.8706851327419282,
+          "runtime_seconds": 177.76314640045166,
+          "seed": 20261130,
+          "step": 200
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1/C5_qu/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 37.437131753663714,
+          "clean_scene_macro_ssim": 0.9730353891849518,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.92029326812971,
+          "mixed_scene_macro_ssim": 0.8684779441356658,
+          "runtime_seconds": 169.2165331840515,
+          "seed": 20261201,
+          "step": 200
+        }
+      ],
+      "seeds": 3
+    }
+  },
+  "paired_validation_differences": {
+    "C5_qu_minus_C0_s0": {
+      "all_positive": true,
+      "differences_db": [
+        0.3590345831483752,
+        0.3097724097801198,
+        0.5756603546827854
+      ],
+      "mean_db": 0.41482244920376016,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C1_repeat": {
+      "all_positive": false,
+      "differences_db": [
+        0.3421022439810528,
+        0.30671040661472304,
+        -0.024375625898052533
+      ],
+      "mean_db": 0.2081456748992411,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C2_noise": {
+      "all_positive": true,
+      "differences_db": [
+        0.24426492803038968,
+        0.2933265868478614,
+        0.39962680961052044
+      ],
+      "mean_db": 0.31240610816292386,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C3_shuffle": {
+      "all_positive": true,
+      "differences_db": [
+        0.29563571416368717,
+        0.3000970585264753,
+        0.10194025235320936
+      ],
+      "mean_db": 0.23255767501445726,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    }
+  },
+  "protocol": "polargb-dinov3-convnext-tiny-attribution-v1",
+  "run_root": "/mnt/ssd/polycamera_offline/runs/polrep_dinov3_convnext_tiny_v1",
+  "test_evaluated": false
+}

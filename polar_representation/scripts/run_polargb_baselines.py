@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import Path
 
@@ -16,6 +17,14 @@ from polrep.polargb import CaptureGroup, capture_groups, load_metadata
 from polrep.statistics import summarize_with_interval
 
 ANGLE_METHODS = ("angle_000", "angle_045", "angle_090", "angle_135")
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def load(path: Path) -> np.ndarray:
@@ -54,7 +63,8 @@ def main() -> None:
     args = parser.parse_args()
 
     split = json.loads(args.split.read_text(encoding="utf-8"))
-    all_groups = capture_groups(load_metadata(args.metadata))
+    metadata = load_metadata(args.metadata)
+    all_groups = capture_groups(metadata)
     fit_groups = select_groups(all_groups, split, "fit")
     test_groups = select_groups(all_groups, split, "test")
     if not fit_groups or not test_groups:
@@ -113,6 +123,17 @@ def main() -> None:
                 psnr_values - np.array([float(row["rgb_psnr"]) for row in rows]),
                 iterations=args.bootstrap_iterations,
             )
+        if method in ("min4_train_affine", "virtual_min_train_affine"):
+            summaries[method]["psnr_minus_rgb_train_affine"] = summarize_with_interval(
+                groups,
+                psnr_values - np.array([float(row["rgb_train_affine_psnr"]) for row in rows]),
+                iterations=args.bootstrap_iterations,
+            )
+            summaries[method]["ssim_minus_rgb_train_affine"] = summarize_with_interval(
+                groups,
+                ssim_values - np.array([float(row["rgb_train_affine_ssim"]) for row in rows]),
+                iterations=args.bootstrap_iterations,
+            )
 
     clean_rows = []
     test_scenes = sorted(scene_ids(split, "test"))
@@ -131,6 +152,17 @@ def main() -> None:
 
     result = {
         "experiment": "polargb-no-learning-baselines-v1",
+        "repository_revision": metadata.get("sha"),
+        "metadata_sha256": file_sha256(args.metadata),
+        "split_sha256": file_sha256(args.split),
+        "protocol": {
+            "affine_fit_weighting": "scene-equal",
+            "affine_stride": args.affine_stride,
+            "bootstrap_iterations": args.bootstrap_iterations,
+            "bootstrap_seed": 20261110,
+            "fixed_angle_selection": "fit-scene macro PSNR",
+            "test_policy": "single frozen report",
+        },
         "fit_groups": len(fit_groups),
         "test_groups": len(test_groups),
         "fixed_angle_selection_scene_macro_psnr": angle_macro,

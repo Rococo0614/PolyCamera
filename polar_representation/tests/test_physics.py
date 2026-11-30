@@ -35,6 +35,12 @@ class PhysicsTests(unittest.TestCase):
         reconstructed = demosaic_mpfa_bilinear(make_mpfa_mosaic(measurements))
         np.testing.assert_allclose(reconstructed, measurements)
 
+    def test_mpfa_parity_matches_raw_and_vendor_layout(self):
+        measurements = np.zeros((4, 4, 4), dtype=np.float64)
+        measurements[...] = np.array([0.0, 45.0, 90.0, 135.0])
+        mosaic = make_mpfa_mosaic(measurements)
+        np.testing.assert_array_equal(mosaic[:2, :2], np.array([[90.0, 45.0], [135.0, 0.0]]))
+
     def test_fresnel_reflection_is_fully_polarized_at_brewster_angle(self):
         brewster = np.rad2deg(np.arctan(1.5))
         result = fresnel_reflection_unpolarized(brewster)

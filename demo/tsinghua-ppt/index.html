@@ -1322,7 +1322,7 @@
       <div class="cover-kicker" data-anim>候选新主线与前置对照 / RESEARCH UPDATE</div>
       <h1 class="cover-title" data-anim>单曝光四方向偏振共享表示与<br>跨任务解码方法研究</h1>
       <p class="cover-subtitle" data-anim>以反光层分离为首个验证任务，检验同一物理编码器能否冻结迁移到水下与道路感知</p>
-      <dl class="cover-meta" data-anim><dt>共同输入</dt><dd>彩色 DoFP 单曝光四方向 + Stokes / 质量</dd><dt>已完成</dt><dd>P0 release 冻结、P1 test probe、P2 物理审计、P3 解析仿真</dd><dt>当前状态</dt><dd>Gate A0 进行中；共享编码器尚未训练</dd><dt>证据边界</dt><dd>无自采数据；P1 train-fitted 结果仍待全量下载</dd></dl>
+      <dl class="cover-meta" data-anim><dt>共同输入</dt><dd>彩色 DoFP 单曝光四方向 + Stokes / 质量</dd><dt>已完成</dt><dd>P0 完整性、P1 冻结对照、P2 审计、P3 仿真</dd><dt>当前状态</dt><dd>Gate A0 进行中；共享编码器尚未训练</dd><dt>证据边界</dt><dd>无 RAW / 自采；完整 A3 与下游许可待闭环</dd></dl>
       <div class="cover-brand" data-anim><strong>PolyCamera · 偏振计算成像</strong><span>TSINGHUA ACADEMIC STYLE</span></div>
     </div>
   </div>
@@ -1631,7 +1631,7 @@
 <div id="nav"></div>
 <script>
 const SPEAKER_NOTES = [
-  {id:'cover',title:'候选新主线与当前边界',section:'开场',minutes:0.4,purpose:'交代共享偏振表示的新主线、现有前置证据和尚未训练的边界',talk:['候选主线不再只优化 OCR 或去反光，而是学习可冻结复用的偏振表示','反光层分离作为源任务，水下和道路分割作为冻结迁移候选','目前只有公开数据、合成代理和解析仿真；P0 本地完整性、P1 final、共享编码器与自采均未完成'],transition:'先从成像物理说明为什么 RGB 不足、偏振增加了什么信息'},
+  {id:'cover',title:'候选新主线与当前边界',section:'开场',minutes:0.4,purpose:'交代共享偏振表示的新主线、现有前置证据和尚未训练的边界',talk:['候选主线不再只优化 OCR 或去反光，而是学习可冻结复用的偏振表示','反光层分离作为源任务，水下和道路分割作为冻结迁移候选','P0 完整性与 P1 fit-frozen 简单对照已完成；无 RAW、自采或共享编码器结果，Gate A0 仍未通过'],transition:'先从成像物理说明为什么 RGB 不足、偏振增加了什么信息'},
   {id:'direction-change',title:'为什么需要偏振相机',section:'物理基础',minutes:1.8,purpose:'按“RGB 场景失效—DoFP 新观测—Fresnel 线索—BRDF 复杂度—T/R 欠定恢复”建立完整动机',talk:['顶部五类场景都包含总强度相似、光路成分不同的问题；RGB 很难判断光来自目标、界面还是散射','彩色 DoFP 以一次曝光获得 I0、I45、I90、I135，经标定重建 S0、S1、S2 与 DoLP/AoLP','Fresnel 说明反射偏振随入射角变化，Brewster 角附近线索最强；BRDF 又使这种线索随粗糙度和微法向空间变化','四方向理想情况下只有三个独立 Stokes 观测，而 T/R 两层至少有六个未知量，所以偏振增加约束但不保证唯一分解','方法必须结合物理重组、数据先验和质量 q，在饱和、低 DoLP 或 MPFA 失败时回退'],transition:'接着看传统方法如何逐步增加 Fresnel、统计与空间约束',cue:'按页面从上到下、从左到右讲：五场景 → 相机 → Fresnel → BRDF → 3<6'},
   {id:'classical-reflection-separation',title:'传统偏振反光分离演进',section:'问题与文献',minutes:1.7,purpose:'说明传统路线如何从全局 ICA 逐步加入 Fresnel、统计分布和空间变化约束',talk:['Farid 与 Adelson 将正交检偏图写成同一 T/R 的不同线性混合，并以 ICA 假设统计独立源','Schechner 1999 用 Fresnel 把混合权重绑定到玻璃入射角，通过重建层去相关估计角度','JOSA A 2000 以互信息处理双表面内部反射，并分析噪声、角度误差和入射平面歧义','Kong 2014 把入射角和入射平面扩展为空间变化系数场，再做多尺度约束优化','共同边界是先验失配；学习器应补充局部结构和语义先验，而不是丢掉物理重组和质量门控'],transition:'传统可辨识条件明确后，下一页看任务专用网络如何进一步发展到通用预训练与多模态适配',cue:'按顶部约束轴从左到右讲四篇工作，最后落到统计、测量和模型失配'},
   {id:'modern-polarization-landscape',title:'现代偏振视觉研究版图',section:'问题与文献',minutes:1.7,purpose:'把任务专用网络、通用预训练适配、共享语义感知与强RGB竞争者放入同一能力版图，重新界定创新边界',talk:['任务专用路线已经覆盖强度T/R、逐角偏振层、Stokes/Mueller重投影和生成先验；因此“恢复T/R并加入物理闭环”不是空白','PPFT证明预训练几何模型可以通过偏振prompt获得增量；2026年的DINOv3-SfP又给出冻结DINO特征加偏振分支的直接证据','General Restoration Priors已经使用归一化Stokes、通用恢复预训练、强度/偏振双分支和门控，说明这些模块本身不能再作为创新','ShareCMP、SegRGB-X、PolarVLM和PBP-SAM覆盖共享分割、LoRA、VLM或提示式偏振感知，但联合训练或架构共享不等于源任务后冻结同一编码器','WindowSeat提示强RGB生成模型必须进入能力基线；DORIS的偏振消融只有约0.12 dB且SSIM下降，说明偏振增益具有任务和指标依赖'],transition:'创新边界明确后，先回到已有代理实验，审计任务读出、仪器响应和DoFP重建是否会伪造增益',cue:'按A任务专用→B通用先验→C共享语义→D强RGB与边界的顺序讲；明确所有论文数字只限各自协议'},

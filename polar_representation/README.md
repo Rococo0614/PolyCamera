@@ -1,7 +1,9 @@
 # polar_representation
 
-共享偏振表示新主线的训练前 P0–P3 实验包。当前只做数据冻结、无学习基线、物理一致性和
-解析仿真，不训练编码器，不把仿真或公开数据表述为自有相机结果。
+共享偏振表示新主线的P0--P10前置实验与轻量源任务pilot实验包。当前已完成数据冻结、
+RAW/processed测量链、无学习与官方基线、物理一致性、解析仿真、质量风险、MiT-B0归因、
+DINOv3关键组和同预算一致性正则对照。结果不把仿真或公开数据表述为自有相机结果，也不把
+条件性源任务增量表述为跨任务共享已经成立。完整结果与停止判断见[`RESULTS.md`](RESULTS.md)。
 
 相关物理、反光分离、偏振恢复和跨任务论文分层见 `LITERATURE.md`。
 通用预训练模型的偏振能力、2026 年直接竞争工作、底座选型与公平评测方案见
@@ -41,6 +43,16 @@ $PY polar_representation/scripts/download_polargb.py \
   --workers 12 --verify-existing
 ```
 
+下载结束后，使用独立进程再次执行冻结清单哈希与全像素 PNG 解码：
+
+```bash
+$PY polar_representation/scripts/verify_polargb_local.py \
+  --metadata /mnt/ssd/polycamera_offline/cache/polargb/hf_dataset_metadata.json \
+  --root /mnt/ssd/polycamera_offline/datasets/polargb \
+  --output polar_representation/evidence/polargb_local_integrity_v1.json \
+  --workers 8
+```
+
 ## P1：无学习基线
 
 需要完整 train/test：
@@ -69,8 +81,8 @@ $PY polar_representation/scripts/audit_polargb_physics.py \
 
 ```bash
 $PY polar_representation/scripts/run_forward_simulation.py \
-  --output polar_representation/evidence/p3_forward_simulation_v1.json \
-  --image-dir polar_representation/evidence/images
+  --output polar_representation/evidence/p3_forward_simulation_v2.json \
+  --image-dir polar_representation/evidence/images/p3_v2
 ```
 
 ## 测试
@@ -79,13 +91,19 @@ $PY polar_representation/scripts/run_forward_simulation.py \
 $PY -m unittest discover -s polar_representation/tests
 ```
 
-## 可选 RAW 对照
+## P4--P10：RAW、质量、归因与正则对照
 
-下载约 1 GB 的 raw test 后，可核对 2×2 偏振排列、Bayer 去马赛克与 processed release 的关系：
+约1 GB的RAW test已经完成完整性、2×2方向排列和processed关系审计。后续轻量网络实验的冻结
+配置、聚合结果与停止规则分别位于`configs/`、`scripts/aggregate_*.py`和`evidence/`。关键证据：
 
-```bash
-$PY polar_representation/scripts/audit_polargb_raw.py \
-  --raw-root /mnt/ssd/polycamera_offline/datasets/polargb_raw \
-  --processed-root /mnt/ssd/polycamera_offline/datasets/polargb \
-  --output polar_representation/evidence/polargb_raw_test_audit_v1.json
-```
+- `evidence/polargb_raw_test_input_audit_v2.json`
+- `evidence/polargb_split_quality_summary_v1.json`
+- `evidence/polarfree_official_test_v1.json`
+- `evidence/polarfree_official_clean_preservation_v1.json`
+- `evidence/robustsirr_official_test_native_crop16_v1.json`
+- `evidence/polargb_quality_risk_no_learning_summary_v1.json`
+- `evidence/polargb_mit_b0_v4_validation_summary_v1.json`
+- `evidence/polargb_mit_b0_v4_test_v1.json`
+- `evidence/polargb_dinov3_convnext_tiny_v1_validation_summary.json`
+- `evidence/polargb_mit_b0_regularizer_v1_validation_summary.json`
+- `evidence/p0_p10_evidence_index_v2.json`

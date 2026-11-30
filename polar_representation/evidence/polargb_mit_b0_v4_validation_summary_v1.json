@@ -1,0 +1,494 @@
+{
+  "claim_boundary": "All comparisons in this file are on the frozen validation subset. Test remains untouched until the complete matrix and stopping rule are evaluated.",
+  "experiment": "polargb-mit-b0-attribution-v4-frozen-validation-summary",
+  "gate": {
+    "c5_beats_c0_all_seeds": true,
+    "c5_beats_c1_all_seeds": true,
+    "c5_beats_c2_all_seeds": true,
+    "complete_three_seed_core": true,
+    "full_direction_specific_attribution_pass": false,
+    "illegal_direction_mapping_drops_all_seeds": false,
+    "sample_correspondence_attribution_pass": true,
+    "shuffle_drops_all_seeds": true,
+    "source_attribution_pass": true
+  },
+  "missing_results": [],
+  "mode_summaries": {
+    "C0_s0": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 31.910298072282064,
+      "mixed_scene_macro_psnr_mean": 22.176261827796083,
+      "mixed_scene_macro_psnr_seed_std": 0.2526651237564634,
+      "mixed_scene_macro_ssim_mean": 0.8602301474412283,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C0_s0/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 34.35765157774436,
+          "clean_scene_macro_ssim": 0.9776489794254303,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.522942745409033,
+          "mixed_scene_macro_ssim": 0.8662059390544892,
+          "runtime_seconds": 310.77437233924866,
+          "seed": 20261129,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C0_s0/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 30.554117395664196,
+          "clean_scene_macro_ssim": 0.9609817802906037,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.077879711864732,
+          "mixed_scene_macro_ssim": 0.8626150214672089,
+          "runtime_seconds": 329.88860177993774,
+          "seed": 20261130,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C0_s0/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 30.819125243437632,
+          "clean_scene_macro_ssim": 0.9493794739246368,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 21.92796302611448,
+          "mixed_scene_macro_ssim": 0.8518694818019867,
+          "runtime_seconds": 313.7059097290039,
+          "seed": 20261201,
+          "step": 200
+        }
+      ],
+      "seeds": 3
+    },
+    "C1_repeat": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 32.88818777542135,
+      "mixed_scene_macro_psnr_mean": 22.410016724076826,
+      "mixed_scene_macro_psnr_seed_std": 0.14312764591085278,
+      "mixed_scene_macro_ssim_mean": 0.8634362185001373,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C1_repeat/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 33.82852487023341,
+          "clean_scene_macro_ssim": 0.9688413977622986,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.598628909870794,
+          "mixed_scene_macro_ssim": 0.8649366700649261,
+          "runtime_seconds": 314.25091004371643,
+          "seed": 20261129,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C1_repeat/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 33.95294795058368,
+          "clean_scene_macro_ssim": 0.974812650680542,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.379329551820565,
+          "mixed_scene_macro_ssim": 0.8631355249881745,
+          "runtime_seconds": 315.6553645133972,
+          "seed": 20261130,
+          "step": 300
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C1_repeat/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 30.883090505446955,
+          "clean_scene_macro_ssim": 0.9496167421340942,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.252091710539123,
+          "mixed_scene_macro_ssim": 0.8622364604473114,
+          "runtime_seconds": 289.3288035392761,
+          "seed": 20261201,
+          "step": 100
+        }
+      ],
+      "seeds": 3
+    },
+    "C2_noise": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 32.829458343012995,
+      "mixed_scene_macro_psnr_mean": 22.363838758438202,
+      "mixed_scene_macro_psnr_seed_std": 0.1936930942192868,
+      "mixed_scene_macro_ssim_mean": 0.8644603614012402,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C2_noise/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 35.12246086773108,
+          "clean_scene_macro_ssim": 0.9808742761611938,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.632968045516975,
+          "mixed_scene_macro_ssim": 0.8677373743057251,
+          "runtime_seconds": 301.7552807331085,
+          "seed": 20261129,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C2_noise/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 32.430325440393894,
+          "clean_scene_macro_ssim": 0.9717801332473754,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.273462260930476,
+          "mixed_scene_macro_ssim": 0.8646166110038758,
+          "runtime_seconds": 293.89515256881714,
+          "seed": 20261130,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C2_noise/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 30.93558872091402,
+          "clean_scene_macro_ssim": 0.9513263583183289,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.185085968867153,
+          "mixed_scene_macro_ssim": 0.8610270988941193,
+          "runtime_seconds": 296.61720180511475,
+          "seed": 20261201,
+          "step": 100
+        }
+      ],
+      "seeds": 3
+    },
+    "C3_shuffle": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 32.30882985069145,
+      "mixed_scene_macro_psnr_mean": 22.36923166745188,
+      "mixed_scene_macro_psnr_seed_std": 0.17265008141137655,
+      "mixed_scene_macro_ssim_mean": 0.860177984237671,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C3_shuffle/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 34.54840937900706,
+          "clean_scene_macro_ssim": 0.9791227817535401,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.61336927362618,
+          "mixed_scene_macro_ssim": 0.8660278069972993,
+          "runtime_seconds": 491.64483666419983,
+          "seed": 20261129,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C3_shuffle/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 31.984169554807927,
+          "clean_scene_macro_ssim": 0.9610784590244293,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.244048726338907,
+          "mixed_scene_macro_ssim": 0.8564652490615845,
+          "runtime_seconds": 423.14254450798035,
+          "seed": 20261130,
+          "step": 200
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C3_shuffle/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 30.393910618259365,
+          "clean_scene_macro_ssim": 0.9472854018211365,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.25027700239055,
+          "mixed_scene_macro_ssim": 0.858040896654129,
+          "runtime_seconds": 420.930202960968,
+          "seed": 20261201,
+          "step": 100
+        }
+      ],
+      "seeds": 3
+    },
+    "C4_cycle": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 32.43559030875559,
+      "mixed_scene_macro_psnr_mean": 22.67437892472418,
+      "mixed_scene_macro_psnr_seed_std": 0.052099197008358404,
+      "mixed_scene_macro_ssim_mean": 0.8613038551807404,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C4_cycle/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 32.33888507486324,
+          "clean_scene_macro_ssim": 0.952636855840683,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.743661238274438,
+          "mixed_scene_macro_ssim": 0.8625396347045898,
+          "runtime_seconds": 238.67061495780945,
+          "seed": 20261129,
+          "step": 300
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C4_cycle/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 32.6946157999981,
+          "clean_scene_macro_ssim": 0.9642346799373627,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.661450903724806,
+          "mixed_scene_macro_ssim": 0.864018518924713,
+          "runtime_seconds": 236.49283909797668,
+          "seed": 20261130,
+          "step": 200
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C4_cycle/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 32.27327005140543,
+          "clean_scene_macro_ssim": 0.9509351134300232,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.618024632173295,
+          "mixed_scene_macro_ssim": 0.8573534119129181,
+          "runtime_seconds": 237.4976623058319,
+          "seed": 20261201,
+          "step": 300
+        }
+      ],
+      "seeds": 3
+    },
+    "C4b_illegal": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 33.080136092725944,
+      "mixed_scene_macro_psnr_mean": 22.64251479632581,
+      "mixed_scene_macro_psnr_seed_std": 0.017255992259109083,
+      "mixed_scene_macro_ssim_mean": 0.8650438292821249,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C4b_illegal/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 34.19974739133289,
+          "clean_scene_macro_ssim": 0.9772725403308868,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.644770364649368,
+          "mixed_scene_macro_ssim": 0.8679329323768616,
+          "runtime_seconds": 243.90796184539795,
+          "seed": 20261129,
+          "step": 100
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C4b_illegal/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 32.85934556728283,
+          "clean_scene_macro_ssim": 0.966519045829773,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.66243073360115,
+          "mixed_scene_macro_ssim": 0.8669035530090332,
+          "runtime_seconds": 250.5771119594574,
+          "seed": 20261130,
+          "step": 200
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C4b_illegal/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 32.18131531956211,
+          "clean_scene_macro_ssim": 0.9581831157207489,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.620343290726915,
+          "mixed_scene_macro_ssim": 0.8602950024604799,
+          "runtime_seconds": 242.72816157341003,
+          "seed": 20261201,
+          "step": 300
+        }
+      ],
+      "seeds": 3
+    },
+    "C5_qu": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 32.59604894476456,
+      "mixed_scene_macro_psnr_mean": 22.688112155411698,
+      "mixed_scene_macro_psnr_seed_std": 0.12481005594513084,
+      "mixed_scene_macro_ssim_mean": 0.8615008167425792,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C5_qu/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 32.85221947566973,
+          "clean_scene_macro_ssim": 0.9564543664455414,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.861422486889218,
+          "mixed_scene_macro_ssim": 0.8639404237270355,
+          "runtime_seconds": 236.96457290649414,
+          "seed": 20261129,
+          "step": 300
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C5_qu/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 32.69475623574236,
+          "clean_scene_macro_ssim": 0.9630911350250244,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.630422000460165,
+          "mixed_scene_macro_ssim": 0.8635256159305571,
+          "runtime_seconds": 238.0288290977478,
+          "seed": 20261130,
+          "step": 200
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C5_qu/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 32.241171122881596,
+          "clean_scene_macro_ssim": 0.952919089794159,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.57249197888571,
+          "mixed_scene_macro_ssim": 0.8570364105701447,
+          "runtime_seconds": 242.19581961631775,
+          "seed": 20261201,
+          "step": 200
+        }
+      ],
+      "seeds": 3
+    },
+    "C6_raw4": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 33.703032311125504,
+      "mixed_scene_macro_psnr_mean": 22.909475922987337,
+      "mixed_scene_macro_psnr_seed_std": 0.13659482107778162,
+      "mixed_scene_macro_ssim_mean": 0.8631601830323538,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C6_raw4/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 34.72627066348762,
+          "clean_scene_macro_ssim": 0.9759824335575104,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 23.03227645874801,
+          "mixed_scene_macro_ssim": 0.8648304438591004,
+          "runtime_seconds": 240.88170504570007,
+          "seed": 20261129,
+          "step": 500
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C6_raw4/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 33.51892993564333,
+          "clean_scene_macro_ssim": 0.9692079424858093,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.977216040078453,
+          "mixed_scene_macro_ssim": 0.865560793876648,
+          "runtime_seconds": 237.16352462768555,
+          "seed": 20261130,
+          "step": 400
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C6_raw4/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 32.86389633424555,
+          "clean_scene_macro_ssim": 0.9626287519931793,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.718935270135546,
+          "mixed_scene_macro_ssim": 0.859089311361313,
+          "runtime_seconds": 237.5751874446869,
+          "seed": 20261201,
+          "step": 500
+        }
+      ],
+      "seeds": 3
+    },
+    "C7_dolp_cossin": {
+      "all_clean_eligible": true,
+      "clean_scene_macro_psnr_mean": 32.320109105190674,
+      "mixed_scene_macro_psnr_mean": 22.793082252272086,
+      "mixed_scene_macro_psnr_seed_std": 0.11763995518881412,
+      "mixed_scene_macro_ssim_mean": 0.8620101273059846,
+      "rows": [
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C7_dolp_cossin/seed_20261129/best.pt",
+          "clean_scene_macro_psnr": 32.760764361214875,
+          "clean_scene_macro_ssim": 0.9594888865947724,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.951125247870518,
+          "mixed_scene_macro_ssim": 0.8657527828216554,
+          "runtime_seconds": 234.84996223449707,
+          "seed": 20261129,
+          "step": 300
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C7_dolp_cossin/seed_20261130/best.pt",
+          "clean_scene_macro_psnr": 31.673939571670918,
+          "clean_scene_macro_ssim": 0.951817762851715,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.669054674417566,
+          "mixed_scene_macro_ssim": 0.8617669367790223,
+          "runtime_seconds": 238.51321721076965,
+          "seed": 20261130,
+          "step": 400
+        },
+        {
+          "checkpoint": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4/C7_dolp_cossin/seed_20261201/best.pt",
+          "clean_scene_macro_psnr": 32.52562338268621,
+          "clean_scene_macro_ssim": 0.9537709832191468,
+          "eligible": true,
+          "mixed_scene_macro_psnr": 22.759066834528163,
+          "mixed_scene_macro_ssim": 0.8585106623172761,
+          "runtime_seconds": 236.6188609600067,
+          "seed": 20261201,
+          "step": 300
+        }
+      ],
+      "seeds": 3
+    }
+  },
+  "paired_validation_differences": {
+    "C5_qu_minus_C0_s0": {
+      "all_positive": true,
+      "differences_db": [
+        0.3384797414801852,
+        0.5525422885954328,
+        0.6445289527712319
+      ],
+      "mean_db": 0.5118503276156167,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C1_repeat": {
+      "all_positive": true,
+      "differences_db": [
+        0.26279357701842443,
+        0.2510924486396,
+        0.32040026834658875
+      ],
+      "mean_db": 0.2780954313348711,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C2_noise": {
+      "all_positive": true,
+      "differences_db": [
+        0.2284544413722429,
+        0.35695973952968885,
+        0.3874060100185588
+      ],
+      "mean_db": 0.32427339697349683,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C3_shuffle": {
+      "all_positive": true,
+      "differences_db": [
+        0.24805321326303797,
+        0.386373274121258,
+        0.32221497649516095
+      ],
+      "mean_db": 0.318880487959819,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C4_cycle": {
+      "all_positive": false,
+      "differences_db": [
+        0.1177612486147801,
+        -0.031028903264640917,
+        -0.04553265328758371
+      ],
+      "mean_db": 0.01373323068751849,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    },
+    "C5_qu_minus_C4b_illegal": {
+      "all_positive": false,
+      "differences_db": [
+        0.2166521222398501,
+        -0.032008733140983736,
+        -0.04785131184120317
+      ],
+      "mean_db": 0.045597359085887725,
+      "seeds": [
+        20261129,
+        20261130,
+        20261201
+      ]
+    }
+  },
+  "protocol": "polargb-mit-b0-attribution-v4-frozen",
+  "run_root": "/mnt/ssd/polycamera_offline/runs/polrep_mit_b0_v4",
+  "test_evaluated": false
+}

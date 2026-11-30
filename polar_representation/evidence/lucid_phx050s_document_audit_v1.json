@@ -1,0 +1,69 @@
+{
+  "confirmed": {
+    "angle_gain_controls": [
+      "enable",
+      "wavelength",
+      "color tile",
+      "gain 90",
+      "gain 45",
+      "gain 135",
+      "gain 0"
+    ],
+    "arenaview_outputs": [
+      "AoLP",
+      "DoLP",
+      "2x2 raw",
+      "HSV overlay",
+      "raw"
+    ],
+    "color_4x4_layout": "RGB Bayer tiles each use the same 90/45;135/0 parity arrangement",
+    "manufacturing_defect_pixel_list": true,
+    "monochrome_2x2_layout": [
+      [
+        "90",
+        "45"
+      ],
+      [
+        "135",
+        "0"
+      ]
+    ],
+    "nominal_directions_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "unprocessed_formats": [
+      "Mono",
+      "BayerRG",
+      "PolarizeMono proprietary"
+    ]
+  },
+  "documentation": {
+    "archive": "/mnt/ssd/polycamera_offline/cache/PHX050S-Polarized_1.72.0.0_Documentation_English.zip",
+    "archive_bytes": 2233464,
+    "archive_sha256": "8150345bee75ec92c48156ea6f6e8b470397ed92fd61c0f521e0973c53783399",
+    "copyright_year": 2023,
+    "model": "PHX050S polarized",
+    "version": "1.72.0.0",
+    "zip_member_timestamp": "2024-03-15"
+  },
+  "experiment": "lucid-phx050s-manufacturer-document-audit-v1",
+  "not_found_in_public_manual": [
+    "per-serial polarimetric calibration certificate",
+    "analyzer angle tolerance",
+    "default AngleGain values and whether enabled",
+    "per-pixel instrument matrix",
+    "polarimetric uncertainty budget"
+  ],
+  "project_decision": "Treat complete instrument-matrix recovery as non-core. Use manufacturer nominal geometry, processed/RAW consistency audits, and optional lightweight hardware sanity checks. Do not claim precision polarimetry without serial-level calibration.",
+  "source_files": {
+    "html/AngleGainCorrectionControl.html": "a6f85577717663abd01eec06a6c4110e6a7185662bd79faf42f462b1725ff245",
+    "html/image_processing_polarization.html": "29bb2a3d899bd384e80d13a17397792d488366c0ccbe155b497b64b34f5edfdc",
+    "html/pixel_formats_polarization.html": "f8630b985a6c2b49390d41e7d395cdd1e6ca01c18514019a05cd6aac22617fef",
+    "html/pixel_layout_polarization.html": "845b2bcdde4d155cc718991969ec889bf9c93d5355bd743a673baa9fbc9f3358",
+    "html/using_camera_polarization.html": "ecd850847383bb590fb9c5982c3563cef1e40cc94570f654575c6e56c6ca3371",
+    "html/welcome_page.html": "b40c935e9aac0c88ca8b16cac7f6b1bd3ef49a93db284dc58c756edb867d136d"
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "affine_fit": {
+    "min4": {
+      "gain": [
+        0.9593585759923391,
+        0.9556458984749945,
+        0.9446957069308909
+      ],
+      "offset": [
+        0.014524970700854734,
+        0.00862771505071136,
+        0.0065225430723341304
+      ]
+    },
+    "rgb": {
+      "gain": [
+        0.9085625488353805,
+        0.9089736888149005,
+        0.8776364373557088
+      ],
+      "offset": [
+        0.004250368858519982,
+        -0.003726231317183637,
+        0.00021435635786615226
+      ]
+    },
+    "virtual_min": {
+      "gain": [
+        0.952621887362192,
+        0.9485019116372101,
+        0.9356095302922823
+      ],
+      "offset": [
+        0.017110918814017273,
+        0.011031316535171642,
+        0.008377179892521236
+      ]
+    }
+  },
+  "claim_boundary": "All fixed choices and affine parameters use frozen fit scenes only. Test scenes are used once for reporting. LPIPS and learned methods are not part of this no-training result.",
+  "clean_preservation": [
+    {
+      "mean4_psnr": 53.6138503862517,
+      "min4_psnr": 36.155210497478826,
+      "scene": "00",
+      "virtual_min_psnr": 36.13577749621895
+    },
+    {
+      "mean4_psnr": 53.559956915135004,
+      "min4_psnr": 30.808445352596713,
+      "scene": "01",
+      "virtual_min_psnr": 30.186998603573002
+    },
+    {
+      "mean4_psnr": 53.396316646984815,
+      "min4_psnr": 31.46651469260911,
+      "scene": "02",
+      "virtual_min_psnr": 31.609330970911937
+    },
+    {
+      "mean4_psnr": 53.260954575339845,
+      "min4_psnr": 30.35640456140502,
+      "scene": "03",
+      "virtual_min_psnr": 29.808735793481148
+    },
+    {
+      "mean4_psnr": 52.704692066774484,
+      "min4_psnr": 29.483360729899623,
+      "scene": "04",
+      "virtual_min_psnr": 29.303378236521024
+    },
+    {
+      "mean4_psnr": 53.609480883747764,
+      "min4_psnr": 33.65356311676701,
+      "scene": "05",
+      "virtual_min_psnr": 32.83653811993323
+    },
+    {
+      "mean4_psnr": 53.441794334522655,
+      "min4_psnr": 27.678575997088856,
+      "scene": "06",
+      "virtual_min_psnr": 27.858019848208873
+    },
+    {
+      "mean4_psnr": 53.583304866272485,
+      "min4_psnr": 32.179646821289,
+      "scene": "07",
+      "virtual_min_psnr": 32.11880421201121
+    }
+  ],
+  "experiment": "polargb-no-learning-baselines-v1",
+  "fit_groups": 5352,
+  "fixed_angle_selection_scene_macro_psnr": {
+    "angle_000": 21.088086338569322,
+    "angle_045": 20.32682388539048,
+    "angle_090": 19.540096113884264,
+    "angle_135": 20.229228950078298
+  },
+  "metadata_sha256": "52faebf58ceabe3760191295c9c3f05402912c6fa69bc8cf0fae80b1062d146f",
+  "methods": {
+    "angle_000": {
+      "psnr": {
+        "sample_micro": 15.256950483543157,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          10.912975816957562,
+          19.78608456942524
+        ],
+        "scene_macro": 16.874665678765936,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": -0.4250834882775422,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -2.2601516018668724,
+          1.4780374928769682
+        ],
+        "scene_macro": -0.360687722085961,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.7359245103646819,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.645093471421079,
+          0.832483892316214
+        ],
+        "scene_macro": 0.7652620327316159,
+        "scenes": 8
+      }
+    },
+    "angle_045": {
+      "psnr": {
+        "sample_micro": 15.392128031670683,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          13.10428503432417,
+          18.169761068078536
+        ],
+        "scene_macro": 16.801375236356236,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": -0.2899059401500148,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -0.6314683535673903,
+          0.006278524529153057
+        ],
+        "scene_macro": -0.4339781644956616,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.75847053849837,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7234089458577556,
+          0.8299233719417011
+        ],
+        "scene_macro": 0.7965129901575765,
+        "scenes": 8
+      }
+    },
+    "angle_090": {
+      "psnr": {
+        "sample_micro": 17.39909392552807,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          16.369785836289317,
+          18.708838949354632
+        ],
+        "scene_macro": 18.312540201075734,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": 1.7170599537073714,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -1.2669206210498078,
+          4.748348651766371
+        ],
+        "scene_macro": 1.0771868002238372,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.7860986638585437,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7589541964464276,
+          0.8388592804279631
+        ],
+        "scene_macro": 0.8170764587040189,
+        "scenes": 8
+      }
+    },
+    "angle_135": {
+      "psnr": {
+        "sample_micro": 14.96740121637746,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          11.920872882670443,
+          18.43003081172518
+        ],
+        "scene_macro": 16.6580132765065,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": -0.7146327554432375,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -1.2261279705866392,
+          -0.2009476901912745
+        ],
+        "scene_macro": -0.5773401243453959,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.7411608536003642,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.6738594464324079,
+          0.8230608646253981
+        ],
+        "scene_macro": 0.7687659965121448,
+        "scenes": 8
+      }
+    },
+    "mean4": {
+      "psnr": {
+        "sample_micro": 15.656954182633967,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          13.11136227125478,
+          18.657204735384816
+        ],
+        "scene_macro": 17.20062821812761,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": -0.025079789186732968,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -0.03789044723582917,
+          -0.021184542209716314
+        ],
+        "scene_macro": -0.034725182724289344,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.784119889988619,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7290129028726263,
+          0.8629698473731707
+        ],
+        "scene_macro": 0.8196649611331702,
+        "scenes": 8
+      }
+    },
+    "median4": {
+      "psnr": {
+        "sample_micro": 15.25848654085791,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          12.500211969664658,
+          18.47978498146443
+        ],
+        "scene_macro": 16.875012007931332,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": -0.4235474309627882,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -0.6407566304493416,
+          -0.18617873329202103
+        ],
+        "scene_macro": -0.36034139292056777,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.7730291925868146,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7153351608431432,
+          0.8538250589433638
+        ],
+        "scene_macro": 0.8085482870304257,
+        "scenes": 8
+      }
+    },
+    "min4": {
+      "psnr": {
+        "sample_micro": 18.76112877206169,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          17.87313234649655,
+          20.15218197178078
+        ],
+        "scene_macro": 19.638340946992486,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": 3.0790948002409904,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          1.2230918281420022,
+          4.951996817093379
+        ],
+        "scene_macro": 2.4029875461405887,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.8178168594867141,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7907008240153656,
+          0.8627209500544396
+        ],
+        "scene_macro": 0.8406196026931141,
+        "scenes": 8
+      }
+    },
+    "min4_train_affine": {
+      "psnr": {
+        "sample_micro": 18.846868859127653,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          18.07847308046092,
+          20.32717765342766
+        ],
+        "scene_macro": 19.86484140480568,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": 3.1648348873069563,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          1.2203180944514946,
+          5.101508993705297
+        ],
+        "scene_macro": 2.6294880039537807,
+        "scenes": 8
+      },
+      "psnr_minus_rgb_train_affine": {
+        "sample_micro": 2.4074591124355607,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.6665743086848894,
+          4.085495272560674
+        ],
+        "scene_macro": 1.616709472642139,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.8199376572228507,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7938135172495562,
+          0.8652013445345568
+        ],
+        "scene_macro": 0.8427737178661711,
+        "scenes": 8
+      },
+      "ssim_minus_rgb_train_affine": {
+        "sample_micro": 0.02534414102569275,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -0.003952045684692061,
+          0.05171481697839613
+        ],
+        "scene_macro": 0.015151102077171442,
+        "scenes": 8
+      }
+    },
+    "rgb": {
+      "psnr": {
+        "sample_micro": 15.682033971820697,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          13.133949333054655,
+          18.686860907304645
+        ],
+        "scene_macro": 17.2353534008519,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.783940607798326,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7289757251120709,
+          0.8623332363772931
+        ],
+        "scene_macro": 0.8193802652996593,
+        "scenes": 8
+      }
+    },
+    "rgb_train_affine": {
+      "psnr": {
+        "sample_micro": 16.439409746692093,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          14.133238628219223,
+          19.43202009788651
+        ],
+        "scene_macro": 18.248131932163542,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": 0.7573757748713948,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.24910221221399642,
+          1.2625097473151004
+        ],
+        "scene_macro": 1.012778531311642,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.794593516197158,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7432695917315195,
+          0.867919736613455
+        ],
+        "scene_macro": 0.8276226157889995,
+        "scenes": 8
+      }
+    },
+    "train_best_fixed_angle": {
+      "psnr": {
+        "sample_micro": 15.256950483543157,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          10.912975816957562,
+          19.78608456942524
+        ],
+        "scene_macro": 16.874665678765936,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": -0.4250834882775422,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -2.2601516018668724,
+          1.4780374928769682
+        ],
+        "scene_macro": -0.360687722085961,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.7359245103646819,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.645093471421079,
+          0.832483892316214
+        ],
+        "scene_macro": 0.7652620327316159,
+        "scenes": 8
+      }
+    },
+    "virtual_min": {
+      "psnr": {
+        "sample_micro": 18.380812219125122,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          17.22411641129689,
+          20.038098536826737
+        ],
+        "scene_macro": 19.378129743951856,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": 2.6987782473044253,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          1.1889677079795742,
+          4.246437522514606
+        ],
+        "scene_macro": 2.1427763430999542,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.8168852976245811,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7868836334023023,
+          0.8647078761893441
+        ],
+        "scene_macro": 0.8409867803888159,
+        "scenes": 8
+      }
+    },
+    "virtual_min_train_affine": {
+      "psnr": {
+        "sample_micro": 18.504534229301875,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          17.477823025622975,
+          20.27630551122579
+        ],
+        "scene_macro": 19.655183571298878,
+        "scenes": 8
+      },
+      "psnr_minus_rgb": {
+        "sample_micro": 2.822500257481179,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          1.1685331712251361,
+          4.4573660750558
+        ],
+        "scene_macro": 2.4198301704469802,
+        "scenes": 8
+      },
+      "psnr_minus_rgb_train_affine": {
+        "sample_micro": 2.0651244826097837,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.6588880427345125,
+          3.4248757854071425
+        ],
+        "scene_macro": 1.407051639135338,
+        "scenes": 8
+      },
+      "ssim": {
+        "sample_micro": 0.8190130144362948,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          0.7905092281886977,
+          0.867524329740984
+        ],
+        "scene_macro": 0.8431774535015486,
+        "scenes": 8
+      },
+      "ssim_minus_rgb_train_affine": {
+        "sample_micro": 0.024419498239136625,
+        "samples": 188,
+        "scene_cluster_ci95": [
+          -0.0012790996049708383,
+          0.04799009820377974
+        ],
+        "scene_macro": 0.015554837712549067,
+        "scenes": 8
+      }
+    }
+  },
+  "protocol": {
+    "affine_fit_weighting": "scene-equal",
+    "affine_stride": 16,
+    "bootstrap_iterations": 5000,
+    "bootstrap_seed": 20261110,
+    "fixed_angle_selection": "fit-scene macro PSNR",
+    "test_policy": "single frozen report"
+  },
+  "repository_revision": "ea2829b16b02a25183708702b73592577ae9c313",
+  "split_sha256": "34fff8e3b6292c5b4d7ef22b6b5da768c14c05b7695300f6c98af49eff5cb854",
+  "test_groups": 188,
+  "train_best_fixed_angle": "angle_000"
+}

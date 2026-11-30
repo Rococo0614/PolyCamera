@@ -75,7 +75,8 @@ SHDocs 平面文档只用于第 6 页说明候选选择与噪声混杂，不作�
 第 7–9 页全部以 `PRE-REGISTERED / PLAN / NO RESULT` 标注；HAMMER/PPFT 仅作为历史测量与可靠性
 资产，不在本版主结果页报告精度。
 
-P0 当前通过的是远端 release/split 冻结；完整 processed 数据仍在仓库外下载，本地全量
-size/SHA-256/PNG decode 尚未完成。P1 仅是 release test probe，fixed angle 与 color affine
-尚未在 fit 场景冻结。P2 是 processed 诊断，不是 RAW 响应标定；P3 是 96×96 灰度解析层仿真，
+P0 已完成远端 release/split 冻结及本地 33,055 个清单文件的 size、SHA-256 与全像素 PNG
+decode；证据为 `polargb_local_integrity_v1.json`。P1 已完成 fit-selected fixed angle 与
+fit-fitted color affine 简单对照，证据为 `polargb_no_learning_baselines_v1.json`；传统物理方法和
+官方 checkpoint 仍未闭环。P2 是 processed 诊断，不是 RAW 响应标定；P3 是 96×96 灰度解析层仿真，
 只说明条件性趋势和失败边界。它们为后续 Gate 提供背景，但当前 10 页主稿不把它们展开成训练结论。

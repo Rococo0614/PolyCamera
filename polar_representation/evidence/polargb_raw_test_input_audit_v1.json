@@ -1,0 +1,47 @@
+{
+  "claim_boundary": "OpenCV bilinear Bayer demosaicing is not the release's Malvar2004 pipeline. Correlation and mapping votes audit channel identity and response trends; MAE is not a reproduction metric.",
+  "expected_parity_mapping": {
+    "00": "000",
+    "01": "045",
+    "10": "090",
+    "11": "135"
+  },
+  "experiment": "polargb-raw-processed-audit-v1",
+  "files": 188,
+  "mapping_votes": {
+    "090/045/135/000": 188
+  },
+  "metrics": {
+    "processed_reconstruction_correlation": {
+      "mean": 0.9438104860984172,
+      "median": 0.9657678337687159,
+      "p05": 0.8217593908690013,
+      "p95": 0.9915185256836533
+    },
+    "processed_reconstruction_mae": {
+      "mean": 0.10517189693059045,
+      "median": 0.0987655821510206,
+      "p05": 0.06088992545664696,
+      "p95": 0.1776299802695494
+    },
+    "raw_dark_share": {
+      "mean": 0.0,
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 0.0
+    },
+    "raw_saturated_share": {
+      "mean": 0.07884171960284556,
+      "median": 0.05298799003650939,
+      "p05": 0.005234053867315155,
+      "p95": 0.22092458687576594
+    }
+  },
+  "raw_processed_pairing_methods": {
+    "matching_stem": 188
+  },
+  "raw_shapes": {
+    "(2048, 2448)": 188
+  },
+  "side": "input"
+}
