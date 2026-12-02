@@ -427,6 +427,52 @@
   .minimal-cover-title{font:700 clamp(40px,3.8vw,72px)/1.22 var(--sans);letter-spacing:-.04em;color:#fff}
   .minimal-cover-rule{width:8.5vw;min-width:110px;height:4px;background:rgba(255,255,255,.58)}
   .minimal-cover-en{max-width:72vw;color:rgba(255,255,255,.78);font:500 clamp(18px,1.28vw,25px)/1.5 var(--sans-latin);letter-spacing:.035em}
+  .thu-cover.campus-cover{position:relative;display:grid;grid-template-columns:40.5% 59.5%;place-items:stretch;padding:0;background:#f8f5f7;color:var(--ink);text-align:left;overflow:hidden}
+  .cover-campus-panel{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:5.3vh 3.8vw 4.8vh;background:var(--accent);color:#fff}
+  .cover-campus-panel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:3.6vw 3.6vw;opacity:.72}
+  .cover-campus-panel::after{content:"THU";position:absolute;right:-.55vw;bottom:5.2vh;color:rgba(255,255,255,.055);font:700 min(17vw,30vh)/.8 var(--sans-latin);letter-spacing:-.08em}
+  .cover-school-lockup{position:relative;z-index:3;display:flex;align-items:center;gap:1.05vw;width:max-content}
+  .cover-thu-seal{position:relative;width:4.7vw;min-width:66px;max-width:90px;aspect-ratio:1;display:grid;place-items:center;border:2px solid rgba(255,255,255,.88);border-radius:50%;color:#fff}
+  .cover-thu-seal::before{content:"";position:absolute;inset:7%;border:1px solid rgba(255,255,255,.46);border-radius:50%}
+  .cover-thu-seal strong{position:relative;z-index:1;font:700 clamp(17px,1.38vw,27px)/1 var(--serif);letter-spacing:.08em}
+  .cover-thu-seal small{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);font:600 clamp(7px,.47vw,9px)/1 var(--sans-latin);letter-spacing:.12em}
+  .cover-school-name{display:flex;flex-direction:column;gap:.52vh}
+  .cover-school-name strong{font:700 clamp(23px,1.72vw,33px)/1.05 var(--serif);letter-spacing:.14em}
+  .cover-school-name span{font:600 clamp(10px,.69vw,13px)/1 var(--sans-latin);letter-spacing:.18em}
+  .cover-polar-orbit{position:absolute;z-index:1;left:50%;top:47%;width:29vw;max-width:560px;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.13);border-radius:50%}
+  .cover-polar-orbit::before,.cover-polar-orbit::after{content:"";position:absolute;inset:13%;border:1px solid rgba(255,255,255,.11);border-radius:50%}
+  .cover-polar-orbit::after{inset:31%;border-color:rgba(255,255,255,.18)}
+  .cover-orbit-axis{position:absolute;z-index:1;left:50%;top:47%;width:28vw;max-width:540px;height:1px;background:rgba(255,255,255,.15);transform-origin:center}
+  .cover-orbit-axis.a45{transform:translate(-50%,-50%) rotate(45deg)}
+  .cover-orbit-axis.a90{transform:translate(-50%,-50%) rotate(90deg)}
+  .cover-orbit-axis.a135{transform:translate(-50%,-50%) rotate(135deg)}
+  .cover-campus-gate{position:absolute;z-index:2;left:2.6vw;right:2.6vw;bottom:13.2vh;height:48vh;display:grid;place-items:end center}
+  .cover-campus-gate svg{width:100%;height:100%;display:block;overflow:visible}
+  .cover-gate-plaque{position:absolute;left:50%;top:31.5%;transform:translateX(-50%);padding:.45vh .7vw;border:1px solid rgba(255,255,255,.68);background:var(--accent);color:#fff;font:700 clamp(12px,.84vw,16px)/1 var(--serif);letter-spacing:.25em;white-space:nowrap}
+  .cover-campus-caption{position:absolute;z-index:3;left:3.8vw;right:3.8vw;bottom:11.1vh;display:flex;justify-content:space-between;align-items:center;padding-top:1.15vh;border-top:1px solid rgba(255,255,255,.32);color:rgba(255,255,255,.72);font:600 clamp(9px,.61vw,12px)/1 var(--sans-latin);letter-spacing:.12em}
+  .cover-campus-foot{position:relative;z-index:3;margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:1vw}
+  .cover-campus-motto{display:flex;flex-direction:column;gap:.58vh}
+  .cover-campus-motto strong{font:600 clamp(16px,1.18vw,23px)/1.15 var(--serif);letter-spacing:.18em}
+  .cover-campus-motto span{color:rgba(255,255,255,.66);font:500 clamp(8px,.54vw,10px)/1.25 var(--sans-latin);letter-spacing:.1em}
+  .cover-campus-year{color:rgba(255,255,255,.72);font:600 clamp(10px,.68vw,13px)/1 var(--mono);letter-spacing:.08em}
+  .cover-title-panel{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:5.1vh 5.2vw 4.8vh;background:#fbf9fa}
+  .cover-title-panel::before{content:"TSINGHUA";position:absolute;right:-1.1vw;bottom:-1.7vh;color:#efe9ef;font:700 min(8.1vw,14.3vh)/1 var(--sans-latin);letter-spacing:-.045em;pointer-events:none}
+  .cover-title-panel::after{content:"";position:absolute;right:0;top:0;width:1.15vw;height:100%;background:var(--accent)}
+  .cover-title-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:start;gap:2vw;padding-bottom:2.0vh;border-bottom:1px solid var(--line-strong)}
+  .cover-title-top strong{display:block;color:var(--accent);font:700 clamp(14px,.94vw,18px)/1.2 var(--sans);letter-spacing:.12em}
+  .cover-title-top span{display:block;margin-top:.52vh;color:var(--muted);font:600 clamp(9px,.62vw,12px)/1 var(--sans-latin);letter-spacing:.14em}
+  .cover-page-index{color:var(--accent);font:600 clamp(12px,.78vw,15px)/1 var(--mono);letter-spacing:.1em;white-space:nowrap}
+  .cover-research-kicker{position:relative;z-index:2;margin-top:7.2vh;color:var(--accent);font:700 clamp(12px,.8vw,15px)/1.15 var(--sans);letter-spacing:.17em}
+  .cover-main-title{position:relative;z-index:2;margin-top:2.05vh;max-width:49vw;font:700 clamp(37px,3.15vw,61px)/1.2 var(--sans);letter-spacing:-.045em;color:var(--ink)}
+  .cover-title-rule{position:relative;z-index:2;width:100%;height:4px;margin-top:2.9vh;background:var(--accent)}
+  .cover-title-rule::after{content:"";position:absolute;right:0;top:0;width:18%;height:4px;background:#b7aab9}
+  .cover-main-en{position:relative;z-index:2;margin-top:2.1vh;max-width:45vw;color:var(--ink-soft);font:500 clamp(14px,1.02vw,20px)/1.48 var(--sans-latin);letter-spacing:.025em}
+  .cover-topic-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.65vw;margin-top:2.7vh}
+  .cover-topic-tags span{padding:.58vh .72vw;border:1px solid var(--line-strong);background:#fff;color:var(--accent);font:700 clamp(10px,.69vw,13px)/1 var(--sans);letter-spacing:.06em}
+  .cover-title-bottom{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:2vw;padding-top:1.8vh;border-top:1px solid var(--line)}
+  .cover-title-bottom strong{display:block;color:var(--ink);font:650 clamp(14px,.94vw,18px)/1.3 var(--sans)}
+  .cover-title-bottom span{display:block;margin-top:.42vh;color:var(--muted);font:600 clamp(9px,.62vw,12px)/1.2 var(--sans-latin);letter-spacing:.09em}
+  .cover-project-mark{color:var(--accent)!important;font-family:var(--mono)!important;text-align:right}
   .synthesis-layout{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1.0vh}
   .synthesis-flow{min-height:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.55vw;align-items:stretch}
   .synthesis-arrow{display:grid;place-items:center;color:var(--accent);font:800 clamp(22px,1.55vw,30px)/1 var(--sans)}
@@ -833,6 +879,36 @@
   .objective-new b{color:var(--accent);font:800 clamp(9px,.61vw,12px)/1 var(--mono)}.objective-new h3{font:750 clamp(12px,.8vw,15px)/1.14 var(--sans)}.objective-new div{display:grid;align-content:center;padding:.46vh .42vw;background:var(--accent-pale);color:var(--ink-soft);font:650 clamp(10px,.64vw,12px)/1.22 var(--sans)}
   .proposed-status{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:.45vw;align-items:center;padding:.55vh .62vw;background:var(--danger-soft);border-left:4px solid var(--danger)}
   .proposed-status strong{color:var(--danger);font:800 clamp(10px,.68vw,13px)/1 var(--mono)}.proposed-status span{padding:.38vh .4vw;background:#fff;color:var(--ink-soft);font:650 clamp(10px,.65vw,12px)/1.2 var(--sans)}.proposed-status em{color:var(--danger);font:900 clamp(14px,.95vw,18px)/1 var(--sans);font-style:normal}
+
+  /* 07 · 本课题论文式架构图 */
+  .proposed-architecture-layout.paper-architecture{grid-template-rows:38.5vh minmax(0,1fr) 8.2vh;gap:.62vh}
+  .proposed-paper-figure{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.35vh;padding:.5vh .52vw;border:1px solid var(--line);border-top:4px solid var(--accent);background:#fff;overflow:hidden}
+  .proposed-figure-head{display:flex;align-items:center;gap:.42vw;padding-bottom:.34vh;border-bottom:1px solid var(--line)}
+  .proposed-figure-head strong{font:800 clamp(12px,.8vw,15px)/1 var(--sans);color:var(--ink);white-space:nowrap}
+  .proposed-figure-head span{padding:.28vh .38vw;font:750 clamp(9px,.6vw,11px)/1 var(--sans);white-space:nowrap}
+  .proposed-figure-head .prior-a{background:var(--info-soft);color:var(--info)}
+  .proposed-figure-head .prior-b{background:var(--success-soft);color:var(--success)}
+  .proposed-figure-head .prior-c{background:#fff7e5;color:#795800}
+  .proposed-figure-head em{margin-left:auto;color:var(--muted);font:750 clamp(9px,.6vw,11px)/1 var(--mono);font-style:normal;white-space:nowrap}
+  .proposed-paper-canvas{min-height:0;overflow:hidden}
+  .proposed-paper-svg{width:100%;height:100%;display:block}
+  .proposed-paper-svg text{font-family:var(--sans);font-size:26px;fill:var(--ink)}
+  .proposed-paper-svg .svg-title{font-size:28px;font-weight:800}
+  .proposed-paper-svg .svg-label{font-weight:750}
+  .proposed-paper-svg .svg-meta{font-family:var(--mono);font-weight:700;fill:var(--muted)}
+  .proposed-paper-svg .svg-accent{fill:var(--accent)}
+  .proposed-paper-svg .svg-info{fill:var(--info)}
+  .proposed-paper-svg .svg-success{fill:var(--success)}
+  .proposed-paper-svg .arch-box{fill:#fff;stroke:var(--line-strong);stroke-width:2}
+  .proposed-paper-svg .arch-soft{fill:var(--paper-soft);stroke:var(--line);stroke-width:2}
+  .proposed-paper-svg .arch-info{fill:var(--info-soft);stroke:var(--info);stroke-width:3}
+  .proposed-paper-svg .arch-success{fill:var(--success-soft);stroke:var(--success);stroke-width:3}
+  .proposed-paper-svg .arch-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+  .proposed-paper-svg .arch-gold{fill:#fff7e5;stroke:#8b6f35;stroke-width:3}
+  .proposed-paper-svg .arch-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}
+  .proposed-paper-svg .arch-line-muted{fill:none;stroke:var(--muted);stroke-width:3;stroke-dasharray:10 8}
+  .proposed-paper-svg .arch-rule{stroke:var(--line-strong);stroke-width:2}
+  .proposed-paper-svg .arch-stage{fill:var(--accent);opacity:.9}
 
   .comparison-placeholder{height:100%;display:grid;grid-template-columns:64% 1fr;gap:.85vw}
   .comparison-known,.comparison-future{min-height:0;display:grid;gap:.55vh}
@@ -1617,6 +1693,56 @@
   .e1-result-layout.quant-layout,.e2-cross-layout.quant-layout{grid-template-columns:none}
   .thu-closing.compact-closing{grid-template-columns:63% 1fr}
 
+  /* 18 pt 投屏版式微调：在不缩字的前提下消除拥挤并利用纵向空间。 */
+  [data-slide-id="cover"] .cover-campus-caption{bottom:15.6vh;justify-content:flex-start}
+  [data-slide-id="cover"] .cover-campus-motto strong{font-size:26px!important}
+  [data-slide-id="cover"] .cover-title-top span{letter-spacing:.075em}
+  [data-slide-id="experiment-matrix"] .experiment-layout>div:first-child{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1.15vh}
+  [data-slide-id="experiment-matrix"] .experiment-layout>div:first-child table{height:100%;table-layout:fixed}
+  [data-slide-id="experiment-matrix"] .experiment-layout>div:first-child .callout{margin-top:0!important}
+  [data-slide-id="experiment-matrix"] .config-card{display:flex;flex-direction:column;justify-content:center}
+  [data-slide-id="experiment-matrix"] .config-card .key{font-size:26px!important}
+  [data-slide-id="experiment-matrix"] .config-card .value{font-size:48px!important;line-height:1!important}
+  [data-slide-id="latency-transfer"] .comparison-table th:nth-child(1){width:18%}
+  [data-slide-id="latency-transfer"] .comparison-table th:nth-child(2){width:24%}
+  [data-slide-id="latency-transfer"] .comparison-table th:nth-child(5){width:14%}
+  [data-slide-id="latency-transfer"] .comparison-table th:nth-child(6){width:17%}
+  [data-slide-id="latency-transfer"] .future-row{grid-template-columns:5em minmax(0,1fr)}
+  [data-slide-id="latency-transfer"] .future-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:.34vh .28vw}
+  [data-slide-id="latency-transfer"] .future-fields span{display:grid;place-items:center;min-height:3.3vh;overflow-wrap:anywhere}
+  [data-slide-id="current-evidence"] .metric-table table{table-layout:fixed}
+  [data-slide-id="current-evidence"] .metric-table th:nth-child(1){width:21%}
+  [data-slide-id="current-evidence"] .metric-table th:nth-child(2),
+  [data-slide-id="current-evidence"] .metric-table th:nth-child(3){width:15%}
+  [data-slide-id="current-evidence"] .metric-table th:nth-child(4){width:23%}
+  [data-slide-id="current-evidence"] .metric-table th:nth-child(5){width:26%}
+  [data-slide-id="current-evidence"] .metric-notes{grid-template-rows:repeat(3,1fr);align-content:stretch}
+  [data-slide-id="current-evidence"] .metric-note{display:grid;align-content:center}
+
+  @media (max-width:1700px), (max-height:950px){
+    [data-slide-id="task-specific-polar-networks-2018-2021"] .legacy-head{grid-template-columns:auto minmax(0,1fr) auto;gap:.25vw}
+    [data-slide-id="proposed-shared-conditional-encoder"] .design-source{padding:.25vh .4vw}
+    [data-slide-id="proposed-shared-conditional-encoder"] .design-source strong,
+    [data-slide-id="proposed-shared-conditional-encoder"] .design-source span{line-height:1}
+    [data-slide-id="proposed-shared-conditional-encoder"] .design-source span{margin-top:0}
+    [data-slide-id="proposed-shared-conditional-encoder"] .proposed-stack span{padding:.25vh .25vw;line-height:1.08}
+    [data-slide-id="proposed-shared-conditional-encoder"] .proposed-status span{padding:.22vh .3vw;line-height:1.05}
+    [data-slide-id="proposed-shared-conditional-encoder"] .proposed-architecture-layout.paper-architecture{grid-template-rows:38.5vh minmax(0,1fr) 8.2vh}
+    [data-slide-id="current-evidence"] .thu-content.compact{padding-top:1.15vh;padding-bottom:1.05vh}
+    [data-slide-id="current-evidence"] .quant-layout{grid-template-columns:76% minmax(0,1fr)!important;gap:1vw}
+    [data-slide-id="current-evidence"] .metric-table{grid-template-rows:auto minmax(0,1fr);gap:.35vh}
+    [data-slide-id="current-evidence"] .metric-table table{height:auto;align-self:stretch}
+    [data-slide-id="current-evidence"] .metric-table th,
+    [data-slide-id="current-evidence"] .metric-table td{padding:.28vh .26vw;line-height:1.1}
+    [data-slide-id="current-evidence"] .metric-aside{grid-template-rows:auto 1fr auto;gap:.55vh}
+    [data-slide-id="current-evidence"] .hero-metric{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:.65vh .75vw}
+    [data-slide-id="current-evidence"] .hero-metric strong{font-size:58px;line-height:.9}
+    [data-slide-id="current-evidence"] .hero-metric span{margin-top:.25vh;line-height:1.15}
+    [data-slide-id="current-evidence"] .metric-notes{gap:.45vh}
+    [data-slide-id="current-evidence"] .metric-note{padding:.48vh .55vw;line-height:1.2}
+    [data-slide-id="current-evidence"] .evidence-boundary{padding:.5vh .55vw;line-height:1.2}
+  }
+
   /* 导航、总览与轻量动效 */
   #nav{position:fixed;z-index:30;left:50%;bottom:2.15vh;transform:translateX(-50%);display:flex;align-items:center;gap:7px}
   #nav .dot{appearance:none;width:5px;height:5px;padding:0;border:0;background:rgba(37,34,41,.26);cursor:pointer;transition:.2s var(--ease)}
@@ -1722,12 +1848,58 @@
   <button id="ppt-presenter-btn" type="button"><span class="ppt-key">P</span> 演讲模式</button>
 </div>
 <div id="deck">
-<section class="slide accent" data-layout="THU01" data-animate="academic" data-slide-id="cover">
-  <div class="thu-cover minimal-cover">
-    <div class="minimal-cover-main" data-anim>
-      <h1 class="minimal-cover-title">单曝光偏振计算成像系统的<br>Stokes 物理建模与跨任务共享表征研究</h1>
-      <div class="minimal-cover-rule" aria-hidden="true"></div>
-      <p class="minimal-cover-en">Stokes Physical Modeling and Cross-Task Shared Representation for Single-Exposure Polarization Computational Imaging Systems</p>
+<section class="slide" data-layout="THU01" data-animate="academic" data-slide-id="cover">
+  <div class="thu-cover campus-cover">
+    <div class="cover-campus-panel">
+      <div class="cover-school-lockup" data-anim>
+        <div class="cover-thu-seal" aria-label="清华大学 1911 视觉标识"><strong>清华</strong><small>1911</small></div>
+        <div class="cover-school-name"><strong>清华大学</strong><span>TSINGHUA UNIVERSITY</span></div>
+      </div>
+      <div class="cover-polar-orbit" aria-hidden="true"></div>
+      <span class="cover-orbit-axis a45" aria-hidden="true"></span><span class="cover-orbit-axis a90" aria-hidden="true"></span><span class="cover-orbit-axis a135" aria-hidden="true"></span>
+      <div class="cover-campus-gate" data-anim aria-label="清华园二校门线稿意象">
+        <svg viewBox="0 0 900 470" role="img" aria-hidden="true">
+          <g fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.82)" stroke-width="3">
+            <path d="M78 404H822" fill="none" stroke-width="4"/>
+            <path d="M105 404V251H276V404M624 404V251H795V404"/>
+            <path d="M259 404V176H641V404"/>
+            <path d="M246 176L450 76L654 176Z"/>
+            <path d="M304 176V138H596V176M350 138V112H550V138"/>
+            <path d="M365 404V315C365 263 403 231 450 231C497 231 535 263 535 315V404" fill="rgba(102,8,116,.5)"/>
+            <path d="M130 404V329C130 292 157 270 190 270C223 270 250 292 250 329V404M650 404V329C650 292 677 270 710 270C743 270 770 292 770 329V404" fill="rgba(102,8,116,.38)"/>
+            <path d="M292 404V210M329 404V196M571 404V196M608 404V210" fill="none"/>
+            <path d="M273 210H627M287 196H613M323 261H577" fill="none"/>
+            <path d="M181 251V215H219V251M681 251V215H719V251"/>
+            <path d="M94 251H287M613 251H806M116 235H265M635 235H784" fill="none"/>
+            <circle cx="450" cy="107" r="8" fill="rgba(255,255,255,.72)"/>
+          </g>
+          <g fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2">
+            <path d="M28 404C61 366 76 324 85 276M872 404C839 366 824 324 815 276"/>
+            <path d="M42 380C20 351 27 320 55 309C28 286 40 250 71 247C57 216 81 188 111 197M858 380C880 351 873 320 845 309C872 286 860 250 829 247C843 216 819 188 789 197"/>
+          </g>
+        </svg>
+        <div class="cover-gate-plaque">清华园</div>
+      </div>
+      <div class="cover-campus-caption"><span>TSINGHUA CAMPUS · SECOND GATE</span></div>
+      <div class="cover-campus-foot" data-anim>
+        <div class="cover-campus-motto"><strong>自强不息 · 厚德载物</strong></div>
+        <span class="cover-campus-year">SINCE 1911</span>
+      </div>
+    </div>
+    <div class="cover-title-panel">
+      <div class="cover-title-top" data-anim>
+        <div><strong>清华大学深圳国际研究生院</strong><span>TSINGHUA SHENZHEN INTERNATIONAL GRADUATE SCHOOL</span></div>
+        <div class="cover-page-index">01 / 11</div>
+      </div>
+      <div class="cover-research-kicker" data-anim>硕士研究生开题汇报 · RESEARCH PROPOSAL</div>
+      <h1 class="cover-main-title" data-anim>单曝光偏振计算成像系统的<br>Stokes 物理建模与<br>跨任务共享表征研究</h1>
+      <div class="cover-title-rule" data-anim aria-hidden="true"></div>
+      <p class="cover-main-en" data-anim>Stokes Physical Modeling and Cross-Task Shared Representation for Single-Exposure Polarization Computational Imaging Systems</p>
+      <div class="cover-topic-tags" data-anim><span>单曝光 DoFP</span><span>Stokes 物理建模</span><span>跨任务共享表征</span></div>
+      <div class="cover-title-bottom" data-anim>
+        <div><strong>偏振计算成像 · 阶段性研究汇报</strong><span>COMPUTATIONAL POLARIZATION IMAGING</span></div>
+        <span class="cover-project-mark">POLYCAMERA · 2026</span>
+      </div>
     </div>
   </div>
 </section>
@@ -1749,13 +1921,13 @@
 </section>
 <section class="slide" data-layout="THU04" data-animate="academic" data-slide-id="task-specific-polar-networks-2018-2021">
   <div class="thu-page">
-    <header class="thu-header"><div><div class="thu-section">二、2018–2021 · 偏振观测进入任务专用网络</div><h1 class="thu-title">四类网络都读取多角度偏振，但仍是“一方向、一数据、一套权重”</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>偏振专网</strong><span>TASK-SPECIFIC POLAR LEARNING</span></div></div></header>
+    <header class="thu-header"><div><div class="thu-section">二、2018–2021 · 偏振观测进入任务专用网络</div><h1 class="thu-title">四类网络均读取多角度偏振，但仍各自绑定方向、数据与权重</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>偏振专网</strong><span>TASK-SPECIFIC POLAR LEARNING</span></div></div></header>
     <main class="thu-content tight"><div class="legacy-network-layout research-map">
       <div class="legacy-network-grid" data-anim>
-        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2018</span><div><h2>ReflectNet</h2><p>REFLECTION SEPARATION</p></div><span class="modality-badge">3-angle P</span></div><figure class="legacy-media"><img src="images/03-reflectnet-architecture-result.webp" data-image-slot="legacy-reflectnet" alt="ReflectNet canonical projection网络结构以及真实玻璃场景GT和多方法恢复效果"></figure><div class="legacy-data"><div><strong>3 views</strong><span>多角度偏振输入</span></div><div><strong>26.7 dB</strong><span>真实对齐场景PSNR</span></div></div><div class="legacy-pipeline">Canonical Projection → Encoder/Decoder → T / R</div><div class="legacy-weakness">多次曝光＋合成训练；动态场景仍受配准限制。</div></article>
-        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2021</span><div><h2>Polarization Dehaze</h2><p>ZHOU ET AL. · NEURIPS</p></div><span class="modality-badge">3-angle P</span></div><figure class="legacy-media"><img src="images/03-dehaze-network-focus.webp" data-image-slot="legacy-polar-dehaze" alt="三角度偏振输入、透射光估计与场景辐射重建网络"></figure><div class="legacy-data"><div><strong>3 angles</strong><span>Iα(1/2/3)输入</span></div><div><strong>28.32 dB</strong><span>合成test PSNR</span></div></div><div class="legacy-pipeline">Iα×3＋I/DoP → T估计 → 场景辐射R</div><div class="legacy-weakness">四个任务子网、700 epochs；依赖合成偏振雾训练分布。</div></article>
-        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2021</span><div><h2>Full-scene Underwater</h2><p>ZHU ET AL. · OPTICS EXPRESS</p></div><span class="modality-badge">SMP P</span></div><figure class="legacy-media"><img src="images/03-underwater-untrained-network-focus.webp" data-image-slot="legacy-polar-underwater" alt="0度45度90度偏振输入、未训练U-Net与水下成像模型重渲染闭环"></figure><div class="legacy-data"><div><strong>3 angles</strong><span>0° / 45° / 90°</span></div><div><strong>0 pairs</strong><span>无训练数据集</span></div></div><div class="legacy-pipeline">I₀/I₄₅/I₉₀ → 未训练U-Net → IFM重渲染</div><div class="legacy-weakness">每个场景重新迭代优化；水槽、灰度相机与参数假设限制泛化和速度。</div></article>
-        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2020</span><div><h2>DeepSfP</h2><p>BA ET AL. · ECCV</p></div><span class="modality-badge">raw4 P</span></div><figure class="legacy-media"><img src="images/03-deepsfp-network.webp" data-image-slot="legacy-deepsfp" alt="四方向偏振图与漫反射镜面候选法向输入的表面法向网络"></figure><div class="legacy-data"><div><strong>4 angles</strong><span>0/45/90/135°</span></div><div><strong>18.52°</strong><span>test MAE</span></div></div><div class="legacy-pipeline">raw4＋歧义候选法向 → SPADE U-Net → 法向场</div><div class="legacy-weakness">物理先验约1 s/帧再加前向；只输出法向，不是完整三维形貌。</div></article>
+        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2018</span><div><h2>ReflectNet</h2><p>REFLECTION SEPARATION</p></div><span class="modality-badge">3×P</span></div><figure class="legacy-media"><img src="images/03-reflectnet-architecture-result.webp" data-image-slot="legacy-reflectnet" alt="ReflectNet canonical projection网络结构以及真实玻璃场景GT和多方法恢复效果"></figure><div class="legacy-data"><div><strong>3 views</strong><span>多角度偏振输入</span></div><div><strong>26.7 dB</strong><span>真实对齐场景PSNR</span></div></div><div class="legacy-pipeline">Canonical Projection → Encoder/Decoder → T / R</div><div class="legacy-weakness">多次曝光＋合成训练；动态场景仍受配准限制。</div></article>
+        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2021</span><div><h2>Polarization Dehaze</h2><p>ZHOU ET AL. · NEURIPS</p></div><span class="modality-badge">3×P</span></div><figure class="legacy-media"><img src="images/03-dehaze-network-focus.webp" data-image-slot="legacy-polar-dehaze" alt="三角度偏振输入、透射光估计与场景辐射重建网络"></figure><div class="legacy-data"><div><strong>3 angles</strong><span>Iα(1/2/3)输入</span></div><div><strong>28.32 dB</strong><span>合成test PSNR</span></div></div><div class="legacy-pipeline">Iα×3＋I/DoP → T估计 → 场景辐射R</div><div class="legacy-weakness">四个任务子网、700 epochs；依赖合成偏振雾训练分布。</div></article>
+        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2021</span><div><h2>Full-scene Underwater</h2><p>ZHU ET AL. · OPTICS EXPRESS</p></div><span class="modality-badge">SMP</span></div><figure class="legacy-media"><img src="images/03-underwater-untrained-network-focus.webp" data-image-slot="legacy-polar-underwater" alt="0度45度90度偏振输入、未训练U-Net与水下成像模型重渲染闭环"></figure><div class="legacy-data"><div><strong>3 angles</strong><span>0° / 45° / 90°</span></div><div><strong>0 pairs</strong><span>无训练数据集</span></div></div><div class="legacy-pipeline">I₀/I₄₅/I₉₀ → 未训练U-Net → IFM重渲染</div><div class="legacy-weakness">每个场景重新迭代优化；水槽、灰度相机与参数假设限制泛化和速度。</div></article>
+        <article class="legacy-network-card"><div class="legacy-head"><span class="legacy-year">2020</span><div><h2>DeepSfP</h2><p>BA ET AL. · ECCV</p></div><span class="modality-badge">raw4</span></div><figure class="legacy-media"><img src="images/03-deepsfp-network.webp" data-image-slot="legacy-deepsfp" alt="四方向偏振图与漫反射镜面候选法向输入的表面法向网络"></figure><div class="legacy-data"><div><strong>4 angles</strong><span>0/45/90/135°</span></div><div><strong>18.52°</strong><span>test MAE</span></div></div><div class="legacy-pipeline">raw4＋歧义候选法向 → SPADE U-Net → 法向场</div><div class="legacy-weakness">物理先验约1 s/帧再加前向；只输出法向，不是完整三维形貌。</div></article>
       </div>
       <div class="legacy-bottom" data-anim><strong>共同缺陷</strong><div><b>四套网络</b>偏振输入相似，但任务、损失、数据与权重完全隔离。</div><div><b>真实泛化有限</b>合成雾、水槽场景、有限材质与固定相机形成域边界。</div><div><b>难以统一实时</b>多次曝光、四子网、逐场景优化或约1 s物理先验均增加链路成本。</div></div>
     </div></main>
@@ -1765,14 +1937,14 @@
 <section class="slide soft" data-layout="THU04" data-animate="academic" data-slide-id="closest-general-restoration">
   <div class="thu-page">
     <header class="thu-header"><div><div class="thu-section">三、相近方案 I · 通用偏振图像增强 / 复原</div><h1 class="thu-title">归一化Stokes＋通用恢复先验：一套模型覆盖多种偏振退化</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>图像增强</strong><span>GENERAL RESTORATION</span></div></div></header>
-    <main class="thu-content tight"><div class="paper-focus-layout research-map"><div class="paper-focus-main" data-anim><article class="paper-focus-visual"><div class="paper-focus-head"><h2>Learning Polarization Image Restoration with General Restoration Priors</h2><span>2026预印本 · 未本地复现</span></div><div class="paper-focus-media-stack"><figure><img src="images/03-general-restoration-priors.webp" data-image-slot="focus-general-restoration" alt="通用恢复先验论文总体架构和IPRB模块"><figcaption>流程 / ARCHITECTURE</figcaption></figure><figure><img src="images/04-general-restoration-results.webp" data-image-slot="focus-general-restoration-results" alt="多种复合退化下强度DoLP和AoP恢复效果对比"><figcaption>效果 / RESTORATION RESULTS</figcaption></figure></div><div class="paper-focus-flow"><span>归一化<br>S₀/S₁/S₂</span><span>InstructIR<br>强度专家</span><span>偏振分支<br>Router / IP-ATM</span><span>增强输出<br>强度/DoLP/AoP</span></div><div class="paper-focus-relation">任务属性：图像增强与偏振参数恢复；核心贡献是通用恢复表示及跨域选择性注入。</div></article><aside class="paper-focus-evidence"><div class="paper-kpi-row"><div><strong>31.832</strong><span>强度PSNR↑</span></div><div><strong>29.932</strong><span>DoLP PSNR↑</span></div><div><strong>16.791°</strong><span>AoP MAE↓</span></div></div><table class="paper-focus-table"><thead><tr><th>PolarCDD · 100K steps</th><th>强度</th><th>DoLP</th><th>AoP</th></tr></thead><tbody><tr><td>直接扩展9通道</td><td>28.799</td><td>26.483</td><td>22.624°</td></tr><tr><td>通用适配基线</td><td>29.058</td><td>28.315</td><td>20.536°</td></tr><tr class="best"><td>强度—偏振双分支</td><td>31.832</td><td>29.932</td><td>16.791°</td></tr></tbody></table><div class="paper-limit-stack"><div class="paper-limit"><b>局限 01</b><span>通用的是复原退化，不是恢复、分割、几何共享同一冻结E。</span></div><div class="paper-limit"><b>局限 02</b><span>代码与方法checkpoint尚未确认，论文结果不能冒充本地复现。</span></div><div class="paper-limit"><b>局限 03</b><span>额外分支增加计算和训练不稳定；低S₀仍放大归一化Stokes噪声。</span></div></div></aside></div><div class="paper-focus-bottom" data-anim><strong>可借鉴</strong><span>采用归一化Stokes作为通用偏振表示，并复用大规模RGB恢复先验；不直接照搬其复原专用解码器。</span></div></div></main>
+  <main class="thu-content tight"><div class="paper-focus-layout research-map"><div class="paper-focus-main" data-anim><article class="paper-focus-visual"><div class="paper-focus-head"><h2>Learning Polarization Image Restoration with General Restoration Priors</h2><span>预印本<br>未复现</span></div><div class="paper-focus-media-stack"><figure><img src="images/03-general-restoration-priors.webp" data-image-slot="focus-general-restoration" alt="通用恢复先验论文总体架构和IPRB模块"><figcaption>流程 / ARCHITECTURE</figcaption></figure><figure><img src="images/04-general-restoration-results.webp" data-image-slot="focus-general-restoration-results" alt="多种复合退化下强度DoLP和AoP恢复效果对比"><figcaption>效果 / RESTORATION RESULTS</figcaption></figure></div><div class="paper-focus-flow"><span>归一化<br>S₀/S₁/S₂</span><span>InstructIR<br>强度专家</span><span>偏振分支<br>Router / IP-ATM</span><span>增强输出<br>强度/DoLP/AoP</span></div><div class="paper-focus-relation">任务属性：图像增强与偏振参数恢复；核心贡献是通用恢复表示及跨域选择性注入。</div></article><aside class="paper-focus-evidence"><div class="paper-kpi-row"><div><strong>31.832</strong><span>强度PSNR↑</span></div><div><strong>29.932</strong><span>DoLP PSNR↑</span></div><div><strong>16.791°</strong><span>AoP MAE↓</span></div></div><table class="paper-focus-table"><thead><tr><th>PolarCDD · 100K steps</th><th>强度</th><th>DoLP</th><th>AoP</th></tr></thead><tbody><tr><td>直接扩展9通道</td><td>28.799</td><td>26.483</td><td>22.624°</td></tr><tr><td>通用适配基线</td><td>29.058</td><td>28.315</td><td>20.536°</td></tr><tr class="best"><td>强度—偏振双分支</td><td>31.832</td><td>29.932</td><td>16.791°</td></tr></tbody></table><div class="paper-limit-stack"><div class="paper-limit"><b>局限 01</b><span>通用的是复原退化，不是恢复、分割、几何共享同一冻结E。</span></div><div class="paper-limit"><b>局限 02</b><span>代码与方法checkpoint尚未确认，论文结果不能冒充本地复现。</span></div><div class="paper-limit"><b>局限 03</b><span>额外分支增加计算和训练不稳定；低S₀仍放大归一化Stokes噪声。</span></div></div></aside></div><div class="paper-focus-bottom" data-anim><strong>可借鉴</strong><span>采用归一化Stokes作为通用偏振表示，并复用大规模RGB恢复先验；不直接照搬其复原专用解码器。</span></div></div></main>
     <footer class="thu-footer"><span>来源：arXiv:2609.30728v1 Figs.3、5与Appendix Table 7(b)；流程和效果均为论文报告</span><span class="thu-footer-line"></span><span class="thu-page-no">04 / 11</span></footer>
   </div>
 </section>
 <section class="slide" data-layout="THU04" data-animate="academic" data-slide-id="closest-dinov3-sfp">
   <div class="thu-page">
     <header class="thu-header"><div><div class="thu-section">四、相近方案 II · 偏振三维恢复（表面法向）</div><h1 class="thu-title">RGB通用特征与偏振几何独立编码，再做多尺度融合</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>三维恢复</strong><span>VFM + POLAR GEOMETRY</span></div></div></header>
-    <main class="thu-content tight"><div class="paper-focus-layout research-map"><div class="paper-focus-main" data-anim><article class="paper-focus-visual"><div class="paper-focus-head"><h2>Revisiting Shape from Polarization in the Era of Vision Foundation Models</h2><span>2026预印本 · 无方法权重</span></div><div class="paper-focus-media-stack"><figure><img src="images/03-dino-sfp-architecture.webp" data-image-slot="focus-dinov3-sfp" alt="冻结DINOv3强度分支与可训练偏振UNet多尺度融合架构"><figcaption>流程 / ARCHITECTURE</figcaption></figure><figure><img src="images/05-dinov3-sfp-results.webp" data-image-slot="focus-dinov3-sfp-results" alt="真实物体表面法向恢复与RGB-only、MoGe2和SfPUEL对比"><figcaption>效果 / NORMAL RECOVERY</figcaption></figure></div><div class="paper-focus-flow"><span>四方向<br>Stokes/AoLP/DoLP</span><span>偏振U-Net<br>独立编码</span><span>冻结DINOv3<br>RGB独立编码</span><span>多尺度融合<br>表面法向</span></div><div class="paper-focus-relation">任务属性：三维几何探针；核心贡献是RGB与偏振独立编码后融合。</div></article><aside class="paper-focus-evidence"><div class="paper-kpi-row"><div><strong>12.54°</strong><span>3个真实集Avg MAE↓</span></div><div><strong>−5.89°</strong><span>相对w/o polarization</span></div><div><strong>40K</strong><span>合成偏振训练场景</span></div></div><table class="paper-focus-table"><thead><tr><th>Table 2消融</th><th>Avg MAE↓</th><th>缺失模块</th></tr></thead><tbody><tr><td>w/o polarization</td><td>18.43°</td><td>偏振测量</td></tr><tr><td>w/o DINO</td><td>15.03°</td><td>通用先验</td></tr><tr><td>w/o sensor augmentation</td><td>14.55°</td><td>传感器模型</td></tr><tr class="best"><td>完整模型</td><td>12.54°</td><td>三类信息共同成立</td></tr></tbody></table><div class="paper-limit-stack"><div class="paper-limit"><b>局限 01</b><span>作者代码、方法checkpoint与DTC-p下载截至审计日未发现。</span></div><div class="paper-limit"><b>局限 02</b><span>三集平均不等于逐集最优：SfPUEL子集MoGe2 10.88°，作者12.76°。</span></div><div class="paper-limit"><b>局限 03</b><span>偏振U-Net仍是SfP专网；低偏振物体与场景级背景仍失败。</span></div></div></aside></div><div class="paper-focus-bottom" data-anim><strong>可借鉴</strong><span>RGB通用先验与偏振测量分别编码，避免在输入端直接混叠；融合之后仍需独立验证跨任务共享。</span></div></div></main>
+  <main class="thu-content tight"><div class="paper-focus-layout research-map"><div class="paper-focus-main" data-anim><article class="paper-focus-visual"><div class="paper-focus-head"><h2>Revisiting Shape from Polarization in the Era of Vision Foundation Models</h2><span>预印本<br>无权重</span></div><div class="paper-focus-media-stack"><figure><img src="images/03-dino-sfp-architecture.webp" data-image-slot="focus-dinov3-sfp" alt="冻结DINOv3强度分支与可训练偏振UNet多尺度融合架构"><figcaption>流程 / ARCHITECTURE</figcaption></figure><figure><img src="images/05-dinov3-sfp-results.webp" data-image-slot="focus-dinov3-sfp-results" alt="真实物体表面法向恢复与RGB-only、MoGe2和SfPUEL对比"><figcaption>效果 / NORMAL RECOVERY</figcaption></figure></div><div class="paper-focus-flow"><span>四方向<br>Stokes/AoLP/DoLP</span><span>偏振U-Net<br>独立编码</span><span>冻结DINOv3<br>RGB独立编码</span><span>多尺度融合<br>表面法向</span></div><div class="paper-focus-relation">任务属性：三维几何探针；核心贡献是RGB与偏振独立编码后融合。</div></article><aside class="paper-focus-evidence"><div class="paper-kpi-row"><div><strong>12.54°</strong><span>3个真实集Avg MAE↓</span></div><div><strong>−5.89°</strong><span>相对w/o polarization</span></div><div><strong>40K</strong><span>合成偏振训练场景</span></div></div><table class="paper-focus-table"><thead><tr><th>Table 2消融</th><th>Avg MAE↓</th><th>缺失模块</th></tr></thead><tbody><tr><td>w/o polarization</td><td>18.43°</td><td>偏振测量</td></tr><tr><td>w/o DINO</td><td>15.03°</td><td>通用先验</td></tr><tr><td>w/o sensor augmentation</td><td>14.55°</td><td>传感器模型</td></tr><tr class="best"><td>完整模型</td><td>12.54°</td><td>三类信息共同成立</td></tr></tbody></table><div class="paper-limit-stack"><div class="paper-limit"><b>局限 01</b><span>作者代码、方法checkpoint与DTC-p下载截至审计日未发现。</span></div><div class="paper-limit"><b>局限 02</b><span>三集平均不等于逐集最优：SfPUEL子集MoGe2 10.88°，作者12.76°。</span></div><div class="paper-limit"><b>局限 03</b><span>偏振U-Net仍是SfP专网；低偏振物体与场景级背景仍失败。</span></div></div></aside></div><div class="paper-focus-bottom" data-anim><strong>可借鉴</strong><span>RGB通用先验与偏振测量分别编码，避免在输入端直接混叠；融合之后仍需独立验证跨任务共享。</span></div></div></main>
     <footer class="thu-footer"><span>来源：arXiv:2603.04817v1 Figs.2、4与Table 2；输出是表面法向，不等于完整三维模型</span><span class="thu-footer-line"></span><span class="thu-page-no">05 / 11</span></footer>
   </div>
 </section>
@@ -1782,8 +1954,137 @@
   <footer class="thu-footer"><span>来源：林滢舒硕士论文Figs.4.1、4.5及Tables 4.3–4.4；本地快照资产审计与统一复评另行分列</span><span class="thu-footer-line"></span><span class="thu-page-no">06 / 11</span></footer></div>
 </section>
 <section class="slide" data-layout="THU04" data-animate="academic" data-slide-id="proposed-shared-conditional-encoder">
-  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">六、本课题方案 · 通用表示、独立编码、任务条件</div><h1 class="thu-title">相机专属映射之后独立编码RGB与偏振，共享E之后再注入任务条件</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>方案与原型</strong><span>CONDITIONAL SHARED ENCODER</span></div></div></header>
-  <main class="thu-content tight"><div class="proposed-architecture-layout research-map"><div class="design-source-strip" data-anim><div class="design-source"><b>来源 A</b><div><strong>通用恢复表示</strong><span>归一化Stokes＋大规模RGB恢复先验</span></div></div><div class="design-source"><b>来源 B</b><div><strong>独立模态编码</strong><span>RGB/VFM与偏振几何分支分开学习</span></div></div><div class="design-source"><b>前期基础</b><div><strong>异构物理量解耦</strong><span>共享特征后分别读出局部图与全局参数</span></div></div></div><div class="proposed-flow" data-anim><article class="proposed-block mapping"><div class="proposed-head"><span>CAMERA MAPPING</span><h2>DoFP测量映射</h2></div><div class="proposed-stack"><span>布局 / gain / angle</span><span>valid / 低S₀ / 饱和</span><span>raw4 → normalized Stokes</span></div></article><span class="proposed-arrow">→</span><article class="proposed-block encoders"><div class="proposed-head"><span>INDEPENDENT ENCODING</span><h2>两路独立编码</h2></div><div class="proposed-stack"><span class="from-paper1">RGB/S₀通用视觉与恢复先验</span><span class="from-paper2">raw4/Stokes偏振测量编码器</span><span>多尺度对齐，不在输入端硬拼接</span></div></article><span class="proposed-arrow">→</span><article class="proposed-block shared"><div class="proposed-head"><span>SHARED WEIGHTS E</span><h2>共享多尺度编码器</h2></div><div class="proposed-stack"><span class="ours">跨任务共享权重E</span><span>偏振残差逐层融合</span><span>质量变量随特征传播</span></div></article><span class="proposed-arrow">→</span><article class="proposed-block condition"><div class="proposed-head"><span>AFTER SHARED E</span><h2>任务条件 c<sub>task</sub></h2></div><div class="condition-grid"><span>恢复</span><span>分割</span><span>法向</span><span>全局参数</span></div></article><span class="proposed-arrow">→</span><article class="proposed-block heads"><div class="proposed-head"><span>ON-DEMAND READOUT</span><h2>条件化轻量头</h2></div><div class="proposed-stack"><span>T/R、去雾、水下</span><span>玻璃mask</span><span>normal / 2.5D</span><span>按需运行</span></div></article></div><div class="objective-grid-new" data-anim><article class="objective-new"><b>O1 · 任务质量</b><h3>同任务能力</h3><div>PSNR / SSIM / LPIPS；IoU / BER；MAE / Acc。</div></article><article class="objective-new"><b>O2 · 物理可检验</b><h3>测量闭环</h3><div>Stokes可行域、重渲染残差、正确偏振胜过repeat/shuffle。</div></article><article class="objective-new"><b>O3 · 共享与迁移</b><h3>同一E是否可读</h3><div>多任务已见共享＋留一任务完整E冻结，容量匹配小头。</div></article><article class="objective-new"><b>O4 · 工程预算</b><h3>设备实测</h3><div>参数量、峰值显存、batch1 p50/p95、相机SDK端到端。</div></article></div><div class="proposed-status" data-anim><strong>当前状态</strong><span>已完成fit/development原型；正式共享Gate失败</span><em>M3常驻参数 −63.21%</em><span>法向相对独立M0退化2.029°，不启动正式冻结迁移</span></div></div></main>
+  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">六、本课题方案 · 通用表示、独立编码、任务条件</div><h1 class="thu-title">相机映射后独立编码RGB与偏振，共享E后注入任务条件</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>方案与原型</strong><span>CONDITIONAL SHARED ENCODER</span></div></div></header>
+  <main class="thu-content tight">
+  <div class="proposed-architecture-layout paper-architecture research-map">
+    <figure class="proposed-paper-figure" data-anim aria-label="本课题提出的条件化共享偏振编码器架构图">
+      <div class="proposed-figure-head">
+        <strong>本课题提出 / PROPOSED ARCHITECTURE</strong>
+        <span class="prior-a">A · 通用恢复先验</span>
+        <span class="prior-b">B · 独立偏振编码</span>
+        <span class="prior-c">前期 · 异构物理读出</span>
+        <em>P19-E0 · DEV ONLY</em>
+      </div>
+      <div class="proposed-paper-canvas">
+        <svg class="proposed-paper-svg" viewBox="0 0 1450 320" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="proposed-arch-title proposed-arch-desc">
+          <title id="proposed-arch-title">条件化共享偏振编码器</title>
+          <desc id="proposed-arch-desc">DoFP四方向测量先经过相机映射，再由强度与偏振分支独立编码，多尺度融合后进入共享编码器，并在共享表示之后注入任务条件，按需输出恢复、分割、法向和全局参数。</desc>
+          <defs>
+            <marker id="p7-arrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"></path>
+            </marker>
+          </defs>
+
+          <g aria-label="DoFP输入">
+            <rect class="arch-box" x="10" y="70" width="150" height="180"></rect>
+            <text class="svg-title svg-accent" x="85" y="103" text-anchor="middle">DoFP RAW4</text>
+            <line class="arch-rule" x1="24" y1="113" x2="146" y2="113"></line>
+            <rect x="38" y="126" width="38" height="38" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+            <path d="M42 158 L72 132 M42 148 L62 128" stroke="var(--accent)" stroke-width="3"></path>
+            <rect x="84" y="126" width="38" height="38" fill="var(--info-soft)" stroke="var(--info)" stroke-width="2"></rect>
+            <path d="M88 132 L118 158 M98 128 L120 150" stroke="var(--info)" stroke-width="3"></path>
+            <rect x="38" y="172" width="38" height="38" fill="var(--success-soft)" stroke="var(--success)" stroke-width="2"></rect>
+            <path d="M42 191 H72 M57 176 V206" stroke="var(--success)" stroke-width="3"></path>
+            <rect x="84" y="172" width="38" height="38" fill="#fff7e5" stroke="#8b6f35" stroke-width="2"></rect>
+            <path d="M88 206 L118 176 M88 176 L118 206" stroke="#8b6f35" stroke-width="3"></path>
+            <text class="svg-meta" x="85" y="225" text-anchor="middle">0° · 45°</text>
+            <text class="svg-meta" x="85" y="246" text-anchor="middle">90° · 135°</text>
+          </g>
+
+          <line class="arch-line" x1="160" y1="160" x2="188" y2="160" marker-end="url(#p7-arrow)"></line>
+
+          <g aria-label="相机测量映射">
+            <rect class="arch-info" x="190" y="70" width="190" height="180"></rect>
+            <text class="svg-title svg-info" x="285" y="103" text-anchor="middle">相机映射 Mcam</text>
+            <line class="arch-rule" x1="206" y1="113" x2="364" y2="113"></line>
+            <text class="svg-label" x="285" y="146" text-anchor="middle">layout · gain</text>
+            <text class="svg-label" x="285" y="183" text-anchor="middle">angle · valid</text>
+            <text class="svg-label" x="285" y="220" text-anchor="middle">low S₀ · sat.</text>
+          </g>
+
+          <path class="arch-line" d="M380 160 H410 V98 H433" marker-end="url(#p7-arrow)"></path>
+          <path class="arch-line" d="M410 160 V228 H433" marker-end="url(#p7-arrow)"></path>
+
+          <g aria-label="强度与RGB独立编码分支">
+            <rect class="arch-info" x="435" y="45" width="230" height="105"></rect>
+            <text class="svg-title svg-info" x="550" y="79" text-anchor="middle">强度 / RGB 分支</text>
+            <line class="arch-rule" x1="451" y1="89" x2="649" y2="89"></line>
+            <text class="svg-label" x="550" y="119" text-anchor="middle">S₀ → E_RGB</text>
+            <text class="svg-info" x="550" y="145" text-anchor="middle">通用恢复先验</text>
+          </g>
+
+          <g aria-label="偏振独立编码分支">
+            <rect class="arch-success" x="435" y="175" width="230" height="105"></rect>
+            <text class="svg-title svg-success" x="550" y="209" text-anchor="middle">偏振分支</text>
+            <line class="arch-rule" x1="451" y1="219" x2="649" y2="219"></line>
+            <text class="svg-label" x="550" y="249" text-anchor="middle">Stokes + q</text>
+            <text class="svg-success" x="550" y="275" text-anchor="middle">E_POL 独立编码</text>
+          </g>
+
+          <path class="arch-line" d="M665 98 H686 V133 H708" marker-end="url(#p7-arrow)"></path>
+          <path class="arch-line" d="M665 228 H686 V207 H708" marker-end="url(#p7-arrow)"></path>
+
+          <g aria-label="多尺度融合">
+            <rect class="arch-accent" x="710" y="70" width="165" height="180"></rect>
+            <text class="svg-title svg-accent" x="792.5" y="103" text-anchor="middle">多尺度融合</text>
+            <line class="arch-rule" x1="724" y1="113" x2="861" y2="113"></line>
+            <g transform="translate(726 120)">
+              <rect x="0" y="0" width="28" height="20" fill="var(--info)"></rect><rect x="34" y="0" width="28" height="20" fill="var(--success)"></rect><text class="svg-accent" x="73" y="20">⊕</text><rect class="arch-stage" x="96" y="0" width="35" height="20"></rect>
+              <rect x="0" y="36" width="28" height="20" fill="var(--info)"></rect><rect x="34" y="36" width="28" height="20" fill="var(--success)"></rect><text class="svg-accent" x="73" y="56">⊕</text><rect class="arch-stage" x="96" y="36" width="35" height="20"></rect>
+              <rect x="0" y="72" width="28" height="20" fill="var(--info)"></rect><rect x="34" y="72" width="28" height="20" fill="var(--success)"></rect><text class="svg-accent" x="73" y="92">⊕</text><rect class="arch-stage" x="96" y="72" width="35" height="20"></rect>
+            </g>
+            <text class="svg-meta" x="792.5" y="242" text-anchor="middle">Fℓ + Rℓ</text>
+          </g>
+
+          <line class="arch-line" x1="875" y1="160" x2="918" y2="160" marker-end="url(#p7-arrow)"></line>
+
+          <g aria-label="跨任务共享编码器">
+            <rect class="arch-accent" x="920" y="70" width="180" height="180"></rect>
+            <text class="svg-title svg-accent" x="1010" y="103" text-anchor="middle">共享编码器</text>
+            <text class="svg-title svg-accent" x="1010" y="133" text-anchor="middle">Eθ</text>
+            <rect class="arch-stage" x="946" y="150" width="128" height="14"></rect>
+            <rect class="arch-stage" x="956" y="176" width="108" height="14" opacity=".78"></rect>
+            <rect class="arch-stage" x="966" y="202" width="88" height="14" opacity=".62"></rect>
+            <text class="svg-label" x="1010" y="244" text-anchor="middle">跨任务共享</text>
+          </g>
+
+          <line class="arch-line" x1="1100" y1="160" x2="1128" y2="160" marker-end="url(#p7-arrow)"></line>
+
+          <g aria-label="任务条件">
+            <rect class="arch-gold" x="1130" y="95" width="125" height="130"></rect>
+            <text class="svg-title" x="1192.5" y="130" text-anchor="middle" fill="#795800">任务条件</text>
+            <text class="svg-title" x="1192.5" y="166" text-anchor="middle" fill="#795800">c_task</text>
+            <line x1="1144" y1="177" x2="1241" y2="177" stroke="#8b6f35" stroke-width="2"></line>
+            <text class="svg-meta" x="1192.5" y="207" text-anchor="middle">ADAPTER</text>
+          </g>
+
+          <line class="arch-line" x1="1255" y1="160" x2="1270" y2="160" marker-end="url(#p7-arrow)"></line>
+
+          <g aria-label="按需任务头">
+            <rect class="arch-box" x="1272" y="55" width="168" height="230"></rect>
+            <text class="svg-title svg-accent" x="1356" y="88" text-anchor="middle">按需任务头</text>
+            <line class="arch-rule" x1="1285" y1="99" x2="1427" y2="99"></line>
+            <rect x="1285" y="115" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+            <rect x="1362" y="115" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+            <rect x="1285" y="179" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+            <rect x="1362" y="179" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+            <text class="svg-label" x="1317.5" y="149" text-anchor="middle">恢复</text>
+            <text class="svg-label" x="1394.5" y="149" text-anchor="middle">分割</text>
+            <text class="svg-label" x="1317.5" y="213" text-anchor="middle">法向</text>
+            <text class="svg-label" x="1394.5" y="213" text-anchor="middle">全局</text>
+            <text class="svg-meta" x="1356" y="266" text-anchor="middle">ON-DEMAND</text>
+          </g>
+
+          <path class="arch-line-muted" d="M285 250 V300 H1010 V252" marker-end="url(#p7-arrow)"></path>
+          <rect x="626" y="278" width="180" height="34" fill="#fff"></rect>
+          <text class="svg-meta" x="716" y="303" text-anchor="middle">quality q 传播</text>
+        </svg>
+      </div>
+    </figure>
+    <div class="objective-grid-new" data-anim><article class="objective-new"><b>O1 · 任务质量</b><h3>同任务能力</h3><div>PSNR / SSIM / LPIPS；IoU / BER；MAE / Acc。</div></article><article class="objective-new"><b>O2 · 物理可检验</b><h3>测量闭环</h3><div>Stokes可行域、重渲染残差、正确偏振胜过repeat/shuffle。</div></article><article class="objective-new"><b>O3 · 共享与迁移</b><h3>同一E是否可读</h3><div>多任务已见共享＋留一任务完整E冻结，容量匹配小头。</div></article><article class="objective-new"><b>O4 · 工程预算</b><h3>设备实测</h3><div>参数量、峰值显存、batch1 p50/p95、相机SDK端到端。</div></article></div>
+    <div class="proposed-status" data-anim><strong>当前状态</strong><span>已完成fit/development原型；正式共享Gate失败</span><em>M3常驻参数 −63.21%</em><span>法向相对独立M0退化2.029°，不启动正式冻结迁移</span></div>
+  </div>
+</main>
   <footer class="thu-footer"><span>P19-E0只验证工程可行性；正式主张仍需≥3个PASS任务、同相机新盲测和留一任务完整E冻结</span><span class="thu-footer-line"></span><span class="thu-page-no">07 / 11</span></footer></div>
 </section>
 <section class="slide soft" data-layout="THU12" data-animate="academic" data-slide-id="experiment-matrix">
@@ -1792,7 +2093,7 @@
 </section>
 <section class="slide" data-layout="THU14" data-animate="academic" data-slide-id="current-evidence">
   <div class="thu-page"><header class="thu-header"><div><div class="thu-section">八、同底座B0 / B1 / B2归因结果</div><h1 class="thu-title">偏振净增量高度任务依赖：恢复任务的小均值收益常被容量控制解释</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>本项目证据</strong><span>MATCHED ATTRIBUTION</span></div></div></header>
-  <main class="thu-content compact"><div class="quant-layout" style="grid-template-columns:74% 1fr"><div class="metric-table" data-anim><div class="caption">本项目同预算结果；优先看B2−B1以扣除额外通道/adapter容量</div><table><thead><tr><th>任务 / B2类型</th><th>B2相对B0</th><th>B2相对B1</th><th>seed / split</th><th>结论</th></tr></thead><tbody><tr><td><strong>反光 · measured raw4</strong></td><td>+0.414 dB</td><td>+0.276 dB</td><td>3/3为正 · test已冻结</td><td>PSNR条件性PASS；SSIM无净增量</td></tr><tr class="highlight"><td><strong>玻璃分割 · B2d周期派生</strong></td><td>+1.877 IoU pp</td><td>+1.809 IoU pp</td><td>3 seeds · 1,304 test</td><td>派生偏振Gate PASS</td></tr><tr><td><strong>水下 · measured raw4</strong></td><td>−0.501 dB</td><td>−0.277 dB</td><td>development · 末段不稳</td><td>B2 FAIL；停止learned test与B3–B5</td></tr><tr><td><strong>去雾 · synthetic raw3</strong></td><td>+0.169 dB</td><td>+0.063 dB</td><td>test：3/3 vs B0；2/3 vs B1</td><td>均值为正但严格Gate FAIL</td></tr><tr class="highlight"><td><strong>法向 · measured raw4</strong></td><td>real1 −4.772°<br>sync −2.470°</td><td>real1 −3.601°<br>sync −2.351°</td><td>四组均3/3 seed同向</td><td>几何Gate PASS；Acc11.25同步提高</td></tr></tbody></table></div><aside class="metric-aside" data-anim><div class="hero-metric"><strong>2＋1</strong><span>两个明确PASS任务＋一个条件性PASS；水下与去雾均停止</span></div><div class="metric-notes"><div class="metric-note"><b>最强净增量：</b>法向B2−B1在real1为−3.601°，sync为−2.351°。</div><div class="metric-note"><b>数据边界：</b>玻璃是B2d派生偏振；去雾是物理合成raw3，均非实测raw4。</div><div class="metric-note"><b>容量效应：</b>去雾B1相对B0约+0.106 dB，已大于B2相对B1的+0.063 dB。</div><div class="metric-note"><b>负结果保留：</b>去雾一个seed与repeat打平，不能为凑三任务降低Gate。</div></div><div class="evidence-boundary">当前稳定证据集中在透明边界与表面几何；恢复任务必须逐协议报告容量控制和失败seed。</div></aside></div></main><footer class="thu-footer"><span>五任务的正式test/开发边界均已冻结；任何新表示或预算必须使用新盲测、同相机外测或新预注册合成协议</span><span class="thu-footer-line"></span><span class="thu-page-no">09 / 11</span></footer></div>
+  <main class="thu-content compact"><div class="quant-layout" style="grid-template-columns:74% 1fr"><div class="metric-table" data-anim><div class="caption">本项目同预算结果；优先看B2−B1以扣除额外通道/adapter容量</div><table><thead><tr><th>任务 / B2类型</th><th>B2相对B0</th><th>B2相对B1</th><th>seed / split</th><th>结论</th></tr></thead><tbody><tr><td><strong>反光 · measured raw4</strong></td><td>+0.414 dB</td><td>+0.276 dB</td><td>3/3为正 · test冻结</td><td>PSNR条件PASS；SSIM无增量</td></tr><tr class="highlight"><td><strong>玻璃分割 · B2d周期派生</strong></td><td>+1.877 IoU pp</td><td>+1.809 IoU pp</td><td>3 seeds · n=1,304</td><td>派生偏振 Gate PASS</td></tr><tr><td><strong>水下 · measured raw4</strong></td><td>−0.501 dB</td><td>−0.277 dB</td><td>dev · 末段不稳</td><td>B2 FAIL；停测B3–B5</td></tr><tr><td><strong>去雾 · synthetic raw3</strong></td><td>+0.169 dB</td><td>+0.063 dB</td><td>3/3 vs B0；2/3 vs B1</td><td>均值&gt;0；严格Gate FAIL</td></tr><tr class="highlight"><td><strong>法向 · measured raw4</strong></td><td>real1 −4.772°<br>sync −2.470°</td><td>real1 −3.601°<br>sync −2.351°</td><td>四组均3/3 seed同向</td><td>几何Gate PASS；Acc11.25↑</td></tr></tbody></table></div><aside class="metric-aside" data-anim><div class="hero-metric"><strong>2＋1</strong><span>2项通过＋1项条件；水下、去雾停止</span></div><div class="metric-notes"><div class="metric-note"><b>法向净增量：</b>B2−B1：real1 −3.601°；sync −2.351°。</div><div class="metric-note"><b>数据边界：</b>玻璃为B2d派生；去雾为synthetic raw3。</div><div class="metric-note"><b>容量与负结果：</b>去雾B1−B0 +0.106 dB &gt; B2−B1 +0.063 dB；保留打平seed，不降低Gate。</div></div><div class="evidence-boundary">稳定证据集中于透明边界与表面几何；恢复任务须报告容量控制与失败seed。</div></aside></div></main><footer class="thu-footer"><span>五任务的正式test/开发边界均已冻结；任何新表示或预算必须使用新盲测、同相机外测或新预注册合成协议</span><span class="thu-footer-line"></span><span class="thu-page-no">09 / 11</span></footer></div>
 </section>
 <section class="slide soft" data-layout="THU14" data-animate="academic" data-slide-id="latency-transfer">
   <div class="thu-page"><header class="thu-header"><div><div class="thu-section">九、新架构统一对比表 · 开发集探索结果</div><h1 class="thu-title">M3常驻参数减少63.2%，但法向负迁移使共享Gate失败</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>探索结果</strong><span>QUALITY × SYSTEM COST</span></div></div></header>
@@ -1825,6 +2126,25 @@ const deck=document.getElementById('deck');
 const slides=[...deck.querySelectorAll('.slide')];
 const nav=document.getElementById('nav');
 let idx=0,total=slides.length,lock=false,overviewOn=false;
+/* 投屏字号基线：PowerPoint 18 pt ≈ 浏览器 24 px。
+   仅提升承载可见文本的叶级元素，保留标题/KPI原有更大层级；上下标按公式排版例外。 */
+const PPT_MIN_FONT_PX=24;
+function enforcePresentationFontFloor(){
+  slides.forEach(slide=>{
+    const parents=new Set(),walker=document.createTreeWalker(slide,NodeFilter.SHOW_TEXT,{acceptNode(node){
+      return node.textContent.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }});
+    while(walker.nextNode()){
+      const el=walker.currentNode.parentElement;
+      if(el&&!el.closest('svg')&&!el.matches('sub,sup,script,style'))parents.add(el);
+    }
+    parents.forEach(el=>{
+      const size=Number.parseFloat(getComputedStyle(el).fontSize);
+      if(Number.isFinite(size)&&size<PPT_MIN_FONT_PX)el.style.fontSize=`${PPT_MIN_FONT_PX}px`;
+    });
+  });
+}
+enforcePresentationFontFloor();
 deck.style.width=`${total*100}vw`;
 slides.forEach((slide,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.setAttribute('aria-label',`第 ${i+1} 页`);b.onclick=()=>go(i);nav.appendChild(b);});
 function playSlide(i){
