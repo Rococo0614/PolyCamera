@@ -261,3 +261,19 @@ SfPUEL原始官方checkpoint已复核：real1三seed MAE `11.160°`，与论文�
 139,908 PNG解码通过；19,977个完整样本的紧凑B0/B1/B2三seed归因完成。raw4相对S0/repeat在
 real1改善`4.772/3.601°`、sync改善`2.470/2.351°`，几何Gate通过。DINOv3-SfP截至2026-12-01
 仍未发现作者代码或方法checkpoint。
+
+## P19-E0：共享任务条件编码器探索
+
+fit/development-only的M0--M3探索见
+[`P19_MULTITASK_SHARED_ENCODER.md`](P19_MULTITASK_SHARED_ENCODER.md)。两主任务v2与反光辅助v3均
+完成三seed；v3的M3常驻参数比三套独立模型少`63.21%`，但法向与反光相对M0均0/3 seed改善，
+正式共享Gate失败。该结果不改变“当前只有两个明确PASS任务”的入口规则。
+
+关键证据与复跑入口：
+
+- `configs/multitask_shared_encoder_exploration_v2.json`
+- `configs/multitask_shared_encoder_exploration_v3.json`
+- `scripts/run_multitask_shared_encoder.py`
+- `scripts/summarize_multitask_shared_encoder.py`
+- `evidence/multitask_shared_encoder_summary_v2.json`
+- `evidence/multitask_shared_encoder_summary_v3.json`

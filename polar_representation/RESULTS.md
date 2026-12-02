@@ -620,3 +620,23 @@ real2官方annotation-free路径把768²输入放大到1536²，在24 GB RTX 509
 证据：`P18_GEOMETRY_BENCHMARK.md`、`evidence/sfpuel_official_summary_v1.json`、
 `evidence/sfpuel_attribution_summary_v1.json`、
 `evidence/polarapp_sfp_real1_v1.json`、`evidence/polarapp_sfp_sync_v1.json`。
+
+## 21. P19-E0：共享任务条件编码器探索
+
+在正式三任务共享Gate尚未开放的前提下，完成了只读fit/development的工程探索。模型将RGB/S0与
+偏振分别编码，使用统一`[q,u,DoLP,0]`接口、共享MiT-B0多尺度E，并在共享E后加入零初始化任务
+条件。玻璃分割与法向为主任务；PolaRGB反光只作为权重0.5的条件性辅助任务，且不参与checkpoint
+选择。三个任务的既有test均保持关闭。
+
+两主任务v2三seed中，M3相对独立M0为玻璃IoU`−0.158 pp`、法向MAE`+1.176°`；法向0/3 seed
+改善。反光辅助v3中，M3相对M0为玻璃`+0.178 pp`、法向`+2.029°`、反光PSNR`−0.420 dB`，
+法向与反光均0/3 seed改善。任务条件M3相对无条件M2的反光PSNR/SSIM分别提高`0.0669 dB`和
+`0.00166`，两项均3/3 seed同向，但玻璃和法向没有稳定改善。
+
+v3常驻参数由三套独立模型的`14.821M`降至`5.453M`（`−63.21%`），RTX 5090 D v2纯模型batch1
+p95为玻璃/法向/反光`3.56/3.53/3.53 ms`。这些时延不含相机SDK、RAW拆分、传输和后处理。
+因此当前结论是“工程原型成立、参数节省明确、质量Gate失败”，不能称三任务共享编码器或冻结迁移
+已经成立。详见[`P19_MULTITASK_SHARED_ENCODER.md`](P19_MULTITASK_SHARED_ENCODER.md)。
+
+证据：`evidence/multitask_shared_encoder_summary_v2.json`、
+`evidence/multitask_shared_encoder_summary_v3.json`。

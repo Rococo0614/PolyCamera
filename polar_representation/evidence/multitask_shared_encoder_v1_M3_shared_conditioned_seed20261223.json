@@ -1,0 +1,125 @@
+{
+  "claim_boundary": "This is an exploratory two-task architecture study. It cannot establish a three-task universal encoder, and no already viewed task test selects the architecture, budget, or checkpoint.",
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "glass-normal-shared-conditional-encoder-exploration-v1",
+  "full_development": {
+    "glass": {
+      "macro_ber_percent": 21.79904798290828,
+      "macro_boundary_f": 0.35040757277533235,
+      "macro_iou_percent": 58.92537634952278,
+      "macro_mae": 0.25705312204373415,
+      "samples": 718
+    },
+    "normal": {
+      "group_macro_acc_11_25": 0.18918651726690477,
+      "group_macro_acc_22_50": 0.460221324054122,
+      "group_macro_acc_30_00": 0.6153646804286805,
+      "group_macro_mean": 28.30086658024382,
+      "group_macro_median": 24.88989933475928,
+      "group_macro_rmse": 33.18139425300672,
+      "groups": 368,
+      "samples": 2007
+    }
+  },
+  "full_result": "/mnt/ssd/polycamera_offline/runs/multitask_shared_encoder_exploration_v1/M3_shared_conditioned/seed_20261223/result.json",
+  "full_result_sha256": "2a627da7832a438f732fc21f970c200464d392bc007587902c1aa7198697aaaf",
+  "history": [
+    {
+      "glass_probe": {
+        "macro_ber_percent": 22.436109569271213,
+        "macro_boundary_f": 0.336028816597918,
+        "macro_iou_percent": 58.668541131894145,
+        "macro_mae": 0.28626734814980687,
+        "samples": 361
+      },
+      "normal_probe": {
+        "group_macro_acc_11_25": 0.1745675996615356,
+        "group_macro_acc_22_50": 0.43547222443255384,
+        "group_macro_acc_30_00": 0.5893113260612483,
+        "group_macro_mean": 29.174619200436965,
+        "group_macro_median": 25.83376824596654,
+        "group_macro_rmse": 33.919141743494116,
+        "groups": 368,
+        "samples": 368
+      },
+      "score": 1.2625229757585308,
+      "step": 400
+    },
+    {
+      "glass_probe": {
+        "macro_ber_percent": 21.082614207490682,
+        "macro_boundary_f": 0.36054762497856935,
+        "macro_iou_percent": 60.83279826014121,
+        "macro_mae": 0.25567010894335207,
+        "samples": 361
+      },
+      "normal_probe": {
+        "group_macro_acc_11_25": 0.1935841761790305,
+        "group_macro_acc_22_50": 0.4754983506745697,
+        "group_macro_acc_30_00": 0.6300096140803388,
+        "group_macro_mean": 27.768773221451305,
+        "group_macro_median": 24.18830710001614,
+        "group_macro_rmse": 32.707696113897406,
+        "groups": 368,
+        "samples": 368
+      },
+      "score": 1.2997860579186198,
+      "step": 800
+    }
+  ],
+  "parameters": {
+    "backbone": 3319392,
+    "encoder_total": 4688132,
+    "glass_head": 180609,
+    "measurement_maps": 288,
+    "new_encoder_parameters": 1368740,
+    "normal_head": 402051,
+    "resident_total": 5270792,
+    "shared_encoder": 4685796,
+    "task_conditioning": 2048
+  },
+  "probe": {
+    "glass_samples": 361,
+    "normal_samples": 368,
+    "selection_seed": 20261220
+  },
+  "protocol": "glass-normal-shared-conditional-encoder-exploration-v1",
+  "seed": 20261223,
+  "selected_checkpoint": {
+    "glass_iou": 60.83279826014121,
+    "normal_mae": 27.768773221451305,
+    "path": "/mnt/ssd/polycamera_offline/runs/multitask_shared_encoder_exploration_v1/M3_shared_conditioned/seed_20261223/best.pt",
+    "score": 1.2997860579186198,
+    "sha256": "77dff5d3843dd343b27a8121600e8bf0f2021a1e5ee3c35f82c3d11ae6bf155e",
+    "step": 800
+  },
+  "system": {
+    "glass_batch1": {
+      "batch_size": 1,
+      "mean_ms": 3.2971900224220008,
+      "p50_ms": 3.2956874929368496,
+      "p95_ms": 3.3359646098688245,
+      "peak_gpu_memory_bytes": 196535296,
+      "size": 416
+    },
+    "normal_batch1": {
+      "batch_size": 1,
+      "mean_ms": 3.337170244194567,
+      "p50_ms": 3.319064970128238,
+      "p95_ms": 3.3854920242447406,
+      "peak_gpu_memory_bytes": 225822208,
+      "size": 512
+    },
+    "training_peak_gpu_memory_bytes": 551181312,
+    "training_wall_seconds": 130.40450954437256
+  },
+  "test_access": {
+    "rgbpglass_official_test": false,
+    "sfpuel_real1_sync": false
+  },
+  "variant": "M3_shared_conditioned"
+}

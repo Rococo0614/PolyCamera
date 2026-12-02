@@ -1,0 +1,217 @@
+{
+  "checkpoint_selection": {
+    "uses_glass_development": true,
+    "uses_normal_development": true,
+    "uses_reflection_development": false
+  },
+  "claim_boundary": "This is an exploratory two-primary-task architecture study with one conditional auxiliary task. It cannot establish a three-PASS-task universal encoder, unseen-task frozen transfer, cross-camera generalization, or SDK end-to-end real time. No already viewed task test selects the architecture, budget, representation, checkpoint, or threshold.",
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "glass-normal-reflectionaux-shared-conditional-encoder-exploration-v3",
+  "full_development": {
+    "glass": {
+      "macro_ber_percent": 20.539210788023652,
+      "macro_boundary_f": 0.3814932526699104,
+      "macro_iou_percent": 60.833589316609654,
+      "macro_mae": 0.22074733678158112,
+      "samples": 718
+    },
+    "normal": {
+      "group_macro_acc_11_25": 0.2871513199770012,
+      "group_macro_acc_22_50": 0.6043243966441704,
+      "group_macro_acc_30_00": 0.7341782857048185,
+      "group_macro_mean": 23.36196196960451,
+      "group_macro_median": 19.385781554140348,
+      "group_macro_rmse": 28.58053146001124,
+      "groups": 368,
+      "samples": 2007
+    },
+    "reflection": {
+      "sample_micro_psnr": 22.94909664503178,
+      "sample_micro_ssim": 0.8803856177255511,
+      "samples": 960,
+      "scene_macro_psnr": 23.078812660455302,
+      "scene_macro_ssim": 0.8802360020635895,
+      "scenes": 10
+    }
+  },
+  "full_result": "/mnt/ssd/polycamera_offline/runs/multitask_shared_encoder_exploration_v3/M0_separate/seed_20261223/result.json",
+  "full_result_sha256": "4fa9bf9d9a624ce85346cae81c0660dbe5471962ffa7590bd37c580eee1e7bfb",
+  "history": [
+    {
+      "glass_probe": {
+        "macro_ber_percent": 20.302090158807538,
+        "macro_boundary_f": 0.37538980119490756,
+        "macro_iou_percent": 61.64322627348952,
+        "macro_mae": 0.2301115124612799,
+        "samples": 361
+      },
+      "normal_probe": {
+        "group_macro_acc_11_25": 0.24985466785862176,
+        "group_macro_acc_22_50": 0.5612063363959267,
+        "group_macro_acc_30_00": 0.7018214418548921,
+        "group_macro_mean": 25.331081586039584,
+        "group_macro_median": 21.094816556443337,
+        "group_macro_rmse": 30.829012590905894,
+        "groups": 368,
+        "samples": 368
+      },
+      "reflection_probe": {
+        "sample_micro_psnr": 23.141249746289727,
+        "sample_micro_ssim": 0.876294310092926,
+        "samples": 50,
+        "scene_macro_psnr": 23.141249746289724,
+        "scene_macro_ssim": 0.8762943100929259,
+        "scenes": 10
+      },
+      "score": 1.3349758006677888,
+      "step": 800
+    },
+    {
+      "glass_probe": {
+        "macro_ber_percent": 19.38366515934241,
+        "macro_boundary_f": 0.388402871024924,
+        "macro_iou_percent": 63.15861925262341,
+        "macro_mae": 0.22163631334653192,
+        "samples": 361
+      },
+      "normal_probe": {
+        "group_macro_acc_11_25": 0.28846857843416346,
+        "group_macro_acc_22_50": 0.604607501731937,
+        "group_macro_acc_30_00": 0.735524975087598,
+        "group_macro_mean": 23.364539515712988,
+        "group_macro_median": 19.358336924858715,
+        "group_macro_rmse": 28.58822586743728,
+        "groups": 368,
+        "samples": 368
+      },
+      "reflection_probe": {
+        "sample_micro_psnr": 23.17921438053614,
+        "sample_micro_ssim": 0.8794557583332062,
+        "samples": 50,
+        "scene_macro_psnr": 23.17921438053614,
+        "scene_macro_ssim": 0.8794557583332061,
+        "scenes": 10
+      },
+      "score": 1.3719801979072008,
+      "step": 1200
+    },
+    {
+      "glass_probe": {
+        "macro_ber_percent": 19.520072971456788,
+        "macro_boundary_f": 0.39539363625825147,
+        "macro_iou_percent": 63.37278728419552,
+        "macro_mae": 0.2176511195846872,
+        "samples": 361
+      },
+      "normal_probe": {
+        "group_macro_acc_11_25": 0.29310207418611284,
+        "group_macro_acc_22_50": 0.613791425495145,
+        "group_macro_acc_30_00": 0.741819928592632,
+        "group_macro_mean": 23.06853275972864,
+        "group_macro_median": 19.051956816859867,
+        "group_macro_rmse": 28.30043379638506,
+        "groups": 368,
+        "samples": 368
+      },
+      "reflection_probe": {
+        "sample_micro_psnr": 22.97845927328434,
+        "sample_micro_ssim": 0.8789322400093078,
+        "samples": 50,
+        "scene_macro_psnr": 22.978459273284336,
+        "scene_macro_ssim": 0.8789322400093079,
+        "scenes": 10
+      },
+      "score": 1.3774108421783036,
+      "step": 1600
+    }
+  ],
+  "parameters": {
+    "active_encoder_by_task": {
+      "glass": 4685940,
+      "normal": 4685940,
+      "reflection": 4685940
+    },
+    "active_total_by_task": {
+      "glass": 4866549,
+      "normal": 5087991,
+      "reflection": 4866680
+    },
+    "backbone": 9958176,
+    "encoder_total": 14057820,
+    "heads": {
+      "glass": 180609,
+      "normal": 402051,
+      "reflection": 180740
+    },
+    "incremental_by_task": {
+      "glass": 4866549,
+      "normal": 5087991,
+      "reflection": 4866680
+    },
+    "measurement_maps": 432,
+    "new_encoder_parameters": 4099644,
+    "resident_total": 14821220,
+    "shared_encoder": 0,
+    "task_conditioning": 0,
+    "task_specific_encoder": {
+      "glass": 4685940,
+      "normal": 4685940,
+      "reflection": 4685940
+    }
+  },
+  "probe": {
+    "glass_samples": 361,
+    "normal_samples": 368,
+    "reflection_samples": 50,
+    "selection_seed": 20261220
+  },
+  "protocol": "glass-normal-reflectionaux-shared-conditional-encoder-exploration-v3",
+  "seed": 20261223,
+  "selected_checkpoint": {
+    "glass_iou": 63.37278728419552,
+    "normal_mae": 23.06853275972864,
+    "path": "/mnt/ssd/polycamera_offline/runs/multitask_shared_encoder_exploration_v3/M0_separate/seed_20261223/best.pt",
+    "reflection_psnr": 22.978459273284336,
+    "score": 1.3774108421783036,
+    "sha256": "ec3274e2bccfcce122d8c18233f9b71b4825a97ab696d76c3a9e09fef01efac7",
+    "step": 1600
+  },
+  "system": {
+    "glass_batch1": {
+      "batch_size": 1,
+      "mean_ms": 3.448689649812877,
+      "p50_ms": 3.4371689544059336,
+      "p95_ms": 3.540686465566978,
+      "peak_gpu_memory_bytes": 379086336,
+      "size": 416
+    },
+    "normal_batch1": {
+      "batch_size": 1,
+      "mean_ms": 3.372063544811681,
+      "p50_ms": 3.3638834138400853,
+      "p95_ms": 3.4391382534522563,
+      "peak_gpu_memory_bytes": 410285568,
+      "size": 512
+    },
+    "reflection_batch1": {
+      "batch_size": 1,
+      "mean_ms": 3.3585877646692097,
+      "p50_ms": 3.3529599313624203,
+      "p95_ms": 3.4027767716906965,
+      "peak_gpu_memory_bytes": 371382272,
+      "size": 384
+    },
+    "training_peak_gpu_memory_bytes": 969269760,
+    "training_wall_seconds": 296.6292202472687
+  },
+  "test_access": {
+    "polargb_release_test": false,
+    "rgbpglass_official_test": false,
+    "sfpuel_real1_sync": false
+  },
+  "variant": "M0_separate"
+}
