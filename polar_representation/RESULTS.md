@@ -447,8 +447,176 @@ test，最终主张必须使用新场景、设备或独立test。
 | P12 相机端到端实时 | 未评估 | 文件诊断不含曝光、SDK、RAW去马赛克、显示与应用I/O |
 | P13 ZJU raw4冻结迁移 | 未通过严格Gate | 平均+0.332 pp，但未在三seed同时胜过原始E和随机adapter |
 | P13 raw4唯一表示 | 未通过 | Q/U、raw4、周期均值基本打平；七组总跨度仅0.361 pp |
+| P15 DIRS能力复核 | 通过（能力线） | 384×480为25.573 dB / 0.9252 / LPIPS 0.0653；不是RGB因果消融 |
+| P15 PolarAPP原样复核 | 未通过 | 公开命令完整188张仅15.840 dB；存在RGB/BGR接口与100/188协议歧义 |
+| P15 全尺寸DIRS归因 | 计算受限/未决 | 2000步B2−B0仅+0.019 dB且三组曲线均未稳定，不进入三seed扩展 |
+| P15 紧凑反光输入归因 | 条件性通过 | raw4相对RGB/repeat三seed PSNR均正，但SSIM无增量且与周期表示打平 |
+| P15B PGSNet官方能力复核 | 通过 | 1304张为81.084 IoU / 0.8407 weighted-F / 9.626 BER，与论文一致 |
+| P15B 紧凑玻璃分割归因 | 通过derived-P Gate | B2d相对RGB/repeat为+1.877/+1.809 IoU pp，三seed均正且BER/边界同步改善 |
+| P15B measured raw4 | 不可评 | RGBP-Glass发布包只有RGB/AoLP/DoLP，没有I0/I45/I90/I135 |
+| P16 师姐水下方法复现 | 未通过资产Gate | 仅有历史输出和物理残片；缺网络代码、checkpoint、原始四方向数据与split |
+| P16 师姐历史输出统一复评 | 完成（诊断） | 8个退化样本color-line相对输入−2.228 dB；不能替代原论文协议 |
+| P16 UMPD数据与方向Gate | 通过 | 290文件/7,869,206,747 bytes；287图＋2视频可解码；方向与IMX250MZR及6/8系统条件一致 |
+| P16 UMPD紧凑模态Gate | 未通过 | validation B2相对B0/B1为−0.501/−0.277 dB且B0/B2未稳定；关闭learned test和B3--B5 |
+| P17 去雾官方能力样例 | 通过（便利样例） | 6张合成为31.918 dB / 0.9440；不是完整Cityscapes test |
+| P17 去雾同训练模态归因 | 未通过严格Gate | test B2相对B0为+0.169 dB且3/3正；相对repeat均值+0.063 dB但仅2/3正 |
+| P18 SfPUEL原始能力复核 | 通过 | real1三seed MAE 11.160°，与论文11.16°一致；纯模型p95约522 ms |
+| P18 SfP官方能力复核 | 通过（13 GT样本） | real1 MAE 12.039°；sync MAE 3.871°；公开路径结果可复现 |
+| P18 SfP同训练模态归因 | 通过 | raw4相对S0/repeat：real1 −4.772/−3.601°，sync −2.470/−2.351°；均3/3 seed同向 |
 
-源任务补充test支持额外偏振输入，但不唯一选择raw4；CUDA复测只支持30 FPS纯计算预算，实际
-四文件归档链未达到30 FPS；ZJU只呈约0.3 pp弱趋势且严格冻结迁移Gate失败。因此不扩大到大型
-生成模型，不宣称方向物理、端到端实时、通用门控或共享编码器已经成立。UPLight数据许可仍未
-闭环；下一次共享主张必须来自新场景、设备或独立test，而不是继续调整已查看的ZJU validation。
+反光源任务补充test支持额外偏振输入，但不唯一选择raw4；RGBP-Glass的派生AoLP/DoLP则在玻璃分割
+同预算三seed上稳定提高约1.8--1.9 IoU pp。两者协议不同，且后者没有measured raw4。CUDA复测只支持
+部分紧凑模型的纯计算预算，实际文件链或PGSNet未达到30 FPS；ZJU冻结迁移Gate仍失败。因此不宣称
+方向物理、端到端实时、通用门控或共享编码器已经成立；新的共享主张仍须来自其他任务Gate和独立外测。
+
+## 16. P14之后的多任务重构
+
+当前结果只承担反光源任务的最低输入可行性，不再单独支撑“偏振相机普遍有用”或“共享表征成立”。
+后续按[`MULTITASK_BENCHMARK.md`](MULTITASK_BENCHMARK.md)执行：玻璃反光恢复、玻璃分割、水下
+恢复、偏振去雾和表面法向分别运行统一B0--B5阶梯；只将任务局部偏振Gate通过的任务纳入多任务
+共享，再做留一任务完整编码器冻结。所有可运行模型同时在RTX 5090 D v2上补统一512²和任务原生
+尺寸p50/p95、显存及完整I/O链路，论文报告速度不与本地结果直接排名。
+
+## 17. P15：玻璃反光恢复能力线与完整输入归因
+
+截至2026-12-01，PolaRGB公开能力上限候选DIRS-PAIR已在官方revision和权重下复核。官方
+PIL-bicubic协议为`25.573 dB / 0.9252 SSIM / 0.0653 LPIPS`，与论文基本一致；另行统一为
+tensor-bilinear后，stored RGB、PolarFree三seed和DIRS分别为`15.721`、`21.803`和`25.103 dB`。
+其RTX 5090 D v2官方协议纯计算p95为
+`133.14 ms`，四文件顺序链p95为`314.00 ms`，不满足实时主张。固定8场景代表图、强反光图和
+DIRS相对PolarFree失败图已保存。
+
+PolarAPP公开权重哈希通过，但当前公开命令在完整188张上仅得`15.840 dB`并出现颜色偏移。显式修复
+DemNet每个方向块BGR→RGB边界后，前100张三seed均值为`22.864 dB / 0.8697 SSIM`，与论文和上游
+曾删除的README数字接近；完整188张则为`22.295 dB / 0.8271`。该结果只证明公开release存在接口和
+样本协议歧义，不能挑选前100张数字与其他完整test方法排名。
+
+全尺寸DIRS B0/B1/B2使用同一初始化、同一采样增强、冻结Swin prior和完整上游损失，在fit/validation
+上运行2000步。最终scene-macro PSNR为`18.433/18.336/18.452 dB`；B2−B0仅`+0.019 dB`，场景
+cluster区间跨0。1500→2000步仍各提升`0.52--0.68 dB`，未通过预注册稳定Gate，因此停止三seed和
+B3--B5/M0--M5扩展，结论为计算受限而非“偏振无效”。
+
+此前预注册并完成的MiT-B0三seed矩阵承担紧凑因果线：raw4相对RGB-only/repeat/noise/shuffle的
+test scene-macro PSNR平均增量为`+0.414/+0.276/+0.496/+0.382 dB`，三seed方向均正；但SSIM
+不增，raw4与周期表示平均仅差`−0.012 dB`。因此只支持小幅PSNR增量，不支持raw4唯一最优或大幅
+图像质量提升。详见[`P15_REFLECTION_BENCHMARK.md`](P15_REFLECTION_BENCHMARK.md)。
+
+证据：
+
+- `evidence/reflection_capability_bilinear_common_summary_v1.json`
+- `evidence/polarapp_dfp_release_audit_summary_v1.json`
+- `evidence/polarapp_dfp_official_corrected_native_v1.json`
+- `evidence/dirs_reflection_calibration_summary_v2.json`
+- `evidence/polargb_mit_b0_representation_test_summary_v1.json`
+- `evidence/images/reflection_common_v1/`
+- `evidence/images/reflection_v1/selections.json`
+- `evidence/images/reflection_mit_v1/`
+
+## 17B. P15B：RGBP-Glass玻璃分割
+
+RGBP-Glass经官方申请获取，训练/测试分别为3207/1304张。六类训练模态和四类测试模态ID完整配对；
+训练包发现两个上游坏样本（一个RGB CRC/LZW损坏、一个AoLP内部LZW损坏），整样本排除后有效训练数为
+3205。官方test共5216个模态文件全部解码成功。数据包没有独立`LICENSE`条目，故不外推代码许可，
+数据只保存在SSD且不分发。
+
+PGSNet官方revision和309.2M参数checkpoint在发布协议下复核为
+`81.084 IoU / 0.8407 weighted-F / 0.09194 MAE / 9.626 BER`，与论文
+`81.08 / 0.842 / 0.091 / 9.63`一致。416²纯模型p95为40.75 ms，未通过30 FPS计算预算。
+
+同预算归因采用冻结ImageNet MiT-B0和相同1.547M可训练adapter/头。由于发布包没有四方向raw，第三组
+严格记为B2d：`[DoLP cos2AoLP, DoLP sin2AoLP, DoLP, 0]`，不能称measured raw4。三seed官方test
+宏平均IoU为B0 RGB `53.987`、B1 repeat `54.055`、B2d `55.864`；B2d相对两者分别
+`+1.877/+1.809 pp`，三个seed全部为正。BER分别改善`1.308/1.453 pp`，weighted-F和Boundary-F也
+同步改善，因此derived-polarization Gate通过。
+
+官方test现已查看，后续不得用它选择B3--B5表示、阈值或预算；若继续，需新的盲测或外测数据。详见
+[`P15B_GLASS_SEGMENTATION_BENCHMARK.md`](P15B_GLASS_SEGMENTATION_BENCHMARK.md)。
+
+证据：`evidence/rgbpglass_attribution_summary_v1.json`、`evidence/pgsnet_official_test_v1.json`、
+`evidence/images/rgbpglass_v1/attribution_and_capability.png`。
+
+## 18. P16：水下增强与师姐前期工作
+
+师姐林滢舒的工作提供了主动偏振水槽、DoFP采集、复平面偏振线、局部透射率与全局背景光参数化经验，
+但当前材料只有损坏的MATLAB残片、428张历史结果图和7个CSV，没有第4章网络代码、checkpoint、原始
+四方向数据、场景split或指标实现。因此资产复现Gate失败，不能将论文数值写成本地重跑结果。
+
+本地将9组历史输出统一到1224×1024 float-RGB协议，并以字节等同GT的样本08为clean诊断、其余8组
+为退化主结果。原输入为`15.364 dB / 0.5455 SSIM`；师姐color-line为
+`13.137 / 0.5145`，即`−2.228 dB / −0.0310`；Ucolor为该快照中唯一平均同时提高PSNR和SSIM的
+方法（`+0.365 dB / +0.0671`）。color-line在部分样本改善、重散射样本中过增强，证明后续必须报告
+失败尾部与clean preservation。该结果是归档输出复评，不是否定或复现师姐原论文。
+
+UMPD v1已从ScienceDB按290个公开文件完整下载，并以元数据总量`7,869,206,747` bytes、逐文件哈希和
+原子续传manifest冻结；正式结果与师姐历史输出严格分列。
+
+证据：`P16_UNDERWATER_BENCHMARK.md`、`evidence/senior_underwater_output_reevaluation_v1.json`。
+
+UMPD v1随后完成完整审计：290个ScienceDB文件总字节与元数据精确一致；287幅图像及2段30 FPS视频
+均可解码；DoFP奇偶映射为`90/45;135/0`，与IMX250MZR公开布局及8种系统对照中的6种一致。
+20个有清水GT场景按H/L/M分层冻结为12/4/4 scene-disjoint fit/validation/test。
+
+紧凑MiT-B0在fit/validation运行两轮B0/B1/B2校准。v2提高统一clean采样后，最佳合格mixed PSNR为
+`19.923/19.699/19.423 dB`，故B2相对B0/B1为`−0.501/−0.277 dB`；B0和B2末段也未通过稳定阈值。
+因此按Gate停止learned test、三seed和B3--B5，只记为当前协议/计算受限负结果。identity诊断脚本曾
+误读test无学习汇总，已单独记录并永久关闭该test的后续调参用途。
+
+证据：`evidence/umpd_v1_audit.json`、`evidence/umpd_calibration_summary_v2.json`、
+`evidence/umpd_test_access_incident_v1.json`。
+
+## 19. P17：偏振去雾能力与同训练归因
+
+NeurIPS 2021官方revision `f2eda37c...`及checkpoint已执行。公开6张合成配对样例中，完整偏振输入为
+`31.918 dB / 0.9440 SSIM / 0.0329 LPIPS`；在同一已训练checkpoint上用`Î/2`重复并令`ΔÎ=0`
+得到`25.924 / 0.9135 / 0.0578`，错误样本偏振为`16.073 / 0.5361 / 0.4713`。完整偏振相对repeat
+在6/6样本PSNR均为正，模型44.7M参数，240×496纯推理p95约11.05 ms。
+
+这些替换只证明checkpoint依赖正确偏振，不是同结构重新训练消融。6张真实样例无GT，只保存复跑输出，
+不报PSNR。
+
+随后取得并审计正式许可数据：5,000 clear RGB、5,000 gtFine labelIds和15,000 DBF transmittance
+在三包间完整配对，25,000个所需PNG全量解码0失败。train按城市冻结为2,637 fit / 338 development，
+val 500和test 1,525在三seed预算冻结后一次性打开。偏振输入由作者公开模型合成0°/45°/90°三幅图，
+不是实测相机raw。
+
+冻结MiT-B0同预算B0 intensity、B1 repeat3、B2 synthetic-raw3在test上的city-macro三seed均值为：
+
+| 模式 | PSNR↑ | SSIM↑ | MS-SSIM↑ | LPIPS↓ |
+|---|---:|---:|---:|---:|
+| B0 | 23.319 | 0.80695 | 0.85684 | 0.23213 |
+| B1 repeat | 23.426 | 0.81075 | 0.86105 | 0.22667 |
+| B2 raw3 | **23.488** | **0.81121** | **0.86376** | **0.22561** |
+
+B2相对B0的PSNR增量为3/3 seed正、均值`+0.169 dB`；相对B1则为
+`−0.00036/+0.07748/+0.11124 dB`，均值`+0.06279 dB`但仅2/3 seed为正。三seed均值逐图比较时，
+B2在884/1,525图提高PSNR。虽然SSIM、MS-SSIM和LPIPS均值无回退，预注册严格条件要求每个seed胜过
+repeat，因此去雾synthetic-polarization Gate失败，不进入B3--B5或正式联合训练。
+
+证据：`P17_DEHAZE_BENCHMARK.md`、`evidence/dehaze_polarization_official_synth6_v1.json`、
+`evidence/dehaze_polarization_official_real6_v1.json`、
+`evidence/cityscapes_dehaze_attribution_summary_v1.json`。
+
+## 20. P18：表面法向与2.5D几何
+
+SfPUEL原始官方checkpoint（166.1M参数）已按其uint16法向保存/重读协议执行。real1六物体三推理seed为
+`11.160° MAE / 9.470° MedAE / 13.947° RMSE`，与论文`11.16° / 9.464° / 13.94°`一致；
+额外sync七样本seed0 MAE为`10.572°`。模型按mask内有效像素分块，real1/sync纯模型p95约
+`522/771 ms`，不满足实时预算。
+
+SfPUEL公开测试包和PolarAPP-SfP官方权重已复核。real1六个真实GT样本的完整偏振MAE为`12.039°`、
+Acc11.25为`67.78%`；sync七个GT样本为`3.871° / 90.36%`。同一checkpoint的RGB-repeat输入分别
+退化到`37.662°`和`29.481°`，错误样本偏振为`36.703°`和`48.489°`；完整偏振在13/13样本均降低
+MAE。该结果仍是输入敏感性，最终模态归因需同底座配对训练。
+
+同底座归因随后使用19,977个完整SfPUEL synthetic样本、冻结MiT-B0、相同1.768M adapter/法向头和
+三配对seed完成。real1的B0/B1/B2 MAE为`26.522/25.350/21.750°`，sync为
+`22.970/22.851/20.500°`；B2相对S0/repeat的四组比较均3/3 seed同向，Acc11.25同步改善，因此
+raw4真实几何Gate通过。该紧凑线绝对能力低于官方大模型，只承担偏振因果归因和实时候选角色。
+
+预测法向已通过正交投影积分生成2.5D高度可视化；无绝对尺度、透视模型或多视图融合，不能称完整3D。
+real2官方annotation-free路径把768²输入放大到1536²，在24 GB RTX 5090上OOM，作为工程负结果保留。
+既有PPFT/HAMMER `28.634 mm` RMSE属于商品深度增强，与SfP法向是不同协议。
+
+证据：`P18_GEOMETRY_BENCHMARK.md`、`evidence/sfpuel_official_summary_v1.json`、
+`evidence/sfpuel_attribution_summary_v1.json`、
+`evidence/polarapp_sfp_real1_v1.json`、`evidence/polarapp_sfp_sync_v1.json`。

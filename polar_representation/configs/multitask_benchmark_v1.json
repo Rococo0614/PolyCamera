@@ -1,0 +1,168 @@
+{
+  "protocol": "polycamera-multitask-polarization-benchmark-v1",
+  "frozen_on": "2026-12-01",
+  "objective": "Measure task-local polarization increments before multi-task sharing, then test leave-one-task-out frozen transfer and same-device latency.",
+  "versions": {
+    "B0_rgb": "RGB/S0-only with the polarization path disabled",
+    "B1_repeat": "Repeated RGB/S0 through the same-capacity adapter",
+    "B2_raw4": "Four analyzer RGB images through a plain capacity-matched adapter",
+    "B3_adapter": "Proposed polarization adapter; raw4, analytic, and hybrid candidates must be total-budget matched",
+    "B4_physics": "B3 plus a physical objective compared with a same-budget generic regularizer",
+    "B5_quality": "B4 plus validity/quality estimation and a pre-registered safe fallback"
+  },
+  "increments": {
+    "polar": "B2_raw4 - B1_repeat",
+    "adapter": "B3_adapter - B2_raw4",
+    "physics": "B4_physics - B3_adapter",
+    "quality": "B5_quality - B4_physics"
+  },
+  "budget_tiers": {
+    "Tier_A_attribution": {
+      "backbone": "same frozen ImageNet or DINO backbone across B0-B3",
+      "trainable": [
+        "adapter",
+        "fusion",
+        "matched_task_head"
+      ],
+      "purpose": "Test whether task-corresponding polarization can be read with low-cost adaptation; not a SOTA claim"
+    },
+    "Tier_B_capability": {
+      "entry_gate": "Tier_A B2 passes task-local G0 and G1",
+      "backbone": "fine-tuning or official task architecture allowed with a paired RGB baseline",
+      "purpose": "Estimate the task-specific quality ceiling without replacing Tier_A attribution"
+    },
+    "Tier_C_sharing": {
+      "entry_gate": "at least three tasks pass task-local polarization gates",
+      "purpose": "Multi-task sharing followed by leave-one-task-out frozen transfer"
+    }
+  },
+  "tasks": {
+    "reflection_restoration": {
+      "role": "restoration",
+      "primary_dataset": "PolaRGB",
+      "data_status": "local_complete_test_historically_inspected",
+      "primary_metric": "scene_macro_psnr_db",
+      "secondary_metrics": [
+        "scene_macro_ssim",
+        "lpips",
+        "reflection_region_metrics",
+        "clean_preservation"
+      ],
+      "required_subsets": [
+        "sharp_reflection",
+        "ghosting",
+        "highlight",
+        "low_direction_contrast",
+        "saturation"
+      ]
+    },
+    "glass_segmentation": {
+      "role": "perception_probe",
+      "primary_dataset": "RGBP-Glass",
+      "secondary_dataset": "ZJU RGB-P validation pilot",
+      "data_status": "rgbp_glass_application_required_zju_local_validation_seen",
+      "primary_metric": "glass_iou",
+      "secondary_metrics": [
+        "weighted_f_measure",
+        "balanced_error_rate",
+        "boundary_f_score"
+      ]
+    },
+    "underwater_restoration": {
+      "role": "restoration",
+      "primary_dataset": "UMPD",
+      "data_status": "open_cc_by_4_download_and_integrity_audit_pending",
+      "primary_metric": "psnr_db",
+      "secondary_metrics": [
+        "ssim",
+        "lpips",
+        "ciede2000",
+        "uiqm_secondary_only",
+        "uciqe_secondary_only"
+      ],
+      "video_budget_fps": 30
+    },
+    "polarization_dehazing": {
+      "role": "restoration",
+      "primary_dataset": "Polarized Foggy Cityscapes-DBF",
+      "data_status": "official_code_available_cityscapes_license_required",
+      "primary_metric": "psnr_db",
+      "secondary_metrics": [
+        "ms_ssim",
+        "lpips",
+        "distance_stratified_metrics"
+      ]
+    },
+    "surface_normal": {
+      "role": "geometry_probe",
+      "primary_dataset_candidates": [
+        "DeepSfP",
+        "PISR",
+        "SfPUEL"
+      ],
+      "data_status": "dataset_and_implementation_audit_pending",
+      "primary_metric": "mean_angular_error_deg",
+      "secondary_metrics": [
+        "median_angular_error_deg",
+        "accuracy_below_11_25_deg",
+        "accuracy_below_22_5_deg",
+        "accuracy_below_30_deg"
+      ]
+    }
+  },
+  "training": {
+    "minimum_paired_seeds": 3,
+    "task_head_capacity": "matched within each task",
+    "checkpoint_selection": "fit/validation only",
+    "test_policy": "evaluate only after versions, thresholds, and stopping rules are frozen",
+    "practical_gain_thresholds": null,
+    "threshold_policy": "derive and freeze per task from validation variation, task risk, and hardware cost; never tune on test"
+  },
+  "gates": {
+    "G0_non_degradation": "B2 must have a stable paired direction relative to B0 and B1 on the primary metric, with no unacceptable secondary-metric damage",
+    "G1_practical_gain": "B2 must exceed the pre-registered task-specific practical threshold",
+    "G2_adapter_attribution": "B3 must improve over B2 under matched total parameters, compute, and training budget",
+    "G3_physics_attribution": "B4 must improve over both B3 and a same-budget generic regularizer",
+    "G4_quality_safety": "B5 must improve failure-tail behavior without unacceptable clean/normal-sample damage",
+    "G5_leave_one_task_transfer": "An encoder trained without the target task must remain frozen and outperform RGB/pretrained and matched control encoders using the same small target head"
+  },
+  "latency": {
+    "device": "NVIDIA GeForce RTX 5090 D v2",
+    "batch_size": 1,
+    "common_resolution_hw": [
+      512,
+      512
+    ],
+    "common_precision": "BF16 or FP16; record exceptions",
+    "required_gpu_state": "no concurrent compute workload",
+    "report": [
+      "parameters",
+      "p50_ms",
+      "p95_ms",
+      "fps_from_mean",
+      "peak_gpu_memory_bytes"
+    ],
+    "native_pipeline_stages": [
+      "read_or_camera_acquisition",
+      "decode_or_raw_demosaic",
+      "polarization_mapping",
+      "host_to_device",
+      "encoder",
+      "task_head",
+      "postprocess"
+    ],
+    "realtime_gate": "native end-to-end p95 must not exceed the measured camera frame interval"
+  },
+  "transfer": {
+    "joint_training_claim": "multi-task sharing only",
+    "transfer_claim": "requires leave-one-task-out training and a fully frozen encoder",
+    "frozen_encoder_components": [
+      "measurement_mapping",
+      "polarization_adapter",
+      "fusion",
+      "backbone",
+      "normalization_state"
+    ]
+  },
+  "claim_boundary": "Literature numbers are protocol-specific expectations, not a cross-paper ranking. Segmentation and surface-normal estimation are representation probes, not image-quality metrics. No shared-representation claim is allowed until task-local polarization gates and leave-one-task-out frozen transfer both pass."
+}

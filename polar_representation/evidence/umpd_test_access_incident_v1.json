@@ -1,0 +1,20 @@
+{
+  "action_taken": [
+    "No learned B0/B1/B2 checkpoint is evaluated on UMPD test scenes",
+    "No B3-B5 experiment is opened",
+    "The UMPD test split is now marked viewed and cannot select any future budget, representation, checkpoint, or threshold",
+    "Any renewed formal UMPD optimization requires a new blind or external test set"
+  ],
+  "date": "2026-12-01",
+  "experiment": "umpd-test-access-incident-v1",
+  "incident": "A one-off identity-baseline diagnostic intended for fit and validation iterated over fit, validation, and test before the loop scope was noticed.",
+  "learned_model_test_outputs_opened": false,
+  "observed_test_values": {
+    "samples": 22,
+    "scene_macro_psnr_db": 16.68813050909237,
+    "scene_macro_ssim": 0.419908931478858
+  },
+  "protocol": "Mean of four measured half-resolution analyzer planes, 384-pixel short side tensor-bilinear resize, float [0,1], compared with paired clear reference; no learned model",
+  "selection_effect": "None. UMPD v2 modes, 1000-step budget, 35% clean sampling, validation checkpoint rule, and stop Gate were all frozen before this diagnostic. The values are not used to alter them.",
+  "status": "test_viewed_identity_only_formal_tuning_closed"
+}

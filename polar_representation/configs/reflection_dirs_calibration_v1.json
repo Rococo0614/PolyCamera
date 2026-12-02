@@ -1,0 +1,74 @@
+{
+  "protocol": "polargb-dirs-pair-attribution-calibration-v1",
+  "frozen_on": "2026-12-01",
+  "parent_protocol": "configs/reflection_dirs_attribution_v1.json",
+  "purpose": "Use one paired seed to calibrate a feasible step budget on fit/validation only before the three-seed B0/B1/B2 matrix.",
+  "upstream": {
+    "repository": "https://github.com/mingcv/DIRS",
+    "revision": "f80dd8e42497e5bcd6a202e947c4a530ded9c073",
+    "training_config": "options/train_supp_polarized_dirs_pair_lors.yml",
+    "swin_prior_sha256": "4f39390961a566201eb2b691f4608644abdeaf0b4fc318f9f386d44dd0cbbaf2"
+  },
+  "data": {
+    "split": "evidence/polargb_scene_split_v1.json",
+    "validation_subset": "evidence/polargb_pilot_validation_subset_v1.json",
+    "fit_sampling": "scene-uniform then capture-uniform with replacement",
+    "clean_training_samples": false,
+    "test_access": "blocked during calibration"
+  },
+  "modes": [
+    "B0_rgb",
+    "B1_mean4",
+    "B2_raw4"
+  ],
+  "seed": 20261129,
+  "training": {
+    "steps": 500,
+    "batch_size": 1,
+    "crop_size": 384,
+    "resize_jitter": 256,
+    "augmentation": "paired resize/crop plus optional 180-degree rotation; no flips or 90-degree rotations",
+    "num_workers": 4,
+    "precision": "bf16-mixed",
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "betas": [0.9, 0.999],
+    "gradient_clip_norm": null,
+    "losses": "unchanged upstream DIRS polarized supplementary loss group",
+    "frozen_components": [
+      "Swin-Large O365 prior"
+    ],
+    "trainable_parameters_expected": 133503969,
+    "evaluation_steps": [
+      0,
+      100,
+      300,
+      500
+    ]
+  },
+  "validation": {
+    "mixed_samples": 50,
+    "mixed_scenes": 10,
+    "clean_samples": 10,
+    "crop": "short-side 384 Lanczos resize then deterministic 384x384 center crop",
+    "primary": "mixed scene-macro PSNR",
+    "secondary": [
+      "mixed scene-macro SSIM",
+      "clean scene-macro PSNR",
+      "clean scene-macro SSIM"
+    ],
+    "checkpoint": "highest mixed scene-macro PSNR; clean preservation is reported but is not a calibration tuning target"
+  },
+  "calibration_decision": {
+    "rule": "Choose the earliest common evaluation step at which B0/B1/B2 learning curves have stabilized enough for paired comparison; do not inspect release test.",
+    "after_freeze": "Run B0/B1/B2 with three paired seeds under the selected step budget, then apply the local modality gate before B3-B5 and module ablations."
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "gpu_memory_mib": 24455,
+    "one_step_smoke_peak_allocated_gb": 19.108,
+    "one_step_smoke_wall_seconds": 0.873
+  },
+  "claim_boundary": "This is budget calibration, not final capability evidence. The release test is not read, and a 500-step result must not be compared to the 200-epoch official DIRS checkpoint as if training budgets matched."
+}

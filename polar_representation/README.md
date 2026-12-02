@@ -9,6 +9,9 @@ DINOv3关键组、同预算一致性正则、raw4/周期表示test、原生尺�
 相关物理、反光分离、偏振恢复和跨任务论文分层见 `LITERATURE.md`。
 通用预训练模型的偏振能力、2026 年直接竞争工作、底座选型与公平评测方案见
 [`FOUNDATION_MODELS.md`](FOUNDATION_MODELS.md)（文献调研，不是本项目训练结果）。
+后续反光恢复、玻璃分割、水下恢复、偏振去雾和表面法向的统一B0--B5协议、论文内RGB-P增量、
+数据状态与同设备时延计划见[`MULTITASK_BENCHMARK.md`](MULTITASK_BENCHMARK.md)，机器可读冻结配置为
+[`configs/multitask_benchmark_v1.json`](configs/multitask_benchmark_v1.json)。
 
 ## 环境
 
@@ -166,3 +169,95 @@ $PY_ML polar_representation/scripts/aggregate_zju_transfer.py \
 raw4平均比原始ImageNet E高`0.332 pp`，但只在2/3 seed为正，也未在3/3 seed胜过随机adapter，
 严格迁移Gate未通过。ZJU没有公开独立test split，且21/21个头都在600步预算边界被选择；不得用
 已查看的官方validation继续调参后重报同一split。
+
+## P15：玻璃反光恢复能力与输入归因
+
+完整协议、表格、失败边界和设备条件见[`P15_REFLECTION_BENCHMARK.md`](P15_REFLECTION_BENCHMARK.md)。
+能力线分别保留官方native、共同384×480和论文报告协议；不同协议不直接排名。关键证据：
+
+- `evidence/dirs_polarized_official_test_384_v1.json`
+- `evidence/dirs_polarized_official_test_384_bilinear_common_v1.json`
+- `evidence/polarfree_common_384_v1.json`
+- `evidence/reflection_capability_bilinear_common_summary_v1.json`
+- `evidence/polarapp_dfp_release_audit_summary_v1.json`
+- `evidence/polarapp_dfp_official_corrected_native_v1.json`
+- `evidence/dirs_reflection_calibration_summary_v2.json`
+- `evidence/images/reflection_common_v1/`
+- `evidence/images/reflection_v1/selections.json`
+- `evidence/images/reflection_mit_v1/`
+
+全尺寸DIRS配对校准只读取fit与冻结validation：
+
+```bash
+$PY_ML polar_representation/scripts/run_dirs_reflection_attribution.py \
+  --config polar_representation/configs/reflection_dirs_calibration_v2.json \
+  --repo /mnt/ssd/polycamera_offline/cache/dirs/repo \
+  --data-root /mnt/ssd/polycamera_offline/datasets/polargb \
+  --mode B2_raw4 --seed 20261129 \
+  --run-dir /mnt/ssd/polycamera_offline/runs/dirs_reflection_calibration_v2/B2_raw4/seed_20261129
+```
+
+2000步时三组曲线仍未稳定，因此B0/B1/B2的微小差异被判为未决，未启动全尺寸三seed、B3--B5或
+模块消融。紧凑三seed因果证据沿用预注册MiT-B0矩阵：raw4相对RGB-only/repeat的PSNR均值分别
+`+0.414/+0.276 dB`，但SSIM无增量，且raw4与周期表示基本打平。
+
+## P15B：RGBP-Glass玻璃分割
+
+完整数据审计、官方PGSNet复核和同预算三seed结果见
+[`P15B_GLASS_SEGMENTATION_BENCHMARK.md`](P15B_GLASS_SEGMENTATION_BENCHMARK.md)。官方checkpoint在
+1,304张test上复核为`81.084 IoU / 0.8407 weighted-F / 0.09194 MAE / 9.626 BER`，与论文表格
+一致。紧凑MiT-B0归因线中，发布AoLP/DoLP的周期表示相对RGB/repeat分别提高
+`+1.877/+1.809 IoU pp`，三seed方向均正且BER、Boundary-F同步改善。
+
+发布包不含四方向原始测量，因此该结果严格记为B2d derived-polarization，不能称measured raw4。
+test现已执行，后续不得继续用它选择B3--B5表示、阈值或预算。
+
+## P16--P18：水下、去雾与几何
+
+执行状态和严格边界分别见：
+
+- [`P16_UNDERWATER_BENCHMARK.md`](P16_UNDERWATER_BENCHMARK.md)
+- [`P17_DEHAZE_BENCHMARK.md`](P17_DEHAZE_BENCHMARK.md)
+- [`P18_GEOMETRY_BENCHMARK.md`](P18_GEOMETRY_BENCHMARK.md)
+
+当前已完成的紧凑证据：
+
+- `evidence/senior_underwater_output_reevaluation_v1.json`
+- `evidence/dehaze_polarization_official_synth6_v1.json`
+- `evidence/dehaze_polarization_official_real6_v1.json`
+- `evidence/cityscapes_dehaze_release_audit_v1.json`
+- `evidence/cityscapes_dehaze_calibration_summary_v1.json`
+- `evidence/cityscapes_dehaze_attribution_summary_v1.json`
+- `evidence/polarapp_sfp_real1_v1.json`
+- `evidence/polarapp_sfp_sync_v1.json`
+- `evidence/polarapp_sfp_real2_fullres_oom_v1.json`
+- `evidence/sfpuel_official_summary_v1.json`
+- `evidence/sfpuel_attribution_summary_v1.json`
+- `evidence/umpd_v1_audit.json`
+- `evidence/umpd_calibration_summary_v2.json`
+- `evidence/umpd_test_access_incident_v1.json`
+- `evidence/rgbpglass_attribution_summary_v1.json`
+- `evidence/pgsnet_official_test_v1.json`
+- `evidence/images/underwater_v1/`
+- `evidence/images/dehaze_v1/`
+- `evidence/images/dehaze_v2/`
+- `evidence/images/sfp_v1/`
+- `evidence/images/rgbpglass_v1/`
+
+UMPD使用公开ScienceDB文件树逐文件下载并在完成后校验总字节数与SHA-256：
+
+```bash
+$PY_ML polar_representation/scripts/download_umpd.py \
+  --output-root /mnt/ssd/polycamera_offline/datasets/umpd --workers 2
+```
+
+UMPD下载、290文件/方向/split/cache审计及两轮fit-development B0/B1/B2校准均已完成。v2最佳B2
+相对B0/B1为`−0.501/−0.277 dB`且B0/B2未稳定，因此关闭learned test、三seed和B3--B5；详见
+`P16_UNDERWATER_BENCHMARK.md`。去雾Cityscapes三包和25,000 PNG审计、同预算三seed及正式test均已
+完成；B2相对B0均值`+0.169 dB`且3/3 seed为正，但相对repeat仅`+0.063 dB`且2/3为正，因此严格
+synthetic-polarization Gate失败并停止B3--B5。
+
+SfPUEL原始官方checkpoint已复核：real1三seed MAE `11.160°`，与论文一致。训练归档SHA/CRC及
+139,908 PNG解码通过；19,977个完整样本的紧凑B0/B1/B2三seed归因完成。raw4相对S0/repeat在
+real1改善`4.772/3.601°`、sync改善`2.470/2.351°`，几何Gate通过。DINOv3-SfP截至2026-12-01
+仍未发现作者代码或方法checkpoint。

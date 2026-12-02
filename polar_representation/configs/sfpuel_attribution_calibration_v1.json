@@ -1,0 +1,53 @@
+{
+  "protocol": "sfpuel-mit-b0-normal-attribution-calibration-v1",
+  "frozen_on": "2026-12-02",
+  "dataset": {
+    "release": "Youwei2768/SfPUEL-training",
+    "revision": "abedd44a2b24cb6d629b5114f6c282c5c29f42b1",
+    "license_from_dataset_card": "MIT",
+    "audit": "evidence/sfpuel_training_release_audit_v1.json",
+    "split": "evidence/sfpuel_training_split_v1.json",
+    "complete_samples": 19977,
+    "fit_samples": 17970,
+    "development_samples": 2007,
+    "real_test_access": "real1 and sync were already viewed for official checkpoint reproduction; they are blocked during calibration"
+  },
+  "backbone": "nvidia/mit-b0",
+  "freeze_backbone": true,
+  "adapter_channels": 12,
+  "normal_head_width": 64,
+  "modes": {
+    "B0_s0": "mean of four analyzer RGB images through the RGB backbone; zero adapter input",
+    "B1_repeat": "mean analyzer RGB repeated four times through the same 12-channel adapter",
+    "B2_raw4": "four released analyzer RGB images through the same 12-channel adapter"
+  },
+  "calibration_seed": 20261206,
+  "paired_final_seeds": [20261206, 20261207, 20261208],
+  "training": {
+    "steps": 2000,
+    "batch_size": 8,
+    "patch_size": 256,
+    "num_workers": 4,
+    "sampler": "numeric-source-group-equal with replacement",
+    "augmentation": "aligned random crop only; no flip or rotation because normal coordinates and analyzer axes would need transformation",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "gradient_clip_norm": 1.0,
+    "precision": "bfloat16",
+    "loss": "masked cosine normal loss",
+    "validation_steps": [400, 800, 1200, 1600, 2000]
+  },
+  "validation": {
+    "input_size": 512,
+    "primary": "numeric-group-macro mean angular error",
+    "secondary": ["group-macro RMSE angular error", "group-macro Acc11.25", "sample-macro metrics"],
+    "checkpoint": "lowest development group-macro mean angular error; group-macro RMSE breaks exact ties"
+  },
+  "calibration_gate": {
+    "budget_stable": "absolute group-macro MAE change from step 1600 to 2000 below 0.2 degree for B0/B1/B2",
+    "next": "if stable, freeze 2000 steps and run three paired seeds before one final real1/sync evaluation"
+  },
+  "claim_boundary": "Calibration uses synthetic fit/development only. Surface normals are a geometry representation probe, not an image-quality metric or a full 3D reconstruction. Already viewed public real tests cannot select budget, representation, checkpoint, encoding, or thresholds."
+}

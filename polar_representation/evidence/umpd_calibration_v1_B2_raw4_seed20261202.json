@@ -1,0 +1,350 @@
+{
+  "claim_boundary": "Fit/validation calibration only. Test scenes are not read. Results use half-resolution measured parity planes without interpolation or radiometric calibration.",
+  "data": {
+    "cache_manifest": "evidence/umpd_angle_cache_v1.json",
+    "cache_manifest_sha256": "75288a05c93467bb9840467d6fee725347e1a960e99d997d90dca5eabd233b24",
+    "fit_clean": 12,
+    "fit_degraded": 62,
+    "split": "evidence/umpd_scene_split_v1.json",
+    "split_sha256": "4248c2bfa638439ae32b2da737da6325e115f1e657b111c2dc6d2ca875ceb652",
+    "validation_clean": 4,
+    "validation_degraded": 16
+  },
+  "experiment": "umpd-mit-b0-attribution-calibration-run-v1",
+  "full_result": "/mnt/ssd/polycamera_offline/runs/umpd_attribution_calibration_v1/B2_raw4/seed_20261202/result.json",
+  "full_result_sha256": "acd02a3ba59dabb80fcf32feb52dc1bdd6d3b893a50cc63f4422b1eddc1c1275",
+  "history": [
+    {
+      "clean": {
+        "per_scene": {
+          "S08": {
+            "psnr": 31.413632916322992,
+            "samples": 1,
+            "ssim": 0.6890509724617004
+          },
+          "S14": {
+            "psnr": 32.64058006445363,
+            "samples": 1,
+            "ssim": 0.6565322279930115
+          },
+          "S17": {
+            "psnr": 33.63512066088069,
+            "samples": 1,
+            "ssim": 0.7349197268486023
+          },
+          "S19": {
+            "psnr": 33.52628697089243,
+            "samples": 1,
+            "ssim": 0.6347294449806213
+          }
+        },
+        "sample_micro_psnr": 32.803905153137435,
+        "sample_micro_ssim": 0.6788080930709839,
+        "samples": 4,
+        "scene_macro_psnr": 32.803905153137435,
+        "scene_macro_ssim": 0.6788080930709839,
+        "scenes": 4
+      },
+      "mixed": {
+        "per_scene": {
+          "S08": {
+            "psnr": 17.944793117258627,
+            "samples": 4,
+            "ssim": 0.5754538998007774
+          },
+          "S14": {
+            "psnr": 12.278658208881952,
+            "samples": 6,
+            "ssim": 0.458783894777298
+          },
+          "S17": {
+            "psnr": 20.642458273428055,
+            "samples": 4,
+            "ssim": 0.5314378887414932
+          },
+          "S19": {
+            "psnr": 26.382889769844397,
+            "samples": 2,
+            "ssim": 0.7332386076450348
+          }
+        },
+        "sample_micro_psnr": 17.54917089723295,
+        "sample_micro_ssim": 0.5404217336326838,
+        "samples": 16,
+        "scene_macro_psnr": 19.31219984235326,
+        "scene_macro_ssim": 0.5747285727411509,
+        "scenes": 4
+      },
+      "step": 100
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "S08": {
+            "psnr": 25.076867163804998,
+            "samples": 1,
+            "ssim": 0.5763975381851196
+          },
+          "S14": {
+            "psnr": 27.473839221111614,
+            "samples": 1,
+            "ssim": 0.5625426173210144
+          },
+          "S17": {
+            "psnr": 28.959787698810715,
+            "samples": 1,
+            "ssim": 0.6611789464950562
+          },
+          "S19": {
+            "psnr": 28.17506276470734,
+            "samples": 1,
+            "ssim": 0.5604557991027832
+          }
+        },
+        "sample_micro_psnr": 27.421389212108664,
+        "sample_micro_ssim": 0.5901437252759933,
+        "samples": 4,
+        "scene_macro_psnr": 27.421389212108664,
+        "scene_macro_ssim": 0.5901437252759933,
+        "scenes": 4
+      },
+      "mixed": {
+        "per_scene": {
+          "S08": {
+            "psnr": 19.125094285823813,
+            "samples": 4,
+            "ssim": 0.6153107956051826
+          },
+          "S14": {
+            "psnr": 13.07726246793037,
+            "samples": 6,
+            "ssim": 0.4885319819053014
+          },
+          "S17": {
+            "psnr": 18.861735152097623,
+            "samples": 4,
+            "ssim": 0.5348817482590675
+          },
+          "S19": {
+            "psnr": 20.911157121335286,
+            "samples": 2,
+            "ssim": 0.5933624804019928
+          }
+        },
+        "sample_micro_psnr": 17.01457542512116,
+        "sample_micro_ssim": 0.5449179392307997,
+        "samples": 16,
+        "scene_macro_psnr": 17.993812256796772,
+        "scene_macro_ssim": 0.558021751542886,
+        "scenes": 4
+      },
+      "step": 200
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "S08": {
+            "psnr": 24.50210485947469,
+            "samples": 1,
+            "ssim": 0.5057764649391174
+          },
+          "S14": {
+            "psnr": 27.39214461805759,
+            "samples": 1,
+            "ssim": 0.5407791137695312
+          },
+          "S17": {
+            "psnr": 31.48248811611786,
+            "samples": 1,
+            "ssim": 0.6623005867004395
+          },
+          "S19": {
+            "psnr": 29.558892191438208,
+            "samples": 1,
+            "ssim": 0.5881454944610596
+          }
+        },
+        "sample_micro_psnr": 28.233907446272088,
+        "sample_micro_ssim": 0.5742504149675369,
+        "samples": 4,
+        "scene_macro_psnr": 28.233907446272088,
+        "scene_macro_ssim": 0.5742504149675369,
+        "scenes": 4
+      },
+      "mixed": {
+        "per_scene": {
+          "S08": {
+            "psnr": 19.81770389310004,
+            "samples": 4,
+            "ssim": 0.6333057135343552
+          },
+          "S14": {
+            "psnr": 13.309874985118919,
+            "samples": 6,
+            "ssim": 0.5050594757000605
+          },
+          "S17": {
+            "psnr": 18.86401103656437,
+            "samples": 4,
+            "ssim": 0.5259343311190605
+          },
+          "S19": {
+            "psnr": 21.237351583222328,
+            "samples": 2,
+            "ssim": 0.5630080997943878
+          }
+        },
+        "sample_micro_psnr": 17.316300799738492,
+        "sample_micro_ssim": 0.5495833270251751,
+        "samples": 16,
+        "scene_macro_psnr": 18.307235374501417,
+        "scene_macro_ssim": 0.556826905036966,
+        "scenes": 4
+      },
+      "step": 300
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "S08": {
+            "psnr": 24.73010152101123,
+            "samples": 1,
+            "ssim": 0.479069322347641
+          },
+          "S14": {
+            "psnr": 28.414583012822405,
+            "samples": 1,
+            "ssim": 0.5397886633872986
+          },
+          "S17": {
+            "psnr": 33.039296604595066,
+            "samples": 1,
+            "ssim": 0.7234806418418884
+          },
+          "S19": {
+            "psnr": 31.73015807983811,
+            "samples": 1,
+            "ssim": 0.684991180896759
+          }
+        },
+        "sample_micro_psnr": 29.4785348045667,
+        "sample_micro_ssim": 0.6068324521183968,
+        "samples": 4,
+        "scene_macro_psnr": 29.4785348045667,
+        "scene_macro_ssim": 0.6068324521183968,
+        "scenes": 4
+      },
+      "mixed": {
+        "per_scene": {
+          "S08": {
+            "psnr": 20.002140680864823,
+            "samples": 4,
+            "ssim": 0.640131801366806
+          },
+          "S14": {
+            "psnr": 13.47883873129595,
+            "samples": 6,
+            "ssim": 0.523185521364212
+          },
+          "S17": {
+            "psnr": 19.503774128450125,
+            "samples": 4,
+            "ssim": 0.5652011036872864
+          },
+          "S19": {
+            "psnr": 23.841944690080503,
+            "samples": 2,
+            "ssim": 0.6681943535804749
+          }
+        },
+        "sample_micro_psnr": 17.911286312824778,
+        "sample_micro_ssim": 0.581052090972662,
+        "samples": 16,
+        "scene_macro_psnr": 19.206674557672848,
+        "scene_macro_ssim": 0.5991781949996948,
+        "scenes": 4
+      },
+      "step": 400
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "S08": {
+            "psnr": 24.74042309618867,
+            "samples": 1,
+            "ssim": 0.502669632434845
+          },
+          "S14": {
+            "psnr": 28.522829106459934,
+            "samples": 1,
+            "ssim": 0.5620352029800415
+          },
+          "S17": {
+            "psnr": 32.08566059364906,
+            "samples": 1,
+            "ssim": 0.7556309103965759
+          },
+          "S19": {
+            "psnr": 30.325992187999518,
+            "samples": 1,
+            "ssim": 0.6911786198616028
+          }
+        },
+        "sample_micro_psnr": 28.918726246074296,
+        "sample_micro_ssim": 0.6278785914182663,
+        "samples": 4,
+        "scene_macro_psnr": 28.918726246074296,
+        "scene_macro_ssim": 0.6278785914182663,
+        "scenes": 4
+      },
+      "mixed": {
+        "per_scene": {
+          "S08": {
+            "psnr": 20.017656951166423,
+            "samples": 4,
+            "ssim": 0.6388353109359741
+          },
+          "S14": {
+            "psnr": 13.470137285280133,
+            "samples": 6,
+            "ssim": 0.5162281294663748
+          },
+          "S17": {
+            "psnr": 18.388360799593094,
+            "samples": 4,
+            "ssim": 0.5105821043252945
+          },
+          "S19": {
+            "psnr": 21.96899316724479,
+            "samples": 2,
+            "ssim": 0.6040304899215698
+          }
+        },
+        "sample_micro_psnr": 17.398930065575527,
+        "sample_micro_ssim": 0.5564437136054039,
+        "samples": 16,
+        "scene_macro_psnr": 18.46128705082111,
+        "scene_macro_ssim": 0.5674190086623033,
+        "scenes": 4
+      },
+      "step": 500
+    }
+  ],
+  "mode": "B2_raw4",
+  "protocol": "umpd-mit-b0-attribution-calibration-v1",
+  "seed": 20261202,
+  "selected_checkpoint": {
+    "eligible": true,
+    "path": "/mnt/ssd/polycamera_offline/runs/umpd_attribution_calibration_v1/B2_raw4/seed_20261202/best_eligible.pt",
+    "score": 19.31219984235326,
+    "sha256": "e29768dbafab321d5fac757ec010fbfb9d8c6e0b6b1453ebc33b80d61c1f6077",
+    "step": 100
+  },
+  "training": {
+    "peak_gpu_memory_bytes": 299819008,
+    "steps": 500,
+    "total_parameters": 5089383,
+    "trainable_parameters": 1769991,
+    "wall_seconds": 117.49863958358765
+  }
+}

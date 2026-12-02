@@ -1,0 +1,91 @@
+{
+  "archives": {
+    "clear_rgb": {
+      "bytes": 11592327197,
+      "files": 5000,
+      "md5": "0a6e97e94b616a514066c9e2adb0c97f",
+      "path": "/mnt/ssd/polycamera_offline/datasets/cityscapes/leftImg8bit_trainvaltest.zip",
+      "sha256": "3ccff9ac1fa1d80a6a064407e589d747ed0657aac7dc495a4403ae1235a37525",
+      "zip_crc_passed": true
+    },
+    "gt_fine": {
+      "bytes": 252567705,
+      "label_id_files": 5000,
+      "md5": "4237c19de34c8a376e9ba46b495d6f66",
+      "path": "/mnt/ssd/polycamera_offline/datasets/cityscapes/gtFine_trainvaltest.zip",
+      "sha256": "40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884",
+      "zip_crc_passed": true
+    },
+    "pre_rendered_foggy_not_used_for_polar_synthesis": {
+      "betas": [
+        "0.005",
+        "0.01",
+        "0.02"
+      ],
+      "bytes": 31226361906,
+      "files": 15000,
+      "md5": "4166ad66c806459ef071d97b1a8c54b1",
+      "path": "/mnt/ssd/polycamera_offline/datasets/cityscapes/leftImg8bit_trainvaltest_foggy.zip",
+      "sha256": "08394f585ebe14017f05a7be93e9a237be868b544abf719a692aefae9383b2a1"
+    },
+    "transmittance": {
+      "betas": [
+        "0.005",
+        "0.01",
+        "0.02"
+      ],
+      "bytes": 3577975059,
+      "files": 15000,
+      "md5": "aa5793f8f1e393ef881f48b60c79230d",
+      "path": "/mnt/ssd/polycamera_offline/datasets/cityscapes/leftImg8bit_trainvaltest_transmittance.zip",
+      "sha256": "22d8a62626d79dd400585cc507988665c2258e54c3843c22f303f1b9802402e2",
+      "zip_crc_passed": true
+    }
+  },
+  "audited_on": "2026-12-02",
+  "claim_boundary": "The benchmark provides clear RGB, semantic labels, and synthetic-fog transmittance, not measured polarization. Any B2 gain is synthetic polarization attribution and does not establish real-camera generalization.",
+  "decode": {
+    "decoded": 25000,
+    "failures": [],
+    "files": 25000,
+    "shape_mode_counts": {
+      "gtFine:2048x1024:L:uint8": 5000,
+      "leftImg8bit:2048x1024:RGB:uint8": 5000,
+      "leftImg8bit_transmittance:2048x1024:L:uint8": 15000
+    },
+    "value_ranges": {
+      "gtFine": [
+        0,
+        33
+      ],
+      "leftImg8bit": [
+        0,
+        255
+      ],
+      "leftImg8bit_transmittance": [
+        0,
+        255
+      ]
+    }
+  },
+  "experiment": "cityscapes-polarization-dehaze-release-audit-v1",
+  "generation_contract": {
+    "clear_rgb": "original scene radiance R and dehazing target",
+    "generated_input": "three synthetic analyzer RGB images at 0/45/90 degrees plus estimated unpolarized intensity and polarization-difference magnitude",
+    "gtFine": "semantic classes used to sample transmitted-light polarization P_T",
+    "transmittance_beta_0.01": "depth Z=-log(t)/0.01"
+  },
+  "license_boundary": "Cityscapes and derivatives remain under the bundled non-commercial license; raw data and generated images stay on SSD and are not committed.",
+  "pairing": {
+    "identifiers": 5000,
+    "identifiers_with_exact_three_beta_transmittance": 5000,
+    "missing_clear_gt_pairs": 0,
+    "missing_clear_transmittance_pairs": 0,
+    "refined_identifiers": 550,
+    "refined_train": 498,
+    "refined_val": 52,
+    "test": 1525,
+    "train": 2975,
+    "val": 500
+  }
+}

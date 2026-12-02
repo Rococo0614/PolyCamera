@@ -1,0 +1,676 @@
+{
+  "claim_boundary": "This is a compact matched synthetic-polarization attribution benchmark using physically rendered 0/45/90 inputs. The strict final gate requires every seed to beat the repeat control. It is not measured polarization-camera evidence and is not directly comparable to the 44.7M-parameter paper capability model.",
+  "experiment": "cityscapes-synthetic-polar-dehaze-attribution-summary-v1",
+  "gate": {
+    "development_opened_frozen_final_evaluation": true,
+    "strict_synthetic_polarization_gate_pass": false,
+    "test_b2_mean_lpips_no_regression_vs_b1": true,
+    "test_b2_mean_ms_ssim_no_regression_vs_b1": true,
+    "test_b2_mean_ssim_no_regression_gt_minus_0_002_vs_b1": true,
+    "test_b2_psnr_higher_all_seeds_vs_b0": true,
+    "test_b2_psnr_higher_all_seeds_vs_b1": false
+  },
+  "paired_differences": {
+    "test_final": {
+      "B2_minus_B0_intensity": {
+        "city_macro_lpips": {
+          "all_positive": false,
+          "differences": [
+            -0.005328159066063598,
+            -0.0073034876963024575,
+            -0.006922502852900164
+          ],
+          "mean": -0.006518049871755406,
+          "positive_seeds": 0,
+          "seed_std": 0.0008556352259493113
+        },
+        "city_macro_ms_ssim": {
+          "all_positive": true,
+          "differences": [
+            0.004847472236706785,
+            0.007809935246522515,
+            0.008118560146489595
+          ],
+          "mean": 0.0069253225432396315,
+          "positive_seeds": 3,
+          "seed_std": 0.001474654480319352
+        },
+        "city_macro_psnr": {
+          "all_positive": true,
+          "differences": [
+            0.1413106940907518,
+            0.1764948475457544,
+            0.1897221628349044
+          ],
+          "mean": 0.1691759014904702,
+          "positive_seeds": 3,
+          "seed_std": 0.020430252160487168
+        },
+        "city_macro_ssim": {
+          "all_positive": true,
+          "differences": [
+            0.0032963668334764495,
+            0.005364478365521896,
+            0.004106158677871896
+          ],
+          "mean": 0.004255667958956748,
+          "positive_seeds": 3,
+          "seed_std": 0.000850896035989013
+        }
+      },
+      "B2_minus_B1_repeat3": {
+        "city_macro_lpips": {
+          "all_positive": false,
+          "differences": [
+            0.0013749779261911232,
+            -0.002370086636916624,
+            -0.002194651885171428
+          ],
+          "mean": -0.0010632535319656429,
+          "positive_seeds": 1,
+          "seed_std": 0.0017255769703085645
+        },
+        "city_macro_ms_ssim": {
+          "all_positive": false,
+          "differences": [
+            -0.0004930743061236642,
+            0.004441204360537521,
+            0.004177416799975631
+          ],
+          "mean": 0.002708515618129829,
+          "positive_seeds": 2,
+          "seed_std": 0.002266425894308469
+        },
+        "city_macro_psnr": {
+          "all_positive": false,
+          "differences": [
+            -0.00035646254603705074,
+            0.07748152260923646,
+            0.11123982367178087
+          ],
+          "mean": 0.06278829457832676,
+          "positive_seeds": 2,
+          "seed_std": 0.04672865635330935
+        },
+        "city_macro_ssim": {
+          "all_positive": false,
+          "differences": [
+            -0.0017740081915853523,
+            0.001869546008588685,
+            0.001269723878881801
+          ],
+          "mean": 0.00045508723196171125,
+          "positive_seeds": 2,
+          "seed_std": 0.00159511680915649
+        }
+      }
+    },
+    "val_final": {
+      "B2_minus_B0_intensity": {
+        "city_macro_lpips": {
+          "all_positive": false,
+          "differences": [
+            -0.005712513036570749,
+            -0.008870534668309366,
+            -0.0074418986118687525
+          ],
+          "mean": -0.007341648772249622,
+          "positive_seeds": 0,
+          "seed_std": 0.0012912042646021078
+        },
+        "city_macro_ms_ssim": {
+          "all_positive": true,
+          "differences": [
+            0.005825382761529108,
+            0.008986893949254227,
+            0.008669332925811513
+          ],
+          "mean": 0.007827203212198283,
+          "positive_seeds": 3,
+          "seed_std": 0.0014214253617268592
+        },
+        "city_macro_psnr": {
+          "all_positive": true,
+          "differences": [
+            0.1491406920988716,
+            0.31177607494234394,
+            0.24483665414273048
+          ],
+          "mean": 0.23525114039464867,
+          "positive_seeds": 3,
+          "seed_std": 0.0667406847109103
+        },
+        "city_macro_ssim": {
+          "all_positive": true,
+          "differences": [
+            0.004280300614986632,
+            0.007662881550389411,
+            0.005355628900375331
+          ],
+          "mean": 0.005766270355250458,
+          "positive_seeds": 3,
+          "seed_std": 0.0014111303387672489
+        }
+      },
+      "B2_minus_B1_repeat3": {
+        "city_macro_lpips": {
+          "all_positive": false,
+          "differences": [
+            -1.0517524184905369e-05,
+            -0.004075374387013553,
+            -0.0027990625313003836
+          ],
+          "mean": -0.0022949848141662807,
+          "positive_seeds": 0,
+          "seed_std": 0.001697318686930386
+        },
+        "city_macro_ms_ssim": {
+          "all_positive": true,
+          "differences": [
+            4.523723386817835e-05,
+            0.004472287312782375,
+            0.0038988628179476015
+          ],
+          "mean": 0.0028054624548660514,
+          "positive_seeds": 3,
+          "seed_std": 0.0019657630182355313
+        },
+        "city_macro_psnr": {
+          "all_positive": true,
+          "differences": [
+            0.053482245040555654,
+            0.1724520390566937,
+            0.10497454006862839
+          ],
+          "mean": 0.11030294138862591,
+          "positive_seeds": 3,
+          "seed_std": 0.048715137055681805
+        },
+        "city_macro_ssim": {
+          "all_positive": false,
+          "differences": [
+            -0.0011750784119484159,
+            0.0034092996885188853,
+            0.0016602020388818417
+          ],
+          "mean": 0.0012981411051507703,
+          "positive_seeds": 2,
+          "seed_std": 0.0018889938647882912
+        }
+      }
+    }
+  },
+  "protocol": "cityscapes-synthetic-polar-dehaze-mit-b0-calibration-v1",
+  "summaries": {
+    "test_final": {
+      "B0_intensity": {
+        "city_macro_lpips_mean": 0.2321261613552357,
+        "city_macro_lpips_seed_std": 0.0013386427695637338,
+        "city_macro_ms_ssim_mean": 0.8568362839312466,
+        "city_macro_ms_ssim_seed_std": 0.001847297335858117,
+        "city_macro_psnr_mean": 23.31912038916765,
+        "city_macro_psnr_seed_std": 0.02086464585100308,
+        "city_macro_ssim_mean": 0.8069496315927182,
+        "city_macro_ssim_seed_std": 0.0011800672498080776,
+        "rows": [
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.23029462779010781,
+            "city_macro_ms_ssim": 0.8590248037686844,
+            "city_macro_psnr": 23.345051594324868,
+            "city_macro_ssim": 0.8078884737129449,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B0_intensity_seed20261209.json",
+            "sample_micro_lpips": 0.231649144079353,
+            "sample_micro_ms_ssim": 0.8595297354557475,
+            "sample_micro_psnr": 23.612634279480172,
+            "sample_micro_ssim": 0.8083671099240662,
+            "seed": 20261209
+          },
+          {
+            "checkpoint_step": 1500,
+            "city_macro_lpips": 0.23345672965252126,
+            "city_macro_ms_ssim": 0.8569775590632078,
+            "city_macro_psnr": 23.318348211827768,
+            "city_macro_ssim": 0.8052853173674764,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B0_intensity_seed20261210.json",
+            "sample_micro_lpips": 0.23481738690714368,
+            "sample_micro_ms_ssim": 0.856877363197139,
+            "sample_micro_psnr": 23.567592214288574,
+            "sample_micro_ssim": 0.8058594764256086,
+            "seed": 20261210
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.23262712662307802,
+            "city_macro_ms_ssim": 0.8545064889618478,
+            "city_macro_psnr": 23.293961361350316,
+            "city_macro_ssim": 0.8076751036977332,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B0_intensity_seed20261211.json",
+            "sample_micro_lpips": 0.23495179616525524,
+            "sample_micro_ms_ssim": 0.8540358397608898,
+            "sample_micro_psnr": 23.54279247792088,
+            "sample_micro_ssim": 0.8076969495757681,
+            "seed": 20261211
+          }
+        ],
+        "sample_micro_lpips_mean": 0.233806109050584,
+        "sample_micro_lpips_seed_std": 0.0015261913111849408,
+        "sample_micro_ms_ssim_mean": 0.8568143128045921,
+        "sample_micro_ms_ssim_seed_std": 0.002243316590897538,
+        "sample_micro_psnr_mean": 23.574339657229874,
+        "sample_micro_psnr_seed_std": 0.02890922921774837,
+        "sample_micro_ssim_mean": 0.8073078453084811,
+        "sample_micro_ssim_seed_std": 0.0010600654189757903
+      },
+      "B1_repeat3": {
+        "city_macro_lpips_mean": 0.22667136501544594,
+        "city_macro_lpips_seed_std": 0.002192651274056855,
+        "city_macro_ms_ssim_mean": 0.8610530908563564,
+        "city_macro_ms_ssim_seed_std": 0.0024670525238275885,
+        "city_macro_psnr_mean": 23.425507996079798,
+        "city_macro_psnr_seed_std": 0.04700688168250882,
+        "city_macro_ssim_mean": 0.8107502123197131,
+        "city_macro_ssim_seed_std": 0.0017142338083322778,
+        "rows": [
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.2235914907978531,
+            "city_macro_ms_ssim": 0.8643653503115148,
+            "city_macro_psnr": 23.486718750961657,
+            "city_macro_ssim": 0.8129588487380067,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B1_repeat3_seed20261209.json",
+            "sample_micro_lpips": 0.22543832971180072,
+            "sample_micro_ms_ssim": 0.8648170969916171,
+            "sample_micro_psnr": 23.775607314457215,
+            "sample_micro_ssim": 0.8134844146400202,
+            "seed": 20261209
+          },
+          {
+            "checkpoint_step": 1500,
+            "city_macro_lpips": 0.22852332859313543,
+            "city_macro_ms_ssim": 0.8603462899491928,
+            "city_macro_psnr": 23.417361536764286,
+            "city_macro_ssim": 0.8087802497244097,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B1_repeat3_seed20261210.json",
+            "sample_micro_lpips": 0.2300948898567528,
+            "sample_micro_ms_ssim": 0.860343536079907,
+            "sample_micro_psnr": 23.685451714273288,
+            "sample_micro_ssim": 0.8091478706187889,
+            "seed": 20261210
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.2278992756553493,
+            "city_macro_ms_ssim": 0.8584476323083617,
+            "city_macro_psnr": 23.37244370051344,
+            "city_macro_ssim": 0.8105115384967233,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B1_repeat3_seed20261211.json",
+            "sample_micro_lpips": 0.23027637375915636,
+            "sample_micro_ms_ssim": 0.8581097583692582,
+            "sample_micro_psnr": 23.62870784718626,
+            "sample_micro_ssim": 0.8104997303055935,
+            "seed": 20261211
+          }
+        ],
+        "sample_micro_lpips_mean": 0.2286031977759033,
+        "sample_micro_lpips_seed_std": 0.002239125796539083,
+        "sample_micro_ms_ssim_mean": 0.8610901304802607,
+        "sample_micro_ms_ssim_seed_std": 0.00278868550249357,
+        "sample_micro_psnr_mean": 23.696588958638923,
+        "sample_micro_psnr_seed_std": 0.06048631817839745,
+        "sample_micro_ssim_mean": 0.8110440051881342,
+        "sample_micro_ssim_seed_std": 0.0018117357925191927
+      },
+      "B2_synthetic_raw3": {
+        "city_macro_lpips_mean": 0.22560811148348028,
+        "city_macro_lpips_seed_std": 0.0004892808615810379,
+        "city_macro_ms_ssim_mean": 0.8637616064744863,
+        "city_macro_ms_ssim_seed_std": 0.0008862761499893442,
+        "city_macro_psnr_mean": 23.488296290658123,
+        "city_macro_psnr_seed_std": 0.0047566851139728165,
+        "city_macro_ssim_mean": 0.8112052995516749,
+        "city_macro_ssim_seed_std": 0.0004621458059998913,
+        "rows": [
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.22496646872404422,
+            "city_macro_ms_ssim": 0.8638722760053912,
+            "city_macro_psnr": 23.48636228841562,
+            "city_macro_ssim": 0.8111848405464214,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B2_synthetic_raw3_seed20261209.json",
+            "sample_micro_lpips": 0.22652832375442394,
+            "sample_micro_ms_ssim": 0.8641965923934687,
+            "sample_micro_psnr": 23.7684853640537,
+            "sample_micro_ssim": 0.8115954196648519,
+            "seed": 20261209
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.2261532419562188,
+            "city_macro_ms_ssim": 0.8647874943097303,
+            "city_macro_psnr": 23.494843059373522,
+            "city_macro_ssim": 0.8106497957329983,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B2_synthetic_raw3_seed20261210.json",
+            "sample_micro_lpips": 0.22807548584263831,
+            "sample_micro_ms_ssim": 0.864778953106677,
+            "sample_micro_psnr": 23.758135240237433,
+            "sample_micro_ssim": 0.8108757936759073,
+            "seed": 20261210
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.22570462377017786,
+            "city_macro_ms_ssim": 0.8626250491083374,
+            "city_macro_psnr": 23.48368352418522,
+            "city_macro_ssim": 0.8117812623756051,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_test_final_B2_synthetic_raw3_seed20261211.json",
+            "sample_micro_lpips": 0.22806667048178736,
+            "sample_micro_ms_ssim": 0.862496346841093,
+            "sample_micro_psnr": 23.742442437260255,
+            "sample_micro_ssim": 0.8115574618636585,
+            "seed": 20261211
+          }
+        ],
+        "sample_micro_lpips_mean": 0.22755682669294988,
+        "sample_micro_lpips_seed_std": 0.0007272703067242082,
+        "sample_micro_ms_ssim_mean": 0.8638239641137462,
+        "sample_micro_ms_ssim_seed_std": 0.0009684047766154705,
+        "sample_micro_psnr_mean": 23.756354347183798,
+        "sample_micro_psnr_seed_std": 0.010706297026938302,
+        "sample_micro_ssim_mean": 0.8113428917348059,
+        "sample_micro_ssim_seed_std": 0.00033065152465799197
+      }
+    },
+    "val_final": {
+      "B0_intensity": {
+        "city_macro_lpips_mean": 0.2120309991240158,
+        "city_macro_lpips_seed_std": 0.0016219952810182859,
+        "city_macro_ms_ssim_mean": 0.8673928639357031,
+        "city_macro_ms_ssim_seed_std": 0.0013465901798590742,
+        "city_macro_psnr_mean": 23.581599276668573,
+        "city_macro_psnr_seed_std": 0.07937715973423515,
+        "city_macro_ssim_mean": 0.815848285940247,
+        "city_macro_ssim_seed_std": 0.0018004430055762822,
+        "rows": [
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.21042163887112644,
+            "city_macro_ms_ssim": 0.8692398944347234,
+            "city_macro_psnr": 23.66702182370072,
+            "city_macro_ssim": 0.8172408966747167,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B0_intensity_seed20261209.json",
+            "sample_micro_lpips": 0.208844537101686,
+            "sample_micro_ms_ssim": 0.8686835923194886,
+            "sample_micro_psnr": 23.192205712487603,
+            "sample_micro_ssim": 0.8139492799043655,
+            "seed": 20261209
+          },
+          {
+            "checkpoint_step": 1500,
+            "city_macro_lpips": 0.21425122604226332,
+            "city_macro_ms_ssim": 0.8668709908409854,
+            "city_macro_psnr": 23.475813907240493,
+            "city_macro_ssim": 0.8133059391240809,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B0_intensity_seed20261210.json",
+            "sample_micro_lpips": 0.21240673466026783,
+            "sample_micro_ms_ssim": 0.8664504331350327,
+            "sample_micro_psnr": 23.07504869697834,
+            "sample_micro_ssim": 0.8110748981237411,
+            "seed": 20261210
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.21142013245865765,
+            "city_macro_ms_ssim": 0.8660677065314007,
+            "city_macro_psnr": 23.601962099064508,
+            "city_macro_ssim": 0.8169980220219438,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B0_intensity_seed20261211.json",
+            "sample_micro_lpips": 0.21077756079286336,
+            "sample_micro_ms_ssim": 0.864776065826416,
+            "sample_micro_psnr": 23.13345592904671,
+            "sample_micro_ssim": 0.8136147661209107,
+            "seed": 20261211
+          }
+        ],
+        "sample_micro_lpips_mean": 0.21067627751827236,
+        "sample_micro_lpips_seed_std": 0.0014560234860458128,
+        "sample_micro_ms_ssim_mean": 0.8666366970936457,
+        "sample_micro_ms_ssim_seed_std": 0.0016006689268812325,
+        "sample_micro_psnr_mean": 23.13357011283755,
+        "sample_micro_psnr_seed_std": 0.047829219445948444,
+        "sample_micro_ssim_mean": 0.8128796480496724,
+        "sample_micro_ssim_seed_std": 0.0012834372051103273
+      },
+      "B1_repeat3": {
+        "city_macro_lpips_mean": 0.20698433516593248,
+        "city_macro_lpips_seed_std": 0.001939170456291884,
+        "city_macro_ms_ssim_mean": 0.8724146046930353,
+        "city_macro_ms_ssim_seed_std": 0.0018558263389655226,
+        "city_macro_psnr_mean": 23.706547475674597,
+        "city_macro_psnr_seed_std": 0.06519468672323732,
+        "city_macro_ssim_mean": 0.8203164151903469,
+        "city_macro_ssim_seed_std": 0.002113950181786286,
+        "rows": [
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.2047196433587406,
+            "city_macro_ms_ssim": 0.8750200399623843,
+            "city_macro_psnr": 23.762680270759034,
+            "city_macro_ssim": 0.8226962757016517,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B1_repeat3_seed20261209.json",
+            "sample_micro_lpips": 0.20317792954295874,
+            "sample_micro_ms_ssim": 0.8736812326908111,
+            "sample_micro_psnr": 23.312848259183497,
+            "sample_micro_ssim": 0.8191541820764542,
+            "seed": 20261209
+          },
+          {
+            "checkpoint_step": 1500,
+            "city_macro_lpips": 0.2094560657609675,
+            "city_macro_ms_ssim": 0.8713855974774573,
+            "city_macro_psnr": 23.615137943126143,
+            "city_macro_ssim": 0.8175595209859514,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B1_repeat3_seed20261210.json",
+            "sample_micro_lpips": 0.20788403582200407,
+            "sample_micro_ms_ssim": 0.8704494998455048,
+            "sample_micro_psnr": 23.221939493749062,
+            "sample_micro_ssim": 0.814880783200264,
+            "seed": 20261210
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.20677729637808928,
+            "city_macro_ms_ssim": 0.8708381766392647,
+            "city_macro_psnr": 23.74182421313861,
+            "city_macro_ssim": 0.8206934488834373,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B1_repeat3_seed20261211.json",
+            "sample_micro_lpips": 0.20654995041713117,
+            "sample_micro_ms_ssim": 0.868847195148468,
+            "sample_micro_psnr": 23.257078963367356,
+            "sample_micro_ssim": 0.8165896779298782,
+            "seed": 20261211
+          }
+        ],
+        "sample_micro_lpips_mean": 0.20587063859403132,
+        "sample_micro_lpips_seed_std": 0.001980396844434619,
+        "sample_micro_ms_ssim_mean": 0.8709926425615947,
+        "sample_micro_ms_ssim_seed_std": 0.0020105111701135075,
+        "sample_micro_psnr_mean": 23.263955572099974,
+        "sample_micro_psnr_seed_std": 0.03743052870718752,
+        "sample_micro_ssim_mean": 0.8168748810688656,
+        "sample_micro_ssim_seed_std": 0.001756225139633671
+      },
+      "B2_synthetic_raw3": {
+        "city_macro_lpips_mean": 0.2046893503517662,
+        "city_macro_lpips_seed_std": 0.0005727216200826545,
+        "city_macro_ms_ssim_mean": 0.8752200671479015,
+        "city_macro_ms_ssim_seed_std": 0.00047049159538432004,
+        "city_macro_psnr_mean": 23.816850417063222,
+        "city_macro_psnr_seed_std": 0.024176773256804198,
+        "city_macro_ssim_mean": 0.8216145562954976,
+        "city_macro_ssim_seed_std": 0.0005691957084702674,
+        "rows": [
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.2047091258345557,
+            "city_macro_ms_ssim": 0.8750652771962525,
+            "city_macro_psnr": 23.81616251579959,
+            "city_macro_ssim": 0.8215211972897033,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B2_synthetic_raw3_seed20261209.json",
+            "sample_micro_lpips": 0.2036677738428116,
+            "sample_micro_ms_ssim": 0.8736079270839692,
+            "sample_micro_psnr": 23.326465935876627,
+            "sample_micro_ssim": 0.8177542922496795,
+            "seed": 20261209
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.20538069137395396,
+            "city_macro_ms_ssim": 0.8758578847902396,
+            "city_macro_psnr": 23.787589982182837,
+            "city_macro_ssim": 0.8209688206744703,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B2_synthetic_raw3_seed20261210.json",
+            "sample_micro_lpips": 0.20496000327169894,
+            "sample_micro_ms_ssim": 0.8742532951831817,
+            "sample_micro_psnr": 23.34001805525836,
+            "sample_micro_ssim": 0.8173907533884048,
+            "seed": 20261210
+          },
+          {
+            "checkpoint_step": 1200,
+            "city_macro_lpips": 0.2039782338467889,
+            "city_macro_ms_ssim": 0.8747370394572123,
+            "city_macro_psnr": 23.84679875320724,
+            "city_macro_ssim": 0.8223536509223192,
+            "evidence": "evidence/cityscapes_dehaze_test_v1_val_final_B2_synthetic_raw3_seed20261211.json",
+            "sample_micro_lpips": 0.20434607437253,
+            "sample_micro_ms_ssim": 0.8723132739067078,
+            "sample_micro_psnr": 23.325321102864255,
+            "sample_micro_ssim": 0.8179734719991684,
+            "seed": 20261211
+          }
+        ],
+        "sample_micro_lpips_mean": 0.20432461716234684,
+        "sample_micro_lpips_seed_std": 0.0005277685939388357,
+        "sample_micro_ms_ssim_mean": 0.8733914987246195,
+        "sample_micro_ms_ssim_seed_std": 0.0008066604260120845,
+        "sample_micro_psnr_mean": 23.330601697999743,
+        "sample_micro_psnr_seed_std": 0.00667475336238046,
+        "sample_micro_ssim_mean": 0.817706172545751,
+        "sample_micro_ssim_seed_std": 0.0002403148965589106
+      }
+    }
+  },
+  "test_city_seed_differences_vs_B1": [
+    {
+      "city": "berlin",
+      "psnr": -0.02788001617145497,
+      "seed": 20261209,
+      "ssim": -0.0028471908367732057
+    },
+    {
+      "city": "bielefeld",
+      "psnr": 0.021133900343372147,
+      "seed": 20261209,
+      "ssim": -0.0007844675970340997
+    },
+    {
+      "city": "bonn",
+      "psnr": 0.006946528737739044,
+      "seed": 20261209,
+      "ssim": -0.0016249845857204681
+    },
+    {
+      "city": "leverkusen",
+      "psnr": -0.0010104601676417246,
+      "seed": 20261209,
+      "ssim": -0.0027600074636524585
+    },
+    {
+      "city": "mainz",
+      "psnr": -0.007484185887946637,
+      "seed": 20261209,
+      "ssim": -0.000906775061716214
+    },
+    {
+      "city": "munich",
+      "psnr": 0.006155457869699177,
+      "seed": 20261209,
+      "ssim": -0.0017206236046163337
+    },
+    {
+      "city": "berlin",
+      "psnr": 0.06271526204541189,
+      "seed": 20261210,
+      "ssim": 0.0017436349435764331
+    },
+    {
+      "city": "bielefeld",
+      "psnr": 0.16865138992373474,
+      "seed": 20261210,
+      "ssim": 0.001940853029324785
+    },
+    {
+      "city": "bonn",
+      "psnr": 0.023480202456372723,
+      "seed": 20261210,
+      "ssim": 0.0018533662609432344
+    },
+    {
+      "city": "leverkusen",
+      "psnr": 0.062421564181757816,
+      "seed": 20261210,
+      "ssim": 0.002417781229676841
+    },
+    {
+      "city": "mainz",
+      "psnr": 0.172542124542705,
+      "seed": 20261210,
+      "ssim": 0.0018836825886028308
+    },
+    {
+      "city": "munich",
+      "psnr": -0.024921407494559844,
+      "seed": 20261210,
+      "ssim": 0.0013779579994067648
+    },
+    {
+      "city": "berlin",
+      "psnr": 0.11895768105746285,
+      "seed": 20261211,
+      "ssim": 0.00048489912467841734
+    },
+    {
+      "city": "bielefeld",
+      "psnr": 0.08991963104437417,
+      "seed": 20261211,
+      "ssim": 0.0012443282986214221
+    },
+    {
+      "city": "bonn",
+      "psnr": 0.08263812262999437,
+      "seed": 20261211,
+      "ssim": 0.0012928312239439688
+    },
+    {
+      "city": "leverkusen",
+      "psnr": 0.14516395329997778,
+      "seed": 20261211,
+      "ssim": 0.001834593970200138
+    },
+    {
+      "city": "mainz",
+      "psnr": 0.11606347275361983,
+      "seed": 20261211,
+      "ssim": 0.0014099748742659735
+    },
+    {
+      "city": "munich",
+      "psnr": 0.11469608124521713,
+      "seed": 20261211,
+      "ssim": 0.0013517157815808867
+    }
+  ],
+  "test_city_seed_positive_psnr": 14,
+  "test_city_seed_total": 18
+}

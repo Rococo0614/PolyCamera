@@ -1,0 +1,104 @@
+{
+  "claim_boundary": "Fit/development calibration only; official test files are not read. B2d uses released derived AoLP/DoLP and is not measured raw4. Segmentation is a representation probe, not image quality.",
+  "data": {
+    "data_root": "/mnt/ssd/polycamera_offline/datasets/rgbpglass/RGBP-Glass/train",
+    "development_samples": 718,
+    "fit_samples": 2487,
+    "official_test_accessed": false,
+    "split": "evidence/rgbpglass_train_development_split_v1.json",
+    "split_sha256": "1b1b76d0cb2d07264f472259aa2b276321220841c5eb94eb3723b816adccf02b"
+  },
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "rgbp-glass-mit-b0-attribution-run-v1",
+  "full_result": "/mnt/ssd/polycamera_offline/runs/rgbpglass_attribution_calibration_v2/B1_repeat/seed_20261204/result.json",
+  "full_result_sha256": "4557f4a35eaa6bfacf071aee12aac571d79890a9b248d4af19a59fa8e6449db8",
+  "history": [
+    {
+      "development": {
+        "macro_ber_percent": 25.815460029431613,
+        "macro_boundary_f": 0.3122566278939151,
+        "macro_iou_percent": 52.55079283918314,
+        "macro_mae": 0.29604809987553315,
+        "micro_iou_percent": 56.41289034794335,
+        "samples": 718
+      },
+      "step": 400
+    },
+    {
+      "development": {
+        "macro_ber_percent": 24.590108988948923,
+        "macro_boundary_f": 0.33076492397879226,
+        "macro_iou_percent": 56.62904331237583,
+        "macro_mae": 0.3001709200057894,
+        "micro_iou_percent": 59.735284067002645,
+        "samples": 718
+      },
+      "step": 800
+    },
+    {
+      "development": {
+        "macro_ber_percent": 26.278407298126897,
+        "macro_boundary_f": 0.325809883150381,
+        "macro_iou_percent": 56.029836626240225,
+        "macro_mae": 0.3208930167346197,
+        "micro_iou_percent": 59.14519612574829,
+        "samples": 718
+      },
+      "step": 1200
+    },
+    {
+      "development": {
+        "macro_ber_percent": 24.807728023350275,
+        "macro_boundary_f": 0.33423309887558333,
+        "macro_iou_percent": 57.38126604004603,
+        "macro_mae": 0.30456553579082396,
+        "micro_iou_percent": 60.36243535514402,
+        "samples": 718
+      },
+      "step": 1600
+    },
+    {
+      "development": {
+        "macro_ber_percent": 24.194406834473043,
+        "macro_boundary_f": 0.33544611180710576,
+        "macro_iou_percent": 57.36492278619439,
+        "macro_mae": 0.29774248155357946,
+        "micro_iou_percent": 60.464182739265986,
+        "samples": 718
+      },
+      "step": 2000
+    },
+    {
+      "development": {
+        "macro_ber_percent": 23.701741387155668,
+        "macro_boundary_f": 0.3386048100327747,
+        "macro_iou_percent": 57.73668890155445,
+        "macro_mae": 0.2906992248723849,
+        "micro_iou_percent": 61.010573236135095,
+        "samples": 718
+      },
+      "step": 2400
+    }
+  ],
+  "mode": "B1_repeat",
+  "protocol": "rgbp-glass-mit-b0-attribution-calibration-v2",
+  "seed": 20261204,
+  "selected_checkpoint": {
+    "ber_percent": 23.701741387155668,
+    "iou_percent": 57.73668890155445,
+    "path": "/mnt/ssd/polycamera_offline/runs/rgbpglass_attribution_calibration_v2/B1_repeat/seed_20261204/best.pt",
+    "sha256": "6245355a8ee1a8b1be62a4ba1258d328e3cdcf7254d5da01735ea226bca267f5",
+    "step": 2400
+  },
+  "training": {
+    "backbone_parameters": 3319392,
+    "peak_gpu_memory_bytes": 396903424,
+    "steps": 2400,
+    "trainable_parameters": 1547013,
+    "wall_seconds": 302.68927121162415
+  }
+}

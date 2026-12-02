@@ -1,0 +1,108 @@
+{
+  "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+  "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+  "checkpoint_step": 3000,
+  "claim_boundary": "All modes, budgets, checkpoints, preprocessing, and thresholds were frozen on synthetic fit/development before this compact-model real evaluation. Surface normals are not metric depth or full 3D reconstruction.",
+  "data_root": "/mnt/ssd/polycamera_offline/datasets/sfpuel/test_data/sync",
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "peak_gpu_memory_bytes": 124439040,
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "sfpuel-mit-b0-normal-attribution-real-test-v1",
+  "mode": "B1_repeat",
+  "preprocessing": "Resize four analyzer RGB images to frozen 512x512 model input; predict normals; bilinear restore to native GT size; renormalize; evaluate only released mask pixels",
+  "protocol": "sfpuel-mit-b0-normal-attribution-calibration-v2",
+  "rows": [
+    {
+      "acc_11_25": 0.3472957486394069,
+      "acc_22_50": 0.6614640121374652,
+      "acc_30_00": 0.7823607740881822,
+      "mean": 21.115856170654297,
+      "median": 15.9497709274292,
+      "rmse": 27.855253219604492,
+      "sample_id": "apple",
+      "valid_pixels": 215531
+    },
+    {
+      "acc_11_25": 0.1591169581900633,
+      "acc_22_50": 0.4418032923041145,
+      "acc_30_00": 0.5980299330575904,
+      "mean": 29.1749210357666,
+      "median": 24.96767807006836,
+      "rmse": 34.67226028442383,
+      "sample_id": "armadillo",
+      "valid_pixels": 60201
+    },
+    {
+      "acc_11_25": 0.42277321890690317,
+      "acc_22_50": 0.6181017893875385,
+      "acc_30_00": 0.6917697020636571,
+      "mean": 23.983455657958984,
+      "median": 14.499319076538086,
+      "rmse": 33.25159454345703,
+      "sample_id": "belt",
+      "valid_pixels": 226055
+    },
+    {
+      "acc_11_25": 0.43060302734375,
+      "acc_22_50": 0.6744499206542969,
+      "acc_30_00": 0.8010787963867188,
+      "mean": 18.097028732299805,
+      "median": 14.312116622924805,
+      "rmse": 23.871475219726562,
+      "sample_id": "boat",
+      "valid_pixels": 262144
+    },
+    {
+      "acc_11_25": 0.2637295840160685,
+      "acc_22_50": 0.596899941857392,
+      "acc_30_00": 0.7105158835033564,
+      "mean": 25.50293731689453,
+      "median": 18.377357482910156,
+      "rmse": 33.735023498535156,
+      "sample_id": "chair",
+      "valid_pixels": 151352
+    },
+    {
+      "acc_11_25": 0.5100347330747795,
+      "acc_22_50": 0.6914699266159244,
+      "acc_30_00": 0.7878332988497145,
+      "mean": 18.272274017333984,
+      "median": 10.797454833984375,
+      "rmse": 26.111412048339844,
+      "sample_id": "donut",
+      "valid_pixels": 227161
+    },
+    {
+      "acc_11_25": 0.33005205649200625,
+      "acc_22_50": 0.6161600954272511,
+      "acc_30_00": 0.746596640358547,
+      "mean": 21.69074821472168,
+      "median": 17.061687469482422,
+      "rmse": 27.777387619018555,
+      "sample_id": "loong",
+      "valid_pixels": 172697
+    }
+  ],
+  "seed": 20261207,
+  "summary": {
+    "acc_11_25": 0.35194361809471114,
+    "acc_22_50": 0.6143355683405689,
+    "acc_30_00": 0.7311692897582523,
+    "mean": 22.548174449375697,
+    "median": 16.56648349761963,
+    "rmse": 29.61062949044364,
+    "samples": 7
+  },
+  "timing": {
+    "mean_ms": 5.083521672834952,
+    "p50_ms": 5.0692325457930565,
+    "p95_ms": 5.42267772834748,
+    "samples": 6,
+    "scope": "GPU encoder+adapter+normal head+native interpolation; excludes PNG decode, representation construction, metrics, and saving"
+  },
+  "training_result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/result.json",
+  "training_result_sha256": "463c190a2ea4a5973b10d2c2450d95d3edca6fad6512de247ee23a86c92717ef"
+}

@@ -1,0 +1,115 @@
+{
+  "claim_boundary": "This is a local execution of the released SfPUEL checkpoint. It is a capability line, not a matched RGB-versus-polarization retraining ablation. Surface normals are a geometry probe; saved normal maps and their orthographic integration are not metric-depth or full-3D reconstructions.",
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "peak_gpu_memory_bytes": 2316151808,
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "sfpuel-official-checkpoint-evaluation-v1",
+  "output_dir": "/mnt/ssd/polycamera_offline/runs/sfpuel_official_audit_v1/real1_seed2",
+  "protocol": {
+    "aggregation": "unweighted mean of per-sample masked angular metrics, matching tools/normal_criterion.py",
+    "canonical_resolution": 256,
+    "data_root": "/mnt/ssd/polycamera_offline/datasets/sfpuel/test_data/real1",
+    "decoder_resolution": 512,
+    "metric_domain": "released uint16 normal PNG after official save path",
+    "official_crop_and_normalization": true,
+    "pixel_samples": 2048,
+    "seed": 2
+  },
+  "rows": [
+    {
+      "acc_11_25": 0.8093474081761113,
+      "acc_22_50": 0.997022847518756,
+      "acc_30_00": 0.9989920212313502,
+      "mean": 7.114258289337158,
+      "median": 5.838416576385498,
+      "name": "ballblack",
+      "rmse": 8.63290023803711,
+      "valid_pixels": 235124
+    },
+    {
+      "acc_11_25": 0.777552654683686,
+      "acc_22_50": 0.9565158663540672,
+      "acc_30_00": 0.9786872750779086,
+      "mean": 8.848474502563477,
+      "median": 7.194701671600342,
+      "name": "bird",
+      "rmse": 11.813337326049805,
+      "valid_pixels": 103647
+    },
+    {
+      "acc_11_25": 0.4623706978902263,
+      "acc_22_50": 0.8657332350773765,
+      "acc_30_00": 0.9430170037391851,
+      "mean": 14.02780818939209,
+      "median": 11.969121932983398,
+      "name": "kettle",
+      "rmse": 17.12396812438965,
+      "valid_pixels": 183195
+    },
+    {
+      "acc_11_25": 0.6722569487001403,
+      "acc_22_50": 0.9594857757622802,
+      "acc_30_00": 0.9865656194250385,
+      "mean": 9.664477348327637,
+      "median": 8.452486038208008,
+      "name": "owlblue",
+      "rmse": 11.59705924987793,
+      "valid_pixels": 146862
+    },
+    {
+      "acc_11_25": 0.45212712359686424,
+      "acc_22_50": 0.8660849237218113,
+      "acc_30_00": 0.947915197194736,
+      "mean": 14.307366371154785,
+      "median": 12.088476181030273,
+      "name": "pineapple",
+      "rmse": 18.371715545654297,
+      "valid_pixels": 99242
+    },
+    {
+      "acc_11_25": 0.49705841638981174,
+      "acc_22_50": 0.8848036307546274,
+      "acc_30_00": 0.9569638902072457,
+      "mean": 13.007613182067871,
+      "median": 11.310650825500488,
+      "name": "rooster",
+      "rmse": 16.15415382385254,
+      "valid_pixels": 202272
+    }
+  ],
+  "summary": {
+    "acc_11_25": 0.6117855415728067,
+    "acc_22_50": 0.9216077131981532,
+    "acc_30_00": 0.9686901678125773,
+    "mean": 11.161666313807169,
+    "median": 9.475642204284668,
+    "rmse": 13.948855717976889,
+    "samples": 6
+  },
+  "timing": {
+    "model": {
+      "mean_ms": 407.58248602505773,
+      "p50_ms": 384.38150100409985,
+      "p95_ms": 514.0364708378911,
+      "samples": 5,
+      "scope": "GPU model forward only; excludes file decode, input construction, native restoration, metrics, and saving"
+    },
+    "model_and_native_restore": {
+      "mean_ms": 407.9275459982455,
+      "p50_ms": 384.7373609896749,
+      "p95_ms": 514.3622893840075,
+      "samples": 5,
+      "scope": "GPU model forward plus official native ROI restoration; excludes file decode, input construction, metrics, and saving"
+    }
+  },
+  "upstream": {
+    "checkpoint": "/mnt/ssd/polycamera_offline/cache/sfpuel/released/data/checkpoints/ckpt.pth",
+    "checkpoint_sha256": "f71a41f8b0f89ec6fa3e3061e4c172387726a62610aefe26aff9a8fa9be3e300",
+    "parameters": 166117137,
+    "repository": "https://github.com/YouweiLyu/SfPUEL",
+    "revision": "5de7fad53971272d97197bb09bcb6990afb52a17"
+  }
+}

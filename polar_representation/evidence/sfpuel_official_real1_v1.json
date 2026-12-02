@@ -1,0 +1,115 @@
+{
+  "claim_boundary": "This is a local execution of the released SfPUEL checkpoint. It is a capability line, not a matched RGB-versus-polarization retraining ablation. Surface normals are a geometry probe; saved normal maps and their orthographic integration are not metric-depth or full-3D reconstructions.",
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "peak_gpu_memory_bytes": 2316151808,
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "sfpuel-official-checkpoint-evaluation-v1",
+  "output_dir": "/mnt/ssd/polycamera_offline/runs/sfpuel_official_audit_v1/real1",
+  "protocol": {
+    "aggregation": "unweighted mean of per-sample masked angular metrics, matching tools/normal_criterion.py",
+    "canonical_resolution": 256,
+    "data_root": "/mnt/ssd/polycamera_offline/datasets/sfpuel/test_data/real1",
+    "decoder_resolution": 512,
+    "metric_domain": "released uint16 normal PNG after official save path",
+    "official_crop_and_normalization": true,
+    "pixel_samples": 2048,
+    "seed": 0
+  },
+  "rows": [
+    {
+      "acc_11_25": 0.8091305013524779,
+      "acc_22_50": 0.9968782429696671,
+      "acc_30_00": 0.9990132866062162,
+      "mean": 7.116750717163086,
+      "median": 5.836905479431152,
+      "name": "ballblack",
+      "rmse": 8.638014793395996,
+      "valid_pixels": 235124
+    },
+    {
+      "acc_11_25": 0.7777649136009726,
+      "acc_22_50": 0.9565351626192751,
+      "acc_30_00": 0.9789091821277992,
+      "mean": 8.847931861877441,
+      "median": 7.198954105377197,
+      "name": "bird",
+      "rmse": 11.791008949279785,
+      "valid_pixels": 103647
+    },
+    {
+      "acc_11_25": 0.46405742514806625,
+      "acc_22_50": 0.865716859084582,
+      "acc_30_00": 0.9430879663746281,
+      "mean": 14.018915176391602,
+      "median": 11.926132202148438,
+      "name": "kettle",
+      "rmse": 17.125459671020508,
+      "valid_pixels": 183195
+    },
+    {
+      "acc_11_25": 0.6722978033800439,
+      "acc_22_50": 0.9594789666489629,
+      "acc_30_00": 0.9864362462720104,
+      "mean": 9.668252944946289,
+      "median": 8.465787887573242,
+      "name": "owlblue",
+      "rmse": 11.601371765136719,
+      "valid_pixels": 146862
+    },
+    {
+      "acc_11_25": 0.45122024949114287,
+      "acc_22_50": 0.8658330142479999,
+      "acc_30_00": 0.9481771830475001,
+      "mean": 14.326709747314453,
+      "median": 12.099853515625,
+      "name": "pineapple",
+      "rmse": 18.387767791748047,
+      "valid_pixels": 99242
+    },
+    {
+      "acc_11_25": 0.49853168011390603,
+      "acc_22_50": 0.8844625059326056,
+      "acc_30_00": 0.9564744502452144,
+      "mean": 13.00602912902832,
+      "median": 11.280784606933594,
+      "name": "rooster",
+      "rmse": 16.158151626586914,
+      "valid_pixels": 202272
+    }
+  ],
+  "summary": {
+    "acc_11_25": 0.6121670955144349,
+    "acc_22_50": 0.9214841252505154,
+    "acc_30_00": 0.9686830524455615,
+    "mean": 11.164098262786865,
+    "median": 9.468069632848104,
+    "rmse": 13.950295766194662,
+    "samples": 6
+  },
+  "timing": {
+    "model": {
+      "mean_ms": 415.8982589840889,
+      "p50_ms": 386.3520959857851,
+      "p95_ms": 522.3330134060234,
+      "samples": 5,
+      "scope": "GPU model forward only; excludes file decode, input construction, native restoration, metrics, and saving"
+    },
+    "model_and_native_restore": {
+      "mean_ms": 416.2538307951763,
+      "p50_ms": 386.7730089696124,
+      "p95_ms": 522.6583496434614,
+      "samples": 5,
+      "scope": "GPU model forward plus official native ROI restoration; excludes file decode, input construction, metrics, and saving"
+    }
+  },
+  "upstream": {
+    "checkpoint": "/mnt/ssd/polycamera_offline/cache/sfpuel/released/data/checkpoints/ckpt.pth",
+    "checkpoint_sha256": "f71a41f8b0f89ec6fa3e3061e4c172387726a62610aefe26aff9a8fa9be3e300",
+    "parameters": 166117137,
+    "repository": "https://github.com/YouweiLyu/SfPUEL",
+    "revision": "5de7fad53971272d97197bb09bcb6990afb52a17"
+  }
+}

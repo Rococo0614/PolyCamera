@@ -1,0 +1,133 @@
+{
+  "claim_boundary": "Synthetic fit/development calibration only. Public real tests do not select budget or checkpoints. B0/B1/B2 share initialization, sampler, trainable capacity, loss, and checkpoint policy. Normal estimation is a geometry probe rather than image quality or full 3D reconstruction.",
+  "data": {
+    "development_samples": 2007,
+    "fit_samples": 17970,
+    "public_real_test_accessed": false,
+    "root": "/mnt/ssd/polycamera_offline/datasets/sfpuel/training/data",
+    "split": "evidence/sfpuel_training_split_v1.json",
+    "split_sha256": "96b50cfd104db2e5bfa0d742d6d70657688f3f31bb6ef53285c11c19c95db416"
+  },
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "sfpuel-mit-b0-normal-attribution-run-v1",
+  "full_result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/result.json",
+  "full_result_sha256": "f6064f4611805ee610cc8b2212bf5e00707febca30a005bea11ed2bcd0ca748c",
+  "history": [
+    {
+      "development": {
+        "group_macro_acc_11_25": 0.21112863054302977,
+        "group_macro_acc_22_50": 0.49202833861101863,
+        "group_macro_acc_30_00": 0.6422280073796464,
+        "group_macro_mean": 27.395317146689287,
+        "group_macro_median": 23.732952658906125,
+        "group_macro_rmse": 32.53620832051007,
+        "groups": 368,
+        "sample_macro_acc_11_25": 0.20484073458745627,
+        "sample_macro_acc_22_50": 0.48483955207854196,
+        "sample_macro_acc_30_00": 0.634309822555756,
+        "sample_macro_mean": 27.795145518042048,
+        "sample_macro_median": 24.00522463869324,
+        "sample_macro_rmse": 33.048414554890556,
+        "samples": 2007
+      },
+      "step": 600
+    },
+    {
+      "development": {
+        "group_macro_acc_11_25": 0.2363333036516052,
+        "group_macro_acc_22_50": 0.5292130657909141,
+        "group_macro_acc_30_00": 0.6781315500411593,
+        "group_macro_mean": 25.593240408706418,
+        "group_macro_median": 22.183768719591367,
+        "group_macro_rmse": 30.540145246052806,
+        "groups": 368,
+        "sample_macro_acc_11_25": 0.2323689859893085,
+        "sample_macro_acc_22_50": 0.5225476315890695,
+        "sample_macro_acc_30_00": 0.6693648123940262,
+        "sample_macro_mean": 25.904350487700018,
+        "sample_macro_median": 22.392355033516232,
+        "sample_macro_rmse": 30.954403942832318,
+        "samples": 2007
+      },
+      "step": 1200
+    },
+    {
+      "development": {
+        "group_macro_acc_11_25": 0.24976562065846944,
+        "group_macro_acc_22_50": 0.5425815779482005,
+        "group_macro_acc_30_00": 0.6862785182127348,
+        "group_macro_mean": 25.26887590383266,
+        "group_macro_median": 21.584776547466813,
+        "group_macro_rmse": 30.364674868536973,
+        "groups": 368,
+        "sample_macro_acc_11_25": 0.24540778438644797,
+        "sample_macro_acc_22_50": 0.5377255349954805,
+        "sample_macro_acc_30_00": 0.6802618289625999,
+        "sample_macro_mean": 25.525744312725436,
+        "sample_macro_median": 21.732831813235393,
+        "sample_macro_rmse": 30.723337111214114,
+        "samples": 2007
+      },
+      "step": 1800
+    },
+    {
+      "development": {
+        "group_macro_acc_11_25": 0.26856116592745655,
+        "group_macro_acc_22_50": 0.5647932384238394,
+        "group_macro_acc_30_00": 0.7040712172971005,
+        "group_macro_mean": 24.457607471233754,
+        "group_macro_median": 20.700492281137052,
+        "group_macro_rmse": 29.634439955489942,
+        "groups": 368,
+        "sample_macro_acc_11_25": 0.26298950849789177,
+        "sample_macro_acc_22_50": 0.5601015798508704,
+        "sample_macro_acc_30_00": 0.6990114036221933,
+        "sample_macro_mean": 24.713029829969916,
+        "sample_macro_median": 20.84750629576154,
+        "sample_macro_rmse": 29.98746581569381,
+        "samples": 2007
+      },
+      "step": 2400
+    },
+    {
+      "development": {
+        "group_macro_acc_11_25": 0.26603590537272853,
+        "group_macro_acc_22_50": 0.5614031159693883,
+        "group_macro_acc_30_00": 0.7011065207145307,
+        "group_macro_mean": 24.63609230579271,
+        "group_macro_median": 20.852396310786933,
+        "group_macro_rmse": 29.843247920518493,
+        "groups": 368,
+        "sample_macro_acc_11_25": 0.26072545100603955,
+        "sample_macro_acc_22_50": 0.5562900820970781,
+        "sample_macro_acc_30_00": 0.6955549676595375,
+        "sample_macro_mean": 24.90270410014078,
+        "sample_macro_median": 21.010722463619192,
+        "sample_macro_rmse": 30.210125376231407,
+        "samples": 2007
+      },
+      "step": 3000
+    }
+  ],
+  "mode": "B1_repeat",
+  "protocol": "sfpuel-mit-b0-normal-attribution-calibration-v2",
+  "seed": 20261206,
+  "selected_checkpoint": {
+    "mean": 24.457607471233754,
+    "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+    "rmse": 29.634439955489942,
+    "sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+    "step": 2400
+  },
+  "training": {
+    "backbone_parameters": 3319392,
+    "peak_gpu_memory_bytes": 298134016,
+    "steps": 3000,
+    "trainable_parameters": 1768455,
+    "wall_seconds": 332.77423453330994
+  }
+}

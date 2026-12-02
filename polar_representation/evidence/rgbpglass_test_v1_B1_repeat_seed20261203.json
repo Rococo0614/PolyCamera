@@ -1,0 +1,59 @@
+{
+  "checkpoint": "/mnt/ssd/polycamera_offline/runs/rgbpglass_attribution_calibration_v2/B1_repeat/seed_20261203/best.pt",
+  "checkpoint_sha256": "cef4f30bad1c87db39f3f915ec0ec30aa69c4131395946fb5697ccfee7da75c1",
+  "checkpoint_step": 2400,
+  "claim_boundary": "The official test set is read only after v2 calibration, all three modes, and all three paired seeds were frozen. B2d is derived AoLP/DoLP, not measured raw4. This is a segmentation representation probe and must not be presented as an image-quality score.",
+  "data": {
+    "audit": "evidence/rgbpglass_release_audit_v1.json",
+    "audit_sha256": "d2a96a0af598756a22d9231eab76b3372f5775372319eb49bd618c03696506bb",
+    "root": "/mnt/ssd/polycamera_offline/datasets/rgbpglass/RGBP-Glass/test",
+    "samples": 1304,
+    "test_archive_sha256": "26a777be8a16455ff9c25442d6c255ebdd4e451b2490f0b93353d6d90c5375c4"
+  },
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "peak_gpu_memory_bytes": 84431872,
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "rgbp-glass-mit-b0-attribution-official-test-v1",
+  "full_result": "/mnt/ssd/polycamera_offline/runs/rgbpglass_attribution_test_v1/B1_repeat/seed_20261203/full_result.json",
+  "full_result_sha256": "32f33755559cd31728fff09fcf7b3228c313b621662a102da3044e999d4bbb0e",
+  "metric_protocol": {
+    "boundary_tolerance": "ceil(0.0075 * image diagonal) pixels",
+    "checkpoint": "highest development per-image macro IoU; BER breaks exact IoU ties",
+    "metrics": [
+      "per-image macro IoU",
+      "weighted F",
+      "MAE",
+      "per-image macro BER",
+      "Boundary-F"
+    ],
+    "model_input_size": 416,
+    "output_resize": "bilinear logits to native 512x612 mask size",
+    "probability": "sigmoid without per-image min-max normalization",
+    "threshold": 0.5
+  },
+  "mode": "B1_repeat",
+  "probability_dir": "/mnt/ssd/polycamera_offline/runs/rgbpglass_attribution_test_v1/B1_repeat/seed_20261203/probability",
+  "protocol": "rgbp-glass-mit-b0-attribution-calibration-v2",
+  "seed": 20261203,
+  "summary": {
+    "macro_ber_percent": 28.752274684244046,
+    "macro_boundary_f": 0.3200450476133293,
+    "macro_iou_percent": 53.84908493881193,
+    "macro_mae": 0.32978937526924845,
+    "macro_weighted_f": 0.5445807511851491,
+    "micro_iou_percent": 56.944522654685,
+    "samples": 1304
+  },
+  "timing": {
+    "mean_ms": 4.7288121146679565,
+    "p50_ms": 4.568335018120706,
+    "p95_ms": 5.3732984233647585,
+    "samples": 1303,
+    "scope": "GPU model only at 416x416 plus native-size logit interpolation; excludes file decode, representation construction, metric computation, and saving"
+  },
+  "training_result": "/mnt/ssd/polycamera_offline/runs/rgbpglass_attribution_calibration_v2/B1_repeat/seed_20261203/result.json",
+  "training_result_sha256": "7f9741141fbcd596063ebd074263e89ec721b3fb7bdf67333004ecefd9886e87"
+}

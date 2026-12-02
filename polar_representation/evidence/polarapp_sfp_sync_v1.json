@@ -1,0 +1,322 @@
+{
+  "claim_boundary": "Surface normals are the quantitative geometry probe. The integrated maps are orthographic Frankot-Chellappa-style 2.5D visualizations without metric depth scale and are not full 3D reconstructions. rgb_repeat and shuffle are inference sensitivity tests on a polarization-trained checkpoint, not matched retraining ablations.",
+  "contact_sheet": "evidence/images/sfp_v1/sync.png",
+  "environment": {
+    "cuda": "12.8",
+    "demnet_parameters": 3818584,
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "peak_gpu_memory_bytes": 2358533632,
+    "tasknet_parameters": 4093096,
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "polarapp-sfp-official-checkpoint-evaluation-v1",
+  "protocol": {
+    "aggregation": "unweighted mean of per-sample masked angular metrics, matching public evaluation",
+    "data_root": "/mnt/ssd/polycamera_offline/datasets/sfpuel/test_data/sync",
+    "modes": {
+      "full": "released four analyzer RGB images",
+      "rgb_repeat": "per-sample four-angle RGB mean repeated into all analyzer slots",
+      "shuffle": "four analyzer images from the next sample"
+    },
+    "samples": [
+      "apple",
+      "armadillo",
+      "belt",
+      "boat",
+      "chair",
+      "donut",
+      "loong"
+    ]
+  },
+  "rows": {
+    "full": [
+      {
+        "acc_11_25": 0.9631793106328091,
+        "acc_22_50": 0.9960516120650857,
+        "acc_30_00": 0.9978564568437951,
+        "mean": 2.0943140983581543,
+        "median": 0.0,
+        "mode": "full",
+        "name": "apple",
+        "rmse": 5.147528648376465,
+        "valid_pixels": 215531
+      },
+      {
+        "acc_11_25": 0.8714639291706118,
+        "acc_22_50": 0.970282885666351,
+        "acc_30_00": 0.9858308001528214,
+        "mean": 4.391523361206055,
+        "median": 0.0,
+        "mode": "full",
+        "name": "armadillo",
+        "rmse": 9.19891357421875,
+        "valid_pixels": 60201
+      },
+      {
+        "acc_11_25": 0.8075689544579859,
+        "acc_22_50": 0.9418858242463117,
+        "acc_30_00": 0.9730552299219216,
+        "mean": 6.73413610458374,
+        "median": 4.227162837982178,
+        "mode": "full",
+        "name": "belt",
+        "rmse": 12.418855667114258,
+        "valid_pixels": 226055
+      },
+      {
+        "acc_11_25": 0.8863258361816406,
+        "acc_22_50": 0.9570159912109375,
+        "acc_30_00": 0.9751472473144531,
+        "mean": 3.8898565769195557,
+        "median": 0.0,
+        "mode": "full",
+        "name": "boat",
+        "rmse": 9.990047454833984,
+        "valid_pixels": 262144
+      },
+      {
+        "acc_11_25": 0.9326999312860088,
+        "acc_22_50": 0.9921441408108251,
+        "acc_30_00": 0.9958837676409958,
+        "mean": 2.9703376293182373,
+        "median": 0.0,
+        "mode": "full",
+        "name": "chair",
+        "rmse": 6.662574768066406,
+        "valid_pixels": 151352
+      },
+      {
+        "acc_11_25": 0.9671334428004807,
+        "acc_22_50": 0.987995298488737,
+        "acc_30_00": 0.9897077403251439,
+        "mean": 2.467737913131714,
+        "median": 0.0,
+        "mode": "full",
+        "name": "donut",
+        "rmse": 8.58143138885498,
+        "valid_pixels": 227161
+      },
+      {
+        "acc_11_25": 0.8970219517420684,
+        "acc_22_50": 0.9774460471229958,
+        "acc_30_00": 0.9871914393417373,
+        "mean": 4.550130367279053,
+        "median": 0.6946433186531067,
+        "mode": "full",
+        "name": "loong",
+        "rmse": 10.127591133117676,
+        "valid_pixels": 172697
+      }
+    ],
+    "rgb_repeat": [
+      {
+        "acc_11_25": 0.139330305153319,
+        "acc_22_50": 0.29737717544111986,
+        "acc_30_00": 0.42979896163428927,
+        "mean": 34.31525802612305,
+        "median": 33.73970031738281,
+        "mode": "rgb_repeat",
+        "name": "apple",
+        "rmse": 39.86927795410156,
+        "valid_pixels": 215531
+      },
+      {
+        "acc_11_25": 0.43843125529476257,
+        "acc_22_50": 0.6401388681251142,
+        "acc_30_00": 0.7651035697081444,
+        "mean": 17.557701110839844,
+        "median": 15.088757514953613,
+        "mode": "rgb_repeat",
+        "name": "armadillo",
+        "rmse": 25.016637802124023,
+        "valid_pixels": 60201
+      },
+      {
+        "acc_11_25": 0.18661830085598638,
+        "acc_22_50": 0.4636482272013448,
+        "acc_30_00": 0.7204795293180863,
+        "mean": 24.796905517578125,
+        "median": 23.08784294128418,
+        "mode": "rgb_repeat",
+        "name": "belt",
+        "rmse": 29.692569732666016,
+        "valid_pixels": 226055
+      },
+      {
+        "acc_11_25": 0.10727310180664062,
+        "acc_22_50": 0.24392318725585938,
+        "acc_30_00": 0.3842582702636719,
+        "mean": 37.59369659423828,
+        "median": 39.936607360839844,
+        "mode": "rgb_repeat",
+        "name": "boat",
+        "rmse": 42.765167236328125,
+        "valid_pixels": 262144
+      },
+      {
+        "acc_11_25": 0.3246141445108092,
+        "acc_22_50": 0.5654566837570696,
+        "acc_30_00": 0.6736283630213014,
+        "mean": 28.44911766052246,
+        "median": 19.393178939819336,
+        "mode": "rgb_repeat",
+        "name": "chair",
+        "rmse": 40.751956939697266,
+        "valid_pixels": 151352
+      },
+      {
+        "acc_11_25": 0.07157478616487865,
+        "acc_22_50": 0.11689946777835984,
+        "acc_30_00": 0.1646013180079327,
+        "mean": 42.98781204223633,
+        "median": 48.2402229309082,
+        "mode": "rgb_repeat",
+        "name": "donut",
+        "rmse": 45.82252502441406,
+        "valid_pixels": 227161
+      },
+      {
+        "acc_11_25": 0.18627422595644394,
+        "acc_22_50": 0.7112804507316283,
+        "acc_30_00": 0.8799110580959716,
+        "mean": 20.663896560668945,
+        "median": 20.68773078918457,
+        "mode": "rgb_repeat",
+        "name": "loong",
+        "rmse": 25.360872268676758,
+        "valid_pixels": 172697
+      }
+    ],
+    "shuffle": [
+      {
+        "acc_11_25": 0.025574047352816997,
+        "acc_22_50": 0.06681637444265558,
+        "acc_30_00": 0.1061842611967652,
+        "mean": 55.33894348144531,
+        "median": 61.59736251831055,
+        "mode": "shuffle",
+        "name": "apple",
+        "rmse": 58.64273452758789,
+        "valid_pixels": 215531
+      },
+      {
+        "acc_11_25": 0.04029833391471902,
+        "acc_22_50": 0.09616119333565888,
+        "acc_30_00": 0.14767196558196707,
+        "mean": 61.637020111083984,
+        "median": 61.937400817871094,
+        "mode": "shuffle",
+        "name": "armadillo",
+        "rmse": 67.864501953125,
+        "valid_pixels": 60201
+      },
+      {
+        "acc_11_25": 0.3052619937625799,
+        "acc_22_50": 0.410081617305523,
+        "acc_30_00": 0.46861162106566984,
+        "mean": 39.737239837646484,
+        "median": 33.9574089050293,
+        "mode": "shuffle",
+        "name": "belt",
+        "rmse": 51.63168716430664,
+        "valid_pixels": 226055
+      },
+      {
+        "acc_11_25": 0.079437255859375,
+        "acc_22_50": 0.18106842041015625,
+        "acc_30_00": 0.24806594848632812,
+        "mean": 48.193267822265625,
+        "median": 47.435890197753906,
+        "mode": "shuffle",
+        "name": "boat",
+        "rmse": 55.04776382446289,
+        "valid_pixels": 262144
+      },
+      {
+        "acc_11_25": 0.1376063745441091,
+        "acc_22_50": 0.2871584121782335,
+        "acc_30_00": 0.4022675617104498,
+        "mean": 43.32875442504883,
+        "median": 37.958953857421875,
+        "mode": "shuffle",
+        "name": "chair",
+        "rmse": 52.339385986328125,
+        "valid_pixels": 151352
+      },
+      {
+        "acc_11_25": 0.09063615673465075,
+        "acc_22_50": 0.36345147274400097,
+        "acc_30_00": 0.4092912075576353,
+        "mean": 45.15977096557617,
+        "median": 45.654144287109375,
+        "mode": "shuffle",
+        "name": "donut",
+        "rmse": 54.400394439697266,
+        "valid_pixels": 227161
+      },
+      {
+        "acc_11_25": 0.060209499875504495,
+        "acc_22_50": 0.35809539250826594,
+        "acc_30_00": 0.40174988563785125,
+        "mean": 46.02915573120117,
+        "median": 42.04146194458008,
+        "mode": "shuffle",
+        "name": "loong",
+        "rmse": 56.020931243896484,
+        "valid_pixels": 172697
+      }
+    ]
+  },
+  "summaries": {
+    "full": {
+      "acc_11_25": 0.9036276223245151,
+      "acc_22_50": 0.974688828515892,
+      "acc_30_00": 0.9863818116486954,
+      "mean": 3.871148007256644,
+      "median": 0.7031151652336121,
+      "rmse": 8.875277519226074,
+      "samples": 7
+    },
+    "rgb_repeat": {
+      "acc_11_25": 0.2077308742489772,
+      "acc_22_50": 0.43410343718435657,
+      "acc_30_00": 0.5739687242927711,
+      "mean": 29.480626787458146,
+      "median": 28.596291542053223,
+      "rmse": 35.61128670828683,
+      "samples": 7
+    },
+    "shuffle": {
+      "acc_11_25": 0.10557480886339361,
+      "acc_22_50": 0.25183326898921343,
+      "acc_30_00": 0.3119774930338095,
+      "mean": 48.489164624895366,
+      "median": 47.22608893258231,
+      "rmse": 56.56391416277204,
+      "samples": 7
+    }
+  },
+  "timing": {
+    "full": {
+      "mean_ms": 122.74189795910691,
+      "p50_ms": 122.88049893686548,
+      "p95_ms": 130.64434274565428
+    },
+    "rgb_repeat": {
+      "mean_ms": 120.03995798295364,
+      "p50_ms": 116.21951445704326,
+      "p95_ms": 130.50834977184422
+    },
+    "shuffle": {
+      "mean_ms": 121.9836653326638,
+      "p50_ms": 120.16271153697744,
+      "p95_ms": 131.4718064677436
+    }
+  },
+  "upstream": {
+    "demnet_sha256": "d7fb0344110e80c196e411dc5406626d287c95a27a78fafe3dec9bfceb6f043a",
+    "repository": "https://github.com/roydon-luo/PolarAPP",
+    "revision": "59ed5795ddb42990b46b6ed8a7fac85a05836a7a",
+    "tasknet_sha256": "518512b82efcf53f219fd631e84f759043da2f11c2ed0aef88f9f858a6f43b0b"
+  }
+}

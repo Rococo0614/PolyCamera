@@ -1,0 +1,95 @@
+{
+  "claim_boundary": "Budget stability is decided by the pre-registered calibration seed. Additional paired seeds quantify direction under the frozen budget. Only this synthetic development gate can open one frozen real1/sync evaluation; real results cannot change the protocol.",
+  "config": "configs/sfpuel_attribution_calibration_v2.json",
+  "experiment": "sfpuel-mit-b0-normal-calibration-summary-v2",
+  "gate": {
+    "b2_mae_lower_than_b0_all_development_seeds": true,
+    "b2_mae_lower_than_b1_all_development_seeds": true,
+    "b2_minus_b0_mean_degrees": -2.3014838757358844,
+    "b2_minus_b1_mean_degrees": -2.2745490725794575,
+    "calibration_seed_budget_stable_all_modes": true,
+    "complete_three_seed_development_matrix": true,
+    "open_single_frozen_real_evaluation": true
+  },
+  "protocol": "sfpuel-mit-b0-normal-attribution-calibration-v2",
+  "rows": {
+    "B0_s0": [
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B0_s0_seed20261206.json",
+        "final_interval_mae_change": 0.172492783259802,
+        "seed": 20261206,
+        "selected_group_macro_mae": 24.427147911598478,
+        "selected_group_macro_rmse": 29.615065173937886,
+        "selected_step": 2400
+      },
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B0_s0_seed20261207.json",
+        "final_interval_mae_change": -0.15300337952376708,
+        "seed": 20261207,
+        "selected_group_macro_mae": 24.630350444509908,
+        "selected_group_macro_rmse": 29.789549204737362,
+        "selected_step": 3000
+      },
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B0_s0_seed20261208.json",
+        "final_interval_mae_change": -0.1468534891777793,
+        "seed": 20261208,
+        "selected_group_macro_mae": 24.51943966480974,
+        "selected_group_macro_rmse": 29.702750047516705,
+        "selected_step": 3000
+      }
+    ],
+    "B1_repeat": [
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B1_repeat_seed20261206.json",
+        "final_interval_mae_change": 0.17848483455895803,
+        "seed": 20261206,
+        "selected_group_macro_mae": 24.457607471233754,
+        "selected_group_macro_rmse": 29.634439955489942,
+        "selected_step": 2400
+      },
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B1_repeat_seed20261207.json",
+        "final_interval_mae_change": -0.160288343960179,
+        "seed": 20261207,
+        "selected_group_macro_mae": 24.625175374532812,
+        "selected_group_macro_rmse": 29.74158676262185,
+        "selected_step": 3000
+      },
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B1_repeat_seed20261208.json",
+        "final_interval_mae_change": -0.160946446853103,
+        "seed": 20261208,
+        "selected_group_macro_mae": 24.41335076568228,
+        "selected_group_macro_rmse": 29.559508465144617,
+        "selected_step": 3000
+      }
+    ],
+    "B2_raw4": [
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B2_raw4_seed20261206.json",
+        "final_interval_mae_change": 0.019819016539866396,
+        "seed": 20261206,
+        "selected_group_macro_mae": 22.44845698746112,
+        "selected_group_macro_rmse": 27.814799405425774,
+        "selected_step": 2400
+      },
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B2_raw4_seed20261207.json",
+        "final_interval_mae_change": -0.1630859182190072,
+        "seed": 20261207,
+        "selected_group_macro_mae": 22.49671178125192,
+        "selected_group_macro_rmse": 27.817736057369988,
+        "selected_step": 3000
+      },
+      {
+        "evidence": "evidence/sfpuel_calibration_v2_B2_raw4_seed20261208.json",
+        "final_interval_mae_change": -0.27436262808308953,
+        "seed": 20261208,
+        "selected_group_macro_mae": 21.727317624997433,
+        "selected_group_macro_rmse": 27.140730710055877,
+        "selected_step": 3000
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "claim_boundary": "This is a local execution of the released SfPUEL checkpoint. It is a capability line, not a matched RGB-versus-polarization retraining ablation. Surface normals are a geometry probe; saved normal maps and their orthographic integration are not metric-depth or full-3D reconstructions.",
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "peak_gpu_memory_bytes": 2312743936,
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "sfpuel-official-checkpoint-evaluation-v1",
+  "output_dir": "/mnt/ssd/polycamera_offline/runs/sfpuel_official_audit_v1/sync",
+  "protocol": {
+    "aggregation": "unweighted mean of per-sample masked angular metrics, matching tools/normal_criterion.py",
+    "canonical_resolution": 256,
+    "data_root": "/mnt/ssd/polycamera_offline/datasets/sfpuel/test_data/sync",
+    "decoder_resolution": 512,
+    "metric_domain": "released uint16 normal PNG after official save path",
+    "official_crop_and_normalization": true,
+    "pixel_samples": 2048,
+    "seed": 0
+  },
+  "rows": [
+    {
+      "acc_11_25": 0.8192603384199952,
+      "acc_22_50": 0.9737995926340063,
+      "acc_30_00": 0.9868371603156855,
+      "mean": 8.01058578491211,
+      "median": 6.13162088394165,
+      "name": "apple",
+      "rmse": 10.649515151977539,
+      "valid_pixels": 215531
+    },
+    {
+      "acc_11_25": 0.6364013886812512,
+      "acc_22_50": 0.8755170179897344,
+      "acc_30_00": 0.9238716964834471,
+      "mean": 12.48491382598877,
+      "median": 8.652490615844727,
+      "name": "armadillo",
+      "rmse": 17.759326934814453,
+      "valid_pixels": 60201
+    },
+    {
+      "acc_11_25": 0.5859812877397094,
+      "acc_22_50": 0.8618522041096194,
+      "acc_30_00": 0.9250315188781492,
+      "mean": 12.30892562866211,
+      "median": 8.608750343322754,
+      "name": "belt",
+      "rmse": 18.15955924987793,
+      "valid_pixels": 226055
+    },
+    {
+      "acc_11_25": 0.5560951232910156,
+      "acc_22_50": 0.8579673767089844,
+      "acc_30_00": 0.9218406677246094,
+      "mean": 13.049154281616211,
+      "median": 9.730993270874023,
+      "name": "boat",
+      "rmse": 17.948143005371094,
+      "valid_pixels": 262144
+    },
+    {
+      "acc_11_25": 0.8010333527142026,
+      "acc_22_50": 0.9475989745758232,
+      "acc_30_00": 0.9681603150272213,
+      "mean": 8.565468788146973,
+      "median": 5.778162956237793,
+      "name": "chair",
+      "rmse": 13.54171085357666,
+      "valid_pixels": 151352
+    },
+    {
+      "acc_11_25": 0.8369350372643192,
+      "acc_22_50": 0.9584831903363693,
+      "acc_30_00": 0.9742737529769635,
+      "mean": 9.695500373840332,
+      "median": 8.032234191894531,
+      "name": "donut",
+      "rmse": 12.919544219970703,
+      "valid_pixels": 227161
+    },
+    {
+      "acc_11_25": 0.673300636374691,
+      "acc_22_50": 0.904746463459122,
+      "acc_30_00": 0.9525585273629537,
+      "mean": 9.892119407653809,
+      "median": 6.169170379638672,
+      "name": "loong",
+      "rmse": 16.16628646850586,
+      "valid_pixels": 172697
+    }
+  ],
+  "summary": {
+    "acc_11_25": 0.7012867377835976,
+    "acc_22_50": 0.9114235456876656,
+    "acc_30_00": 0.95036766268129,
+    "mean": 10.572381155831474,
+    "median": 7.586203234536307,
+    "rmse": 15.306297983442034,
+    "samples": 7
+  },
+  "timing": {
+    "model": {
+      "mean_ms": 596.4752793079242,
+      "p50_ms": 624.9858374940231,
+      "p95_ms": 770.54232271621,
+      "samples": 6,
+      "scope": "GPU model forward only; excludes file decode, input construction, native restoration, metrics, and saving"
+    },
+    "model_and_native_restore": {
+      "mean_ms": 596.9303439875754,
+      "p50_ms": 625.3024560282938,
+      "p95_ms": 770.8614444418345,
+      "samples": 6,
+      "scope": "GPU model forward plus official native ROI restoration; excludes file decode, input construction, metrics, and saving"
+    }
+  },
+  "upstream": {
+    "checkpoint": "/mnt/ssd/polycamera_offline/cache/sfpuel/released/data/checkpoints/ckpt.pth",
+    "checkpoint_sha256": "f71a41f8b0f89ec6fa3e3061e4c172387726a62610aefe26aff9a8fa9be3e300",
+    "parameters": 166117137,
+    "repository": "https://github.com/YouweiLyu/SfPUEL",
+    "revision": "5de7fad53971272d97197bb09bcb6990afb52a17"
+  }
+}

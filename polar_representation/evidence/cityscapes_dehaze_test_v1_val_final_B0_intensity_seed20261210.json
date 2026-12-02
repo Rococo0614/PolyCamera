@@ -1,0 +1,94 @@
+{
+  "checkpoint": "/mnt/ssd/polycamera_offline/runs/cityscapes_dehaze_calibration_v1/B0_intensity/seed_20261210/best.pt",
+  "checkpoint_sha256": "16a6418caede0922302a1dd97e80c3e6b3bb358c35cbe2fddf3e0d40d03d192e",
+  "checkpoint_step": 1500,
+  "claim_boundary": "This line is a compact matched synthetic-polarization attribution experiment. It does not reproduce the 44.7M-parameter four-subnetwork capability model and does not establish measured real-camera polarization gains.",
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "peak_gpu_memory_bytes": 216601088,
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "cityscapes-synthetic-polar-dehaze-frozen-evaluation-v1",
+  "full_result": "/mnt/ssd/polycamera_offline/runs/cityscapes_dehaze_test_v1/val_final/B0_intensity/seed_20261210/result.json",
+  "full_result_sha256": "9b795a8c01f0e528363545a08cdde75c188498499458b775b35b192fbb1ffcbd",
+  "mode": "B0_intensity",
+  "protocol": "cityscapes-synthetic-polar-dehaze-mit-b0-calibration-v1",
+  "seed": 20261210,
+  "split": "evidence/cityscapes_dehaze_split_v1.json",
+  "split_sha256": "23f90d333889c697b2b2ed996652129f657501aefe0e5c033dbc47ffcc81dfd6",
+  "subset": "val_final",
+  "summary": {
+    "cities": 3,
+    "city_macro_lpips": 0.21425122604226332,
+    "city_macro_ms_ssim": 0.8668709908409854,
+    "city_macro_psnr": 23.475813907240493,
+    "city_macro_ssim": 0.8133059391240809,
+    "input_sample_micro_psnr": 11.890839211991574,
+    "input_sample_micro_ssim": 0.7104006773233413,
+    "per_city": {
+      "frankfurt": {
+        "lpips": 0.20072466707073347,
+        "ms_ssim": 0.8672348814510674,
+        "psnr": 22.17682397134695,
+        "samples": 267,
+        "ssim": 0.8106734111960907
+      },
+      "lindau": {
+        "lpips": 0.21133188436091957,
+        "ms_ssim": 0.8689937793602378,
+        "psnr": 24.16778382978814,
+        "samples": 59,
+        "ssim": 0.820877203496836
+      },
+      "munster": {
+        "lpips": 0.23069712669513692,
+        "ms_ssim": 0.8643843117116512,
+        "psnr": 24.082833920586392,
+        "samples": 174,
+        "ssim": 0.8083672026793162
+      }
+    },
+    "per_severity": {
+      "medium_t_0.25_0.50": {
+        "input_psnr": 8.031585638072436,
+        "lpips": 0.4029405415058136,
+        "ms_ssim": 0.7366394599278768,
+        "psnr": 18.92496842176283,
+        "samples": 6,
+        "ssim": 0.6827894349892935
+      },
+      "mild_t_0.50_0.75": {
+        "input_psnr": 11.545351039294527,
+        "lpips": 0.2191559654727046,
+        "ms_ssim": 0.8627015169976013,
+        "psnr": 22.87875128415323,
+        "samples": 448,
+        "ssim": 0.8060505335618343
+      },
+      "very_mild_t_ge_0.75": {
+        "input_psnr": 15.758974490508788,
+        "lpips": 0.12182285976798637,
+        "ms_ssim": 0.9198934824570365,
+        "psnr": 25.5281296229988,
+        "samples": 46,
+        "ssim": 0.8767407264398492
+      }
+    },
+    "sample_micro_lpips": 0.21240673466026783,
+    "sample_micro_ms_ssim": 0.8664504331350327,
+    "sample_micro_psnr": 23.07504869697834,
+    "sample_micro_ssim": 0.8110748981237411,
+    "samples": 500
+  },
+  "timing": {
+    "batch_size": 4,
+    "batches": 123,
+    "mean_ms_per_batch": 5.4895842771568315,
+    "p50_ms_per_batch": 5.05327305290848,
+    "p95_ms_per_batch": 7.231319195125251,
+    "scope": "GPU model only; excludes NPZ loading, physical synthesis, metrics, and saving"
+  },
+  "training_result": "/mnt/ssd/polycamera_offline/runs/cityscapes_dehaze_calibration_v1/B0_intensity/seed_20261210/result.json",
+  "training_result_sha256": "83f9d0e4a03e505892b996dda5fc93ea2b32f433e3d8b2f1d3ba3c00ec498f7a"
+}

@@ -1,0 +1,2800 @@
+{
+  "claim_boundary": "Fit and frozen validation only; release test is not read. This 500-step calibration is not comparable to the official 200-epoch DIRS capability run.",
+  "config": "configs/reflection_dirs_calibration_v2.json",
+  "config_sha256": "ae17a98a5e3e2555129ba3b093bf68835b82ddab10690f0b9876fb305949e218",
+  "data": {
+    "clean_validation_samples": 10,
+    "fit_samples": 5352,
+    "fit_scenes": 49,
+    "plan_sha256": "3cf20cbce807cd695f6f1842601d45c8d4b50228b3b2daa4e0c808cf0e57c070",
+    "root": "/mnt/ssd/polycamera_offline/datasets/polargb",
+    "split_sha256": "34fff8e3b6292c5b4d7ef22b6b5da768c14c05b7695300f6c98af49eff5cb854",
+    "validation_samples": 50,
+    "validation_scenes": 10,
+    "validation_subset_sha256": "7d90116c0352bd8cb45784f71eff5157f9dae736455c344341a507ce43acf1ca"
+  },
+  "environment": {
+    "concurrent_gpu_processes": "pynvml module not found, please install nvidia-ml-py",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "polargb-dirs-pair-attribution-calibration-run-v1",
+  "final_checkpoint": {
+    "path": "/mnt/ssd/polycamera_offline/runs/dirs_reflection_calibration_v2/B2_raw4/seed_20261129/final.pt",
+    "sha256": "bc6e7c3ba9bfadb9ca88007e2e61ec406a917fd76afbe376a89625f4ccc5c8c5"
+  },
+  "history": [
+    {
+      "clean": {
+        "per_scene": {
+          "06": {
+            "psnr": 4.578752000856175,
+            "samples": 1,
+            "ssim": 0.005068224389106035
+          },
+          "12": {
+            "psnr": 6.738729305263585,
+            "samples": 1,
+            "ssim": 0.006099488120526075
+          },
+          "20": {
+            "psnr": 6.882147650211806,
+            "samples": 1,
+            "ssim": 0.00811340194195509
+          },
+          "25": {
+            "psnr": 7.1286085612866,
+            "samples": 1,
+            "ssim": 0.004946031142026186
+          },
+          "35": {
+            "psnr": 7.981234919208177,
+            "samples": 1,
+            "ssim": 0.005009898450225592
+          },
+          "42": {
+            "psnr": 7.734083746944117,
+            "samples": 1,
+            "ssim": 0.005431676283478737
+          },
+          "49": {
+            "psnr": 6.540671704795278,
+            "samples": 1,
+            "ssim": 0.004969303961843252
+          },
+          "50": {
+            "psnr": 7.312498898073749,
+            "samples": 1,
+            "ssim": 0.005007444880902767
+          },
+          "55": {
+            "psnr": 7.14776310578865,
+            "samples": 1,
+            "ssim": 0.007919710129499435
+          },
+          "57": {
+            "psnr": 6.181591795178325,
+            "samples": 1,
+            "ssim": 0.005692231003195047
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/06/clean",
+            "psnr": 4.578752000856175,
+            "scene": "06",
+            "ssim": 0.005068224389106035
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/12/clean",
+            "psnr": 6.738729305263585,
+            "scene": "12",
+            "ssim": 0.006099488120526075
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/20/clean",
+            "psnr": 6.882147650211806,
+            "scene": "20",
+            "ssim": 0.00811340194195509
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/25/clean",
+            "psnr": 7.1286085612866,
+            "scene": "25",
+            "ssim": 0.004946031142026186
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/35/clean",
+            "psnr": 7.981234919208177,
+            "scene": "35",
+            "ssim": 0.005009898450225592
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/42/clean",
+            "psnr": 7.734083746944117,
+            "scene": "42",
+            "ssim": 0.005431676283478737
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/49/clean",
+            "psnr": 6.540671704795278,
+            "scene": "49",
+            "ssim": 0.004969303961843252
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/50/clean",
+            "psnr": 7.312498898073749,
+            "scene": "50",
+            "ssim": 0.005007444880902767
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/55/clean",
+            "psnr": 7.14776310578865,
+            "scene": "55",
+            "ssim": 0.007919710129499435
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/hard/input/57/clean",
+            "psnr": 6.181591795178325,
+            "scene": "57",
+            "ssim": 0.005692231003195047
+          }
+        ],
+        "sample_micro_psnr": 6.822608168760647,
+        "sample_micro_ssim": 0.0058257410302758215,
+        "samples": 10,
+        "scene_macro_psnr": 6.822608168760647,
+        "scene_macro_ssim": 0.0058257410302758215,
+        "scenes": 10
+      },
+      "mixed": {
+        "per_scene": {
+          "06": {
+            "psnr": 4.559013543955567,
+            "samples": 5,
+            "ssim": 0.004698240570724011
+          },
+          "12": {
+            "psnr": 6.741215252077072,
+            "samples": 5,
+            "ssim": 0.005551944766193628
+          },
+          "20": {
+            "psnr": 6.890689642702979,
+            "samples": 5,
+            "ssim": 0.006495678517967463
+          },
+          "25": {
+            "psnr": 7.221213182444176,
+            "samples": 5,
+            "ssim": 0.0052794614806771275
+          },
+          "35": {
+            "psnr": 7.9934866295573554,
+            "samples": 5,
+            "ssim": 0.005067022237926722
+          },
+          "42": {
+            "psnr": 7.701344792369836,
+            "samples": 5,
+            "ssim": 0.005351941660046577
+          },
+          "49": {
+            "psnr": 6.553266645443285,
+            "samples": 5,
+            "ssim": 0.004881180636584759
+          },
+          "50": {
+            "psnr": 7.382852908980328,
+            "samples": 5,
+            "ssim": 0.005235228966921568
+          },
+          "55": {
+            "psnr": 7.1843809372297915,
+            "samples": 5,
+            "ssim": 0.007428663689643145
+          },
+          "57": {
+            "psnr": 6.193797673890477,
+            "samples": 5,
+            "ssim": 0.005658567324280739
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/06/0007",
+            "psnr": 4.57166442697716,
+            "scene": "06",
+            "ssim": 0.00450259679928422
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/easy/input/06/0010",
+            "psnr": 4.586243707346696,
+            "scene": "06",
+            "ssim": 0.004735270980745554
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/12/0002",
+            "psnr": 6.753881236271594,
+            "scene": "12",
+            "ssim": 0.005510414484888315
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/12/0026",
+            "psnr": 6.712656434066034,
+            "scene": "12",
+            "ssim": 0.005735145416110754
+          },
+          {
+            "capture_id": "0027",
+            "key": "train/easy/input/12/0027",
+            "psnr": 6.7367818634355645,
+            "scene": "12",
+            "ssim": 0.005784428212791681
+          },
+          {
+            "capture_id": "0029",
+            "key": "train/easy/input/12/0029",
+            "psnr": 6.727215510239768,
+            "scene": "12",
+            "ssim": 0.005796094890683889
+          },
+          {
+            "capture_id": "0052",
+            "key": "train/easy/input/20/0052",
+            "psnr": 6.906691551601318,
+            "scene": "20",
+            "ssim": 0.006458731833845377
+          },
+          {
+            "capture_id": "0075",
+            "key": "train/easy/input/20/0075",
+            "psnr": 6.9148067692089406,
+            "scene": "20",
+            "ssim": 0.007133615668863058
+          },
+          {
+            "capture_id": "0097",
+            "key": "train/easy/input/20/0097",
+            "psnr": 6.875924460146009,
+            "scene": "20",
+            "ssim": 0.006320502609014511
+          },
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/25/0007",
+            "psnr": 7.205325387873732,
+            "scene": "25",
+            "ssim": 0.005428140517324209
+          },
+          {
+            "capture_id": "0030",
+            "key": "train/easy/input/25/0030",
+            "psnr": 7.183009530173537,
+            "scene": "25",
+            "ssim": 0.005198839586228132
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/easy/input/25/0050",
+            "psnr": 7.254763361856998,
+            "scene": "25",
+            "ssim": 0.005299997981637716
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/35/0002",
+            "psnr": 7.977124479665537,
+            "scene": "35",
+            "ssim": 0.0047735474072396755
+          },
+          {
+            "capture_id": "0012",
+            "key": "train/easy/input/35/0012",
+            "psnr": 8.027652616335299,
+            "scene": "35",
+            "ssim": 0.005402879323810339
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/easy/input/35/0015",
+            "psnr": 8.009973382219982,
+            "scene": "35",
+            "ssim": 0.005198879633098841
+          },
+          {
+            "capture_id": "0019",
+            "key": "train/easy/input/35/0019",
+            "psnr": 7.975411150814415,
+            "scene": "35",
+            "ssim": 0.004921541083604097
+          },
+          {
+            "capture_id": "0039",
+            "key": "train/easy/input/35/0039",
+            "psnr": 7.977271518751541,
+            "scene": "35",
+            "ssim": 0.005038263741880655
+          },
+          {
+            "capture_id": "0014",
+            "key": "train/easy/input/42/0014",
+            "psnr": 7.665663852899588,
+            "scene": "42",
+            "ssim": 0.005339217837899923
+          },
+          {
+            "capture_id": "0089",
+            "key": "train/easy/input/42/0089",
+            "psnr": 7.650314574256456,
+            "scene": "42",
+            "ssim": 0.005205145571380854
+          },
+          {
+            "capture_id": "0095",
+            "key": "train/easy/input/42/0095",
+            "psnr": 7.728204894831025,
+            "scene": "42",
+            "ssim": 0.005444128531962633
+          },
+          {
+            "capture_id": "0098",
+            "key": "train/easy/input/42/0098",
+            "psnr": 7.744918098259596,
+            "scene": "42",
+            "ssim": 0.005497004836797714
+          },
+          {
+            "capture_id": "0099",
+            "key": "train/easy/input/42/0099",
+            "psnr": 7.7176225416025135,
+            "scene": "42",
+            "ssim": 0.005274211522191763
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/49/0002",
+            "psnr": 6.551806405683157,
+            "scene": "49",
+            "ssim": 0.004960070829838514
+          },
+          {
+            "capture_id": "0005",
+            "key": "train/easy/input/49/0005",
+            "psnr": 6.562918695130793,
+            "scene": "49",
+            "ssim": 0.004862240049988031
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/easy/input/49/0009",
+            "psnr": 6.560205150104318,
+            "scene": "49",
+            "ssim": 0.0047990186139941216
+          },
+          {
+            "capture_id": "0018",
+            "key": "train/easy/input/49/0018",
+            "psnr": 6.546332924836124,
+            "scene": "49",
+            "ssim": 0.004994373302906752
+          },
+          {
+            "capture_id": "0024",
+            "key": "train/easy/input/49/0024",
+            "psnr": 6.545070051462039,
+            "scene": "49",
+            "ssim": 0.004790200386196375
+          },
+          {
+            "capture_id": "0001",
+            "key": "train/easy/input/50/0001",
+            "psnr": 7.343046988366849,
+            "scene": "50",
+            "ssim": 0.00504732271656394
+          },
+          {
+            "capture_id": "0017",
+            "key": "train/easy/input/50/0017",
+            "psnr": 7.377365926853341,
+            "scene": "50",
+            "ssim": 0.005184960085898638
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/50/0026",
+            "psnr": 7.425447090947083,
+            "scene": "50",
+            "ssim": 0.005453517660498619
+          },
+          {
+            "capture_id": "0032",
+            "key": "train/easy/input/50/0032",
+            "psnr": 7.391781853304671,
+            "scene": "50",
+            "ssim": 0.005185825750231743
+          },
+          {
+            "capture_id": "0038",
+            "key": "train/easy/input/50/0038",
+            "psnr": 7.376622685429696,
+            "scene": "50",
+            "ssim": 0.0053045186214149
+          },
+          {
+            "capture_id": "0117",
+            "key": "train/easy/input/55/0117",
+            "psnr": 7.157504492438403,
+            "scene": "55",
+            "ssim": 0.00794921163469553
+          },
+          {
+            "capture_id": "0131",
+            "key": "train/easy/input/55/0131",
+            "psnr": 7.217601359780581,
+            "scene": "55",
+            "ssim": 0.007329999003559351
+          },
+          {
+            "capture_id": "0143",
+            "key": "train/easy/input/55/0143",
+            "psnr": 7.2300526843253,
+            "scene": "55",
+            "ssim": 0.0073574320413172245
+          },
+          {
+            "capture_id": "0170",
+            "key": "train/easy/input/55/0170",
+            "psnr": 7.136627806060561,
+            "scene": "55",
+            "ssim": 0.007854819297790527
+          },
+          {
+            "capture_id": "0208",
+            "key": "train/easy/input/55/0208",
+            "psnr": 7.180118343544111,
+            "scene": "55",
+            "ssim": 0.00665185647085309
+          },
+          {
+            "capture_id": "0006",
+            "key": "train/hard/input/06/0006",
+            "psnr": 4.554239707730772,
+            "scene": "06",
+            "ssim": 0.004535270854830742
+          },
+          {
+            "capture_id": "0008",
+            "key": "train/hard/input/06/0008",
+            "psnr": 4.527156262737964,
+            "scene": "06",
+            "ssim": 0.004936115350574255
+          },
+          {
+            "capture_id": "0028",
+            "key": "train/hard/input/06/0028",
+            "psnr": 4.5557636149852465,
+            "scene": "06",
+            "ssim": 0.004781948868185282
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/12/0003",
+            "psnr": 6.775541216372396,
+            "scene": "12",
+            "ssim": 0.004933640826493502
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/hard/input/20/0009",
+            "psnr": 6.876936394868755,
+            "scene": "20",
+            "ssim": 0.0063722580671310425
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/hard/input/20/0010",
+            "psnr": 6.879089037689873,
+            "scene": "20",
+            "ssim": 0.006193284410983324
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/hard/input/25/0015",
+            "psnr": 7.2319223880863825,
+            "scene": "25",
+            "ssim": 0.005110451951622963
+          },
+          {
+            "capture_id": "0034",
+            "key": "train/hard/input/25/0034",
+            "psnr": 7.231045244230229,
+            "scene": "25",
+            "ssim": 0.0053598773665726185
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/57/0003",
+            "psnr": 6.191365809852662,
+            "scene": "57",
+            "ssim": 0.005419702734798193
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/hard/input/57/0050",
+            "psnr": 6.193014684747292,
+            "scene": "57",
+            "ssim": 0.005737718194723129
+          },
+          {
+            "capture_id": "0055",
+            "key": "train/hard/input/57/0055",
+            "psnr": 6.189954140121778,
+            "scene": "57",
+            "ssim": 0.005974413827061653
+          },
+          {
+            "capture_id": "0063",
+            "key": "train/hard/input/57/0063",
+            "psnr": 6.2063220172497156,
+            "scene": "57",
+            "ssim": 0.005626703146845102
+          },
+          {
+            "capture_id": "0071",
+            "key": "train/hard/input/57/0071",
+            "psnr": 6.188331717480937,
+            "scene": "57",
+            "ssim": 0.0055342987179756165
+          }
+        ],
+        "sample_micro_psnr": 6.842126120865086,
+        "sample_micro_ssim": 0.005564792985096574,
+        "samples": 50,
+        "scene_macro_psnr": 6.842126120865086,
+        "scene_macro_ssim": 0.005564792985096574,
+        "scenes": 10
+      },
+      "step": 0
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "06": {
+            "psnr": 13.710024104884635,
+            "samples": 1,
+            "ssim": 0.6224955916404724
+          },
+          "12": {
+            "psnr": 17.058134999675346,
+            "samples": 1,
+            "ssim": 0.5515565872192383
+          },
+          "20": {
+            "psnr": 16.477311506987565,
+            "samples": 1,
+            "ssim": 0.5414133071899414
+          },
+          "25": {
+            "psnr": 16.81379827074658,
+            "samples": 1,
+            "ssim": 0.5582830905914307
+          },
+          "35": {
+            "psnr": 21.64260717578766,
+            "samples": 1,
+            "ssim": 0.5883117318153381
+          },
+          "42": {
+            "psnr": 20.028223180783943,
+            "samples": 1,
+            "ssim": 0.6154083609580994
+          },
+          "49": {
+            "psnr": 17.46697240052137,
+            "samples": 1,
+            "ssim": 0.660897433757782
+          },
+          "50": {
+            "psnr": 19.32635720663447,
+            "samples": 1,
+            "ssim": 0.5436575412750244
+          },
+          "55": {
+            "psnr": 17.808377468052818,
+            "samples": 1,
+            "ssim": 0.5495294332504272
+          },
+          "57": {
+            "psnr": 15.833577819100402,
+            "samples": 1,
+            "ssim": 0.613689124584198
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/06/clean",
+            "psnr": 13.710024104884635,
+            "scene": "06",
+            "ssim": 0.6224955916404724
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/12/clean",
+            "psnr": 17.058134999675346,
+            "scene": "12",
+            "ssim": 0.5515565872192383
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/20/clean",
+            "psnr": 16.477311506987565,
+            "scene": "20",
+            "ssim": 0.5414133071899414
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/25/clean",
+            "psnr": 16.81379827074658,
+            "scene": "25",
+            "ssim": 0.5582830905914307
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/35/clean",
+            "psnr": 21.64260717578766,
+            "scene": "35",
+            "ssim": 0.5883117318153381
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/42/clean",
+            "psnr": 20.028223180783943,
+            "scene": "42",
+            "ssim": 0.6154083609580994
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/49/clean",
+            "psnr": 17.46697240052137,
+            "scene": "49",
+            "ssim": 0.660897433757782
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/50/clean",
+            "psnr": 19.32635720663447,
+            "scene": "50",
+            "ssim": 0.5436575412750244
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/55/clean",
+            "psnr": 17.808377468052818,
+            "scene": "55",
+            "ssim": 0.5495294332504272
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/hard/input/57/clean",
+            "psnr": 15.833577819100402,
+            "scene": "57",
+            "ssim": 0.613689124584198
+          }
+        ],
+        "sample_micro_psnr": 17.61653841331748,
+        "sample_micro_ssim": 0.5845242202281952,
+        "samples": 10,
+        "scene_macro_psnr": 17.61653841331748,
+        "scene_macro_ssim": 0.5845242202281952,
+        "scenes": 10
+      },
+      "mixed": {
+        "per_scene": {
+          "06": {
+            "psnr": 12.982661165264432,
+            "samples": 5,
+            "ssim": 0.5643652677536011
+          },
+          "12": {
+            "psnr": 15.802911484181745,
+            "samples": 5,
+            "ssim": 0.5122584700584412
+          },
+          "20": {
+            "psnr": 15.523844250863158,
+            "samples": 5,
+            "ssim": 0.451284921169281
+          },
+          "25": {
+            "psnr": 15.146177953601912,
+            "samples": 5,
+            "ssim": 0.4932987689971924
+          },
+          "35": {
+            "psnr": 18.81363481154507,
+            "samples": 5,
+            "ssim": 0.5086138904094696
+          },
+          "42": {
+            "psnr": 18.103792750661135,
+            "samples": 5,
+            "ssim": 0.5606617212295533
+          },
+          "49": {
+            "psnr": 17.126340122014398,
+            "samples": 5,
+            "ssim": 0.6376414060592651
+          },
+          "50": {
+            "psnr": 18.26426852678496,
+            "samples": 5,
+            "ssim": 0.5353547692298889
+          },
+          "55": {
+            "psnr": 16.94471874582778,
+            "samples": 5,
+            "ssim": 0.47631131410598754
+          },
+          "57": {
+            "psnr": 15.400929463351318,
+            "samples": 5,
+            "ssim": 0.5874603629112244
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/06/0007",
+            "psnr": 12.346942746287306,
+            "scene": "06",
+            "ssim": 0.5665861964225769
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/easy/input/06/0010",
+            "psnr": 12.820225444556325,
+            "scene": "06",
+            "ssim": 0.5725606083869934
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/12/0002",
+            "psnr": 16.38865166558829,
+            "scene": "12",
+            "ssim": 0.5182357430458069
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/12/0026",
+            "psnr": 16.540719339904594,
+            "scene": "12",
+            "ssim": 0.5226843357086182
+          },
+          {
+            "capture_id": "0027",
+            "key": "train/easy/input/12/0027",
+            "psnr": 16.553007740530724,
+            "scene": "12",
+            "ssim": 0.5329919457435608
+          },
+          {
+            "capture_id": "0029",
+            "key": "train/easy/input/12/0029",
+            "psnr": 16.46523227115132,
+            "scene": "12",
+            "ssim": 0.5281897187232971
+          },
+          {
+            "capture_id": "0052",
+            "key": "train/easy/input/20/0052",
+            "psnr": 16.0234427345412,
+            "scene": "20",
+            "ssim": 0.4624197781085968
+          },
+          {
+            "capture_id": "0075",
+            "key": "train/easy/input/20/0075",
+            "psnr": 15.737589332464772,
+            "scene": "20",
+            "ssim": 0.47469639778137207
+          },
+          {
+            "capture_id": "0097",
+            "key": "train/easy/input/20/0097",
+            "psnr": 15.167580734476502,
+            "scene": "20",
+            "ssim": 0.45040440559387207
+          },
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/25/0007",
+            "psnr": 16.218992325754847,
+            "scene": "25",
+            "ssim": 0.5077239274978638
+          },
+          {
+            "capture_id": "0030",
+            "key": "train/easy/input/25/0030",
+            "psnr": 16.8032462542741,
+            "scene": "25",
+            "ssim": 0.535040557384491
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/easy/input/25/0050",
+            "psnr": 13.205575765120667,
+            "scene": "25",
+            "ssim": 0.5182353854179382
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/35/0002",
+            "psnr": 19.79617696145286,
+            "scene": "35",
+            "ssim": 0.5298769474029541
+          },
+          {
+            "capture_id": "0012",
+            "key": "train/easy/input/35/0012",
+            "psnr": 18.71265041489417,
+            "scene": "35",
+            "ssim": 0.5024752020835876
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/easy/input/35/0015",
+            "psnr": 18.19625029290418,
+            "scene": "35",
+            "ssim": 0.4985973536968231
+          },
+          {
+            "capture_id": "0019",
+            "key": "train/easy/input/35/0019",
+            "psnr": 18.67859792193256,
+            "scene": "35",
+            "ssim": 0.5024290084838867
+          },
+          {
+            "capture_id": "0039",
+            "key": "train/easy/input/35/0039",
+            "psnr": 18.684498466541587,
+            "scene": "35",
+            "ssim": 0.5096909403800964
+          },
+          {
+            "capture_id": "0014",
+            "key": "train/easy/input/42/0014",
+            "psnr": 18.235783987903893,
+            "scene": "42",
+            "ssim": 0.5666868090629578
+          },
+          {
+            "capture_id": "0089",
+            "key": "train/easy/input/42/0089",
+            "psnr": 18.286093462844665,
+            "scene": "42",
+            "ssim": 0.5633429884910583
+          },
+          {
+            "capture_id": "0095",
+            "key": "train/easy/input/42/0095",
+            "psnr": 18.145194606621903,
+            "scene": "42",
+            "ssim": 0.5521906018257141
+          },
+          {
+            "capture_id": "0098",
+            "key": "train/easy/input/42/0098",
+            "psnr": 17.894510169448125,
+            "scene": "42",
+            "ssim": 0.561469316482544
+          },
+          {
+            "capture_id": "0099",
+            "key": "train/easy/input/42/0099",
+            "psnr": 17.9573815264871,
+            "scene": "42",
+            "ssim": 0.5596188902854919
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/49/0002",
+            "psnr": 16.817580733981817,
+            "scene": "49",
+            "ssim": 0.6347939372062683
+          },
+          {
+            "capture_id": "0005",
+            "key": "train/easy/input/49/0005",
+            "psnr": 17.141706969520506,
+            "scene": "49",
+            "ssim": 0.6397683024406433
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/easy/input/49/0009",
+            "psnr": 17.131130263336956,
+            "scene": "49",
+            "ssim": 0.637385904788971
+          },
+          {
+            "capture_id": "0018",
+            "key": "train/easy/input/49/0018",
+            "psnr": 17.31379017433071,
+            "scene": "49",
+            "ssim": 0.6399414539337158
+          },
+          {
+            "capture_id": "0024",
+            "key": "train/easy/input/49/0024",
+            "psnr": 17.227492468902,
+            "scene": "49",
+            "ssim": 0.6363174319267273
+          },
+          {
+            "capture_id": "0001",
+            "key": "train/easy/input/50/0001",
+            "psnr": 18.238232544765687,
+            "scene": "50",
+            "ssim": 0.5297967791557312
+          },
+          {
+            "capture_id": "0017",
+            "key": "train/easy/input/50/0017",
+            "psnr": 18.17953659135443,
+            "scene": "50",
+            "ssim": 0.5346282124519348
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/50/0026",
+            "psnr": 18.435249442132037,
+            "scene": "50",
+            "ssim": 0.5440780520439148
+          },
+          {
+            "capture_id": "0032",
+            "key": "train/easy/input/50/0032",
+            "psnr": 18.267502205350088,
+            "scene": "50",
+            "ssim": 0.5349697470664978
+          },
+          {
+            "capture_id": "0038",
+            "key": "train/easy/input/50/0038",
+            "psnr": 18.200821850322566,
+            "scene": "50",
+            "ssim": 0.533301055431366
+          },
+          {
+            "capture_id": "0117",
+            "key": "train/easy/input/55/0117",
+            "psnr": 17.777049726903975,
+            "scene": "55",
+            "ssim": 0.5481234788894653
+          },
+          {
+            "capture_id": "0131",
+            "key": "train/easy/input/55/0131",
+            "psnr": 16.7828836498988,
+            "scene": "55",
+            "ssim": 0.46578288078308105
+          },
+          {
+            "capture_id": "0143",
+            "key": "train/easy/input/55/0143",
+            "psnr": 17.040550765404408,
+            "scene": "55",
+            "ssim": 0.47135183215141296
+          },
+          {
+            "capture_id": "0170",
+            "key": "train/easy/input/55/0170",
+            "psnr": 17.02666156837626,
+            "scene": "55",
+            "ssim": 0.45558807253837585
+          },
+          {
+            "capture_id": "0208",
+            "key": "train/easy/input/55/0208",
+            "psnr": 16.096448018555478,
+            "scene": "55",
+            "ssim": 0.44071030616760254
+          },
+          {
+            "capture_id": "0006",
+            "key": "train/hard/input/06/0006",
+            "psnr": 13.006166252807185,
+            "scene": "06",
+            "ssim": 0.5627153515815735
+          },
+          {
+            "capture_id": "0008",
+            "key": "train/hard/input/06/0008",
+            "psnr": 13.350180213816138,
+            "scene": "06",
+            "ssim": 0.5627463459968567
+          },
+          {
+            "capture_id": "0028",
+            "key": "train/hard/input/06/0028",
+            "psnr": 13.389791168855208,
+            "scene": "06",
+            "ssim": 0.5572178363800049
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/12/0003",
+            "psnr": 13.066946403733809,
+            "scene": "12",
+            "ssim": 0.45919060707092285
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/hard/input/20/0009",
+            "psnr": 14.758268583554699,
+            "scene": "20",
+            "ssim": 0.4175325930118561
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/hard/input/20/0010",
+            "psnr": 15.932339869278618,
+            "scene": "20",
+            "ssim": 0.451371431350708
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/hard/input/25/0015",
+            "psnr": 16.215703112713445,
+            "scene": "25",
+            "ssim": 0.4937264025211334
+          },
+          {
+            "capture_id": "0034",
+            "key": "train/hard/input/25/0034",
+            "psnr": 13.287372310146514,
+            "scene": "25",
+            "ssim": 0.4117675721645355
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/57/0003",
+            "psnr": 15.43835401524472,
+            "scene": "57",
+            "ssim": 0.589428722858429
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/hard/input/57/0050",
+            "psnr": 15.380884298538085,
+            "scene": "57",
+            "ssim": 0.5932947993278503
+          },
+          {
+            "capture_id": "0055",
+            "key": "train/hard/input/57/0055",
+            "psnr": 15.364320287250235,
+            "scene": "57",
+            "ssim": 0.576859712600708
+          },
+          {
+            "capture_id": "0063",
+            "key": "train/hard/input/57/0063",
+            "psnr": 15.50971337136719,
+            "scene": "57",
+            "ssim": 0.5927073359489441
+          },
+          {
+            "capture_id": "0071",
+            "key": "train/hard/input/57/0071",
+            "psnr": 15.311375344356362,
+            "scene": "57",
+            "ssim": 0.5850112438201904
+          }
+        ],
+        "sample_micro_psnr": 16.410927927409592,
+        "sample_micro_ssim": 0.5327250891923905,
+        "samples": 50,
+        "scene_macro_psnr": 16.410927927409592,
+        "scene_macro_ssim": 0.5327250891923904,
+        "scenes": 10
+      },
+      "step": 500
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "06": {
+            "psnr": 14.344124722410228,
+            "samples": 1,
+            "ssim": 0.7892572283744812
+          },
+          "12": {
+            "psnr": 17.571364374481004,
+            "samples": 1,
+            "ssim": 0.7042756080627441
+          },
+          "20": {
+            "psnr": 17.092846230357857,
+            "samples": 1,
+            "ssim": 0.6772756576538086
+          },
+          "25": {
+            "psnr": 17.470881477191423,
+            "samples": 1,
+            "ssim": 0.7038196921348572
+          },
+          "35": {
+            "psnr": 22.821225330576933,
+            "samples": 1,
+            "ssim": 0.7697941660881042
+          },
+          "42": {
+            "psnr": 20.954960510510876,
+            "samples": 1,
+            "ssim": 0.7923114895820618
+          },
+          "49": {
+            "psnr": 18.138626891119433,
+            "samples": 1,
+            "ssim": 0.8242276310920715
+          },
+          "50": {
+            "psnr": 20.088949875994825,
+            "samples": 1,
+            "ssim": 0.7613351345062256
+          },
+          "55": {
+            "psnr": 18.401111422499156,
+            "samples": 1,
+            "ssim": 0.6783554553985596
+          },
+          "57": {
+            "psnr": 15.990587407898447,
+            "samples": 1,
+            "ssim": 0.760484516620636
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/06/clean",
+            "psnr": 14.344124722410228,
+            "scene": "06",
+            "ssim": 0.7892572283744812
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/12/clean",
+            "psnr": 17.571364374481004,
+            "scene": "12",
+            "ssim": 0.7042756080627441
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/20/clean",
+            "psnr": 17.092846230357857,
+            "scene": "20",
+            "ssim": 0.6772756576538086
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/25/clean",
+            "psnr": 17.470881477191423,
+            "scene": "25",
+            "ssim": 0.7038196921348572
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/35/clean",
+            "psnr": 22.821225330576933,
+            "scene": "35",
+            "ssim": 0.7697941660881042
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/42/clean",
+            "psnr": 20.954960510510876,
+            "scene": "42",
+            "ssim": 0.7923114895820618
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/49/clean",
+            "psnr": 18.138626891119433,
+            "scene": "49",
+            "ssim": 0.8242276310920715
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/50/clean",
+            "psnr": 20.088949875994825,
+            "scene": "50",
+            "ssim": 0.7613351345062256
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/55/clean",
+            "psnr": 18.401111422499156,
+            "scene": "55",
+            "ssim": 0.6783554553985596
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/hard/input/57/clean",
+            "psnr": 15.990587407898447,
+            "scene": "57",
+            "ssim": 0.760484516620636
+          }
+        ],
+        "sample_micro_psnr": 18.28746782430402,
+        "sample_micro_ssim": 0.746113657951355,
+        "samples": 10,
+        "scene_macro_psnr": 18.28746782430402,
+        "scene_macro_ssim": 0.746113657951355,
+        "scenes": 10
+      },
+      "mixed": {
+        "per_scene": {
+          "06": {
+            "psnr": 13.288717233101607,
+            "samples": 5,
+            "ssim": 0.7065650343894958
+          },
+          "12": {
+            "psnr": 16.13144593692217,
+            "samples": 5,
+            "ssim": 0.6491788983345032
+          },
+          "20": {
+            "psnr": 15.897385514067555,
+            "samples": 5,
+            "ssim": 0.5609367966651917
+          },
+          "25": {
+            "psnr": 15.728952105218758,
+            "samples": 5,
+            "ssim": 0.6136715292930603
+          },
+          "35": {
+            "psnr": 19.133420044176013,
+            "samples": 5,
+            "ssim": 0.6607538223266601
+          },
+          "42": {
+            "psnr": 18.805788064339083,
+            "samples": 5,
+            "ssim": 0.7157144546508789
+          },
+          "49": {
+            "psnr": 17.64237129715582,
+            "samples": 5,
+            "ssim": 0.7956490874290466
+          },
+          "50": {
+            "psnr": 18.822766366946873,
+            "samples": 5,
+            "ssim": 0.7299164175987244
+          },
+          "55": {
+            "psnr": 17.439492725415878,
+            "samples": 5,
+            "ssim": 0.5825796246528625
+          },
+          "57": {
+            "psnr": 15.44523165928931,
+            "samples": 5,
+            "ssim": 0.7180176019668579
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/06/0007",
+            "psnr": 12.707035499391457,
+            "scene": "06",
+            "ssim": 0.7183950543403625
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/easy/input/06/0010",
+            "psnr": 13.240748667712683,
+            "scene": "06",
+            "ssim": 0.7232319712638855
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/12/0002",
+            "psnr": 16.71773605987613,
+            "scene": "12",
+            "ssim": 0.6575296521186829
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/12/0026",
+            "psnr": 16.9058808632419,
+            "scene": "12",
+            "ssim": 0.6628348231315613
+          },
+          {
+            "capture_id": "0027",
+            "key": "train/easy/input/12/0027",
+            "psnr": 16.93094269621325,
+            "scene": "12",
+            "ssim": 0.6729618906974792
+          },
+          {
+            "capture_id": "0029",
+            "key": "train/easy/input/12/0029",
+            "psnr": 16.867918081986573,
+            "scene": "12",
+            "ssim": 0.6704514622688293
+          },
+          {
+            "capture_id": "0052",
+            "key": "train/easy/input/20/0052",
+            "psnr": 16.449734087961517,
+            "scene": "20",
+            "ssim": 0.5702194571495056
+          },
+          {
+            "capture_id": "0075",
+            "key": "train/easy/input/20/0075",
+            "psnr": 16.13221923365625,
+            "scene": "20",
+            "ssim": 0.5859723091125488
+          },
+          {
+            "capture_id": "0097",
+            "key": "train/easy/input/20/0097",
+            "psnr": 15.597574879306897,
+            "scene": "20",
+            "ssim": 0.5713812708854675
+          },
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/25/0007",
+            "psnr": 16.808836017588973,
+            "scene": "25",
+            "ssim": 0.6279755234718323
+          },
+          {
+            "capture_id": "0030",
+            "key": "train/easy/input/25/0030",
+            "psnr": 17.52457563930533,
+            "scene": "25",
+            "ssim": 0.6636879444122314
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/easy/input/25/0050",
+            "psnr": 13.327386491533764,
+            "scene": "25",
+            "ssim": 0.6291658878326416
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/35/0002",
+            "psnr": 20.35399546892159,
+            "scene": "35",
+            "ssim": 0.6976602673530579
+          },
+          {
+            "capture_id": "0012",
+            "key": "train/easy/input/35/0012",
+            "psnr": 18.988660658471023,
+            "scene": "35",
+            "ssim": 0.6445102691650391
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/easy/input/35/0015",
+            "psnr": 18.396948296766773,
+            "scene": "35",
+            "ssim": 0.6449742913246155
+          },
+          {
+            "capture_id": "0019",
+            "key": "train/easy/input/35/0019",
+            "psnr": 18.971689245051152,
+            "scene": "35",
+            "ssim": 0.6558505892753601
+          },
+          {
+            "capture_id": "0039",
+            "key": "train/easy/input/35/0039",
+            "psnr": 18.955806551669518,
+            "scene": "35",
+            "ssim": 0.6607736945152283
+          },
+          {
+            "capture_id": "0014",
+            "key": "train/easy/input/42/0014",
+            "psnr": 19.014658937954586,
+            "scene": "42",
+            "ssim": 0.7251105308532715
+          },
+          {
+            "capture_id": "0089",
+            "key": "train/easy/input/42/0089",
+            "psnr": 19.038026879798654,
+            "scene": "42",
+            "ssim": 0.7248250842094421
+          },
+          {
+            "capture_id": "0095",
+            "key": "train/easy/input/42/0095",
+            "psnr": 18.83589248827746,
+            "scene": "42",
+            "ssim": 0.7037313580513
+          },
+          {
+            "capture_id": "0098",
+            "key": "train/easy/input/42/0098",
+            "psnr": 18.53542953975666,
+            "scene": "42",
+            "ssim": 0.7106785774230957
+          },
+          {
+            "capture_id": "0099",
+            "key": "train/easy/input/42/0099",
+            "psnr": 18.60493247590806,
+            "scene": "42",
+            "ssim": 0.7142267227172852
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/49/0002",
+            "psnr": 17.30687856021783,
+            "scene": "49",
+            "ssim": 0.794171154499054
+          },
+          {
+            "capture_id": "0005",
+            "key": "train/easy/input/49/0005",
+            "psnr": 17.665516219552558,
+            "scene": "49",
+            "ssim": 0.796025276184082
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/easy/input/49/0009",
+            "psnr": 17.55758026980442,
+            "scene": "49",
+            "ssim": 0.7914835810661316
+          },
+          {
+            "capture_id": "0018",
+            "key": "train/easy/input/49/0018",
+            "psnr": 17.842511831086817,
+            "scene": "49",
+            "ssim": 0.7991201877593994
+          },
+          {
+            "capture_id": "0024",
+            "key": "train/easy/input/49/0024",
+            "psnr": 17.83936960511746,
+            "scene": "49",
+            "ssim": 0.7974452376365662
+          },
+          {
+            "capture_id": "0001",
+            "key": "train/easy/input/50/0001",
+            "psnr": 18.78556599933045,
+            "scene": "50",
+            "ssim": 0.7370383739471436
+          },
+          {
+            "capture_id": "0017",
+            "key": "train/easy/input/50/0017",
+            "psnr": 18.7511021651666,
+            "scene": "50",
+            "ssim": 0.7375726103782654
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/50/0026",
+            "psnr": 18.946889942920293,
+            "scene": "50",
+            "ssim": 0.728278636932373
+          },
+          {
+            "capture_id": "0032",
+            "key": "train/easy/input/50/0032",
+            "psnr": 18.811762523775993,
+            "scene": "50",
+            "ssim": 0.724768340587616
+          },
+          {
+            "capture_id": "0038",
+            "key": "train/easy/input/50/0038",
+            "psnr": 18.818511203541032,
+            "scene": "50",
+            "ssim": 0.7219241261482239
+          },
+          {
+            "capture_id": "0117",
+            "key": "train/easy/input/55/0117",
+            "psnr": 18.36402206375339,
+            "scene": "55",
+            "ssim": 0.676140308380127
+          },
+          {
+            "capture_id": "0131",
+            "key": "train/easy/input/55/0131",
+            "psnr": 17.254390376598796,
+            "scene": "55",
+            "ssim": 0.5690131783485413
+          },
+          {
+            "capture_id": "0143",
+            "key": "train/easy/input/55/0143",
+            "psnr": 17.539765801591646,
+            "scene": "55",
+            "ssim": 0.5728132724761963
+          },
+          {
+            "capture_id": "0170",
+            "key": "train/easy/input/55/0170",
+            "psnr": 17.543886187344945,
+            "scene": "55",
+            "ssim": 0.5540003180503845
+          },
+          {
+            "capture_id": "0208",
+            "key": "train/easy/input/55/0208",
+            "psnr": 16.495399197790604,
+            "scene": "55",
+            "ssim": 0.5409310460090637
+          },
+          {
+            "capture_id": "0006",
+            "key": "train/hard/input/06/0006",
+            "psnr": 13.34126025164146,
+            "scene": "06",
+            "ssim": 0.7045764327049255
+          },
+          {
+            "capture_id": "0008",
+            "key": "train/hard/input/06/0008",
+            "psnr": 13.58320341678999,
+            "scene": "06",
+            "ssim": 0.7029851078987122
+          },
+          {
+            "capture_id": "0028",
+            "key": "train/hard/input/06/0028",
+            "psnr": 13.571338329972454,
+            "scene": "06",
+            "ssim": 0.6836366057395935
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/12/0003",
+            "psnr": 13.234751983292982,
+            "scene": "12",
+            "ssim": 0.5821166634559631
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/hard/input/20/0009",
+            "psnr": 14.961844686658914,
+            "scene": "20",
+            "ssim": 0.5158869028091431
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/hard/input/20/0010",
+            "psnr": 16.345554682754187,
+            "scene": "20",
+            "ssim": 0.5612240433692932
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/hard/input/25/0015",
+            "psnr": 16.9693300246904,
+            "scene": "25",
+            "ssim": 0.625935435295105
+          },
+          {
+            "capture_id": "0034",
+            "key": "train/hard/input/25/0034",
+            "psnr": 14.01463235297532,
+            "scene": "25",
+            "ssim": 0.5215928554534912
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/57/0003",
+            "psnr": 15.519581675065337,
+            "scene": "57",
+            "ssim": 0.7238113284111023
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/hard/input/57/0050",
+            "psnr": 15.399353868900736,
+            "scene": "57",
+            "ssim": 0.7235180735588074
+          },
+          {
+            "capture_id": "0055",
+            "key": "train/hard/input/57/0055",
+            "psnr": 15.397352503924155,
+            "scene": "57",
+            "ssim": 0.7043468356132507
+          },
+          {
+            "capture_id": "0063",
+            "key": "train/hard/input/57/0063",
+            "psnr": 15.543931131762534,
+            "scene": "57",
+            "ssim": 0.7198494076728821
+          },
+          {
+            "capture_id": "0071",
+            "key": "train/hard/input/57/0071",
+            "psnr": 15.36593911679379,
+            "scene": "57",
+            "ssim": 0.7185623645782471
+          }
+        ],
+        "sample_micro_psnr": 16.833557094663306,
+        "sample_micro_ssim": 0.6732983267307282,
+        "samples": 50,
+        "scene_macro_psnr": 16.833557094663306,
+        "scene_macro_ssim": 0.6732983267307282,
+        "scenes": 10
+      },
+      "step": 1000
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "06": {
+            "psnr": 17.727725959950277,
+            "samples": 1,
+            "ssim": 0.8414280414581299
+          },
+          "12": {
+            "psnr": 20.104304415204478,
+            "samples": 1,
+            "ssim": 0.7857674956321716
+          },
+          "20": {
+            "psnr": 18.92540669768558,
+            "samples": 1,
+            "ssim": 0.7772774696350098
+          },
+          "25": {
+            "psnr": 18.679185139024813,
+            "samples": 1,
+            "ssim": 0.7723395824432373
+          },
+          "35": {
+            "psnr": 24.600113539800535,
+            "samples": 1,
+            "ssim": 0.847614049911499
+          },
+          "42": {
+            "psnr": 22.41971159156558,
+            "samples": 1,
+            "ssim": 0.836873471736908
+          },
+          "49": {
+            "psnr": 20.97891683745134,
+            "samples": 1,
+            "ssim": 0.8930666446685791
+          },
+          "50": {
+            "psnr": 21.762377615371584,
+            "samples": 1,
+            "ssim": 0.8254279494285583
+          },
+          "55": {
+            "psnr": 20.343031421655073,
+            "samples": 1,
+            "ssim": 0.7821142673492432
+          },
+          "57": {
+            "psnr": 18.364622092888386,
+            "samples": 1,
+            "ssim": 0.8444350361824036
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/06/clean",
+            "psnr": 17.727725959950277,
+            "scene": "06",
+            "ssim": 0.8414280414581299
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/12/clean",
+            "psnr": 20.104304415204478,
+            "scene": "12",
+            "ssim": 0.7857674956321716
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/20/clean",
+            "psnr": 18.92540669768558,
+            "scene": "20",
+            "ssim": 0.7772774696350098
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/25/clean",
+            "psnr": 18.679185139024813,
+            "scene": "25",
+            "ssim": 0.7723395824432373
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/35/clean",
+            "psnr": 24.600113539800535,
+            "scene": "35",
+            "ssim": 0.847614049911499
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/42/clean",
+            "psnr": 22.41971159156558,
+            "scene": "42",
+            "ssim": 0.836873471736908
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/49/clean",
+            "psnr": 20.97891683745134,
+            "scene": "49",
+            "ssim": 0.8930666446685791
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/50/clean",
+            "psnr": 21.762377615371584,
+            "scene": "50",
+            "ssim": 0.8254279494285583
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/55/clean",
+            "psnr": 20.343031421655073,
+            "scene": "55",
+            "ssim": 0.7821142673492432
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/hard/input/57/clean",
+            "psnr": 18.364622092888386,
+            "scene": "57",
+            "ssim": 0.8444350361824036
+          }
+        ],
+        "sample_micro_psnr": 20.390539531059765,
+        "sample_micro_ssim": 0.820634400844574,
+        "samples": 10,
+        "scene_macro_psnr": 20.390539531059765,
+        "scene_macro_ssim": 0.820634400844574,
+        "scenes": 10
+      },
+      "mixed": {
+        "per_scene": {
+          "06": {
+            "psnr": 15.374002090484606,
+            "samples": 5,
+            "ssim": 0.7490213632583618
+          },
+          "12": {
+            "psnr": 17.689337071618972,
+            "samples": 5,
+            "ssim": 0.7222719550132751
+          },
+          "20": {
+            "psnr": 16.674042493933698,
+            "samples": 5,
+            "ssim": 0.6423658609390259
+          },
+          "25": {
+            "psnr": 15.088716139205948,
+            "samples": 5,
+            "ssim": 0.6411922335624695
+          },
+          "35": {
+            "psnr": 19.778872647046466,
+            "samples": 5,
+            "ssim": 0.7263830780982972
+          },
+          "42": {
+            "psnr": 19.225366712548002,
+            "samples": 5,
+            "ssim": 0.7464895009994507
+          },
+          "49": {
+            "psnr": 19.933649508879334,
+            "samples": 5,
+            "ssim": 0.8618638753890991
+          },
+          "50": {
+            "psnr": 20.03191275455922,
+            "samples": 5,
+            "ssim": 0.7883331418037415
+          },
+          "55": {
+            "psnr": 18.088050084097706,
+            "samples": 5,
+            "ssim": 0.6642555475234986
+          },
+          "57": {
+            "psnr": 17.412143784674367,
+            "samples": 5,
+            "ssim": 0.796216082572937
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/06/0007",
+            "psnr": 14.82049545735089,
+            "scene": "06",
+            "ssim": 0.766583263874054
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/easy/input/06/0010",
+            "psnr": 15.557231581529917,
+            "scene": "06",
+            "ssim": 0.7704660296440125
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/12/0002",
+            "psnr": 18.587825224824858,
+            "scene": "12",
+            "ssim": 0.7334286570549011
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/12/0026",
+            "psnr": 19.01730734400622,
+            "scene": "12",
+            "ssim": 0.7433530688285828
+          },
+          {
+            "capture_id": "0027",
+            "key": "train/easy/input/12/0027",
+            "psnr": 19.074858132594805,
+            "scene": "12",
+            "ssim": 0.7516235709190369
+          },
+          {
+            "capture_id": "0029",
+            "key": "train/easy/input/12/0029",
+            "psnr": 19.06113868962746,
+            "scene": "12",
+            "ssim": 0.7518054842948914
+          },
+          {
+            "capture_id": "0052",
+            "key": "train/easy/input/20/0052",
+            "psnr": 17.250768806376897,
+            "scene": "20",
+            "ssim": 0.6494724750518799
+          },
+          {
+            "capture_id": "0075",
+            "key": "train/easy/input/20/0075",
+            "psnr": 17.295099064930778,
+            "scene": "20",
+            "ssim": 0.6730307936668396
+          },
+          {
+            "capture_id": "0097",
+            "key": "train/easy/input/20/0097",
+            "psnr": 16.670573051605565,
+            "scene": "20",
+            "ssim": 0.6625208258628845
+          },
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/25/0007",
+            "psnr": 16.960110771555424,
+            "scene": "25",
+            "ssim": 0.67239910364151
+          },
+          {
+            "capture_id": "0030",
+            "key": "train/easy/input/25/0030",
+            "psnr": 17.84105262257138,
+            "scene": "25",
+            "ssim": 0.712566077709198
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/easy/input/25/0050",
+            "psnr": 10.91697778037793,
+            "scene": "25",
+            "ssim": 0.6118004322052002
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/35/0002",
+            "psnr": 21.411898704171858,
+            "scene": "35",
+            "ssim": 0.7715147137641907
+          },
+          {
+            "capture_id": "0012",
+            "key": "train/easy/input/35/0012",
+            "psnr": 19.52629425209276,
+            "scene": "35",
+            "ssim": 0.7060295939445496
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/easy/input/35/0015",
+            "psnr": 18.88693108738529,
+            "scene": "35",
+            "ssim": 0.7073197364807129
+          },
+          {
+            "capture_id": "0019",
+            "key": "train/easy/input/35/0019",
+            "psnr": 19.557789449905982,
+            "scene": "35",
+            "ssim": 0.7213833928108215
+          },
+          {
+            "capture_id": "0039",
+            "key": "train/easy/input/35/0039",
+            "psnr": 19.51144974167644,
+            "scene": "35",
+            "ssim": 0.7256679534912109
+          },
+          {
+            "capture_id": "0014",
+            "key": "train/easy/input/42/0014",
+            "psnr": 19.792245015408913,
+            "scene": "42",
+            "ssim": 0.7591833472251892
+          },
+          {
+            "capture_id": "0089",
+            "key": "train/easy/input/42/0089",
+            "psnr": 19.628297983503565,
+            "scene": "42",
+            "ssim": 0.760301411151886
+          },
+          {
+            "capture_id": "0095",
+            "key": "train/easy/input/42/0095",
+            "psnr": 18.949989903671472,
+            "scene": "42",
+            "ssim": 0.7300521731376648
+          },
+          {
+            "capture_id": "0098",
+            "key": "train/easy/input/42/0098",
+            "psnr": 18.888980938788688,
+            "scene": "42",
+            "ssim": 0.7401862144470215
+          },
+          {
+            "capture_id": "0099",
+            "key": "train/easy/input/42/0099",
+            "psnr": 18.867319721367373,
+            "scene": "42",
+            "ssim": 0.7427243590354919
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/49/0002",
+            "psnr": 19.55379222460327,
+            "scene": "49",
+            "ssim": 0.8626542091369629
+          },
+          {
+            "capture_id": "0005",
+            "key": "train/easy/input/49/0005",
+            "psnr": 19.978344747659335,
+            "scene": "49",
+            "ssim": 0.8604181408882141
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/easy/input/49/0009",
+            "psnr": 19.783663272918968,
+            "scene": "49",
+            "ssim": 0.8569998145103455
+          },
+          {
+            "capture_id": "0018",
+            "key": "train/easy/input/49/0018",
+            "psnr": 20.213717683541805,
+            "scene": "49",
+            "ssim": 0.8654382824897766
+          },
+          {
+            "capture_id": "0024",
+            "key": "train/easy/input/49/0024",
+            "psnr": 20.13872961567328,
+            "scene": "49",
+            "ssim": 0.8638089299201965
+          },
+          {
+            "capture_id": "0001",
+            "key": "train/easy/input/50/0001",
+            "psnr": 20.0515816717828,
+            "scene": "50",
+            "ssim": 0.8004170060157776
+          },
+          {
+            "capture_id": "0017",
+            "key": "train/easy/input/50/0017",
+            "psnr": 20.037315618572336,
+            "scene": "50",
+            "ssim": 0.8007783889770508
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/50/0026",
+            "psnr": 20.154084208440203,
+            "scene": "50",
+            "ssim": 0.7831382751464844
+          },
+          {
+            "capture_id": "0032",
+            "key": "train/easy/input/50/0032",
+            "psnr": 19.97571589287379,
+            "scene": "50",
+            "ssim": 0.7823936343193054
+          },
+          {
+            "capture_id": "0038",
+            "key": "train/easy/input/50/0038",
+            "psnr": 19.940866381126966,
+            "scene": "50",
+            "ssim": 0.7749384045600891
+          },
+          {
+            "capture_id": "0117",
+            "key": "train/easy/input/55/0117",
+            "psnr": 20.30919500473672,
+            "scene": "55",
+            "ssim": 0.779499351978302
+          },
+          {
+            "capture_id": "0131",
+            "key": "train/easy/input/55/0131",
+            "psnr": 17.49660454951837,
+            "scene": "55",
+            "ssim": 0.6464395523071289
+          },
+          {
+            "capture_id": "0143",
+            "key": "train/easy/input/55/0143",
+            "psnr": 18.144273504686264,
+            "scene": "55",
+            "ssim": 0.652797281742096
+          },
+          {
+            "capture_id": "0170",
+            "key": "train/easy/input/55/0170",
+            "psnr": 18.07987646298833,
+            "scene": "55",
+            "ssim": 0.6287658214569092
+          },
+          {
+            "capture_id": "0208",
+            "key": "train/easy/input/55/0208",
+            "psnr": 16.410300898558827,
+            "scene": "55",
+            "ssim": 0.6137757301330566
+          },
+          {
+            "capture_id": "0006",
+            "key": "train/hard/input/06/0006",
+            "psnr": 15.304028691106259,
+            "scene": "06",
+            "ssim": 0.7451076507568359
+          },
+          {
+            "capture_id": "0008",
+            "key": "train/hard/input/06/0008",
+            "psnr": 15.765902074885208,
+            "scene": "06",
+            "ssim": 0.7413657307624817
+          },
+          {
+            "capture_id": "0028",
+            "key": "train/hard/input/06/0028",
+            "psnr": 15.42235264755076,
+            "scene": "06",
+            "ssim": 0.721584141254425
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/12/0003",
+            "psnr": 12.70555596704151,
+            "scene": "12",
+            "ssim": 0.6311489939689636
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/hard/input/20/0009",
+            "psnr": 14.899172670358585,
+            "scene": "20",
+            "ssim": 0.585097074508667
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/hard/input/20/0010",
+            "psnr": 17.254598876396653,
+            "scene": "20",
+            "ssim": 0.6417081356048584
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/hard/input/25/0015",
+            "psnr": 17.055371806817224,
+            "scene": "25",
+            "ssim": 0.6698077321052551
+          },
+          {
+            "capture_id": "0034",
+            "key": "train/hard/input/25/0034",
+            "psnr": 12.670067714707784,
+            "scene": "25",
+            "ssim": 0.5393878221511841
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/57/0003",
+            "psnr": 17.523439407924315,
+            "scene": "57",
+            "ssim": 0.8034722208976746
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/hard/input/57/0050",
+            "psnr": 17.359628768742734,
+            "scene": "57",
+            "ssim": 0.8020961880683899
+          },
+          {
+            "capture_id": "0055",
+            "key": "train/hard/input/57/0055",
+            "psnr": 17.33541852927892,
+            "scene": "57",
+            "ssim": 0.7798030972480774
+          },
+          {
+            "capture_id": "0063",
+            "key": "train/hard/input/57/0063",
+            "psnr": 17.493977631563837,
+            "scene": "57",
+            "ssim": 0.7971999645233154
+          },
+          {
+            "capture_id": "0071",
+            "key": "train/hard/input/57/0071",
+            "psnr": 17.34825458586203,
+            "scene": "57",
+            "ssim": 0.7985089421272278
+          }
+        ],
+        "sample_micro_psnr": 17.92960932870483,
+        "sample_micro_ssim": 0.7338392639160156,
+        "samples": 50,
+        "scene_macro_psnr": 17.92960932870483,
+        "scene_macro_ssim": 0.7338392639160156,
+        "scenes": 10
+      },
+      "step": 1500
+    },
+    {
+      "clean": {
+        "per_scene": {
+          "06": {
+            "psnr": 19.06545326407248,
+            "samples": 1,
+            "ssim": 0.9024831652641296
+          },
+          "12": {
+            "psnr": 21.68008663088962,
+            "samples": 1,
+            "ssim": 0.8571780323982239
+          },
+          "20": {
+            "psnr": 19.33627389692535,
+            "samples": 1,
+            "ssim": 0.8299145102500916
+          },
+          "25": {
+            "psnr": 20.064986474569434,
+            "samples": 1,
+            "ssim": 0.8342228531837463
+          },
+          "35": {
+            "psnr": 25.413542015225083,
+            "samples": 1,
+            "ssim": 0.892711341381073
+          },
+          "42": {
+            "psnr": 23.40088989517211,
+            "samples": 1,
+            "ssim": 0.8754025101661682
+          },
+          "49": {
+            "psnr": 22.36126349313691,
+            "samples": 1,
+            "ssim": 0.9319594502449036
+          },
+          "50": {
+            "psnr": 22.65404397000794,
+            "samples": 1,
+            "ssim": 0.8631641268730164
+          },
+          "55": {
+            "psnr": 22.033555894822175,
+            "samples": 1,
+            "ssim": 0.8547926545143127
+          },
+          "57": {
+            "psnr": 19.066152605918255,
+            "samples": 1,
+            "ssim": 0.8859400749206543
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/06/clean",
+            "psnr": 19.06545326407248,
+            "scene": "06",
+            "ssim": 0.9024831652641296
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/12/clean",
+            "psnr": 21.68008663088962,
+            "scene": "12",
+            "ssim": 0.8571780323982239
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/20/clean",
+            "psnr": 19.33627389692535,
+            "scene": "20",
+            "ssim": 0.8299145102500916
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/25/clean",
+            "psnr": 20.064986474569434,
+            "scene": "25",
+            "ssim": 0.8342228531837463
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/35/clean",
+            "psnr": 25.413542015225083,
+            "scene": "35",
+            "ssim": 0.892711341381073
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/42/clean",
+            "psnr": 23.40088989517211,
+            "scene": "42",
+            "ssim": 0.8754025101661682
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/49/clean",
+            "psnr": 22.36126349313691,
+            "scene": "49",
+            "ssim": 0.9319594502449036
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/50/clean",
+            "psnr": 22.65404397000794,
+            "scene": "50",
+            "ssim": 0.8631641268730164
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/easy/input/55/clean",
+            "psnr": 22.033555894822175,
+            "scene": "55",
+            "ssim": 0.8547926545143127
+          },
+          {
+            "capture_id": "clean",
+            "key": "train/hard/input/57/clean",
+            "psnr": 19.066152605918255,
+            "scene": "57",
+            "ssim": 0.8859400749206543
+          }
+        ],
+        "sample_micro_psnr": 21.507624814073935,
+        "sample_micro_ssim": 0.8727768719196319,
+        "samples": 10,
+        "scene_macro_psnr": 21.507624814073935,
+        "scene_macro_ssim": 0.8727768719196319,
+        "scenes": 10
+      },
+      "mixed": {
+        "per_scene": {
+          "06": {
+            "psnr": 15.687059835169052,
+            "samples": 5,
+            "ssim": 0.794014847278595
+          },
+          "12": {
+            "psnr": 18.64215654451201,
+            "samples": 5,
+            "ssim": 0.7892481207847595
+          },
+          "20": {
+            "psnr": 16.96763110091979,
+            "samples": 5,
+            "ssim": 0.6903101921081543
+          },
+          "25": {
+            "psnr": 15.668238461677655,
+            "samples": 5,
+            "ssim": 0.6848952889442443
+          },
+          "35": {
+            "psnr": 19.626927859506832,
+            "samples": 5,
+            "ssim": 0.7604995727539062
+          },
+          "42": {
+            "psnr": 19.742065357173416,
+            "samples": 5,
+            "ssim": 0.7772743582725525
+          },
+          "49": {
+            "psnr": 20.89516783139219,
+            "samples": 5,
+            "ssim": 0.8998703837394715
+          },
+          "50": {
+            "psnr": 20.597955143348365,
+            "samples": 5,
+            "ssim": 0.8226044774055481
+          },
+          "55": {
+            "psnr": 18.77324110135858,
+            "samples": 5,
+            "ssim": 0.7279955625534058
+          },
+          "57": {
+            "psnr": 17.919454153283795,
+            "samples": 5,
+            "ssim": 0.8361659526824952
+          }
+        },
+        "rows": [
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/06/0007",
+            "psnr": 15.589671674374188,
+            "scene": "06",
+            "ssim": 0.8228955268859863
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/easy/input/06/0010",
+            "psnr": 16.49758642037883,
+            "scene": "06",
+            "ssim": 0.8308110237121582
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/12/0002",
+            "psnr": 19.648012537471434,
+            "scene": "12",
+            "ssim": 0.8022100925445557
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/12/0026",
+            "psnr": 20.064140380257886,
+            "scene": "12",
+            "ssim": 0.8144853115081787
+          },
+          {
+            "capture_id": "0027",
+            "key": "train/easy/input/12/0027",
+            "psnr": 20.20784442808572,
+            "scene": "12",
+            "ssim": 0.8218579292297363
+          },
+          {
+            "capture_id": "0029",
+            "key": "train/easy/input/12/0029",
+            "psnr": 20.311933784297523,
+            "scene": "12",
+            "ssim": 0.8243295550346375
+          },
+          {
+            "capture_id": "0052",
+            "key": "train/easy/input/20/0052",
+            "psnr": 17.643453719864162,
+            "scene": "20",
+            "ssim": 0.6967114806175232
+          },
+          {
+            "capture_id": "0075",
+            "key": "train/easy/input/20/0075",
+            "psnr": 17.590830211965063,
+            "scene": "20",
+            "ssim": 0.722423791885376
+          },
+          {
+            "capture_id": "0097",
+            "key": "train/easy/input/20/0097",
+            "psnr": 16.875334273760707,
+            "scene": "20",
+            "ssim": 0.7172828316688538
+          },
+          {
+            "capture_id": "0007",
+            "key": "train/easy/input/25/0007",
+            "psnr": 17.72596983792854,
+            "scene": "25",
+            "ssim": 0.7223636507987976
+          },
+          {
+            "capture_id": "0030",
+            "key": "train/easy/input/25/0030",
+            "psnr": 18.686908401370818,
+            "scene": "25",
+            "ssim": 0.7640864849090576
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/easy/input/25/0050",
+            "psnr": 10.617040310009696,
+            "scene": "25",
+            "ssim": 0.6333286166191101
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/35/0002",
+            "psnr": 21.475605281832593,
+            "scene": "35",
+            "ssim": 0.8145621418952942
+          },
+          {
+            "capture_id": "0012",
+            "key": "train/easy/input/35/0012",
+            "psnr": 19.341279845200784,
+            "scene": "35",
+            "ssim": 0.7386741042137146
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/easy/input/35/0015",
+            "psnr": 18.634354317526853,
+            "scene": "35",
+            "ssim": 0.7336729168891907
+          },
+          {
+            "capture_id": "0019",
+            "key": "train/easy/input/35/0019",
+            "psnr": 19.3821567522748,
+            "scene": "35",
+            "ssim": 0.7557987570762634
+          },
+          {
+            "capture_id": "0039",
+            "key": "train/easy/input/35/0039",
+            "psnr": 19.301243100699136,
+            "scene": "35",
+            "ssim": 0.7597899436950684
+          },
+          {
+            "capture_id": "0014",
+            "key": "train/easy/input/42/0014",
+            "psnr": 20.392062487892954,
+            "scene": "42",
+            "ssim": 0.7859593033790588
+          },
+          {
+            "capture_id": "0089",
+            "key": "train/easy/input/42/0089",
+            "psnr": 20.199487479098384,
+            "scene": "42",
+            "ssim": 0.7942535281181335
+          },
+          {
+            "capture_id": "0095",
+            "key": "train/easy/input/42/0095",
+            "psnr": 19.387410842825783,
+            "scene": "42",
+            "ssim": 0.7605112195014954
+          },
+          {
+            "capture_id": "0098",
+            "key": "train/easy/input/42/0098",
+            "psnr": 19.38088762487262,
+            "scene": "42",
+            "ssim": 0.7702687382698059
+          },
+          {
+            "capture_id": "0099",
+            "key": "train/easy/input/42/0099",
+            "psnr": 19.35047835117733,
+            "scene": "42",
+            "ssim": 0.7753790020942688
+          },
+          {
+            "capture_id": "0002",
+            "key": "train/easy/input/49/0002",
+            "psnr": 20.59341682366558,
+            "scene": "49",
+            "ssim": 0.9031641483306885
+          },
+          {
+            "capture_id": "0005",
+            "key": "train/easy/input/49/0005",
+            "psnr": 21.022932720957158,
+            "scene": "49",
+            "ssim": 0.8973172307014465
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/easy/input/49/0009",
+            "psnr": 20.51549977633789,
+            "scene": "49",
+            "ssim": 0.8923690915107727
+          },
+          {
+            "capture_id": "0018",
+            "key": "train/easy/input/49/0018",
+            "psnr": 21.172020744083795,
+            "scene": "49",
+            "ssim": 0.9024375081062317
+          },
+          {
+            "capture_id": "0024",
+            "key": "train/easy/input/49/0024",
+            "psnr": 21.171969091916516,
+            "scene": "49",
+            "ssim": 0.9040639400482178
+          },
+          {
+            "capture_id": "0001",
+            "key": "train/easy/input/50/0001",
+            "psnr": 20.636090365779122,
+            "scene": "50",
+            "ssim": 0.8391372561454773
+          },
+          {
+            "capture_id": "0017",
+            "key": "train/easy/input/50/0017",
+            "psnr": 20.623690582134003,
+            "scene": "50",
+            "ssim": 0.8394141793251038
+          },
+          {
+            "capture_id": "0026",
+            "key": "train/easy/input/50/0026",
+            "psnr": 20.64233685384159,
+            "scene": "50",
+            "ssim": 0.8134550452232361
+          },
+          {
+            "capture_id": "0032",
+            "key": "train/easy/input/50/0032",
+            "psnr": 20.503479058374587,
+            "scene": "50",
+            "ssim": 0.8124653697013855
+          },
+          {
+            "capture_id": "0038",
+            "key": "train/easy/input/50/0038",
+            "psnr": 20.584178856612528,
+            "scene": "50",
+            "ssim": 0.8085505366325378
+          },
+          {
+            "capture_id": "0117",
+            "key": "train/easy/input/55/0117",
+            "psnr": 21.940957632987566,
+            "scene": "55",
+            "ssim": 0.8511547446250916
+          },
+          {
+            "capture_id": "0131",
+            "key": "train/easy/input/55/0131",
+            "psnr": 17.872184998052887,
+            "scene": "55",
+            "ssim": 0.708890438079834
+          },
+          {
+            "capture_id": "0143",
+            "key": "train/easy/input/55/0143",
+            "psnr": 18.756931074491867,
+            "scene": "55",
+            "ssim": 0.7163627743721008
+          },
+          {
+            "capture_id": "0170",
+            "key": "train/easy/input/55/0170",
+            "psnr": 18.62348677448926,
+            "scene": "55",
+            "ssim": 0.6898549199104309
+          },
+          {
+            "capture_id": "0208",
+            "key": "train/easy/input/55/0208",
+            "psnr": 16.67264502677132,
+            "scene": "55",
+            "ssim": 0.6737149357795715
+          },
+          {
+            "capture_id": "0006",
+            "key": "train/hard/input/06/0006",
+            "psnr": 15.76267881607022,
+            "scene": "06",
+            "ssim": 0.7944435477256775
+          },
+          {
+            "capture_id": "0008",
+            "key": "train/hard/input/06/0008",
+            "psnr": 15.228595027249385,
+            "scene": "06",
+            "ssim": 0.7675945162773132
+          },
+          {
+            "capture_id": "0028",
+            "key": "train/hard/input/06/0028",
+            "psnr": 15.356767237772637,
+            "scene": "06",
+            "ssim": 0.7543296217918396
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/12/0003",
+            "psnr": 12.978851592447466,
+            "scene": "12",
+            "ssim": 0.6833577156066895
+          },
+          {
+            "capture_id": "0009",
+            "key": "train/hard/input/20/0009",
+            "psnr": 15.180996861690863,
+            "scene": "20",
+            "ssim": 0.6271610260009766
+          },
+          {
+            "capture_id": "0010",
+            "key": "train/hard/input/20/0010",
+            "psnr": 17.54754043731815,
+            "scene": "20",
+            "ssim": 0.687971830368042
+          },
+          {
+            "capture_id": "0015",
+            "key": "train/hard/input/25/0015",
+            "psnr": 17.806494707598976,
+            "scene": "25",
+            "ssim": 0.7182598114013672
+          },
+          {
+            "capture_id": "0034",
+            "key": "train/hard/input/25/0034",
+            "psnr": 13.504779051480241,
+            "scene": "25",
+            "ssim": 0.5864378809928894
+          },
+          {
+            "capture_id": "0003",
+            "key": "train/hard/input/57/0003",
+            "psnr": 18.10216644200476,
+            "scene": "57",
+            "ssim": 0.8450191020965576
+          },
+          {
+            "capture_id": "0050",
+            "key": "train/hard/input/57/0050",
+            "psnr": 17.801431028081595,
+            "scene": "57",
+            "ssim": 0.8403422832489014
+          },
+          {
+            "capture_id": "0055",
+            "key": "train/hard/input/57/0055",
+            "psnr": 17.764712462613566,
+            "scene": "57",
+            "ssim": 0.8171563744544983
+          },
+          {
+            "capture_id": "0063",
+            "key": "train/hard/input/57/0063",
+            "psnr": 18.034924384886214,
+            "scene": "57",
+            "ssim": 0.8379993438720703
+          },
+          {
+            "capture_id": "0071",
+            "key": "train/hard/input/57/0071",
+            "psnr": 17.894036448832843,
+            "scene": "57",
+            "ssim": 0.840312659740448
+          }
+        ],
+        "sample_micro_psnr": 18.45198973883417,
+        "sample_micro_ssim": 0.7782878756523133,
+        "samples": 50,
+        "scene_macro_psnr": 18.451989738834165,
+        "scene_macro_ssim": 0.7782878756523133,
+        "scenes": 10
+      },
+      "step": 2000
+    }
+  ],
+  "mode": "B2_raw4",
+  "protocol": "polargb-dirs-pair-attribution-calibration-v2",
+  "seed": 20261129,
+  "selected_checkpoint": {
+    "clean_scene_macro_psnr": 21.507624814073935,
+    "clean_scene_macro_ssim": 0.8727768719196319,
+    "mixed_scene_macro_psnr": 18.451989738834165,
+    "mixed_scene_macro_ssim": 0.7782878756523133,
+    "path": "/mnt/ssd/polycamera_offline/runs/dirs_reflection_calibration_v2/B2_raw4/seed_20261129/best.pt",
+    "sha256": "90aae2de81ff8e289dc66bbf92ba25527571069e1e6e9c424e69d7fba6f1aff8",
+    "step": 2000
+  },
+  "training": {
+    "batch_size": 1,
+    "final_state_sha256": "243c37a4183ea376f483207299c13842511a95826dbcbadd8d7129db9dbfc8aa",
+    "initial_state_sha256": "a6ab538f079e1bdbe745a6eb40a2d98f1da655a447435223683b9f3152ca327d",
+    "peak_gpu_memory_bytes": 20168550912,
+    "precision": "bf16-mixed",
+    "step_time_ms": {
+      "max": 410.88226006831974,
+      "mean": 255.06464488835323,
+      "p50": 252.54055799450725,
+      "p95": 263.7528834515251
+    },
+    "steps": 2000,
+    "total_parameters": 328704789,
+    "trainable_parameters": 133503969,
+    "wall_seconds": 611.9921312332153
+  },
+  "upstream": {
+    "repo": "/mnt/ssd/polycamera_offline/cache/dirs/repo",
+    "revision": "f80dd8e42497e5bcd6a202e947c4a530ded9c073",
+    "swin_prior_sha256": "4f39390961a566201eb2b691f4608644abdeaf0b4fc318f9f386d44dd0cbbaf2",
+    "training_config": "/mnt/ssd/polycamera_offline/cache/dirs/repo/options/train_supp_polarized_dirs_pair_lors.yml",
+    "training_config_sha256": "d12fe32e753a600daecce22d09077d64e61b961279ef1344bd444fa29893fe87"
+  }
+}

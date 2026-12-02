@@ -1,0 +1,77 @@
+{
+  "claim_boundary": "The split is scene-disjoint and frozen before any validation or test model result. Target-repositioned captures remain in the inventory but are not pixel-GT eligible.",
+  "counts": {
+    "fit": {
+      "all_captures": 116,
+      "clear": 12,
+      "paired_degraded": 104,
+      "scenes": 12,
+      "uniform_primary": 62
+    },
+    "test": {
+      "all_captures": 42,
+      "clear": 4,
+      "paired_degraded": 38,
+      "scenes": 4,
+      "uniform_primary": 22
+    },
+    "validation": {
+      "all_captures": 37,
+      "clear": 4,
+      "paired_degraded": 29,
+      "scenes": 4,
+      "uniform_primary": 16
+    }
+  },
+  "excluded_no_clear_reference": [
+    "S11"
+  ],
+  "fit": [
+    "S01",
+    "S03",
+    "S05",
+    "S07",
+    "S09",
+    "S10",
+    "S12",
+    "S13",
+    "S16",
+    "S18",
+    "S20",
+    "S21"
+  ],
+  "protocol": "umpd-scene-split-v1",
+  "seed": 20261201,
+  "selection": "Within H/L/M target-polarization classes, SHA-256 rank seed:scene; allocate frozen class counts to test first and validation second, then assign the remainder to fit",
+  "source_audit": "evidence/umpd_v1_audit.json",
+  "source_audit_sha256": "f6196c88b14b727e773de8f3cc9e194186a264fac7d9d311d5ea0932269670f1",
+  "stratification": {
+    "fit_class_counts": {
+      "H": 1,
+      "L": 7,
+      "M": 4
+    },
+    "test_class_counts": {
+      "H": 1,
+      "L": 2,
+      "M": 1
+    },
+    "validation_class_counts": {
+      "H": 0,
+      "L": 2,
+      "M": 2
+    }
+  },
+  "test": [
+    "S02",
+    "S04",
+    "S06",
+    "S15"
+  ],
+  "validation": [
+    "S08",
+    "S14",
+    "S17",
+    "S19"
+  ]
+}

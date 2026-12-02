@@ -1,0 +1,218 @@
+{
+  "claim_boundary": "This line is a compact matched synthetic-polarization attribution experiment. It does not reproduce the 44.7M-parameter four-subnetwork capability model and does not establish measured real-camera polarization gains.",
+  "data": {
+    "cache_root": "/mnt/ssd/polycamera_offline/cache/cityscapes_dehaze_v1",
+    "development_samples": 338,
+    "fit_samples": 2637,
+    "split": "evidence/cityscapes_dehaze_split_v1.json",
+    "split_sha256": "23f90d333889c697b2b2ed996652129f657501aefe0e5c033dbc47ffcc81dfd6",
+    "val_or_test_model_results_accessed": false
+  },
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "cityscapes-synthetic-polar-dehaze-attribution-run-v1",
+  "full_result": "/mnt/ssd/polycamera_offline/runs/cityscapes_dehaze_calibration_v1/B0_intensity/seed_20261211/result.json",
+  "full_result_sha256": "4f687ebbe4386c45a0d13143d8ea5413dcffa773479d40ee1c35ba340c1b3f97",
+  "history": [
+    {
+      "development": {
+        "cities": 3,
+        "city_macro_psnr": 21.268607181331372,
+        "city_macro_ssim": 0.791139881563582,
+        "input_sample_micro_psnr": 11.49127880214058,
+        "input_sample_micro_ssim": 0.6894863113849121,
+        "per_city": {
+          "cologne": {
+            "input_psnr": 11.219748837242681,
+            "input_ssim": 0.6853891150517897,
+            "psnr": 21.510857071546862,
+            "samples": 154,
+            "ssim": 0.7911533837194566
+          },
+          "darmstadt": {
+            "input_psnr": 11.307163703067596,
+            "input_ssim": 0.6605232070474064,
+            "psnr": 20.79102292831845,
+            "samples": 85,
+            "ssim": 0.7783459474058713
+          },
+          "krefeld": {
+            "input_psnr": 12.07173736795351,
+            "input_ssim": 0.7207270397080315,
+            "psnr": 21.503941544128807,
+            "samples": 99,
+            "ssim": 0.8039203135654179
+          }
+        },
+        "sample_micro_psnr": 21.327808138443896,
+        "sample_micro_ssim": 0.7916720049268395,
+        "samples": 338
+      },
+      "step": 300
+    },
+    {
+      "development": {
+        "cities": 3,
+        "city_macro_psnr": 22.13513026667216,
+        "city_macro_ssim": 0.7965691308220966,
+        "input_sample_micro_psnr": 11.49127880214058,
+        "input_sample_micro_ssim": 0.6894863113849121,
+        "per_city": {
+          "cologne": {
+            "input_psnr": 11.219748837242681,
+            "input_ssim": 0.6853891150517897,
+            "psnr": 22.447538638957916,
+            "samples": 154,
+            "ssim": 0.7966569356330029
+          },
+          "darmstadt": {
+            "input_psnr": 11.307163703067596,
+            "input_ssim": 0.6605232070474064,
+            "psnr": 21.769323400191652,
+            "samples": 85,
+            "ssim": 0.7848521330777336
+          },
+          "krefeld": {
+            "input_psnr": 12.07173736795351,
+            "input_ssim": 0.7207270397080315,
+            "psnr": 22.188528760866916,
+            "samples": 99,
+            "ssim": 0.8081983237555532
+          }
+        },
+        "sample_micro_psnr": 22.201117712253357,
+        "sample_micro_ssim": 0.7970687380203834,
+        "samples": 338
+      },
+      "step": 600
+    },
+    {
+      "development": {
+        "cities": 3,
+        "city_macro_psnr": 22.43675333572573,
+        "city_macro_ssim": 0.8025402356982755,
+        "input_sample_micro_psnr": 11.49127880214058,
+        "input_sample_micro_ssim": 0.6894863113849121,
+        "per_city": {
+          "cologne": {
+            "input_psnr": 11.219748837242681,
+            "input_ssim": 0.6853891150517897,
+            "psnr": 22.774414700305655,
+            "samples": 154,
+            "ssim": 0.8027988289083753
+          },
+          "darmstadt": {
+            "input_psnr": 11.307163703067596,
+            "input_ssim": 0.6605232070474064,
+            "psnr": 22.095572502816374,
+            "samples": 85,
+            "ssim": 0.7936793348368476
+          },
+          "krefeld": {
+            "input_psnr": 12.07173736795351,
+            "input_ssim": 0.7207270397080315,
+            "psnr": 22.44027280405517,
+            "samples": 99,
+            "ssim": 0.8111425433496032
+          }
+        },
+        "sample_micro_psnr": 22.50582998280451,
+        "sample_micro_ssim": 0.8029493340373745,
+        "samples": 338
+      },
+      "step": 900
+    },
+    {
+      "development": {
+        "cities": 3,
+        "city_macro_psnr": 22.62920664118127,
+        "city_macro_ssim": 0.806628463781673,
+        "input_sample_micro_psnr": 11.49127880214058,
+        "input_sample_micro_ssim": 0.6894863113849121,
+        "per_city": {
+          "cologne": {
+            "input_psnr": 11.219748837242681,
+            "input_ssim": 0.6853891150517897,
+            "psnr": 22.931048349406854,
+            "samples": 154,
+            "ssim": 0.8059078675585908
+          },
+          "darmstadt": {
+            "input_psnr": 11.307163703067596,
+            "input_ssim": 0.6605232070474064,
+            "psnr": 22.289015072024597,
+            "samples": 85,
+            "ssim": 0.7988263838431414
+          },
+          "krefeld": {
+            "input_psnr": 12.07173736795351,
+            "input_ssim": 0.7207270397080315,
+            "psnr": 22.667556502112358,
+            "samples": 99,
+            "ssim": 0.8151511399432866
+          }
+        },
+        "sample_micro_psnr": 22.692413670532154,
+        "sample_micro_ssim": 0.8068343700741875,
+        "samples": 338
+      },
+      "step": 1200
+    },
+    {
+      "development": {
+        "cities": 3,
+        "city_macro_psnr": 22.590032144608628,
+        "city_macro_ssim": 0.8047787957841024,
+        "input_sample_micro_psnr": 11.49127880214058,
+        "input_sample_micro_ssim": 0.6894863113849121,
+        "per_city": {
+          "cologne": {
+            "input_psnr": 11.219748837242681,
+            "input_ssim": 0.6853891150517897,
+            "psnr": 22.883765614162765,
+            "samples": 154,
+            "ssim": 0.8043741030352456
+          },
+          "darmstadt": {
+            "input_psnr": 11.307163703067596,
+            "input_ssim": 0.6605232070474064,
+            "psnr": 22.24588381639742,
+            "samples": 85,
+            "ssim": 0.7957412881009719
+          },
+          "krefeld": {
+            "input_psnr": 12.07173736795351,
+            "input_ssim": 0.7207270397080315,
+            "psnr": 22.6404470032657,
+            "samples": 99,
+            "ssim": 0.81422099621609
+          }
+        },
+        "sample_micro_psnr": 22.652083675438316,
+        "sample_micro_ssim": 0.8050872780514892,
+        "samples": 338
+      },
+      "step": 1500
+    }
+  ],
+  "mode": "B0_intensity",
+  "protocol": "cityscapes-synthetic-polar-dehaze-mit-b0-calibration-v1",
+  "seed": 20261211,
+  "selected_checkpoint": {
+    "path": "/mnt/ssd/polycamera_offline/runs/cityscapes_dehaze_calibration_v1/B0_intensity/seed_20261211/best.pt",
+    "psnr": 22.62920664118127,
+    "sha256": "7ec0999ccf37a38fc4c7aa830680b2349bbf1d5b76f20af01526e5fa5e31b716",
+    "ssim": 0.806628463781673,
+    "step": 1200
+  },
+  "training": {
+    "backbone_parameters": 3319392,
+    "peak_gpu_memory_bytes": 272279552,
+    "steps": 1500,
+    "trainable_parameters": 1769991,
+    "wall_seconds": 130.39321780204773
+  }
+}

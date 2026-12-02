@@ -1,0 +1,29 @@
+{
+  "audit_date": "2026-12-01",
+  "dataset": {
+    "archive": "SfPUEL-training.zip",
+    "archive_bytes": 41099532434,
+    "archive_lfs_sha256": "938c16c962cb581ec67ab904e7dd8ee9149f49428be9645d54ff4de2f453141d",
+    "gated": false,
+    "huggingface_dataset": "Youwei2768/SfPUEL-training",
+    "license_from_dataset_card": "MIT",
+    "repository_revision": "abedd44a2b24cb6d629b5114f6c282c5c29f42b1",
+    "reported_training_pairs": 20000,
+    "audited_complete_training_pairs": 19977,
+    "annotation_only_incomplete_pairs": 23,
+    "url": "https://huggingface.co/datasets/Youwei2768/SfPUEL-training"
+  },
+  "experiment": "sfpuel-training-release-metadata-v1",
+  "official_code": {
+    "checkpoint_google_drive_id": "1auSwlzX5knJabxYe7cHYkUGR4BU4Zsdw",
+    "checkpoint_pth_sha256": "f71a41f8b0f89ec6fa3e3061e4c172387726a62610aefe26aff9a8fa9be3e300",
+    "checkpoint_zip_bytes": 522744564,
+    "checkpoint_zip_sha256": "8bfc4d28d9a7d5cced397d14d4413eecac8b710c7650afaa3ee957938f8d045a",
+    "license_file_found": false,
+    "repository": "https://github.com/YouweiLyu/SfPUEL",
+    "revision": "5de7fad53971272d97197bb09bcb6990afb52a17"
+  },
+  "planned_use": "SSD-only download followed by archive integrity audit and fit/development calibration for matched B0 RGB, B1 repeat, and B2 raw4 surface-normal heads; already viewed public real1/sync test sets will not select budget, representation, threshold, or checkpoint.",
+  "status": "training_archive_verified_compact_three_seed_attribution_complete_raw4_geometry_gate_pass",
+  "claim_boundary": "The Hugging Face dataset card labels the training archive MIT. The GitHub method repository itself has no LICENSE file, so no code redistribution right is inferred; use remains local for research and reproduction."
+}

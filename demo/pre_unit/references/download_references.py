@@ -46,6 +46,8 @@ SOURCES = [
     dict(id="zhu2021", year=2021, group="task-network", title="Full Scene Underwater Imaging with Polarization and an Untrained Network", filename="zhu2021_full_scene_underwater.pdf", url="https://www.eee.hku.hk/optima/pub/journal/2112_OE.pdf"),
     dict(id="zhou2021", year=2021, group="task-network", title="Learning to Dehaze with Polarization", filename="zhou2021_neurips_dehaze.pdf", url="https://proceedings.neurips.cc/paper_files/paper/2021/file/5fd0b37cd7dbbb00f97ba6ce92bf5add-Paper.pdf"),
     dict(id="polar_semseg2021", year=2021, group="task-network", title="Polarization-Driven Semantic Segmentation via Efficient Attention-Bridged Fusion", filename=None, landing="https://doi.org/10.1364/OE.416130", access="open-landing-no-stable-direct-pdf-located"),
+    dict(id="pgsnet2022", year=2022, group="task-network", title="Glass Segmentation Using Intensity and Spectral Polarization Cues", filename="mei2022_cvpr_pgsnet.pdf", url="https://openaccess.thecvf.com/content/CVPR2022/papers/Mei_Glass_Segmentation_Using_Intensity_and_Spectral_Polarization_Cues_CVPR_2022_paper.pdf"),
+    dict(id="pgvs2023", year=2023, group="task-network", title="Multi-View Spectral Polarization Propagation for Video Glass Segmentation", filename="qiao2023_iccv_pgvs.pdf", url="https://openaccess.thecvf.com/content/ICCV2023/papers/Qiao_Multi-view_Spectral_Polarization_Propagation_for_Video_Glass_Segmentation_ICCV_2023_paper.pdf"),
     dict(id="polarized_denoising2023", year=2023, group="task-network", title="Polarized Color Image Denoising", filename="li2023_cvpr_polarized_color_denoising.pdf", url="https://openaccess.thecvf.com/content/CVPR2023/papers/Li_Polarized_Color_Image_Denoising_CVPR_2023_paper.pdf"),
     dict(id="wen2021", year=2021, group="task-network", title="Polarization Guided Specular Reflection Separation", filename="wen2021_polarization_specular_separation.pdf", url="https://arxiv.org/pdf/2103.11652"),
     dict(id="progressive2022", year=2022, group="task-network", title="Progressive Polarization Based Reflection Removal via Realistic Training Data Generation", filename=None, landing="http://hdl.handle.net/10754/675145", access="repository-landing-no-stable-pdf-located"),
@@ -84,6 +86,7 @@ SOURCES = [
     dict(id="lucid_manual", year=2024, group="manufacturer", title="LUCID PHX050S Polarized Technical Reference 1.72.0.0", filename="lucid_phx050s_polarized_1.72.0.0.zip", local="/mnt/ssd/polycamera_offline/cache/PHX050S-Polarized_1.72.0.0_Documentation_English.zip", kind="zip"),
     dict(id="sony_polarsens", year=2021, group="manufacturer", title="Sony Polarization Image Sensor Product Information", filename=None, landing="https://www.sony-semicon.com/en/products/is/industry.html", access="product-page-no-stable-pdf-located"),
     dict(id="opening_report", year=2026, group="project-report", title="单曝光偏振计算成像系统开题报告—前置实验更新版", filename="polycamera_opening_report_20261130.pdf", local="/home/jiangrui/PolyCamera/demo/pre_unit/单曝光偏振计算成像系统开题报告-前置实验更新版-20261130.pdf"),
+    dict(id="umpd2026", year=2026, group="dataset", title="UMPD: An Underwater Multi-Scene Polarization Dataset Acquired under Active Illumination for Image Restoration", filename=None, landing="https://doi.org/10.57760/sciencedb.019z3", access="dataset-open-cc-by-4.0"),
 ]
 
 
