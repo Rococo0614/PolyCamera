@@ -35,19 +35,24 @@ AMBER = "#8b6f35"
 AMBER_SOFT = "#fff7e5"
 
 
-def svg_start(width: int, height: int) -> str:
+def svg_start(width: int, height: int, *, chart: bool = False) -> str:
+    sizes = (
+        {"title": 32, "sub": 30, "body": 30, "small": 28, "tiny": 28, "kicker": 28}
+        if chart
+        else {"title": 30, "sub": 24, "body": 22, "small": 20, "tiny": 20, "kicker": 20}
+    )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="{ACCENT}"/></marker>
   <style>
     text{{font-family:"Microsoft YaHei UI","Noto Sans CJK SC","Noto Sans SC",Arial,sans-serif;fill:{INK}}}
     .mono{{font-family:"JetBrains Mono",Consolas,monospace}}
-    .title{{font-size:25px;font-weight:700}}
-    .sub{{font-size:18px;font-weight:600}}
-    .body{{font-size:16px;font-weight:500;fill:{INK_SOFT}}}
-    .small{{font-size:14px;font-weight:500;fill:{MUTED}}}
-    .tiny{{font-size:12px;font-weight:600;fill:{MUTED}}}
-    .kicker{{font-size:13px;font-weight:700;letter-spacing:1.4px;fill:{ACCENT}}}
+    .title{{font-size:{sizes['title']}px;font-weight:700}}
+    .sub{{font-size:{sizes['sub']}px;font-weight:600}}
+    .body{{font-size:{sizes['body']}px;font-weight:500;fill:{INK_SOFT}}}
+    .small{{font-size:{sizes['small']}px;font-weight:500;fill:{MUTED}}}
+    .tiny{{font-size:{sizes['tiny']}px;font-weight:600;fill:{MUTED}}}
+    .kicker{{font-size:{sizes['kicker']}px;font-weight:700;letter-spacing:1.4px;fill:{ACCENT}}}
   </style>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
@@ -68,13 +73,13 @@ def architecture_figure() -> None:
     parts.append(f'<rect x="25" y="112" width="220" height="150" fill="{INFO_SOFT}" stroke="{INFO}" stroke-width="2"/>')
     parts.append(f'<text x="45" y="140" class="kicker" fill="{INFO}">INTENSITY INPUT</text>')
     parts.append('<text x="45" y="177" class="title">RGB / S₀</text>')
-    parts.append('<text x="45" y="208" class="body">3通道 · ImageNet归一化</text>')
-    parts.append('<text x="45" y="234" class="small">任务数据的强度主输入</text>')
+    parts.append('<text x="45" y="208" class="body">3ch · IN norm</text>')
+    parts.append('<text x="45" y="234" class="small">强度主输入</text>')
     parts.append(f'<rect x="25" y="368" width="220" height="150" fill="{SUCCESS_SOFT}" stroke="{SUCCESS}" stroke-width="2"/>')
     parts.append(f'<text x="45" y="396" class="kicker" fill="{SUCCESS}">POLAR INPUT</text>')
     parts.append('<text x="45" y="433" class="title">q / u / DoLP / 0</text>')
     parts.append('<text x="45" y="464" class="body">12通道公共偏振接口</text>')
-    parts.append('<text x="45" y="490" class="small">每任务1×1映射 · 144 params</text>')
+    parts.append('<text x="45" y="490" class="small">1×1 map · 144 params</text>')
 
     # Shared encoder boundary.
     parts.append(f'<rect x="285" y="88" width="850" height="470" rx="3" fill="{PAPER_SOFT}" stroke="{ACCENT}" stroke-width="3" stroke-dasharray="10 7"/>')
@@ -91,10 +96,10 @@ def architecture_figure() -> None:
     for index, (x, label, shape) in enumerate(stages):
         parts.append(f'<rect x="{x}" y="164" width="145" height="78" fill="{INFO_SOFT}" stroke="{INFO}"/>')
         parts.append(f'<text x="{x+72.5}" y="191" text-anchor="middle" class="sub">MiT-B0</text>')
-        parts.append(f'<text x="{x+72.5}" y="218" text-anchor="middle" class="small">{escape(label)} · {escape(shape)}</text>')
+        parts.append(f'<text x="{x+72.5}" y="218" text-anchor="middle" class="small">{escape(shape)}</text>')
         parts.append(f'<rect x="{x}" y="396" width="145" height="78" fill="{SUCCESS_SOFT}" stroke="{SUCCESS}"/>')
         parts.append(f'<text x="{x+72.5}" y="423" text-anchor="middle" class="sub">Polar Conv</text>')
-        parts.append(f'<text x="{x+72.5}" y="450" text-anchor="middle" class="small">{escape(label)} · {escape(shape)}</text>')
+        parts.append(f'<text x="{x+72.5}" y="450" text-anchor="middle" class="small">{escape(shape)}</text>')
         parts.append(f'<line x1="{x+72.5}" y1="242" x2="{x+72.5}" y2="294" stroke="{INFO}" stroke-width="2"/>')
         parts.append(f'<line x1="{x+72.5}" y1="396" x2="{x+72.5}" y2="346" stroke="{SUCCESS}" stroke-width="2"/>')
         parts.append(f'<circle cx="{x+72.5}" cy="320" r="22" fill="#ffffff" stroke="{ACCENT}" stroke-width="3"/>')
@@ -119,17 +124,17 @@ def architecture_figure() -> None:
     parts.append(f'<rect x="1210" y="190" width="250" height="260" fill="{AMBER_SOFT}" stroke="{AMBER}" stroke-width="2"/>')
     parts.append(f'<text x="1232" y="220" class="kicker" fill="{AMBER}">AFTER SHARED E</text>')
     parts.append('<text x="1232" y="255" class="title">任务条件 FiLM</text>')
-    parts.append('<text x="1232" y="290" class="body">每尺度 γtask / βtask</text>')
-    parts.append('<text x="1232" y="319" class="small">零初始化，不破坏初始共享特征</text>')
+    parts.append('<text x="1232" y="290" class="body">γtask / βtask</text>')
+    parts.append('<text x="1232" y="319" class="small">零初始化 · 初始恒等</text>')
     for y, label in ((350, "玻璃分割"), (386, "表面法向"), (422, "反光辅助")):
         parts.append(f'<rect x="1232" y="{y-23}" width="202" height="29" fill="#ffffff"/>')
         parts.append(f'<text x="1333" y="{y-3}" text-anchor="middle" class="small">{label}</text>')
 
     parts.append(f'<line x1="1460" y1="320" x2="1518" y2="320" stroke="{ACCENT}" stroke-width="3" marker-end="url(#arrow)"/>')
     heads = [
-        (1518, 144, DANGER_SOFT, DANGER, "玻璃分割头", "1ch mask · +0.182M"),
-        (1518, 280, INFO_SOFT, INFO, "表面法向头", "3ch unit normal · +0.403M"),
-        (1518, 416, SUCCESS_SOFT, SUCCESS, "反光恢复头", "RGB transmission · +0.182M"),
+        (1518, 144, DANGER_SOFT, DANGER, "玻璃分割头", "mask · +0.182M"),
+        (1518, 280, INFO_SOFT, INFO, "表面法向头", "3ch normal · +0.403M"),
+        (1518, 416, SUCCESS_SOFT, SUCCESS, "反光恢复头", "RGB T · +0.182M"),
     ]
     for x, y, fill, stroke, title, subtitle in heads:
         parts.append(f'<rect x="{x}" y="{y}" width="250" height="104" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
@@ -183,7 +188,7 @@ def quality_figure(summary: dict) -> None:
             "decimals": 3,
         },
     ]
-    parts = [svg_start(1280, 560)]
+    parts = [svg_start(1280, 560, chart=True)]
     parts.append('<text x="28" y="38" class="kicker">QUALITY COMPARISON · FULL DEVELOPMENT</text>')
     parts.append('<text x="28" y="76" class="title">M3共享模型相对三套独立M0的任务质量</text>')
     for index, item in enumerate(panels):
@@ -205,10 +210,10 @@ def quality_figure(summary: dict) -> None:
         sign = "+" if item["delta"] >= 0 else "−"
         delta_abs = abs(item["delta"])
         parts.append(f'<rect x="{x+22}" y="369" width="346" height="70" fill="{status_soft}"/>')
-        parts.append(f'<text x="{x+38}" y="400" font-size="22" font-weight="800" fill="{status}">Δ {sign}{delta_abs:.3f} {item["unit"]}</text>')
+        parts.append(f'<text x="{x+38}" y="400" font-size="28" font-weight="800" fill="{status}">Δ {sign}{delta_abs:.3f} {item["unit"]}</text>')
         parts.append(f'<text x="{x+38}" y="426" class="small">{item["direction"]}</text>')
     parts.append(f'<rect x="28" y="489" width="1218" height="45" fill="{DANGER_SOFT}"/>')
-    parts.append(f'<text x="48" y="518" font-size="16" font-weight="700" fill="{DANGER}">结论：玻璃均值基本保持，但法向和反光均0/3 seed改善；参数节省不能替代共享质量Gate。</text>')
+    parts.append(f'<text x="48" y="518" font-size="28" font-weight="700" fill="{DANGER}">结论：玻璃均值基本保持；法向和反光均0/3改善；参数节省不能替代质量Gate。</text>')
     write_svg("09-p19-quality-comparison.svg", "".join(parts))
 
 
@@ -223,7 +228,7 @@ def system_figure(summary: dict) -> None:
     params = [aggregate[key]["metrics"]["resident_parameters"]["mean"] / 1e6 for _, key, _ in variants]
     m0 = aggregate["M0_separate"]["metrics"]
     m3 = aggregate["M3_shared_conditioned"]["metrics"]
-    parts = [svg_start(1280, 560)]
+    parts = [svg_start(1280, 560, chart=True)]
     parts.append('<text x="28" y="38" class="kicker">SYSTEM COST · RTX 5090 D v2</text>')
     parts.append('<text x="28" y="76" class="title">常驻参数显著下降，但单任务p95并未全面加速</text>')
 
@@ -258,8 +263,8 @@ def system_figure(summary: dict) -> None:
             parts.append(f'<rect x="830" y="{yy}" width="{width:.1f}" height="21" fill="{color}"/>')
             parts.append(f'<text x="{838+width:.1f}" y="{yy+16}" class="mono small">{value:.2f}</text>')
     parts.append(f'<rect x="660" y="474" width="580" height="60" fill="{INFO_SOFT}"/>')
-    parts.append(f'<text x="680" y="500" font-size="15" font-weight="700" fill="{INFO}">当前约3.5 ms来自MiT-B0、轻量头、BF16和GPU驻留输入；</text>')
-    parts.append(f'<text x="680" y="523" font-size="15" font-weight="700" fill="{INFO}">未包含SDK / RAW / I/O，且共享本身不保证单任务更快。</text>')
+    parts.append(f'<text x="680" y="500" font-size="28" font-weight="700" fill="{INFO}">≈3.5 ms：MiT-B0＋BF16＋GPU驻留</text>')
+    parts.append(f'<text x="680" y="529" font-size="28" font-weight="700" fill="{INFO}">不含SDK / RAW / I/O；共享≠单头加速</text>')
     write_svg("09-p19-system-comparison.svg", "".join(parts))
 
 
