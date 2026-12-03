@@ -37,5 +37,8 @@
 | `04-polaranything-framework.webp` | X. Zhang et al., “PolarAnything: Diffusion-Based Polarimetric Image Synthesis,” ICCV 2025，Fig. 2；论文PDF：`references/pdfs/polaranything2025_iccv.pdf` | 从论文第3页裁取偏振信息编码与扩散生成框架，去除正文 |
 | `06-senior-network-architecture.webp` | 林滢舒，《基于偏振成像的水下图像去散射技术研究》，硕士学位论文，Fig. 4.1；本地PDF：`demo/前人巨作/林滢舒-课题资料/基于偏振成像的水下图像去散射技术研究+2023214568+林滢舒+周倩.pdf` | 从第64个PDF页面裁取四方向输入、Stokes/DoLP/AoLP、共享ResNet-50、T-Net、B-Net和物理恢复模块 |
 | `06-senior-network-results.webp` | 同上，林滢舒硕士论文，Fig. 4.5 | 从第73个PDF页面裁取低浑浊度场景的多方法恢复结果与GT；仅作论文报告展示，不冒充本地网络复现 |
+| `07-p19-e0-architecture.svg` | 本项目P19-E0实现：`polar_representation/src/polrep/multitask_encoder.py` | 依据实际MiT-B0、PolarPyramidAdapter、逐尺度融合、E后FiLM及三个轻量头重绘；不包含未实现的SDK和物理闭环 |
+| `09-p19-quality-comparison.svg` | `polar_representation/evidence/multitask_shared_encoder_summary_v3.json` | 由`demo/pre_unit/make_p19_figures.py`生成M0与M3三seed完整development质量对比 |
+| `09-p19-system-comparison.svg` | 同上，P19-E0 v3参数与RTX5090 D v2计时证据 | 由同一脚本生成M0–M3常驻参数及M0/M3三任务纯模型p95对比；不含相机SDK和I/O |
 
 第四页DoFP演进、2×2名义方向布局和处理链为本项目依据LUCID PHX050S技术文档及Sony Polarsens公开布局重绘；它不是芯片版图或逐机标定结果。

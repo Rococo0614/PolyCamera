@@ -919,6 +919,67 @@
   .future-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:.22vw}.future-fields span{padding:.42vh .22vw;background:var(--paper-soft);color:var(--muted);text-align:center;font:700 clamp(9px,.57vw,11px)/1.13 var(--mono)}
   .comparison-note{padding:.58vh .55vw;background:var(--danger-soft);color:var(--danger);font:700 clamp(10px,.67vw,13px)/1.24 var(--sans)}
 
+  /* 07--11 · P19原型、Gate、结果、工程优化与答辩计划 */
+  .p19-arch-layout{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 10.2vh;gap:.8vh}
+  .p19-arch-figure{min-height:0;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .p19-arch-figure img{width:100%;height:100%;display:block;object-fit:contain}
+  .p19-arch-strip{display:grid;grid-template-columns:1.15fr .9fr 1.15fr;gap:.55vw}
+  .p19-arch-card{display:grid;grid-template-columns:auto 1fr;gap:.5vw;align-items:center;padding:.7vh .62vw;border-top:3px solid var(--accent);background:var(--paper-soft)}
+  .p19-arch-card:nth-child(2){border-top-color:var(--success)}.p19-arch-card:nth-child(3){border-top-color:var(--danger)}
+  .p19-arch-card b{color:var(--accent);font:800 clamp(10px,.67vw,13px)/1 var(--mono)}.p19-arch-card:nth-child(2) b{color:var(--success)}.p19-arch-card:nth-child(3) b{color:var(--danger)}
+  .p19-arch-card strong{display:block;font:750 clamp(12px,.8vw,15px)/1.16 var(--sans)}
+  .p19-arch-card span{display:block;margin-top:.18vh;color:var(--muted);font:600 clamp(9px,.6vw,12px)/1.2 var(--sans)}
+
+  .gate-evidence-layout{height:100%;display:grid;grid-template-columns:73% 1fr;gap:1vw}
+  .gate-evidence-main{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.55vh}
+  .gate-evidence-table{height:100%;table-layout:fixed}.gate-evidence-table th,.gate-evidence-table td{padding:.52vh .42vw;font-size:clamp(9px,.61vw,12px);line-height:1.18;vertical-align:middle}
+  .gate-evidence-table th:nth-child(1){width:12%}.gate-evidence-table th:nth-child(2){width:22%}.gate-evidence-table th:nth-child(3){width:22%}.gate-evidence-table th:nth-child(4){width:30%}.gate-evidence-table th:nth-child(5){width:14%}
+  .gate-evidence-table .pass td{background:var(--success-soft)}.gate-evidence-table .stop td{background:var(--danger-soft)}.gate-evidence-table .conditional td{background:#fff9e9}
+  .gate-rule-stack{min-height:0;display:grid;grid-template-rows:auto repeat(3,1fr) auto;gap:.52vh}
+  .gate-rule{display:grid;align-content:center;padding:.7vh .62vw;border-left:4px solid var(--success);background:var(--success-soft)}
+  .gate-rule.conditional{border-left-color:#ae7912;background:#fff9e9}.gate-rule.stop{border-left-color:var(--danger);background:var(--danger-soft)}
+  .gate-rule strong{font:800 clamp(11px,.74vw,14px)/1.1 var(--mono)}.gate-rule p{margin-top:.32vh;color:var(--ink-soft);font:650 clamp(10px,.64vw,12px)/1.24 var(--sans)}
+  .gate-target{padding:.68vh .62vw;background:var(--accent);color:#fff}
+  .gate-target strong{display:block;font:800 clamp(10px,.68vw,13px)/1 var(--mono)}.gate-target p{margin-top:.3vh;font:650 clamp(10px,.66vw,13px)/1.25 var(--sans)}
+
+  .p19-results-layout{height:100%;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 10.5vh;gap:.75vh}
+  .p19-figure-grid{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:.7vw}
+  .p19-result-figure{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.32vh;padding:.45vh .4vw;border:1px solid var(--line);background:#fff}
+  .p19-result-figure img{width:100%;height:100%;display:block;object-fit:contain}
+  .p19-result-figure figcaption{color:var(--muted);font:600 clamp(9px,.59vw,11px)/1.2 var(--sans)}
+  .p19-result-band{display:grid;grid-template-columns:repeat(3,1fr);gap:.48vw}
+  .p19-result-card{padding:.62vh .58vw;background:var(--paper-soft);border-top:3px solid var(--accent)}
+  .p19-result-card:nth-child(2){border-top-color:var(--success)}.p19-result-card:nth-child(3){border-top-color:var(--danger)}
+  .p19-result-card b{color:var(--accent);font:800 clamp(9px,.61vw,12px)/1 var(--mono)}.p19-result-card:nth-child(2) b{color:var(--success)}.p19-result-card:nth-child(3) b{color:var(--danger)}
+  .p19-result-card strong{display:block;margin-top:.3vh;font:800 clamp(15px,1.02vw,20px)/1.05 var(--sans)}
+  .p19-result-card p{margin-top:.26vh;color:var(--ink-soft);font:650 clamp(10px,.65vw,12px)/1.2 var(--sans)}
+
+  .p19-optimization-layout{height:100%;display:grid;grid-template-columns:66% 1fr;gap:1vw}
+  .optimization-main{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.62vh}
+  .optimization-table{height:100%;table-layout:fixed}.optimization-table th,.optimization-table td{padding:.62vh .48vw;font-size:clamp(10px,.66vw,13px);line-height:1.22;vertical-align:middle}
+  .optimization-table th:nth-child(1){width:22%}.optimization-table th:nth-child(2){width:34%}.optimization-table th:nth-child(3){width:24%}.optimization-table th:nth-child(4){width:20%}
+  .optimization-aside{min-height:0;display:grid;grid-template-rows:repeat(3,auto) 1fr auto;gap:.55vh}
+  .optimization-kpi{display:grid;grid-template-columns:auto 1fr;gap:.55vw;align-items:center;padding:.72vh .62vw;background:var(--accent-soft);border-left:4px solid var(--accent)}
+  .optimization-kpi:nth-child(2){background:var(--success-soft);border-left-color:var(--success)}.optimization-kpi:nth-child(3){background:var(--info-soft);border-left-color:var(--info)}
+  .optimization-kpi strong{color:var(--accent);font:850 clamp(21px,1.48vw,29px)/1 var(--sans-latin)}.optimization-kpi:nth-child(2) strong{color:var(--success)}.optimization-kpi:nth-child(3) strong{color:var(--info)}
+  .optimization-kpi span{color:var(--ink-soft);font:700 clamp(10px,.66vw,13px)/1.2 var(--sans)}
+  .trick-list{display:grid;grid-template-rows:repeat(3,1fr);gap:.42vh;min-height:0}
+  .trick{display:grid;grid-template-columns:2.1em 1fr;gap:.45vw;align-items:center;padding:.55vh .55vw;border:1px solid var(--line);background:#fff}
+  .trick b{display:grid;place-items:center;width:2em;aspect-ratio:1;background:var(--accent);color:#fff;font:800 clamp(9px,.61vw,12px)/1 var(--mono)}
+  .trick strong{display:block;font:750 clamp(11px,.72vw,14px)/1.15 var(--sans)}.trick span{display:block;margin-top:.18vh;color:var(--muted);font:600 clamp(9px,.59vw,11px)/1.18 var(--sans)}
+  .optimization-boundary{padding:.62vh .58vw;background:var(--danger-soft);color:var(--danger);font:750 clamp(10px,.66vw,13px)/1.24 var(--sans)}
+
+  .summary-layout.roadmap-layout{height:100%;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 8.2vh;gap:.72vh}
+  .roadmap-table{height:100%;table-layout:fixed}.roadmap-table th,.roadmap-table td{padding:.55vh .5vw;font-size:clamp(10px,.67vw,13px);line-height:1.22;vertical-align:middle}
+  .roadmap-table th:nth-child(1){width:15%}.roadmap-table th:nth-child(2){width:19%}.roadmap-table th:nth-child(3){width:41%}.roadmap-table th:nth-child(4){width:25%}
+  .roadmap-table td:first-child{color:var(--accent);font:800 clamp(10px,.67vw,13px)/1 var(--mono)}
+  .roadmap-table tr.current td{background:var(--accent-soft)}.roadmap-table tr.gate td{background:var(--success-soft)}.roadmap-table tr.defense td{background:var(--danger-soft)}
+  .roadmap-foot{display:grid;grid-template-columns:1fr 1fr;gap:.55vw}
+  .roadmap-foot div{display:grid;grid-template-columns:auto 1fr;gap:.48vw;align-items:center;padding:.58vh .58vw;background:var(--paper-soft);border-left:4px solid var(--accent)}
+  .roadmap-foot div:last-child{border-left-color:var(--danger);background:var(--danger-soft)}
+  .roadmap-foot strong{color:var(--accent);font:800 clamp(10px,.67vw,13px)/1 var(--mono)}.roadmap-foot div:last-child strong{color:var(--danger)}
+  .roadmap-foot span{color:var(--ink-soft);font:650 clamp(10px,.65vw,12px)/1.2 var(--sans)}
+
   /* 02 · 一页背景与物理 */
   .intro-layout{height:100%;display:grid;grid-template-columns:44% 1fr;gap:1.5vw}
   .intro-scenes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.8vh .65vw;min-height:0}
@@ -1953,155 +2014,30 @@
   <main class="thu-content tight"><div class="senior-work-layout research-map"><article class="senior-architecture" data-anim><div class="senior-head"><h2>第4章：物理先验引导的自监督水下图像恢复</h2><span>论文方案 · 非本地复现</span></div><figure class="senior-media"><img src="images/06-senior-network-architecture.webp" data-image-slot="senior-network-architecture" alt="四方向偏振输入、共享ResNet50、T-Net、B-Net和物理恢复模块"></figure><div class="senior-flow"><span>raw4＋<br>DoLP/AoLP</span><span>共享<br>ResNet-50</span><span>T-Net局部t<br>B-Net全局B∞/mB</span><span>可微物理反演<br>清晰图J</span></div><div class="senior-priors"><span>复平面偏振线</span><span>DoLP衰减先验</span><span>消色差背景光</span></div></article><aside class="senior-evidence" data-anim><div class="senior-head"><h2>论文效果与本地证据边界</h2><span>PAPER / LOCAL SEPARATED</span></div><figure class="senior-media"><img src="images/06-senior-network-results.webp" data-image-slot="senior-network-results" alt="师姐论文低浑浊度场景多方法恢复与GT对比"></figure><div class="senior-kpis"><div><strong>2.393</strong><span>论文UIQM↑</span></div><div><strong>0.597</strong><span>论文UCIQE↑</span></div><div><strong>0.59 s</strong><span>RTX3090 · 2044×2048</span></div></div><div class="senior-boundaries"><div><b>论文报告</b>第3章物理方法在18.9 NTU为22.25 dB；第4章网络以无参考指标与定性图为主。</div><div><b>本地审计</b>缺网络代码、checkpoint、split和训练日志；历史color-line复评相对输入−2.228 dB，不等于第4章网络复现。</div></div></aside><div class="senior-bottom" data-anim><strong>合理继承</strong><span>继承“同源共享、局部透射率/全局背景光异构解耦、末端物理反演”；不继承未经复现的权重或结果主张。</span></div></div></main>
   <footer class="thu-footer"><span>来源：林滢舒硕士论文Figs.4.1、4.5及Tables 4.3–4.4；本地快照资产审计与统一复评另行分列</span><span class="thu-footer-line"></span><span class="thu-page-no">06 / 11</span></footer></div>
 </section>
-<section class="slide" data-layout="THU04" data-animate="academic" data-slide-id="proposed-shared-conditional-encoder">
-  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">六、本课题方案 · 通用表示、独立编码、任务条件</div><h1 class="thu-title">相机映射后独立编码RGB与偏振，共享E后注入任务条件</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>方案与原型</strong><span>CONDITIONAL SHARED ENCODER</span></div></div></header>
-  <main class="thu-content tight">
-  <div class="proposed-architecture-layout paper-architecture research-map">
-    <figure class="proposed-paper-figure" data-anim aria-label="本课题提出的条件化共享偏振编码器架构图">
-      <div class="proposed-figure-head">
-        <strong>本课题提出 / PROPOSED ARCHITECTURE</strong>
-        <span class="prior-a">A · 通用恢复先验</span>
-        <span class="prior-b">B · 独立偏振编码</span>
-        <span class="prior-c">前期 · 异构物理读出</span>
-        <em>P19-E0 · DEV ONLY</em>
-      </div>
-      <div class="proposed-paper-canvas">
-        <svg class="proposed-paper-svg" viewBox="0 0 1450 320" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="proposed-arch-title proposed-arch-desc">
-          <title id="proposed-arch-title">条件化共享偏振编码器</title>
-          <desc id="proposed-arch-desc">DoFP四方向测量先经过相机映射，再由强度与偏振分支独立编码，多尺度融合后进入共享编码器，并在共享表示之后注入任务条件，按需输出恢复、分割、法向和全局参数。</desc>
-          <defs>
-            <marker id="p7-arrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"></path>
-            </marker>
-          </defs>
-
-          <g aria-label="DoFP输入">
-            <rect class="arch-box" x="10" y="70" width="150" height="180"></rect>
-            <text class="svg-title svg-accent" x="85" y="103" text-anchor="middle">DoFP RAW4</text>
-            <line class="arch-rule" x1="24" y1="113" x2="146" y2="113"></line>
-            <rect x="38" y="126" width="38" height="38" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
-            <path d="M42 158 L72 132 M42 148 L62 128" stroke="var(--accent)" stroke-width="3"></path>
-            <rect x="84" y="126" width="38" height="38" fill="var(--info-soft)" stroke="var(--info)" stroke-width="2"></rect>
-            <path d="M88 132 L118 158 M98 128 L120 150" stroke="var(--info)" stroke-width="3"></path>
-            <rect x="38" y="172" width="38" height="38" fill="var(--success-soft)" stroke="var(--success)" stroke-width="2"></rect>
-            <path d="M42 191 H72 M57 176 V206" stroke="var(--success)" stroke-width="3"></path>
-            <rect x="84" y="172" width="38" height="38" fill="#fff7e5" stroke="#8b6f35" stroke-width="2"></rect>
-            <path d="M88 206 L118 176 M88 176 L118 206" stroke="#8b6f35" stroke-width="3"></path>
-            <text class="svg-meta" x="85" y="225" text-anchor="middle">0° · 45°</text>
-            <text class="svg-meta" x="85" y="246" text-anchor="middle">90° · 135°</text>
-          </g>
-
-          <line class="arch-line" x1="160" y1="160" x2="188" y2="160" marker-end="url(#p7-arrow)"></line>
-
-          <g aria-label="相机测量映射">
-            <rect class="arch-info" x="190" y="70" width="190" height="180"></rect>
-            <text class="svg-title svg-info" x="285" y="103" text-anchor="middle">相机映射 Mcam</text>
-            <line class="arch-rule" x1="206" y1="113" x2="364" y2="113"></line>
-            <text class="svg-label" x="285" y="146" text-anchor="middle">layout · gain</text>
-            <text class="svg-label" x="285" y="183" text-anchor="middle">angle · valid</text>
-            <text class="svg-label" x="285" y="220" text-anchor="middle">low S₀ · sat.</text>
-          </g>
-
-          <path class="arch-line" d="M380 160 H410 V98 H433" marker-end="url(#p7-arrow)"></path>
-          <path class="arch-line" d="M410 160 V228 H433" marker-end="url(#p7-arrow)"></path>
-
-          <g aria-label="强度与RGB独立编码分支">
-            <rect class="arch-info" x="435" y="45" width="230" height="105"></rect>
-            <text class="svg-title svg-info" x="550" y="79" text-anchor="middle">强度 / RGB 分支</text>
-            <line class="arch-rule" x1="451" y1="89" x2="649" y2="89"></line>
-            <text class="svg-label" x="550" y="119" text-anchor="middle">S₀ → E_RGB</text>
-            <text class="svg-info" x="550" y="145" text-anchor="middle">通用恢复先验</text>
-          </g>
-
-          <g aria-label="偏振独立编码分支">
-            <rect class="arch-success" x="435" y="175" width="230" height="105"></rect>
-            <text class="svg-title svg-success" x="550" y="209" text-anchor="middle">偏振分支</text>
-            <line class="arch-rule" x1="451" y1="219" x2="649" y2="219"></line>
-            <text class="svg-label" x="550" y="249" text-anchor="middle">Stokes + q</text>
-            <text class="svg-success" x="550" y="275" text-anchor="middle">E_POL 独立编码</text>
-          </g>
-
-          <path class="arch-line" d="M665 98 H686 V133 H708" marker-end="url(#p7-arrow)"></path>
-          <path class="arch-line" d="M665 228 H686 V207 H708" marker-end="url(#p7-arrow)"></path>
-
-          <g aria-label="多尺度融合">
-            <rect class="arch-accent" x="710" y="70" width="165" height="180"></rect>
-            <text class="svg-title svg-accent" x="792.5" y="103" text-anchor="middle">多尺度融合</text>
-            <line class="arch-rule" x1="724" y1="113" x2="861" y2="113"></line>
-            <g transform="translate(726 120)">
-              <rect x="0" y="0" width="28" height="20" fill="var(--info)"></rect><rect x="34" y="0" width="28" height="20" fill="var(--success)"></rect><text class="svg-accent" x="73" y="20">⊕</text><rect class="arch-stage" x="96" y="0" width="35" height="20"></rect>
-              <rect x="0" y="36" width="28" height="20" fill="var(--info)"></rect><rect x="34" y="36" width="28" height="20" fill="var(--success)"></rect><text class="svg-accent" x="73" y="56">⊕</text><rect class="arch-stage" x="96" y="36" width="35" height="20"></rect>
-              <rect x="0" y="72" width="28" height="20" fill="var(--info)"></rect><rect x="34" y="72" width="28" height="20" fill="var(--success)"></rect><text class="svg-accent" x="73" y="92">⊕</text><rect class="arch-stage" x="96" y="72" width="35" height="20"></rect>
-            </g>
-            <text class="svg-meta" x="792.5" y="242" text-anchor="middle">Fℓ + Rℓ</text>
-          </g>
-
-          <line class="arch-line" x1="875" y1="160" x2="918" y2="160" marker-end="url(#p7-arrow)"></line>
-
-          <g aria-label="跨任务共享编码器">
-            <rect class="arch-accent" x="920" y="70" width="180" height="180"></rect>
-            <text class="svg-title svg-accent" x="1010" y="103" text-anchor="middle">共享编码器</text>
-            <text class="svg-title svg-accent" x="1010" y="133" text-anchor="middle">Eθ</text>
-            <rect class="arch-stage" x="946" y="150" width="128" height="14"></rect>
-            <rect class="arch-stage" x="956" y="176" width="108" height="14" opacity=".78"></rect>
-            <rect class="arch-stage" x="966" y="202" width="88" height="14" opacity=".62"></rect>
-            <text class="svg-label" x="1010" y="244" text-anchor="middle">跨任务共享</text>
-          </g>
-
-          <line class="arch-line" x1="1100" y1="160" x2="1128" y2="160" marker-end="url(#p7-arrow)"></line>
-
-          <g aria-label="任务条件">
-            <rect class="arch-gold" x="1130" y="95" width="125" height="130"></rect>
-            <text class="svg-title" x="1192.5" y="130" text-anchor="middle" fill="#795800">任务条件</text>
-            <text class="svg-title" x="1192.5" y="166" text-anchor="middle" fill="#795800">c_task</text>
-            <line x1="1144" y1="177" x2="1241" y2="177" stroke="#8b6f35" stroke-width="2"></line>
-            <text class="svg-meta" x="1192.5" y="207" text-anchor="middle">ADAPTER</text>
-          </g>
-
-          <line class="arch-line" x1="1255" y1="160" x2="1270" y2="160" marker-end="url(#p7-arrow)"></line>
-
-          <g aria-label="按需任务头">
-            <rect class="arch-box" x="1272" y="55" width="168" height="230"></rect>
-            <text class="svg-title svg-accent" x="1356" y="88" text-anchor="middle">按需任务头</text>
-            <line class="arch-rule" x1="1285" y1="99" x2="1427" y2="99"></line>
-            <rect x="1285" y="115" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
-            <rect x="1362" y="115" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
-            <rect x="1285" y="179" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
-            <rect x="1362" y="179" width="65" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
-            <text class="svg-label" x="1317.5" y="149" text-anchor="middle">恢复</text>
-            <text class="svg-label" x="1394.5" y="149" text-anchor="middle">分割</text>
-            <text class="svg-label" x="1317.5" y="213" text-anchor="middle">法向</text>
-            <text class="svg-label" x="1394.5" y="213" text-anchor="middle">全局</text>
-            <text class="svg-meta" x="1356" y="266" text-anchor="middle">ON-DEMAND</text>
-          </g>
-
-          <path class="arch-line-muted" d="M285 250 V300 H1010 V252" marker-end="url(#p7-arrow)"></path>
-          <rect x="626" y="278" width="180" height="34" fill="#fff"></rect>
-          <text class="svg-meta" x="716" y="303" text-anchor="middle">quality q 传播</text>
-        </svg>
-      </div>
-    </figure>
-    <div class="objective-grid-new" data-anim><article class="objective-new"><b>O1 · 任务质量</b><h3>同任务能力</h3><div>PSNR / SSIM / LPIPS；IoU / BER；MAE / Acc。</div></article><article class="objective-new"><b>O2 · 物理可检验</b><h3>测量闭环</h3><div>Stokes可行域、重渲染残差、正确偏振胜过repeat/shuffle。</div></article><article class="objective-new"><b>O3 · 共享与迁移</b><h3>同一E是否可读</h3><div>多任务已见共享＋留一任务完整E冻结，容量匹配小头。</div></article><article class="objective-new"><b>O4 · 工程预算</b><h3>设备实测</h3><div>参数量、峰值显存、batch1 p50/p95、相机SDK端到端。</div></article></div>
-    <div class="proposed-status" data-anim><strong>当前状态</strong><span>已完成fit/development原型；正式共享Gate失败</span><em>M3常驻参数 −63.21%</em><span>法向相对独立M0退化2.029°，不启动正式冻结迁移</span></div>
-  </div>
-</main>
-  <footer class="thu-footer"><span>P19-E0只验证工程可行性；正式主张仍需≥3个PASS任务、同相机新盲测和留一任务完整E冻结</span><span class="thu-footer-line"></span><span class="thu-page-no">07 / 11</span></footer></div>
+<section class="slide" data-layout="THU11" data-animate="academic" data-slide-id="p19-e0-architecture">
+  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">六、本课题原型 · P19-E0 M3</div><h1 class="thu-title">MiT-B0与轻量偏振金字塔逐尺度融合，共享E后再注入任务条件</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>网络架构</strong><span>IMPLEMENTED PROTOTYPE</span></div></div></header>
+  <main class="thu-content tight"><div class="architecture-layout p19-arch-layout"><figure class="p19-arch-figure" data-anim><img src="images/07-p19-e0-architecture.svg" data-image-slot="thu11-p19-e0-architecture" alt="P19-E0中RGB与归一化Stokes双路四尺度编码、逐尺度融合、共享E后任务条件和三个轻量任务头"></figure><div class="p19-arch-strip" data-anim><div class="p19-arch-card"><b>INPUT</b><div><strong>统一形状，不混淆数据边界</strong><span>玻璃为B2d；法向为合成四方向；反光为measured raw4；共享E前各有144参数1×1映射。</span></div></div><div class="p19-arch-card"><b>SHARE</b><div><strong>共享E 4.686M</strong><span>FiLM总计仅3072参数；三个头按任务运行。</span></div></div><div class="p19-arch-card"><b>BOUNDARY</b><div><strong>本轮不是DINO，也不是完整SDK</strong><span>质量门控、T/R物理闭环、RAW前端和2.5D积分仍待后续版本。</span></div></div></div></div></main>
+  <footer class="thu-footer"><span>实际实现对应M3：MiT-B0视觉路径＋PolarPyramidAdapter＋逐尺度残差融合＋E后FiLM＋三个轻量头</span><span class="thu-footer-line"></span><span class="thu-page-no">07 / 11</span></footer></div>
 </section>
-<section class="slide soft" data-layout="THU12" data-animate="academic" data-slide-id="experiment-matrix">
-  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">七、五任务基础归因进度</div><h1 class="thu-title">五项B0/B1/B2均已闭环：两项通过、一项条件性、两项停止</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>当前矩阵</strong><span>ATTRIBUTION STATUS</span></div></div></header>
-  <main class="thu-content"><div class="experiment-layout" style="grid-template-columns:66% 1fr"><div data-anim><table><thead><tr><th>任务</th><th>数据与输入</th><th>已完成证据</th><th>Gate</th></tr></thead><tbody><tr><td><strong>反光恢复</strong></td><td>PolaRGB · measured raw4</td><td>DIRS能力线＋紧凑三seedB0/B1/B2</td><td><span class="status-chip warn">CONDITIONAL</span></td></tr><tr><td><strong>玻璃分割</strong></td><td>RGBP-Glass · B2d周期派生</td><td>PGSNet复核＋紧凑三seed归因</td><td><span class="status-chip success">PASS</span></td></tr><tr><td><strong>水下恢复</strong></td><td>UMPD · measured raw4</td><td>完整审计＋两轮fit/development校准</td><td><span class="status-chip closed">STOP</span></td></tr><tr><td><strong>偏振去雾</strong></td><td>Cityscapes · synthetic raw3</td><td>三包/25K PNG审计＋三seed正式test</td><td><span class="status-chip closed">STOP</span></td></tr><tr><td><strong>表面法向</strong></td><td>SfPUEL · measured raw4</td><td>官方能力＋19,977训练对三seed归因</td><td><span class="status-chip success">PASS</span></td></tr></tbody></table><div class="callout" style="margin-top:1.0vh">基础B0/B1/B2矩阵已完成；水下与去雾均按预注册规则停止，不为凑齐三任务继续打开B3–B5。</div></div><div class="config-stack" data-anim><div class="lead">正式联合训练入口</div><div class="config-grid"><div class="config-card"><span class="key">PASS</span><div class="value">2</div><p>玻璃分割、表面法向。</p></div><div class="config-card"><span class="key">CONDITIONAL</span><div class="value">1</div><p>反光PSNR为正，但SSIM无净增量。</p></div><div class="config-card"><span class="key">STOP</span><div class="value">2</div><p>水下与去雾未稳定胜过容量控制。</p></div><div class="config-card"><span class="key">WAIT</span><div class="value">0</div><p>当前没有仍待下载或待归因的任务。</p></div></div><div class="callout danger">正式入口仍关闭；仅完成不作为三任务结论的P19-E0开发集架构探索，且共享Gate失败。</div></div></div></main><footer class="thu-footer"><span>数据、checkpoint与完整run均在SSD；去雾val/test现已冻结查看，后续改进必须使用新外测或新预注册协议</span><span class="thu-footer-line"></span><span class="thu-page-no">08 / 11</span></footer></div>
+<section class="slide soft" data-layout="THU14" data-animate="academic" data-slide-id="capability-and-gates">
+  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">七、任务能力锚点与共享入口</div><h1 class="thu-title">专网复现给出能力上限；B2稳定胜过B0/B1才允许进入共享训练</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>目标与判据</strong><span>CAPABILITY × ATTRIBUTION</span></div></div></header>
+  <main class="thu-content compact"><div class="quant-layout gate-evidence-layout"><div class="gate-evidence-main" data-anim><div class="caption">能力锚点与同预算归因是两条证据线：前者回答“最好能到哪里”，后者回答“偏振是否真的贡献”。</div><table class="gate-evidence-table"><thead><tr><th>任务</th><th>公开专网 / 本地复现能力锚点</th><th>B2相对B0 / B1</th><th>稳定性与关键次指标</th><th>决定</th></tr></thead><tbody><tr class="conditional"><td><strong>反光</strong></td><td>DIRS：25.573 dB / .9252</td><td>+0.414 / +0.276 dB</td><td>PSNR 3/3为正；SSIM无净增量</td><td><span class="status-chip warn">CONDITIONAL</span></td></tr><tr class="pass"><td><strong>玻璃</strong></td><td>PGSNet：81.084 IoU / 9.626 BER</td><td>+1.877 / +1.809 IoU pp</td><td>3/3为正；BER改善1.308/1.453 pp，Boundary-F同步提高</td><td><span class="status-chip success">PASS</span></td></tr><tr class="stop"><td><strong>水下</strong></td><td>师姐论文：UIQM 2.393 / UCIQE .597<br>非本地网络复现</td><td>−0.501 / −0.277 dB</td><td>development末段不稳；不打开learned test与B3–B5</td><td><span class="status-chip closed">STOP</span></td></tr><tr class="stop"><td><strong>去雾</strong></td><td>论文：28.32 dB / .951<br>本地6样例：31.918 / .944</td><td>+0.169 / +0.063 dB</td><td>相对B0为3/3；相对repeat仅2/3，容量效应约+0.106 dB</td><td><span class="status-chip closed">STOP</span></td></tr><tr class="pass"><td><strong>法向</strong></td><td>SfPUEL：11.160° / Acc11.25 61.22%</td><td>real1 −4.772/−3.601°<br>sync −2.470/−2.351°</td><td>相对B0/B1四组均3/3同向；Acc11.25同步提高</td><td><span class="status-chip success">PASS</span></td></tr></tbody></table><div class="callout">近期目标不是立刻超过大型专网，而是共享M3在每个seed不弱于独立M0；能力锚点只在同数据、同输入和同分辨率下逐步逼近。</div></div><aside class="gate-rule-stack" data-anim><div class="lead">预注册判定依据</div><div class="gate-rule"><strong>PASS</strong><p>B2在每个配对seed均胜过B0和同容量B1；关键次指标不发生不可接受退化。</p></div><div class="gate-rule conditional"><strong>CONDITIONAL</strong><p>主指标方向稳定，但关键次指标、协议或收敛证据仍不足；可作辅助，不能计作第三个PASS。</p></div><div class="gate-rule stop"><strong>STOP</strong><p>B2不能稳定胜过容量控制或曲线不稳；停止打开test、B3–B5和正式共享入口。</p></div><div class="gate-target"><strong>当前入口：2 PASS＋1 CONDITIONAL</strong><p>玻璃与法向通过；反光只作辅助。正式三任务共享与留一任务冻结仍未开放。</p></div></aside></div></main>
+  <footer class="thu-footer"><span>能力数字来自论文或本地复现；归因数字来自本项目同预算B0/B1/B2，二者不能跨协议直接相减或排名</span><span class="thu-footer-line"></span><span class="thu-page-no">08 / 11</span></footer></div>
 </section>
-<section class="slide" data-layout="THU14" data-animate="academic" data-slide-id="current-evidence">
-  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">八、同底座B0 / B1 / B2归因结果</div><h1 class="thu-title">偏振净增量高度任务依赖：恢复任务的小均值收益常被容量控制解释</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>本项目证据</strong><span>MATCHED ATTRIBUTION</span></div></div></header>
-  <main class="thu-content compact"><div class="quant-layout" style="grid-template-columns:74% 1fr"><div class="metric-table" data-anim><div class="caption">本项目同预算结果；优先看B2−B1以扣除额外通道/adapter容量</div><table><thead><tr><th>任务 / B2类型</th><th>B2相对B0</th><th>B2相对B1</th><th>seed / split</th><th>结论</th></tr></thead><tbody><tr><td><strong>反光 · measured raw4</strong></td><td>+0.414 dB</td><td>+0.276 dB</td><td>3/3为正 · test冻结</td><td>PSNR条件PASS；SSIM无增量</td></tr><tr class="highlight"><td><strong>玻璃分割 · B2d周期派生</strong></td><td>+1.877 IoU pp</td><td>+1.809 IoU pp</td><td>3 seeds · n=1,304</td><td>派生偏振 Gate PASS</td></tr><tr><td><strong>水下 · measured raw4</strong></td><td>−0.501 dB</td><td>−0.277 dB</td><td>dev · 末段不稳</td><td>B2 FAIL；停测B3–B5</td></tr><tr><td><strong>去雾 · synthetic raw3</strong></td><td>+0.169 dB</td><td>+0.063 dB</td><td>3/3 vs B0；2/3 vs B1</td><td>均值&gt;0；严格Gate FAIL</td></tr><tr class="highlight"><td><strong>法向 · measured raw4</strong></td><td>real1 −4.772°<br>sync −2.470°</td><td>real1 −3.601°<br>sync −2.351°</td><td>四组均3/3 seed同向</td><td>几何Gate PASS；Acc11.25↑</td></tr></tbody></table></div><aside class="metric-aside" data-anim><div class="hero-metric"><strong>2＋1</strong><span>2项通过＋1项条件；水下、去雾停止</span></div><div class="metric-notes"><div class="metric-note"><b>法向净增量：</b>B2−B1：real1 −3.601°；sync −2.351°。</div><div class="metric-note"><b>数据边界：</b>玻璃为B2d派生；去雾为synthetic raw3。</div><div class="metric-note"><b>容量与负结果：</b>去雾B1−B0 +0.106 dB &gt; B2−B1 +0.063 dB；保留打平seed，不降低Gate。</div></div><div class="evidence-boundary">稳定证据集中于透明边界与表面几何；恢复任务须报告容量控制与失败seed。</div></aside></div></main><footer class="thu-footer"><span>五任务的正式test/开发边界均已冻结；任何新表示或预算必须使用新盲测、同相机外测或新预注册合成协议</span><span class="thu-footer-line"></span><span class="thu-page-no">09 / 11</span></footer></div>
+<section class="slide" data-layout="THU14" data-animate="academic" data-slide-id="p19-e0-results">
+  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">八、P19-E0三seed结果</div><h1 class="thu-title">共享M3节省63.21%常驻参数，但法向与反光负迁移使质量Gate失败</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>质量与成本</strong><span>M0 vs M3</span></div></div></header>
+  <main class="thu-content tight"><div class="quant-layout p19-results-layout"><div class="p19-figure-grid" data-anim><figure class="p19-result-figure"><img src="images/09-p19-quality-comparison.svg" data-image-slot="thu14-p19-quality-comparison" alt="M0独立模型与M3共享模型在玻璃IoU、法向MAE和反光PSNR上的三seed均值差距"><figcaption>图A　完整development质量；玻璃仅2/3 seed改善，法向和反光均0/3。</figcaption></figure><figure class="p19-result-figure"><img src="images/09-p19-system-comparison.svg" data-image-slot="thu14-p19-system-comparison" alt="M0到M3常驻参数及M0与M3三任务纯模型p95对比"><figcaption>图B　RTX5090 D v2纯模型成本；共享显著省常驻参数，但单任务时延没有全面加速。</figcaption></figure></div><div class="p19-result-band" data-anim><div class="p19-result-card"><b>QUALITY GAP</b><strong>法向 +2.029°</strong><p>M3相对M0稳定变差；反光同时下降0.420 dB和0.0174 SSIM。</p></div><div class="p19-result-card"><b>ENGINEERING GAIN</b><strong>14.821M → 5.453M</strong><p>三套独立模型合为一份共享E，常驻参数减少63.21%。</p></div><div class="p19-result-card"><b>DECISION</b><strong>共享Gate FAIL</strong><p>保留原型与负结果；不以参数收益替代任务质量，也不读取冻结test调结构。</p></div></div></div></main>
+  <footer class="thu-footer"><span>三seed、完整development；反光辅助不参与checkpoint选择，且不能挽救玻璃/法向主任务Gate</span><span class="thu-footer-line"></span><span class="thu-page-no">09 / 11</span></footer></div>
 </section>
-<section class="slide soft" data-layout="THU14" data-animate="academic" data-slide-id="latency-transfer">
-  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">九、新架构统一对比表 · 开发集探索结果</div><h1 class="thu-title">M3常驻参数减少63.2%，但法向负迁移使共享Gate失败</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>探索结果</strong><span>QUALITY × SYSTEM COST</span></div></div></header>
-  <main class="thu-content compact"><div class="comparison-placeholder quant-layout"><div class="comparison-known" data-anim><div class="lead">现有任务能力基线</div><table class="comparison-table"><thead><tr><th>模型 / 任务</th><th>质量指标</th><th>参数量</th><th>峰值显存</th><th>设备p95</th><th>输入</th></tr></thead><tbody><tr><td><strong>DIRS</strong><br>去反光</td><td>25.573 dB<br>.9252 / LPIPS .0653</td><td>328.7M</td><td>3.42 GB</td><td>133.14 ms</td><td>384×480</td></tr><tr><td><strong>PGSNet</strong><br>玻璃分割</td><td>81.084 IoU<br>9.626 BER</td><td>309.2M</td><td>1.55 GB</td><td>40.75 ms</td><td>416²</td></tr><tr><td><strong>Polar Dehaze</strong><br>图像增强</td><td>论文28.32 dB/.951<br>本地6张31.918/.944</td><td>44.7M</td><td>0.46 GB</td><td>11.05 ms</td><td>240×496</td></tr><tr><td><strong>SfPUEL</strong><br>表面法向</td><td>11.160° MAE<br>Acc11.25 61.22%</td><td>166.1M</td><td>2.32 GB</td><td>522 ms</td><td>real1</td></tr><tr><td><strong>师姐网络</strong><br>水下恢复</td><td>论文UIQM 2.393<br>UCIQE .597</td><td>—</td><td>—</td><td>590 ms*</td><td>2044×2048</td></tr></tbody></table><div class="result-source">* 左表混合论文/本地test能力协议；只作任务内锚点，不与右侧development绝对质量排名。</div></div><aside class="comparison-future" data-anim><div class="lead">P19-E0 M3 · development-only</div><div class="future-row"><strong>去反光</strong><div class="future-fields"><span>22.722/.8636</span><span>5.45M/+0.182M</span><span>208 MiB</span><span>3.44/3.53 ms</span></div></div><div class="future-row"><strong>玻璃分割</strong><div class="future-fields"><span>61.179/20.844</span><span>5.45M/+0.182M</span><span>216 MiB</span><span>3.42/3.56 ms</span></div></div><div class="future-row"><strong>水下恢复</strong><div class="future-fields"><span>未纳入</span><span>Gate STOP</span><span>—</span><span>—</span></div></div><div class="future-row"><strong>偏振去雾</strong><div class="future-fields"><span>未纳入</span><span>Gate STOP</span><span>—</span><span>—</span></div></div><div class="future-row"><strong>表面法向</strong><div class="future-fields"><span>25.234°/24.63%</span><span>5.45M/+0.403M</span><span>245 MiB</span><span>3.43/3.53 ms</span></div></div><div class="comparison-note">三seed均值；参数为总常驻/任务增量，时延为p50/p95。相对独立M0，法向MAE退化2.029°且0/3改善，正式共享Gate失败。</div></aside></div></main><footer class="thu-footer"><span>RTX5090 D v2纯模型batch1；未计相机SDK、RAW拆分、host传输和后处理，不能称SDK端到端实时</span><span class="thu-footer-line"></span><span class="thu-page-no">10 / 11</span></footer></div>
+<section class="slide soft" data-layout="THU12" data-animate="academic" data-slide-id="p19-e0-efficiency">
+  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">九、参数与执行速度的来源</div><h1 class="thu-title">5.45M来自共享常驻与轻量头；约3.5 ms来自小主干、BF16和GPU驻留输入</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>优化拆解</strong><span>WHY IT IS COMPACT</span></div></div></header>
+  <main class="thu-content compact"><div class="experiment-layout p19-optimization-layout"><div class="optimization-main" data-anim><div class="caption">每项“trick”同时写明收益和边界，避免把不同分辨率的纯模型时间包装成SDK端到端速度。</div><table class="optimization-table"><thead><tr><th>结构 / 工程trick</th><th>具体做法</th><th>量化结果</th><th>不能推出</th></tr></thead><tbody><tr><td><strong>一份共享MiT-B0</strong></td><td>三任务不再各驻留一套视觉主干、偏振adapter和融合参数</td><td>14.821M → 5.453M<br>常驻参数−63.21%</td><td>单任务计算量同步减少63%</td></tr><tr><td><strong>轻量偏振金字塔</strong></td><td>12通道Stokes用4级卷积金字塔对齐C32/64/160/256，不复制第二个Transformer</td><td>共享E约4.686M</td><td>DINO级基础模型能力</td></tr><tr><td><strong>极小任务条件</strong></td><td>E后FiLM只学习每尺度γ/β；总条件参数3072</td><td>M3仅比M2多3072参数</td><td>自动消除梯度冲突</td></tr><tr><td><strong>64宽轻量头</strong></td><td>1×1投影四尺度后融合；推理只运行当前任务头</td><td>玻璃/反光各+0.182M<br>法向+0.403M</td><td>三个头并行零成本</td></tr><tr><td><strong>BF16＋GPU驻留</strong></td><td>batch1、20次warmup、100次同步复测；输入张量已在GPU</td><td>三任务p95约3.5 ms</td><td>文件或相机端到端时延</td></tr><tr><td><strong>任务原生尺寸</strong></td><td>玻璃416²、法向512²、反光384²分别计时</td><td>峰值约216/245/208 MiB</td><td>统一512²横向排名</td></tr></tbody></table><div class="callout danger">关键事实：M3只在玻璃比M0快约0.20 ms；法向和反光反而慢约0.19/0.22 ms。共享的确定收益是多任务常驻参数，不是单任务全面加速。</div></div><aside class="optimization-aside" data-anim><div class="optimization-kpi"><strong>−63.21%</strong><span>三任务总常驻参数<br>M0 → M3</span></div><div class="optimization-kpi"><strong>−12.7%</strong><span>训练峰值显存<br>924 → 807 MiB</span></div><div class="optimization-kpi"><strong>≈3.5 ms</strong><span>纯模型batch1 p95<br>RTX5090 D v2</span></div><div class="trick-list"><div class="trick"><b>01</b><div><strong>结构层面</strong><span>共享一份E、偏振路径轻量化、任务条件后置。</span></div></div><div class="trick"><b>02</b><div><strong>部署层面</strong><span>按需头、BF16、预热后同步测量、GPU驻留张量。</span></div></div><div class="trick"><b>03</b><div><strong>下一优化点</strong><span>任务adapter/梯度冲突控制；再做TensorRT与零拷贝SDK。</span></div></div></div><div class="optimization-boundary">尚未计入：曝光、采集、DoFP拆分、去马赛克、标定映射、host传输、mask后处理、法向积分。</div></aside></div></main>
+  <footer class="thu-footer"><span>当前数字说明“网络内核足够轻”，不等于完整相机链已经达到实时；SDK p95必须在真实设备重新测量</span><span class="thu-footer-line"></span><span class="thu-page-no">10 / 11</span></footer></div>
 </section>
-<section class="slide" data-layout="THU15" data-animate="academic" data-slide-id="contributions-and-plan">
-  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">十、阶段结论与执行顺序</div><h1 class="thu-title">基础归因闭环；共享原型节省参数，但质量Gate仍失败</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>阶段结论</strong><span>CONCLUSIONS &amp; NEXT</span></div></div></header>
-  <main class="thu-content"><div class="summary-layout"><div class="contribution-list" data-anim><article class="contribution"><span class="no">01</span><div><h3>能力上限与偏振归因已经分开</h3><p>DIRS、PGSNet、SfPUEL等回答单任务最好能做到什么；B0/B1/B2回答新增测量是否真的有用。</p></div></article><article class="contribution"><span class="no">02</span><div><h3>偏振收益不是普适常数</h3><p>玻璃边界和法向明确通过；反光仅条件性通过；UMPD水下和synthetic-raw3去雾均按Gate停止。</p></div></article><article class="contribution"><span class="no">03</span><div><h3>共享原型的工程收益与负迁移同时保留</h3><p>M3三任务常驻参数减少63.21%，但法向相对独立M0退化2.029°；参数节省不能替代质量Gate。</p></div></article></div><aside class="outlook" data-anim><div class="lead">下一阶段只做三件事</div><div class="outlook-path"><div class="outlook-item"><span class="dot"></span><div><strong>01 · 获取新的第三任务证据</strong><p>仅使用新盲测、同相机外测或新预注册协议，不回用已查看test调参。</p></div></div><div class="outlook-item"><span class="dot"></span><div><strong>02 · 达到≥3 PASS后正式训练与冻结E</strong><p>以P19-E0负迁移为基线，预注册任务adapter/梯度冲突控制并做留一任务冻结。</p></div></div><div class="outlook-item"><span class="dot"></span><div><strong>03 · 建立SDK端到端实时链</strong><p>按需任务头、多速率法向/2.5D积分，报告batch1 p50/p95和峰值显存。</p></div></div></div><div class="callout danger">当前不能宣称统一编码器已经成立：P19-E0正式共享Gate失败，明确PASS仍只有玻璃分割和表面法向。</div></aside></div></main><footer class="thu-footer"><span>最终主张需由至少三任务同一权重、同相机新盲测、留一任务冻结与完整SDK链共同支撑；跨相机还需第二台未见相机</span><span class="thu-footer-line"></span><span class="thu-page-no">11 / 11</span></footer></div>
+<section class="slide" data-layout="THU15" data-animate="academic" data-slide-id="roadmap-to-defense">
+  <div class="thu-page"><header class="thu-header"><div><div class="thu-section">十、研究计划与最终答辩</div><h1 class="thu-title">以第三PASS、冻结迁移和SDK三道Gate推进至2028年3月最终答辩</h1></div><div class="thu-brand"><div class="thu-brand-mark">研</div><div class="thu-brand-copy"><strong>时间规划</strong><span>DEC 2026 — MAR 2028</span></div></div></header>
+  <main class="thu-content compact"><div class="summary-layout roadmap-layout"><table class="roadmap-table" data-anim><thead><tr><th>时间</th><th>阶段目标</th><th>关键工作</th><th>交付物 / Gate</th></tr></thead><tbody><tr class="current"><td>2026.12</td><td><strong>E0归档与开题</strong></td><td>冻结M0–M3、三seed负迁移、参数与p95证据；完成开题汇报</td><td>P19-E0代码、数值证据、PPT；正式共享Gate保持关闭</td></tr><tr><td>2027.01–03</td><td><strong>E1负迁移诊断</strong></td><td>模块级稳定初始化、任务专属Norm/adapter、梯度余弦与冲突控制；只用fit/development</td><td>预注册E1；玻璃与法向相对M0不超过容忍阈值</td></tr><tr class="gate"><td>2027.04–06</td><td><strong>同相机新盲测</strong></td><td>同一DoFP相机采集反光、透明边界与几何；冻结scene/device split，补第三任务归因</td><td>第三个明确PASS；失败则不启动正式三任务共享</td></tr><tr class="gate"><td>2027.07–09</td><td><strong>正式共享与迁移</strong></td><td>共享E三任务训练、M0–M4消融、留一任务完整E冻结、失败尾部与质量回退</td><td>三任务共享Gate＋至少一次未见任务冻结迁移</td></tr><tr><td>2027.10–12</td><td><strong>SDK与外测</strong></td><td>RAW拆分→Stokes→映射→按需头→后处理；第二相机只作未见设备外测</td><td>原生/统一512²/SDK三层p50-p95；论文初稿与演示系统</td></tr><tr><td>2028.01</td><td><strong>论文与实验冻结</strong></td><td>补齐统计、失败案例、2.5D边界、许可与复现实验；冻结最终图表</td><td>学位论文初稿、代码与证据索引、导师一审</td></tr><tr><td>2028.02</td><td><strong>预答辩与修改</strong></td><td>预答辩、论文查重前自检、答辩PPT与现场SDK演练；只修已冻结问题</td><td>预答辩通过、论文定稿、答辩材料归档</td></tr><tr class="defense"><td>2028.03</td><td><strong>最终答辩</strong></td><td>提交论文、完成最终答辩与数据/代码/文档长期归档</td><td>最终答辩通过；明确共享、跨相机与2.5D主张边界</td></tr></tbody></table><div class="roadmap-foot" data-anim><div><strong>关键路径</strong><span>第三PASS → 正式共享 → 留一任务冻结 → SDK外测 → 论文冻结。</span></div><div><strong>失败回退</strong><span>若第三PASS或迁移未过，论文收束为“任务依赖边界＋高效条件编码器负结果”，不降低Gate。</span></div></div></div></main>
+  <footer class="thu-footer"><span>时间表从当前证据出发；每个阶段以可审计Gate结束，不用已查看test反复筛结构或美化结果</span><span class="thu-footer-line"></span><span class="thu-page-no">11 / 11</span></footer></div>
 </section>
 </div>
 <div id="nav"></div>
@@ -2113,11 +2049,11 @@ const SPEAKER_NOTES = [
   {id:'closest-general-restoration',title:'相近方案：通用偏振图像增强',section:'前人工作与问题分析',minutes:1.45,purpose:'先用流程、定性结果和消融说明通用恢复表示如何适配偏振图像增强',talk:['论文采用归一化Stokes，将S0送入带InstructIR预训练的强度分支，将两个归一化偏振分量独立处理，再由IP-ATM双向选择性传递','页面上半给出U-Net和IPRB流程，下半展示噪声、模糊、低照和去马赛克复合退化下的强度、DoLP与AoP恢复效果','统一100K步时，双分支达到31.832强度PSNR、29.932 DoLP PSNR和16.791度AoP MAE，明显优于直接扩9通道','它提供的是通用图像增强表示，不是跨恢复、分割和几何共享同一冻结编码器；代码和方法权重也尚未核验'],transition:'第二篇转向三维几何：RGB和偏振先独立编码，再恢复表面法向'},
   {id:'closest-dinov3-sfp',title:'相近方案：DINOv3偏振三维恢复',section:'前人工作与问题分析',minutes:1.45,purpose:'用流程、法向可视化和消融说明独立模态编码的价值与边界',talk:['冻结DINOv3单独读取RGB或S0，可训练U-Net单独建模Stokes、AoLP和DoLP，最后逐层融合多尺度特征并输出表面法向','效果图直接比较GT、完整模型、无偏振消融、MoGe2、Diffusion和SfPUEL，可见完整模型在细节和纹理复制方面更稳','完整模型三真实集平均MAE为12.54度；去掉偏振、DINO或传感器增强后分别为18.43、15.03和14.55度','它的输出是法向而非完整三维；偏振U-Net仍是SfP专网，低偏振物体和场景级背景仍失败'],transition:'两篇相近工作之后，下一页回到课题组已有的水下偏振物理与双头网络基础'},
   {id:'senior-underwater-foundation',title:'林滢舒师姐前期工作',section:'课题组前期基础',minutes:1.35,purpose:'说明师姐的偏振先验、共享编码器、局部/全局双头、论文效果及本地资产边界',talk:['四方向图与DoLP、AoLP级联后进入共享ResNet-50；T-Net密集预测局部透射率，B-Net回归全局背景光强和复偏振态，最后由无参数物理模块恢复清晰图','其物理基础包括复平面偏振线、DoLP衰减和消色差背景光，体现同源特征共享与异构物理量解耦','论文第4章报告UIQM 2.393、UCIQE 0.597，并在RTX3090、2044乘2048输入下平均0.59秒；定性图显示不同方法的颜色和残雾差异','但本地快照没有第4章代码、checkpoint、split和日志；历史color-line统一复评相对输入下降2.228 dB，不能当成网络复现','本课题合理继承的是测量接口、物理解耦与末端反演，不继承未经复现的权重或绝对性能主张'],transition:'在这三条基础上，下一页给出本课题的通用表示、独立编码、共享E和任务条件结构'},
-  {id:'proposed-shared-conditional-encoder',title:'本课题共享任务条件架构',section:'研究问题与方案',minutes:1.45,purpose:'画清通用表示、独立编码、共享编码器后任务条件，并交代探索原型与正式主张的边界',talk:['不同相机先经过布局、响应和质量专属映射，并形成raw4与归一化Stokes','借鉴第一篇，以归一化Stokes和RGB恢复先验构造通用表示；借鉴第二篇，不在输入端硬拼接，而是让RGB和偏振分别编码','两路多尺度对齐后进入同一共享编码器E；任务条件在共享E之后注入，再由按需轻量头输出恢复、分割、法向或全局参数','师姐的局部透射率和全局背景光异构读出作为任务头设计参考，但不限定所有任务都使用同一物理变量','P19-E0已经在fit和development完成玻璃、法向与反光辅助原型；常驻参数下降63.21%，但法向负迁移使正式共享Gate失败，因此还没有开放留一任务冻结'],transition:'结构与当前边界明确后，下一页回到五任务基础Gate，解释为什么正式入口仍然关闭'},
-  {id:'experiment-matrix',title:'五任务基础归因进度',section:'实验分析',minutes:1.0,purpose:'准确回答五项基础归因的通过、条件性和停止状态',talk:['玻璃分割和表面法向明确通过；反光PSNR稳定为正但SSIM无增量，只算条件性通过','UMPD measured raw4弱于B0和B1，按规则停止','去雾三包、25,000 PNG和三seed正式test均已完成；B2相对B0为3/3正，但相对repeat仅2/3正，严格Gate失败','因此五项B0/B1/B2已全部闭环，却仍只有两个明确PASS；P19-E0只作为开发集工程探索，而且共享质量Gate同样失败，正式入口保持关闭'],transition:'状态看清后，下一页把五项任务的B2相对B0和B1增量放在一张表中'},
-  {id:'current-evidence',title:'同底座B0/B1/B2归因结果',section:'实验分析',minutes:1.25,purpose:'用同预算结果展示偏振收益、容量效应和失败seed',talk:['反光raw4相对B0和repeat为正，但SSIM没有净增量，只支持条件性结论','RGBP-Glass的B2d相对B0和B1提高1.877和1.809个IoU百分点，但它是派生AoLP/DoLP','UMPD的B2相对B0和B1分别下降0.501和0.277 dB，保留负结果并停止扩展','Cityscapes synthetic-raw3相对B0平均提高0.169 dB，但相对repeat仅提高0.063 dB，且一个seed为负0.00036 dB，因此严格Gate失败','法向raw4在real1和sync相对B1分别降低3.601和2.351度，四组比较均3/3 seed同向'],transition:'归因说明哪些任务值得继续；下一页再检查这些模型是否满足实时，以及共享训练是否具备入口'},
-  {id:'latency-transfer',title:'新架构统一对比表',section:'实验设计',minutes:1.15,purpose:'同时展示现有任务专网能力锚点与P19-E0共享原型的开发集质量和系统成本',talk:['左表分列DIRS、PGSNet、官方偏振去雾、SfPUEL和师姐论文网络；这些是论文或本地test能力锚点，不能与右侧development绝对质量排名','右侧是M3三seed完整development均值：反光22.722 dB和0.8636，玻璃61.179 IoU与20.844 BER，法向25.234度MAE与24.63% Acc11.25','M3三任务总常驻参数5.453M，比三套独立M0少63.21%；各任务新增映射、条件和头约0.182M、0.182M和0.403M','纯模型batch1 p95约3.5毫秒，但不含相机SDK、RAW拆分、host传输和后处理，不能称端到端实时','质量Gate仍失败：M3相对M0的法向MAE平均退化2.029度且0/3 seed改善，反光PSNR也低0.420 dB；参数节省不能替代质量'],transition:'最后把基础归因、共享原型负结果和正式入口收束为下一阶段的三项动作'},
-  {id:'contributions-and-plan',title:'阶段结论与执行顺序',section:'总结',minutes:0.9,purpose:'用五任务基础归因与P19-E0原型结果重新界定贡献和正式共享入口',talk:['单任务能力上限和同预算偏振归因已经分开，避免用SOTA绝对分数代替因果证据','五任务已全部闭环：玻璃和法向通过、反光条件性通过、水下和去雾失败，不宣称偏振普遍有效','P19-E0证明统一接口和共享任务条件软件链可以运行，并把三任务常驻参数减少63.21%；但法向和反光相对独立模型负迁移，正式共享Gate失败','下一步只能从新盲测或同相机外测取得第三个明确任务证据；达到至少三个PASS后，再以当前负迁移为基线预注册任务adapter或梯度冲突控制并做留一任务冻结','SDK端到端链可以独立推进，但必须加入曝光、采集、RAW拆分、传输和后处理，不能用3.5毫秒纯模型时延替代'],transition:'进入讨论；所有新增主张继续按论文报告、公开数据、本地复核和本项目实验四类证据分开'}
+  {id:'p19-e0-architecture',title:'P19-E0 M3网络架构',section:'研究问题与方案',minutes:1.5,purpose:'用一张真实实现图讲清MiT-B0视觉路径、轻量偏振路径、逐尺度融合、E后任务条件和三个输出头',talk:['本轮实际底座是ImageNet预训练MiT-B0，不是DINO；DINOv3只来自前一页论文启发','RGB或S0进入MiT-B0四尺度，12通道q、u、DoLP和零占位先过每任务144参数的1×1映射，再进入轻量卷积金字塔；两路都输出C32、64、160和256','每一尺度执行Fi等于RGB特征加学习系数乘偏振特征；紫色虚线内是一份跨任务共享E，总共享参数约4.686M','共享E之后才使用零初始化FiLM注入玻璃、法向或反光任务条件，再按需运行对应轻量头','E0还没有质量门控、T/R物理闭环、相机SDK前端和法向积分，因此网络图同时标出了已实现与尚未计入的边界'],transition:'结构讲清后，下一页把任务专网能力上限与PASS、CONDITIONAL、STOP的判定证据放到同一张表里'},
+  {id:'capability-and-gates',title:'任务能力锚点与共享入口',section:'实验分析',minutes:1.65,purpose:'合并原第8、9页，区分任务专网能力上限与同预算偏振归因，并给出每个Gate的数字依据',talk:['DIRS、PGSNet、偏振去雾、SfPUEL和师姐论文数字回答各任务专网大致能到哪里；它们的数据、输入和分辨率不同，只是能力锚点','本项目B0、B1、B2回答偏振相对RGB和同容量repeat是否有稳定净增量；正式判断优先看B2相对B1','PASS要求主指标每个配对seed都胜过B0和B1，关键次指标不能明显退化；CONDITIONAL表示主指标有方向但关键证据不完整；STOP则关闭test、B3到B5和正式共享入口','玻璃B2d相对B1提高1.809个IoU百分点并3/3同向，法向四组比较也全部3/3同向，因此两项PASS','反光PSNR虽3/3为正但SSIM无增量，只算条件性；水下为负，去雾相对repeat仅2/3为正，因此均不计入正式入口'],transition:'任务入口确定后，下一页只比较共享M3与三套独立M0，直接看质量代价和系统收益'},
+  {id:'p19-e0-results',title:'P19-E0质量与系统结果',section:'实验分析',minutes:1.35,purpose:'用两张图对比M0和M3的任务质量、常驻参数与纯模型时延，并量化差距',talk:['左图显示完整development质量：玻璃IoU从61.002到61.179，均值略高0.178个百分点，但只在2/3 seed改善','法向MAE从23.205升到25.234度，即退化2.029度且0/3 seed改善；反光PSNR从23.142降到22.722 dB，也为0/3改善','右图显示M3把三任务总常驻参数从14.821M降到5.453M，减少63.21%，这是最明确的工程收益','单任务p95没有同幅度下降：玻璃约快0.20毫秒，法向与反光分别慢约0.19和0.22毫秒，因此共享并不自动等于推理更快','综合判定是保留原型和负结果，但正式共享质量Gate失败，不读取冻结test继续筛结构'],transition:'下一页拆开解释为什么参数能降到5.45M、为什么当前约3.5毫秒，以及这些数字不包含什么'},
+  {id:'p19-e0-efficiency',title:'参数与执行速度优化拆解',section:'实验设计',minutes:1.45,purpose:'解释参数和速度的真实来源、有效trick及测量边界，避免把常驻节省误写成单任务全面加速',talk:['参数节省主要来自三任务只驻留一份MiT-B0、偏振金字塔和融合参数，而不是三个任务头被完全删除','偏振支路采用轻量四级卷积金字塔，不复制第二个Transformer；E后FiLM总共只有3072参数，三个头分别只增加约0.182M、0.403M和0.182M','当前约3.5毫秒来自小型MiT-B0、64宽轻量头、BF16、batch1、预热和输入张量已在GPU；它不是完整文件或相机链时延','玻璃、法向和反光分别用416、512和384平方原生协议计时，不能直接当成统一512平方排名','下一步真正可能改善质量与部署的是任务adapter、梯度冲突控制、TensorRT和零拷贝SDK；但这些都必须作为新预注册版本重新验证'],transition:'技术路径和边界都明确后，最后一页把关键Gate排到2028年3月最终答辩'},
+  {id:'roadmap-to-defense',title:'2026.12至2028.03研究计划',section:'总结',minutes:1.2,purpose:'用时间表明确第三PASS、正式共享、冻结迁移、SDK、论文和最终答辩的关键路径与失败回退',talk:['2026年12月完成E0归档和开题，不把当前探索写成正式共享成立','2027年第一季度只在fit和development诊断负迁移，预注册任务Norm、adapter或梯度冲突控制','2027年第二季度用同一DoFP相机采集新盲测，第三个明确PASS是启动正式三任务共享的硬门槛','2027年第三季度完成正式共享和留一任务完整E冻结，第四季度完成SDK三层时延、第二相机外测和论文初稿','2028年1月冻结实验和论文初稿，2月预答辩与定稿，3月完成最终答辩；若第三PASS或迁移失败，则保留Gate并把论文收束为任务依赖边界和高效条件编码器负结果'],transition:'进入讨论；后续所有里程碑均以可审计Gate结束，不以降低标准换取正结论'}
 ];
 window.__SPEAKER_NOTES__=SPEAKER_NOTES;
 </script>
