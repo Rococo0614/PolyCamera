@@ -1,6 +1,6 @@
 # PolyCamera新设备迁移与存储指南
 
-**冻结提交：** `3af8321fb2317b2332121147f04ccbebc09f953c`
+**冻结提交：** `d8c7ca24ad0b76c4c93c52b87b3f4bc753632dae`
 **机器清单：** `configs/device_migration_v1.json`
 **实测体积：** `evidence/device_migration_inventory_v1.json`
 
@@ -12,7 +12,7 @@
 
 | 存储层 | 当前实测 | 用途 |
 |---|---:|---|
-| 便携必需集 | 约41.7 GiB | 代码离线备份、SfPUEL源档、RGB基线、P20 runs和文献 |
+| 便携必需集 | 约41.9 GiB | 代码离线备份、SfPUEL源档、RGB基线、P20 runs和文献 |
 | 可直接运行附加集 | 约39.6 GiB | 已解压SfPUEL训练数据、环境快照和P19完整run |
 | 后续迁移任务数据 | 约127.6 GiB | PolaRGB及水下/去雾候选，按任务选择复制 |
 | 历史冷归档 | 原SSD保留 | 玻璃分割、UPLight、ZJU和全部历史runs/cache |
@@ -32,21 +32,21 @@
 
 ```bash
 git clone git@github.com:Rococo0614/PolyCamera.git
-git -C PolyCamera checkout 3af8321fb2317b2332121147f04ccbebc09f953c
+git -C PolyCamera checkout d8c7ca24ad0b76c4c93c52b87b3f4bc753632dae
 ```
 
 离线备份已生成：
 
 ```text
-/mnt/ssd/polycamera_offline/migration/PolyCamera_3af8321.bundle
-/mnt/ssd/polycamera_offline/migration/PolyCamera_3af8321.bundle.sha256
+/mnt/ssd/polycamera_offline/migration/PolyCamera_d8c7ca2.bundle
+/mnt/ssd/polycamera_offline/migration/PolyCamera_d8c7ca2.bundle.sha256
 ```
 
 恢复：
 
 ```bash
-sha256sum -c PolyCamera_3af8321.bundle.sha256
-git clone PolyCamera_3af8321.bundle PolyCamera
+sha256sum -c PolyCamera_d8c7ca2.bundle.sha256
+git clone PolyCamera_d8c7ca2.bundle PolyCamera
 ```
 
 必须保留的Git目录：
