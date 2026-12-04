@@ -1,6 +1,6 @@
 {
-  "boundary": "Do not copy all 307 GB onto the active workstation by default. Keep the complete SSD as cold archive; build the active set from portable_required plus at most one transfer dataset.",
-  "git_commit": "d8c7ca24ad0b76c4c93c52b87b3f4bc753632dae",
+  "boundary": "Do not copy all 311 GB onto the active workstation by default. Keep the complete SSD as cold archive; build the active set from portable_required plus at most one transfer dataset.",
+  "git_commit": "11a85ff2ce2aa0c85cfd15eacc5379842216656a",
   "new_device_required_directories": [
     "datasets/self_capture/raw",
     "datasets/self_capture/calibration",
@@ -19,8 +19,8 @@
   "ssd_root": "/mnt/ssd/polycamera_offline",
   "tiers": {
     "cold_archive_only": {
-      "existing_bytes": 105035388884,
-      "existing_files": 102843,
+      "existing_bytes": 111372527620,
+      "existing_files": 104868,
       "rows": [
         {
           "bytes": 34352514577,
@@ -51,30 +51,30 @@
           "role": "optional polarization/noise proxy"
         },
         {
-          "bytes": 19509375877,
+          "bytes": 20247428096,
           "exists": true,
-          "files": 17161,
+          "files": 17459,
           "path": "/mnt/ssd/polycamera_offline/runs",
           "role": "all historical runs; portable/optional subdirectories above are duplicated logically"
         },
         {
-          "bytes": 32070364365,
+          "bytes": 37669450882,
           "exists": true,
-          "files": 44339,
+          "files": 46066,
           "path": "/mnt/ssd/polycamera_offline/cache",
           "role": "all historical external repositories and checkpoints; portable subset above is sufficient for P20"
         }
       ]
     },
     "portable_required": {
-      "existing_bytes": 44931160713,
-      "existing_files": 1074,
+      "existing_bytes": 51551177084,
+      "existing_files": 3119,
       "rows": [
         {
-          "bytes": 176717627,
+          "bytes": 176836075,
           "exists": true,
           "files": 1,
-          "path": "/mnt/ssd/polycamera_offline/migration/PolyCamera_d8c7ca2.bundle",
+          "path": "/mnt/ssd/polycamera_offline/migration/PolyCamera_11a85ff.bundle",
           "role": "offline Git backup including all refs"
         },
         {
@@ -92,9 +92,9 @@
           "role": "public real1/sync capability-only sets"
         },
         {
-          "bytes": 1975059521,
+          "bytes": 1975173943,
           "exists": true,
-          "files": 681,
+          "files": 709,
           "path": "/mnt/ssd/polycamera_offline/cache/geometry_baselines",
           "role": "frozen DSINE/Metric3D/MoGe repositories and DSINE checkpoints"
         },
@@ -113,6 +113,20 @@
           "role": "same-sensor S0 input contract and manifest"
         },
         {
+          "bytes": 5725438664,
+          "exists": true,
+          "files": 35,
+          "path": "/mnt/ssd/polycamera_offline/cache/huggingface",
+          "role": "MiT/DINO and frozen MoGe/MoGe-2 checkpoints"
+        },
+        {
+          "bytes": 156292618,
+          "exists": true,
+          "files": 1684,
+          "path": "/mnt/ssd/polycamera_offline/cache/geometry_supplement",
+          "role": "frozen Poppy, BiNI, generic-central repositories and isolated supplemental dependencies"
+        },
+        {
           "bytes": 103929332,
           "exists": true,
           "files": 18,
@@ -127,11 +141,32 @@
           "role": "B3/B4 three-seed Q/U representation runs"
         },
         {
-          "bytes": 180409004,
+          "bytes": 702689743,
           "exists": true,
-          "files": 90,
+          "files": 300,
           "path": "/mnt/ssd/polycamera_offline/runs/geometry_rgb_baselines",
-          "role": "DSINE/Metric3D complete predictions and metadata"
+          "role": "DSINE/Metric3D/MoGe complete predictions and metadata"
+        },
+        {
+          "bytes": 213519177,
+          "exists": true,
+          "files": 59,
+          "path": "/mnt/ssd/polycamera_offline/runs/geometry_polar_baselines",
+          "role": "Poppy complete capability-only predictions and logs"
+        },
+        {
+          "bytes": 1912729,
+          "exists": true,
+          "files": 1,
+          "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_corruption_robustness_v1",
+          "role": "B0-B4 frozen-checkpoint corruption stress full result"
+        },
+        {
+          "bytes": 339574,
+          "exists": true,
+          "files": 28,
+          "path": "/mnt/ssd/polycamera_offline/runs/generic_central_official_synthetic_smoke_v1",
+          "role": "successful frozen official generic-central synthetic smoke"
         },
         {
           "bytes": 809858729,

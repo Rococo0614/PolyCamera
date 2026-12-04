@@ -1,12 +1,12 @@
 {
   "protocol": "polycamera-device-migration-v1",
   "frozen_on": "2026-12-04",
-  "git_commit": "d8c7ca24ad0b76c4c93c52b87b3f4bc753632dae",
+  "git_commit": "11a85ff2ce2aa0c85cfd15eacc5379842216656a",
   "ssd_root": "/mnt/ssd/polycamera_offline",
   "tiers": {
     "portable_required": [
       {
-        "path": "migration/PolyCamera_d8c7ca2.bundle",
+        "path": "migration/PolyCamera_11a85ff.bundle",
         "role": "offline Git backup including all refs"
       },
       {
@@ -30,6 +30,14 @@
         "role": "same-sensor S0 input contract and manifest"
       },
       {
+        "path": "cache/huggingface",
+        "role": "MiT/DINO and frozen MoGe/MoGe-2 checkpoints"
+      },
+      {
+        "path": "cache/geometry_supplement",
+        "role": "frozen Poppy, BiNI, generic-central repositories and isolated supplemental dependencies"
+      },
+      {
         "path": "runs/sfpuel_attribution_calibration_v2",
         "role": "B0/B1/B2 three-seed synthetic-development runs"
       },
@@ -39,7 +47,19 @@
       },
       {
         "path": "runs/geometry_rgb_baselines",
-        "role": "DSINE/Metric3D complete predictions and metadata"
+        "role": "DSINE/Metric3D/MoGe complete predictions and metadata"
+      },
+      {
+        "path": "runs/geometry_polar_baselines",
+        "role": "Poppy complete capability-only predictions and logs"
+      },
+      {
+        "path": "runs/sfpuel_corruption_robustness_v1",
+        "role": "B0-B4 frozen-checkpoint corruption stress full result"
+      },
+      {
+        "path": "runs/generic_central_official_synthetic_smoke_v1",
+        "role": "successful frozen official generic-central synthetic smoke"
       },
       {
         "path": "references/polarization_opening",
@@ -119,5 +139,5 @@
     "hardware/bom",
     "hardware/firmware"
   ],
-  "boundary": "Do not copy all 307 GB onto the active workstation by default. Keep the complete SSD as cold archive; build the active set from portable_required plus at most one transfer dataset."
+  "boundary": "Do not copy all 311 GB onto the active workstation by default. Keep the complete SSD as cold archive; build the active set from portable_required plus at most one transfer dataset."
 }

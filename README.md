@@ -84,7 +84,7 @@ export PYTHONPATH=$PWD/polar_representation/src
 - 实测体积：`polar_representation/evidence/device_migration_inventory_v1.json`
 - 关键校验：`polar_representation/evidence/device_migration_checksums_v1.sha256`
 
-当前SSD约307 GB；新设备便携必需集约41.9 GiB，连同即用附加集约81.5 GiB。旧SSD保留为冷归档，不清理原始数据和完整run。
+当前SSD约311 GB；新设备便携必需集约48.0 GiB，连同即用附加集约87.6 GiB。旧SSD保留为冷归档，不清理原始数据和完整run。
 
 ## 数据与主张边界
 

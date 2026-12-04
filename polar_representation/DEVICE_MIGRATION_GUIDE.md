@@ -1,18 +1,18 @@
 # PolyCamera新设备迁移与存储指南
 
-**冻结提交：** `d8c7ca24ad0b76c4c93c52b87b3f4bc753632dae`
+**冻结提交：** `11a85ff2ce2aa0c85cfd15eacc5379842216656a`
 **机器清单：** `configs/device_migration_v1.json`
 **实测体积：** `evidence/device_migration_inventory_v1.json`
 
 ## 1. 结论
 
-当前`/mnt/ssd/polycamera_offline`总量约307 GB，其中数据集约259 GB、runs约19 GB、cache约29 GB。新三维主线不需要把全部历史文件复制到新工作盘。
+当前`/mnt/ssd/polycamera_offline`总量约311 GB，其中数据集约259 GB、runs约19 GB、cache约32 GB。新三维主线不需要把全部历史文件复制到新工作盘。
 
 推荐分为：
 
 | 存储层 | 当前实测 | 用途 |
 |---|---:|---|
-| 便携必需集 | 约41.9 GiB | 代码离线备份、SfPUEL源档、RGB基线、P20 runs和文献 |
+| 便携必需集 | 约48.0 GiB | 代码离线备份、SfPUEL源档、RGB/偏振基线、P20/P21 runs和文献 |
 | 可直接运行附加集 | 约39.6 GiB | 已解压SfPUEL训练数据、环境快照和P19完整run |
 | 后续迁移任务数据 | 约127.6 GiB | PolaRGB及水下/去雾候选，按任务选择复制 |
 | 历史冷归档 | 原SSD保留 | 玻璃分割、UPLight、ZJU和全部历史runs/cache |
@@ -20,7 +20,7 @@
 推荐新设备至少配置：
 
 - **2 TB NVMe**作为活跃实验盘；
-- 原307 GB SSD不清理，作为只读冷归档；
+- 原311 GB SSD不清理，作为只读冷归档；
 - 另备2--4 TB移动盘或NAS保存自采RAW、扫描网格和机械资料；
 - Git远端只保存代码、配置、哈希、紧凑证据和许可允许的文档。
 
@@ -32,21 +32,21 @@
 
 ```bash
 git clone git@github.com:Rococo0614/PolyCamera.git
-git -C PolyCamera checkout d8c7ca24ad0b76c4c93c52b87b3f4bc753632dae
+git -C PolyCamera checkout 11a85ff2ce2aa0c85cfd15eacc5379842216656a
 ```
 
 离线备份已生成：
 
 ```text
-/mnt/ssd/polycamera_offline/migration/PolyCamera_d8c7ca2.bundle
-/mnt/ssd/polycamera_offline/migration/PolyCamera_d8c7ca2.bundle.sha256
+/mnt/ssd/polycamera_offline/migration/PolyCamera_11a85ff.bundle
+/mnt/ssd/polycamera_offline/migration/PolyCamera_11a85ff.bundle.sha256
 ```
 
 恢复：
 
 ```bash
-sha256sum -c PolyCamera_d8c7ca2.bundle.sha256
-git clone PolyCamera_d8c7ca2.bundle PolyCamera
+sha256sum -c PolyCamera_11a85ff.bundle.sha256
+git clone PolyCamera_11a85ff.bundle PolyCamera
 ```
 
 必须保留的Git目录：
@@ -86,6 +86,8 @@ SfPUEL训练包已冻结：
 /mnt/ssd/polycamera_offline/cache/geometry_baselines/
 /mnt/ssd/polycamera_offline/cache/geometry_baseline_inputs/
 /mnt/ssd/polycamera_offline/cache/torch/
+/mnt/ssd/polycamera_offline/cache/huggingface/
+/mnt/ssd/polycamera_offline/cache/geometry_supplement/
 ```
 
 其中固定revision：
@@ -99,7 +101,10 @@ SfPUEL训练包已冻结：
 - DSINE exp001：`dsine.pt`，约291 MB；
 - Metric3D ViT-S：`metric_depth_vit_small_800k.pth`，约150 MB；
 - EfficientNet-B5 backbone：约122 MB；
-- MoGe权重尚未冻结，后续运行后补入同一cache。
+- MoGe v1 ViT-L：约1.26 GB；
+- MoGe-2 ViT-S normal：约141 MB；
+- MoGe-2 ViT-L normal：约1.32 GB；
+- Poppy、BiNI和通用中心相机积分官方仓库及补充依赖位于`cache/geometry_supplement/`。
 
 ### 2.4 当前完整run
 
@@ -108,7 +113,10 @@ SfPUEL训练包已冻结：
 ```text
 runs/sfpuel_attribution_calibration_v2/   # B0/B1/B2三seed
 runs/sfpuel_geometry_representation_v1/  # B3/B4三seed
-runs/geometry_rgb_baselines/             # DSINE/Metric3D完整输出
+runs/geometry_rgb_baselines/             # DSINE/Metric3D/MoGe完整输出
+runs/geometry_polar_baselines/           # Poppy完整能力输出
+runs/sfpuel_corruption_robustness_v1/    # B0--B4冻结抗扰动逐样本结果
+runs/generic_central_official_synthetic_smoke_v1/ # 官方积分smoke
 ```
 
 建议保留：
@@ -251,7 +259,7 @@ PYTHONPATH=polar_representation/src \
 ## 7. 备份策略
 
 - **活跃副本：**新设备NVMe；
-- **冷归档：**当前307 GB SSD，迁移后改为只读/不清理；
+- **冷归档：**当前311 GB SSD，迁移后改为只读/不清理；
 - **第二备份：**自采RAW、扫描网格、标定、CAD和固件同步到移动盘或NAS；
 - **异地副本：**Git远端＋小型校准/manifest/文档；大数据不推Git。
 
