@@ -1,6 +1,6 @@
 # PolyCamera新设备迁移与存储指南
 
-**冻结提交：** `0102bab949ccd2e34b5087813fb8150c93e11820`
+**冻结提交：** `3af8321fb2317b2332121147f04ccbebc09f953c`
 **机器清单：** `configs/device_migration_v1.json`
 **实测体积：** `evidence/device_migration_inventory_v1.json`
 
@@ -32,21 +32,21 @@
 
 ```bash
 git clone git@github.com:Rococo0614/PolyCamera.git
-git -C PolyCamera checkout 0102bab949ccd2e34b5087813fb8150c93e11820
+git -C PolyCamera checkout 3af8321fb2317b2332121147f04ccbebc09f953c
 ```
 
 离线备份已生成：
 
 ```text
-/mnt/ssd/polycamera_offline/migration/PolyCamera_0102bab.bundle
-/mnt/ssd/polycamera_offline/migration/PolyCamera_0102bab.bundle.sha256
+/mnt/ssd/polycamera_offline/migration/PolyCamera_3af8321.bundle
+/mnt/ssd/polycamera_offline/migration/PolyCamera_3af8321.bundle.sha256
 ```
 
 恢复：
 
 ```bash
-sha256sum -c PolyCamera_0102bab.bundle.sha256
-git clone PolyCamera_0102bab.bundle PolyCamera
+sha256sum -c PolyCamera_3af8321.bundle.sha256
+git clone PolyCamera_3af8321.bundle PolyCamera
 ```
 
 必须保留的Git目录：
