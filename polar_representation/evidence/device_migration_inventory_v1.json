@@ -1,6 +1,6 @@
 {
   "boundary": "Do not copy all 307 GB onto the active workstation by default. Keep the complete SSD as cold archive; build the active set from portable_required plus at most one transfer dataset.",
-  "git_commit": "494a698fc45b1f69619ecc120fc6b571a89cb84f",
+  "git_commit": "0102bab949ccd2e34b5087813fb8150c93e11820",
   "new_device_required_directories": [
     "datasets/self_capture/raw",
     "datasets/self_capture/calibration",
@@ -67,14 +67,14 @@
       ]
     },
     "portable_required": {
-      "existing_bytes": 44730898906,
-      "existing_files": 1066,
+      "existing_bytes": 44731367404,
+      "existing_files": 1067,
       "rows": [
         {
-          "bytes": 178678214,
+          "bytes": 178666705,
           "exists": true,
           "files": 1,
-          "path": "/mnt/ssd/polycamera_offline/migration/PolyCamera_494a698.bundle",
+          "path": "/mnt/ssd/polycamera_offline/migration/PolyCamera_0102bab.bundle",
           "role": "offline Git backup including all refs"
         },
         {
@@ -134,9 +134,9 @@
           "role": "DSINE/Metric3D complete predictions and metadata"
         },
         {
-          "bytes": 607636335,
+          "bytes": 608116342,
           "exists": true,
-          "files": 69,
+          "files": 70,
           "path": "/mnt/ssd/polycamera_offline/references/polarization_opening",
           "role": "audited target-paper PDF library"
         }
