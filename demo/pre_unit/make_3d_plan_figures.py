@@ -79,7 +79,7 @@ def box(
 def controlled_lighting_rig() -> None:
     parts = [svg_start(1600, 720)]
     parts.append('<text x="30" y="40" class="kicker">PLANNED SYSTEM · CONFIRMED EQUIPMENT IS MARKED SEPARATELY</text>')
-    parts.append('<text x="30" y="83" class="title">可控照明、彩色DoFP与独立扫描真值形成同一坐标链</text>')
+    parts.append('<text x="30" y="83" class="title">600 mm紧凑近场照明、彩色DoFP与独立扫描真值</text>')
 
     # Planned LED arc and rays.
     parts.append(f'<path d="M430 262 Q800 48 1170 262" fill="none" stroke="{SUCCESS}" stroke-width="5"/>')
@@ -89,7 +89,7 @@ def controlled_lighting_rig() -> None:
         parts.append(f'<text x="{cx}" y="{cy + 9}" text-anchor="middle" class="body" style="fill:{SUCCESS}">L{index}</text>')
         parts.append(f'<line x1="{cx}" y1="{cy + 34}" x2="800" y2="408" stroke="{SUCCESS}" stroke-width="2.5" marker-end="url(#arrow-success)" opacity=".82"/>')
     parts.append(f'<rect x="562" y="214" width="476" height="52" fill="{SUCCESS_SOFT}"/>')
-    parts.append(f'<text x="800" y="249" text-anchor="middle" class="body" style="fill:{SUCCESS}">拟搭建：近轴1＋斜照4；独立恒流；附件可拆</text>')
+    parts.append(f'<text x="800" y="249" text-anchor="middle" class="body" style="fill:{SUCCESS}">有效半径280 mm：近轴环形通道＋50°斜照4</text>')
 
     # Existing camera.
     parts.append(f'<rect x="70" y="326" width="278" height="170" fill="{INFO_SOFT}" stroke="{INFO}" stroke-width="3"/>')
@@ -104,8 +104,8 @@ def controlled_lighting_rig() -> None:
     # Target and fixture.
     parts.append(f'<path d="M680 492 Q706 355 772 358 Q817 302 875 365 Q928 365 955 492Z" fill="{ACCENT_SOFT}" stroke="{ACCENT}" stroke-width="4"/>')
     parts.append(f'<rect x="645" y="492" width="345" height="46" fill="{PAPER_SOFT}" stroke="{INK}" stroke-width="3"/>')
-    parts.append('<text x="818" y="578" text-anchor="middle" class="sub">10–30 cm桌面物体＋重复定位夹具</text>')
-    parts.append('<text x="818" y="613" text-anchor="middle" class="small">首阶段：不透明塑料 / 陶瓷 / 涂层件的可见表面</text>')
+    parts.append('<text x="818" y="578" text-anchor="middle" class="sub">≤120 mm物体＋150 mm重复定位台</text>')
+    parts.append('<text x="818" y="613" text-anchor="middle" class="small">≤80 mm高 · 不透明塑料 / 陶瓷 / 涂层树脂</text>')
 
     # Scanner as offline GT.
     parts.append(f'<rect x="1235" y="326" width="292" height="170" fill="{AMBER_SOFT}" stroke="{AMBER}" stroke-width="3" stroke-dasharray="10 8"/>')
@@ -149,8 +149,8 @@ def geometry_shared_architecture() -> None:
     parts.append(f'<rect x="974" y="104" width="350" height="338" fill="{ACCENT_SOFT}" stroke="{ACCENT}" stroke-width="4" stroke-dasharray="12 8"/>')
     parts.append(f'<rect x="994" y="122" width="310" height="58" fill="{ACCENT}"/>')
     parts.append('<text x="1149" y="161" text-anchor="middle" class="sub" style="fill:#ffffff">统一多尺度编码接口 E</text>')
-    box(parts, 1002, 200, 294, 98, "强度主干", "轻量预训练视觉特征", fill="#ffffff", stroke=INFO, title_color=INFO)
-    box(parts, 1002, 316, 294, 98, "偏振适配与融合", "测量有效域 / 灯状态参与", fill="#ffffff", stroke=SUCCESS, title_color=SUCCESS)
+    box(parts, 1002, 200, 294, 98, "视觉基础模型", "冻结或受限调优的S₀先验", fill="#ffffff", stroke=INFO, title_color=INFO)
+    box(parts, 1002, 316, 294, 98, "偏振adapter＋FiLM", "有效域 / 视线 / 灯状态", fill="#ffffff", stroke=SUCCESS, title_color=SUCCESS)
     for _, y, _, h, *_ in inputs:
         parts.append(f'<line x1="918" y1="{y + h / 2}" x2="966" y2="{y + h / 2}" stroke="{ACCENT}" stroke-width="3" marker-end="url(#arrow-accent)"/>')
 
@@ -177,17 +177,44 @@ def geometry_shared_architecture() -> None:
     parts.append(f'<rect x="28" y="500" width="894" height="172" fill="{PAPER_SOFT}" stroke="{DANGER}" stroke-width="3" stroke-dasharray="11 8"/>')
     parts.append(f'<text x="52" y="541" class="sub" style="fill:{DANGER}">冻结迁移协议</text>')
     parts.append('<text x="52" y="580" class="body">主干＋偏振支路＋融合＋门控＋归一化状态全部冻结</text>')
-    parts.append('<text x="52" y="619" class="body">仅训练同容量新头：去反光 / 水下增强；少数据与完整数据分列</text>')
+    parts.append('<text x="52" y="619" class="body">仅训练同容量新头：去反光＋一个散射恢复任务</text>')
     parts.append('<text x="52" y="654" class="small">原始预训练、S₀几何源训练、普通偏振几何、所提机制四类编码器同协议比较</text>')
     parts.append(f'<line x1="1149" y1="442" x2="900" y2="492" stroke="{DANGER}" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#arrow-accent)"/>')
 
     write_svg("06-geometry-shared-architecture.svg", parts)
 
 
+def method_landscape() -> None:
+    parts = [svg_start(1800, 650)]
+    parts.append('<text x="30" y="40" class="kicker">THREE REFERENCE SYSTEMS · DIFFERENT CLAIMS AND PROTOCOLS</text>')
+    parts.append('<text x="30" y="83" class="title">强RGB先验、结构光真值与偏振物理分别提供不同能力</text>')
+    panels = [
+        (30, INFO, INFO_SOFT, "RGB / VFM", "单幅S₀ RGB", "Metric3D v2 · DSINE · MoGe", "强开放域先验；仍有尺度、纹理复制和反射歧义"),
+        (610, AMBER, AMBER_SOFT, "STRUCTURED LIGHT", "投影器＋相机序列", "离线扫描网格 · 真实尺度", "高精度GT；需要专用硬件、扫描和多视角配准"),
+        (1190, SUCCESS, SUCCESS_SOFT, "POLARIMETRIC 3D", "单帧DoFP＋已知灯", "DeepSfP · SPW · Polar-PS", "表面方向物理增量；受光照、噪声、材质与歧义限制"),
+    ]
+    for x, stroke, fill, title, input_text, refs, boundary in panels:
+        parts.append(f'<rect x="{x}" y="120" width="550" height="415" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>')
+        parts.append(f'<rect x="{x}" y="120" width="550" height="9" fill="{stroke}"/>')
+        parts.append(f'<rect x="{x + 22}" y="151" width="506" height="70" fill="{fill}"/>')
+        parts.append(f'<text x="{x + 42}" y="198" class="sub" style="fill:{stroke}">{title}</text>')
+        parts.append(f'<text x="{x + 32}" y="275" class="small">输入 / 采集</text>')
+        parts.append(f'<text x="{x + 32}" y="315" class="sub">{input_text}</text>')
+        parts.append(f'<text x="{x + 32}" y="375" class="small">代表路线</text>')
+        parts.append(f'<text x="{x + 32}" y="415" class="body">{refs}</text>')
+        parts.append(f'<rect x="{x + 22}" y="455" width="506" height="58" fill="{PAPER_SOFT}"/>')
+        parts.append(f'<text x="{x + 38}" y="491" class="small">{boundary}</text>')
+    parts.append(f'<rect x="30" y="560" width="1710" height="62" fill="{DANGER_SOFT}"/>')
+    parts.append(f'<rect x="30" y="560" width="9" height="62" fill="{DANGER}"/>')
+    parts.append('<text x="62" y="600" class="sub" style="fill:#b7353d">本课题：同一VFM、同一曝光和同一预算下证明偏振净增量；扫描仪用于GT和系统取舍，不要求绝对精度胜出。</text>')
+    write_svg("02-method-landscape.svg", parts)
+
+
 def main() -> None:
+    method_landscape()
     controlled_lighting_rig()
     geometry_shared_architecture()
-    print("wrote 2 proposal figures")
+    print("wrote 3 proposal figures")
 
 
 if __name__ == "__main__":
