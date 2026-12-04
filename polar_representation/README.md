@@ -170,6 +170,36 @@ raw4平均比原始ImageNet E高`0.332 pp`，但只在2/3 seed为正，也未在
 严格迁移Gate未通过。ZJU没有公开独立test split，且21/21个头都在600步预算边界被选择；不得用
 已查看的官方validation继续调参后重报同一split。
 
+## P20：紧凑偏振三维软件前置
+
+用户采购相机/标准件/扫描仪并绘制机械结构期间，软件侧固定推进RGB几何基线、偏振表示、法向积分和
+RAW不确定度。完整状态与边界见[`P20_COMPACT_3D_SOFTWARE_PREPARATION.md`](P20_COMPACT_3D_SOFTWARE_PREPARATION.md)。
+
+```bash
+# 同传感器S0输入契约（公开SfPUEL只作能力诊断）
+$PY_ML polar_representation/scripts/prepare_rgb_geometry_baseline_inputs.py \
+  --data-root /mnt/ssd/polycamera_offline/datasets/sfpuel/test_data \
+  --output-root /mnt/ssd/polycamera_offline/cache/geometry_baseline_inputs/sfpuel_v1 \
+  --subsets real1 sync
+
+# RAW/Stokes不确定度和法向积分合成扫描
+PYTHONPATH=polar_representation/src $PY_ML \
+  polar_representation/scripts/run_measurement_uncertainty_sweep.py \
+  --output polar_representation/evidence/measurement_uncertainty_sweep_v1.json
+PYTHONPATH=polar_representation/src $PY_ML \
+  polar_representation/scripts/run_normal_integration_sweep.py \
+  --output polar_representation/evidence/normal_integration_synthetic_sweep_v1.json
+
+# SfPUEL合成development的Q/U与Q/U+valid表示；real1/sync保持关闭
+PYTHONPATH=polar_representation/src $PY_ML \
+  polar_representation/scripts/summarize_sfpuel_geometry_representation.py \
+  --existing-root /mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2 \
+  --new-root /mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1 \
+  --output polar_representation/evidence/sfpuel_geometry_representation_summary_v1.json
+```
+
+外部DSINE、Metric3D和MoGe仓库/权重只保存在SSD；Git保存冻结revision、统一输入/输出契约和紧凑证据。
+
 ## P15：玻璃反光恢复能力与输入归因
 
 完整协议、表格、失败边界和设备条件见[`P15_REFLECTION_BENCHMARK.md`](P15_REFLECTION_BENCHMARK.md)。

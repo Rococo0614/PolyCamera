@@ -79,6 +79,14 @@ def capacity_matched_representation(
         cos2 = torch.where(valid, q / torch.clamp(dolp, min=1e-4), torch.zeros_like(q))
         sin2 = torch.where(valid, u / torch.clamp(dolp, min=1e-4), torch.zeros_like(u))
         return torch.cat([dolp, cos2, sin2, torch.zeros_like(dolp)], dim=-3)
+    if mode == "C8_qu_valid":
+        i0, i45, i90, i135 = angle_images.unbind(dim=-4)
+        s0 = 0.5 * (i0 + i45 + i90 + i135)
+        dolp = torch.sqrt(q.square() + u.square())
+        saturated = torch.stack((i0, i45, i90, i135), dim=-4).amax(dim=-4) >= 0.995
+        valid = ((s0 >= 0.05) & (~saturated) & (dolp <= 1.05)).to(q.dtype)
+        quality = torch.clamp(0.5 * s0, 0.0, 1.0)
+        return torch.cat([q, u, valid, quality], dim=-3)
     raise ValueError(f"Unknown representation mode: {mode}")
 
 

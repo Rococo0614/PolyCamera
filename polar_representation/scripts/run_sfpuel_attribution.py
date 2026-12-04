@@ -27,6 +27,8 @@ MODE_MAP = {
     "B0_s0": "C0_s0",
     "B1_repeat": "C1_repeat",
     "B2_raw4": "C6_raw4",
+    "B3_qu": "C5_qu",
+    "B4_qu_valid": "C8_qu_valid",
 }
 ANGLE_FOLDERS = ("pol000", "pol045", "pol090", "pol135")
 

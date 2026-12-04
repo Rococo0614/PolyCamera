@@ -463,6 +463,9 @@ test，最终主张必须使用新场景、设备或独立test。
 | P18 SfPUEL原始能力复核 | 通过 | real1三seed MAE 11.160°，与论文11.16°一致；纯模型p95约522 ms |
 | P18 SfP官方能力复核 | 通过（13 GT样本） | real1 MAE 12.039°；sync MAE 3.871°；公开路径结果可复现 |
 | P18 SfP同训练模态归因 | 通过 | raw4相对S0/repeat：real1 −4.772/−3.601°，sync −2.470/−2.351°；均3/3 seed同向 |
+| P20 RGB几何公开基线 | 已启动 | Metric3D v2与DSINE已完成13个同传感器S0能力样本；假设FOV，只作能力线 |
+| P20 几何偏振表示 | development通过 | Q/U三seed均胜S0/repeat/raw4；固定解析valid未稳定胜Q/U；真实test保持关闭 |
+| P20 RAW不确定度与透视积分 | 软件链通过 | Stokes协方差传播和透视log-depth＋尺度锚通过49项测试与合成敏感性扫描 |
 
 反光源任务补充test支持额外偏振输入，但不唯一选择raw4；RGBP-Glass的派生AoLP/DoLP则在玻璃分割
 同预算三seed上稳定提高约1.8--1.9 IoU pp。两者协议不同，且后者没有measured raw4。CUDA复测只支持

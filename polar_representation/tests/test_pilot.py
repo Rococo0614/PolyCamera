@@ -22,6 +22,7 @@ class PilotRepresentationTests(unittest.TestCase):
             "C5_qu",
             "C6_raw4",
             "C7_dolp_cossin",
+            "C8_qu_valid",
         ):
             result = capacity_matched_representation(
                 mode,
@@ -36,6 +37,11 @@ class PilotRepresentationTests(unittest.TestCase):
         cycled = capacity_matched_representation("C4_cycle", self.angles, self.intensity)
         torch.testing.assert_close(cycled[:3], u)
         torch.testing.assert_close(cycled[3:6], -q)
+
+    def test_qu_valid_has_binary_valid_channels(self):
+        result = capacity_matched_representation("C8_qu_valid", self.angles, self.intensity)
+        valid = result[6:9]
+        self.assertTrue(bool(((valid == 0) | (valid == 1)).all()))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,219 @@
+{
+  "claim_boundary": "Capability-only on previously viewed public SfPUEL real1/sync. Intrinsics are assumed from FOV, so metric depth is not treated as calibrated. The Metric3D-to-SfPUEL normal sign is frozen globally as a coordinate-convention conversion, not selected per sample.",
+  "experiment": "metric3d-v2-same-sensor-s0-capability-v1",
+  "full_result": "/mnt/ssd/polycamera_offline/runs/geometry_rgb_baselines/metric3d_v2_capability_v1/summary.json",
+  "full_result_sha256": "f27c7f369a807ada5419e805550c006d3706219aba6c3bc6751637491a046f04",
+  "manifest_sha256": "7f628321ad530cb30139a39d4ace0be856472a211d0976ecb08b83037b3e6a9a",
+  "mean_elapsed_ms": 103.46507015996255,
+  "mean_normal_mae": 39.58338842274368,
+  "model": "metric3d_vit_small",
+  "repository_revision": "eb5b6fac0dc155e4e52f576e304fbf11655ff339",
+  "rows": [
+    {
+      "elapsed_ms": 426.86446697916836,
+      "normal": {
+        "acc_11_25": 0.04503581089127439,
+        "acc_22_50": 0.18199758425341522,
+        "acc_30_00": 0.348535240979228,
+        "mean": 46.597741036461834,
+        "median": 40.76255514658957,
+        "normal_sign": -1,
+        "p90": 85.28239437397563,
+        "rmse": 53.401824685349865,
+        "valid_pixels": 235124
+      },
+      "sample_id": "real1/ballblack"
+    },
+    {
+      "elapsed_ms": 86.28226502332836,
+      "normal": {
+        "acc_11_25": 0.021235539861259853,
+        "acc_22_50": 0.1271527395872529,
+        "acc_30_00": 0.25493260779376153,
+        "mean": 45.45307328812686,
+        "median": 41.51593605755559,
+        "normal_sign": -1,
+        "p90": 79.44753250652091,
+        "rmse": 50.68976393550888,
+        "valid_pixels": 103647
+      },
+      "sample_id": "real1/bird"
+    },
+    {
+      "elapsed_ms": 60.63505006022751,
+      "normal": {
+        "acc_11_25": 0.13108436365621332,
+        "acc_22_50": 0.2857283222795382,
+        "acc_30_00": 0.3837877671333825,
+        "mean": 46.265540560519575,
+        "median": 40.32137235281877,
+        "normal_sign": -1,
+        "p90": 93.69321694385235,
+        "rmse": 55.949407113251716,
+        "valid_pixels": 183195
+      },
+      "sample_id": "real1/kettle"
+    },
+    {
+      "elapsed_ms": 80.87309100665152,
+      "normal": {
+        "acc_11_25": 0.07044708638041154,
+        "acc_22_50": 0.3509553185984121,
+        "acc_30_00": 0.5204341490651088,
+        "mean": 35.99120755730605,
+        "median": 29.005902962396597,
+        "normal_sign": -1,
+        "p90": 71.14238691361923,
+        "rmse": 43.16310683167014,
+        "valid_pixels": 146862
+      },
+      "sample_id": "real1/owlblue"
+    },
+    {
+      "elapsed_ms": 66.95768400095403,
+      "normal": {
+        "acc_11_25": 0.06373309687430725,
+        "acc_22_50": 0.20041917736442233,
+        "acc_30_00": 0.30118296688901874,
+        "mean": 50.80746940812689,
+        "median": 45.19021514709133,
+        "normal_sign": -1,
+        "p90": 95.63838791818075,
+        "rmse": 59.38753845807018,
+        "valid_pixels": 99242
+      },
+      "sample_id": "real1/pineapple"
+    },
+    {
+      "elapsed_ms": 62.95716599561274,
+      "normal": {
+        "acc_11_25": 0.10264890840056953,
+        "acc_22_50": 0.2891551969625059,
+        "acc_30_00": 0.4073425881980699,
+        "mean": 41.29740425655408,
+        "median": 36.266223748577815,
+        "normal_sign": -1,
+        "p90": 80.12815251878943,
+        "rmse": 49.26841592965411,
+        "valid_pixels": 202272
+      },
+      "sample_id": "real1/rooster"
+    },
+    {
+      "elapsed_ms": 87.61236094869673,
+      "normal": {
+        "acc_11_25": 0.4090594856424366,
+        "acc_22_50": 0.4920823454630656,
+        "acc_30_00": 0.540627566336165,
+        "mean": 37.10002929774754,
+        "median": 23.648244719352316,
+        "normal_sign": -1,
+        "p90": 96.5773827417888,
+        "rmse": 52.7263737396185,
+        "valid_pixels": 215531
+      },
+      "sample_id": "sync/apple"
+    },
+    {
+      "elapsed_ms": 70.30461099930108,
+      "normal": {
+        "acc_11_25": 0.06011528047706849,
+        "acc_22_50": 0.18511320409959967,
+        "acc_30_00": 0.27570970581884024,
+        "mean": 51.45450502944904,
+        "median": 49.21054705097564,
+        "normal_sign": -1,
+        "p90": 90.99562805427719,
+        "rmse": 58.98591214115237,
+        "valid_pixels": 60201
+      },
+      "sample_id": "sync/armadillo"
+    },
+    {
+      "elapsed_ms": 98.19678997155279,
+      "normal": {
+        "acc_11_25": 0.4812014775165336,
+        "acc_22_50": 0.5606157793457345,
+        "acc_30_00": 0.6031408285594214,
+        "mean": 28.64735860971735,
+        "median": 13.584163780453933,
+        "normal_sign": -1,
+        "p90": 74.63949290340535,
+        "rmse": 43.807516084723176,
+        "valid_pixels": 226055
+      },
+      "sample_id": "sync/belt"
+    },
+    {
+      "elapsed_ms": 95.24312301073223,
+      "normal": {
+        "acc_11_25": 0.3439445495605469,
+        "acc_22_50": 0.5291213989257812,
+        "acc_30_00": 0.6205024719238281,
+        "mean": 29.394583208503864,
+        "median": 20.557224727153077,
+        "normal_sign": -1,
+        "p90": 70.15083972931934,
+        "rmse": 38.62855207394149,
+        "valid_pixels": 262144
+      },
+      "sample_id": "sync/boat"
+    },
+    {
+      "elapsed_ms": 82.43584400042892,
+      "normal": {
+        "acc_11_25": 0.21268301707278398,
+        "acc_22_50": 0.4274935250277499,
+        "acc_30_00": 0.5657606110259528,
+        "mean": 35.99463686099003,
+        "median": 26.310524929217657,
+        "normal_sign": -1,
+        "p90": 84.40368790218265,
+        "rmse": 47.06217844940439,
+        "valid_pixels": 151352
+      },
+      "sample_id": "sync/chair"
+    },
+    {
+      "elapsed_ms": 67.55855900701135,
+      "normal": {
+        "acc_11_25": 0.2567738300148353,
+        "acc_22_50": 0.56554162026052,
+        "acc_30_00": 0.6227961665954983,
+        "mean": 34.644320888045065,
+        "median": 15.603113075633345,
+        "normal_sign": -1,
+        "p90": 88.59232975327483,
+        "rmse": 47.237509235387556,
+        "valid_pixels": 227161
+      },
+      "sample_id": "sync/donut"
+    },
+    {
+      "elapsed_ms": 59.12490107584745,
+      "normal": {
+        "acc_11_25": 0.4357516343653914,
+        "acc_22_50": 0.5306056271967666,
+        "acc_30_00": 0.5932760847032664,
+        "mean": 30.936179494119674,
+        "median": 19.051811158735422,
+        "normal_sign": -1,
+        "p90": 81.94469411190825,
+        "rmse": 45.50161420727946,
+        "valid_pixels": 172697
+      },
+      "sample_id": "sync/loong"
+    }
+  ],
+  "samples": 13,
+  "subsets": {
+    "real1": {
+      "mean_normal_mae": 44.40207268451588,
+      "samples": 6
+    },
+    "sync": {
+      "mean_normal_mae": 35.45308762693894,
+      "samples": 7
+    }
+  }
+}

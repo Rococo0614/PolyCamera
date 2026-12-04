@@ -1,0 +1,223 @@
+{
+  "claim_boundary": "Frozen synthetic fit/development only. Public real1/sync remain closed for representation, budget, checkpoint and validity-threshold selection. Q/U improvement here does not establish real-camera superiority; the analytical valid mask is a first fixed rule, not learned uncertainty.",
+  "comparisons": {
+    "B2_raw4_minus_B0_s0": {
+      "all_improved": true,
+      "mae_differences": [
+        -1.9786909241373571,
+        -2.1336386632579867,
+        -2.792122039812309
+      ],
+      "mean": -2.3014838757358844
+    },
+    "B2_raw4_minus_B1_repeat": {
+      "all_improved": true,
+      "mae_differences": [
+        -2.0091504837726326,
+        -2.128463593280891,
+        -2.6860331406848488
+      ],
+      "mean": -2.2745490725794575
+    },
+    "B3_qu_minus_B0_s0": {
+      "all_improved": true,
+      "mae_differences": [
+        -4.892459761782746,
+        -4.999139378942509,
+        -5.1298326187222685
+      ],
+      "mean": -5.007143919815841
+    },
+    "B3_qu_minus_B1_repeat": {
+      "all_improved": true,
+      "mae_differences": [
+        -4.922919321418021,
+        -4.993964308965413,
+        -5.023743719594808
+      ],
+      "mean": -4.980209116659414
+    },
+    "B3_qu_minus_B2_raw4": {
+      "all_improved": true,
+      "mae_differences": [
+        -2.9137688376453887,
+        -2.8655007156845222,
+        -2.3377105789099595
+      ],
+      "mean": -2.705660044079957
+    },
+    "B4_qu_valid_minus_B0_s0": {
+      "all_improved": true,
+      "mae_differences": [
+        -4.795256383000844,
+        -4.944921724873698,
+        -4.943422244768676
+      ],
+      "mean": -4.894533450881073
+    },
+    "B4_qu_valid_minus_B1_repeat": {
+      "all_improved": true,
+      "mae_differences": [
+        -4.825715942636119,
+        -4.939746654896602,
+        -4.837333345641216
+      ],
+      "mean": -4.867598647724646
+    },
+    "B4_qu_valid_minus_B2_raw4": {
+      "all_improved": true,
+      "mae_differences": [
+        -2.8165654588634865,
+        -2.811283061615711,
+        -2.1513002049563674
+      ],
+      "mean": -2.5930495751451885
+    },
+    "B4_qu_valid_minus_B3_qu": {
+      "all_improved": false,
+      "mae_differences": [
+        0.09720337878190222,
+        0.05421765406881107,
+        0.18641037395359206
+      ],
+      "mean": 0.11261046893476845
+    }
+  },
+  "experiment": "sfpuel-geometry-representation-development-summary-v1",
+  "gate": {
+    "analytical_valid_beats_qu_all_seeds": false,
+    "qu_beats_s0_repeat_raw4_all_seeds": true
+  },
+  "modes": {
+    "B0_s0": {
+      "mean_mae": 24.525646006972707,
+      "mean_rmse": 29.70245480873065,
+      "rows": {
+        "20261206": {
+          "mae": 24.427147911598478,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/result.json",
+          "rmse": 29.615065173937886,
+          "step": 2400
+        },
+        "20261207": {
+          "mae": 24.630350444509908,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/result.json",
+          "rmse": 29.789549204737362,
+          "step": 3000
+        },
+        "20261208": {
+          "mae": 24.51943966480974,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/result.json",
+          "rmse": 29.702750047516705,
+          "step": 3000
+        }
+      },
+      "std_mae": 0.10174333569176924
+    },
+    "B1_repeat": {
+      "mean_mae": 24.49871120381628,
+      "mean_rmse": 29.645178394418803,
+      "rows": {
+        "20261206": {
+          "mae": 24.457607471233754,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/result.json",
+          "rmse": 29.634439955489942,
+          "step": 2400
+        },
+        "20261207": {
+          "mae": 24.625175374532812,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/result.json",
+          "rmse": 29.74158676262185,
+          "step": 3000
+        },
+        "20261208": {
+          "mae": 24.41335076568228,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/result.json",
+          "rmse": 29.559508465144617,
+          "step": 3000
+        }
+      },
+      "std_mae": 0.11173430025212551
+    },
+    "B2_raw4": {
+      "mean_mae": 22.224162131236824,
+      "mean_rmse": 27.59108872428388,
+      "rows": {
+        "20261206": {
+          "mae": 22.44845698746112,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/result.json",
+          "rmse": 27.814799405425774,
+          "step": 2400
+        },
+        "20261207": {
+          "mae": 22.49671178125192,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/result.json",
+          "rmse": 27.817736057369988,
+          "step": 3000
+        },
+        "20261208": {
+          "mae": 21.727317624997433,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/result.json",
+          "rmse": 27.140730710055877,
+          "step": 3000
+        }
+      },
+      "std_mae": 0.43095588964086257
+    },
+    "B3_qu": {
+      "mean_mae": 19.51850208715687,
+      "mean_rmse": 25.001782715329284,
+      "rows": {
+        "20261206": {
+          "mae": 19.534688149815732,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/result.json",
+          "rmse": 24.994973890836842,
+          "step": 2400
+        },
+        "20261207": {
+          "mae": 19.6312110655674,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/result.json",
+          "rmse": 25.092793275873067,
+          "step": 3000
+        },
+        "20261208": {
+          "mae": 19.389607046087473,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/result.json",
+          "rmse": 24.917580979277936,
+          "step": 3000
+        }
+      },
+      "std_mae": 0.12161256935659077
+    },
+    "B4_qu_valid": {
+      "mean_mae": 19.631112556091637,
+      "mean_rmse": 25.102249670281072,
+      "rows": {
+        "20261206": {
+          "mae": 19.631891528597635,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/result.json",
+          "rmse": 25.01803827823855,
+          "step": 2400
+        },
+        "20261207": {
+          "mae": 19.68542871963621,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/result.json",
+          "rmse": 25.18047178116371,
+          "step": 3000
+        },
+        "20261208": {
+          "mae": 19.576017420041065,
+          "result": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/result.json",
+          "rmse": 25.108238951440963,
+          "step": 3000
+        }
+      },
+      "std_mae": 0.05470980916068398
+    }
+  },
+  "seeds": [
+    20261206,
+    20261207,
+    20261208
+  ]
+}

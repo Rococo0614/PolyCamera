@@ -1,0 +1,46 @@
+{
+  "protocol": "sfpuel-geometry-representation-development-v1",
+  "frozen_on": "2026-12-04",
+  "extends": "configs/sfpuel_attribution_calibration_v2.json",
+  "purpose": "Add Q/U and Q/U+analytical-validity representations on the frozen synthetic fit/development split. Public real1/sync remain closed for representation or checkpoint selection.",
+  "dataset": {
+    "release": "Youwei2768/SfPUEL-training",
+    "revision": "abedd44a2b24cb6d629b5114f6c282c5c29f42b1",
+    "split": "evidence/sfpuel_training_split_v1.json",
+    "real_test_access": "blocked; previous real1/sync results are capability-only"
+  },
+  "backbone": "nvidia/mit-b0",
+  "freeze_backbone": true,
+  "adapter_channels": 12,
+  "normal_head_width": 64,
+  "modes": {
+    "B0_s0": "mean analyzer RGB through visual backbone; zero adapter input",
+    "B1_repeat": "mean analyzer RGB repeated into the matched 12-channel adapter",
+    "B2_raw4": "four analyzer RGB images in the matched adapter",
+    "B3_qu": "RGB-wise normalized Q/U plus zero capacity fillers",
+    "B4_qu_valid": "RGB-wise Q/U plus analytical low-S0/saturation/legal-domain validity and normalized signal quality"
+  },
+  "paired_final_seeds": [20261206, 20261207, 20261208],
+  "training": {
+    "steps": 3000,
+    "batch_size": 8,
+    "patch_size": 256,
+    "num_workers": 4,
+    "sampler": "numeric-source-group-equal with replacement",
+    "augmentation": "aligned random crop only",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "gradient_clip_norm": 1.0,
+    "precision": "bfloat16",
+    "loss": "masked cosine normal loss",
+    "validation_steps": [600, 1200, 1800, 2400, 3000]
+  },
+  "validation": {
+    "input_size": 512,
+    "primary": "numeric-group-macro mean angular error",
+    "checkpoint": "lowest development group-macro mean angular error; RMSE tie break"
+  },
+  "selection_boundary": "Only synthetic development compares B0-B4. No representation, budget, validity threshold, checkpoint or seed is selected from public real1/sync."
+}

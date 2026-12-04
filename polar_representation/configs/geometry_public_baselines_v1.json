@@ -1,0 +1,44 @@
+{
+  "protocol": "public-rgb-geometry-baselines-v1",
+  "frozen_on": "2026-12-04",
+  "input_contract": {
+    "rgb": "same-sensor S0 display image saved as 8-bit sRGB PNG",
+    "camera": "measured fx/fy/cx/cy for self-captured data; assumed-FOV capability results kept separate",
+    "mask": "fixed common foreground mask; model confidence cannot change the primary scoring domain",
+    "output": "depth.npy, normal.npy, confidence.npy when available, metadata.json and timing.json",
+    "scale_tables": [
+      "native model output",
+      "single real-anchor alignment",
+      "GT scale/shift aligned Oracle"
+    ]
+  },
+  "baselines": {
+    "dsine": {
+      "role": "RGB surface-normal baseline",
+      "repository": "https://github.com/baegwangbin/DSINE",
+      "revision": "ef0c2afa32b4dd19cb8ca4567c652802cd92591c",
+      "license": "repository license must be rechecked before redistribution",
+      "required_outputs": ["normal", "optional uncertainty"],
+      "status": "repository cached; checkpoint download pending"
+    },
+    "metric3d_v2": {
+      "role": "zero-shot metric depth and normal baseline",
+      "repository": "https://github.com/YvanYin/Metric3D",
+      "revision": "eb5b6fac0dc155e4e52f576e304fbf11655ff339",
+      "license": "BSD-2-Clause",
+      "model": "metric3d_vit_small",
+      "required_outputs": ["metric depth", "normal", "confidence"],
+      "status": "repository cached; smoke inference pending"
+    },
+    "moge": {
+      "role": "open-domain monocular point-map baseline",
+      "repository": "https://github.com/microsoft/MoGe",
+      "revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+      "license": "MIT",
+      "model": "Ruicheng/moge-2-vits-normal",
+      "required_outputs": ["metric point map", "normal", "mask", "fov"],
+      "status": "repository cached; isolated environment and checkpoint pending"
+    }
+  },
+  "selection_boundary": "These three baselines are fixed before self-captured test data. No additional RGB model is selected from final test performance."
+}
