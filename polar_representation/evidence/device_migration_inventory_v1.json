@@ -1,0 +1,207 @@
+{
+  "boundary": "Do not copy all 307 GB onto the active workstation by default. Keep the complete SSD as cold archive; build the active set from portable_required plus at most one transfer dataset.",
+  "git_commit": "49f286302f2b184636357cbe70b8135889c6b00e",
+  "new_device_required_directories": [
+    "datasets/self_capture/raw",
+    "datasets/self_capture/calibration",
+    "datasets/self_capture/scanner",
+    "datasets/self_capture/derived",
+    "runs/compact_polar_3d",
+    "manifests/self_capture",
+    "calibration/camera",
+    "calibration/lights",
+    "calibration/scanner",
+    "hardware/cad",
+    "hardware/bom",
+    "hardware/firmware"
+  ],
+  "protocol": "polycamera-device-migration-v1",
+  "ssd_root": "/mnt/ssd/polycamera_offline",
+  "tiers": {
+    "cold_archive_only": {
+      "existing_bytes": 105035388884,
+      "existing_files": 102843,
+      "rows": [
+        {
+          "bytes": 34352514577,
+          "exists": true,
+          "files": 24467,
+          "path": "/mnt/ssd/polycamera_offline/datasets/rgbpglass",
+          "role": "historical glass-segmentation evidence; not needed for current geometry mainline"
+        },
+        {
+          "bytes": 17380493495,
+          "exists": true,
+          "files": 13943,
+          "path": "/mnt/ssd/polycamera_offline/datasets/uplight",
+          "role": "historical segmentation dataset"
+        },
+        {
+          "bytes": 595433511,
+          "exists": true,
+          "files": 1972,
+          "path": "/mnt/ssd/polycamera_offline/datasets/zju_rgb_p",
+          "role": "historical frozen-transfer pilot"
+        },
+        {
+          "bytes": 1127207059,
+          "exists": true,
+          "files": 961,
+          "path": "/mnt/ssd/polycamera_offline/datasets/pdd_2025",
+          "role": "optional polarization/noise proxy"
+        },
+        {
+          "bytes": 19509375877,
+          "exists": true,
+          "files": 17161,
+          "path": "/mnt/ssd/polycamera_offline/runs",
+          "role": "all historical runs; portable/optional subdirectories above are duplicated logically"
+        },
+        {
+          "bytes": 32070364365,
+          "exists": true,
+          "files": 44339,
+          "path": "/mnt/ssd/polycamera_offline/cache",
+          "role": "all historical external repositories and checkpoints; portable subset above is sufficient for P20"
+        }
+      ]
+    },
+    "portable_required": {
+      "existing_bytes": 44731086858,
+      "existing_files": 1066,
+      "rows": [
+        {
+          "bytes": 178866166,
+          "exists": true,
+          "files": 1,
+          "path": "/mnt/ssd/polycamera_offline/migration/PolyCamera_49f2863.bundle",
+          "role": "offline Git backup including all refs"
+        },
+        {
+          "bytes": 41099532434,
+          "exists": true,
+          "files": 1,
+          "path": "/mnt/ssd/polycamera_offline/datasets/sfpuel/training/SfPUEL-training.zip",
+          "role": "verified 19,977-pair source archive; extract on destination"
+        },
+        {
+          "bytes": 231756602,
+          "exists": true,
+          "files": 139,
+          "path": "/mnt/ssd/polycamera_offline/datasets/sfpuel/test_data",
+          "role": "public real1/sync capability-only sets"
+        },
+        {
+          "bytes": 1975059521,
+          "exists": true,
+          "files": 681,
+          "path": "/mnt/ssd/polycamera_offline/cache/geometry_baselines",
+          "role": "frozen DSINE/Metric3D/MoGe repositories and DSINE checkpoints"
+        },
+        {
+          "bytes": 272524117,
+          "exists": true,
+          "files": 2,
+          "path": "/mnt/ssd/polycamera_offline/cache/torch",
+          "role": "Metric3D and backbone checkpoints"
+        },
+        {
+          "bytes": 12108709,
+          "exists": true,
+          "files": 53,
+          "path": "/mnt/ssd/polycamera_offline/cache/geometry_baseline_inputs",
+          "role": "same-sensor S0 input contract and manifest"
+        },
+        {
+          "bytes": 103929332,
+          "exists": true,
+          "files": 18,
+          "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2",
+          "role": "B0/B1/B2 three-seed synthetic-development runs"
+        },
+        {
+          "bytes": 69264638,
+          "exists": true,
+          "files": 12,
+          "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1",
+          "role": "B3/B4 three-seed Q/U representation runs"
+        },
+        {
+          "bytes": 180409004,
+          "exists": true,
+          "files": 90,
+          "path": "/mnt/ssd/polycamera_offline/runs/geometry_rgb_baselines",
+          "role": "DSINE/Metric3D complete predictions and metadata"
+        },
+        {
+          "bytes": 607636335,
+          "exists": true,
+          "files": 69,
+          "path": "/mnt/ssd/polycamera_offline/references/polarization_opening",
+          "role": "audited target-paper PDF library"
+        }
+      ]
+    },
+    "ready_to_run_optional": {
+      "existing_bytes": 42516267589,
+      "existing_files": 159653,
+      "rows": [
+        {
+          "bytes": 41259757948,
+          "exists": true,
+          "files": 139908,
+          "path": "/mnt/ssd/polycamera_offline/datasets/sfpuel/training/data",
+          "role": "39 GB extracted training tree; omit if willing to re-extract archive"
+        },
+        {
+          "bytes": 883660492,
+          "exists": true,
+          "files": 19721,
+          "path": "/mnt/ssd/polycamera_offline/envs/polrep",
+          "role": "same-Linux convenience snapshot; recreate from environment evidence on different systems"
+        },
+        {
+          "bytes": 372849149,
+          "exists": true,
+          "files": 24,
+          "path": "/mnt/ssd/polycamera_offline/runs/multitask_shared_encoder_exploration_v3",
+          "role": "P19 complete negative-transfer checkpoints and runs"
+        }
+      ]
+    },
+    "transfer_later": {
+      "existing_bytes": 136963422096,
+      "existing_files": 74164,
+      "rows": [
+        {
+          "bytes": 64864302424,
+          "exists": true,
+          "files": 33065,
+          "path": "/mnt/ssd/polycamera_offline/datasets/polargb",
+          "role": "required if reflection frozen-transfer remains selected"
+        },
+        {
+          "bytes": 982882523,
+          "exists": true,
+          "files": 589,
+          "path": "/mnt/ssd/polycamera_offline/datasets/polargb_raw",
+          "role": "RAW/processed audit and reflection measurement chain"
+        },
+        {
+          "bytes": 8490083292,
+          "exists": true,
+          "files": 497,
+          "path": "/mnt/ssd/polycamera_offline/datasets/umpd",
+          "role": "candidate scattering task; copy only if underwater is selected"
+        },
+        {
+          "bytes": 62626153857,
+          "exists": true,
+          "files": 40013,
+          "path": "/mnt/ssd/polycamera_offline/datasets/cityscapes",
+          "role": "candidate synthetic raw3 dehaze task; copy only if dehaze is selected"
+        }
+      ]
+    }
+  }
+}

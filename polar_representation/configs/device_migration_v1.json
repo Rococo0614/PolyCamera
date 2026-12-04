@@ -1,0 +1,123 @@
+{
+  "protocol": "polycamera-device-migration-v1",
+  "frozen_on": "2026-12-04",
+  "git_commit": "49f286302f2b184636357cbe70b8135889c6b00e",
+  "ssd_root": "/mnt/ssd/polycamera_offline",
+  "tiers": {
+    "portable_required": [
+      {
+        "path": "migration/PolyCamera_49f2863.bundle",
+        "role": "offline Git backup including all refs"
+      },
+      {
+        "path": "datasets/sfpuel/training/SfPUEL-training.zip",
+        "role": "verified 19,977-pair source archive; extract on destination"
+      },
+      {
+        "path": "datasets/sfpuel/test_data",
+        "role": "public real1/sync capability-only sets"
+      },
+      {
+        "path": "cache/geometry_baselines",
+        "role": "frozen DSINE/Metric3D/MoGe repositories and DSINE checkpoints"
+      },
+      {
+        "path": "cache/torch",
+        "role": "Metric3D and backbone checkpoints"
+      },
+      {
+        "path": "cache/geometry_baseline_inputs",
+        "role": "same-sensor S0 input contract and manifest"
+      },
+      {
+        "path": "runs/sfpuel_attribution_calibration_v2",
+        "role": "B0/B1/B2 three-seed synthetic-development runs"
+      },
+      {
+        "path": "runs/sfpuel_geometry_representation_v1",
+        "role": "B3/B4 three-seed Q/U representation runs"
+      },
+      {
+        "path": "runs/geometry_rgb_baselines",
+        "role": "DSINE/Metric3D complete predictions and metadata"
+      },
+      {
+        "path": "references/polarization_opening",
+        "role": "audited target-paper PDF library"
+      }
+    ],
+    "ready_to_run_optional": [
+      {
+        "path": "datasets/sfpuel/training/data",
+        "role": "39 GB extracted training tree; omit if willing to re-extract archive"
+      },
+      {
+        "path": "envs/polrep",
+        "role": "same-Linux convenience snapshot; recreate from environment evidence on different systems"
+      },
+      {
+        "path": "runs/multitask_shared_encoder_exploration_v3",
+        "role": "P19 complete negative-transfer checkpoints and runs"
+      }
+    ],
+    "transfer_later": [
+      {
+        "path": "datasets/polargb",
+        "role": "required if reflection frozen-transfer remains selected"
+      },
+      {
+        "path": "datasets/polargb_raw",
+        "role": "RAW/processed audit and reflection measurement chain"
+      },
+      {
+        "path": "datasets/umpd",
+        "role": "candidate scattering task; copy only if underwater is selected"
+      },
+      {
+        "path": "datasets/cityscapes",
+        "role": "candidate synthetic raw3 dehaze task; copy only if dehaze is selected"
+      }
+    ],
+    "cold_archive_only": [
+      {
+        "path": "datasets/rgbpglass",
+        "role": "historical glass-segmentation evidence; not needed for current geometry mainline"
+      },
+      {
+        "path": "datasets/uplight",
+        "role": "historical segmentation dataset"
+      },
+      {
+        "path": "datasets/zju_rgb_p",
+        "role": "historical frozen-transfer pilot"
+      },
+      {
+        "path": "datasets/pdd_2025",
+        "role": "optional polarization/noise proxy"
+      },
+      {
+        "path": "runs",
+        "role": "all historical runs; portable/optional subdirectories above are duplicated logically"
+      },
+      {
+        "path": "cache",
+        "role": "all historical external repositories and checkpoints; portable subset above is sufficient for P20"
+      }
+    ]
+  },
+  "new_device_required_directories": [
+    "datasets/self_capture/raw",
+    "datasets/self_capture/calibration",
+    "datasets/self_capture/scanner",
+    "datasets/self_capture/derived",
+    "runs/compact_polar_3d",
+    "manifests/self_capture",
+    "calibration/camera",
+    "calibration/lights",
+    "calibration/scanner",
+    "hardware/cad",
+    "hardware/bom",
+    "hardware/firmware"
+  ],
+  "boundary": "Do not copy all 307 GB onto the active workstation by default. Keep the complete SSD as cold archive; build the active set from portable_required plus at most one transfer dataset."
+}

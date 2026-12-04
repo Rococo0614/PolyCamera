@@ -4,7 +4,9 @@
 RAW/processed测量链、无学习与官方基线、物理一致性、解析仿真、质量风险、MiT-B0归因、
 DINOv3关键组、同预算一致性正则、raw4/周期表示test、原生尺寸时延和ZJU七组冻结迁移。
 结果不把仿真或公开数据表述为自有相机结果，也不把源任务增量或约0.3 pp下游均值趋势表述为
-跨任务共享已经成立。完整结果与停止判断见[`RESULTS.md`](RESULTS.md)。
+跨任务共享已经成立。完整结果与停止判断见[`RESULTS.md`](RESULTS.md)。换机所需的代码、数据、权重、
+run、环境与自采硬件资料分层清单见[`DEVICE_MIGRATION_GUIDE.md`](DEVICE_MIGRATION_GUIDE.md)，机器可读
+体积清单见[`evidence/device_migration_inventory_v1.json`](evidence/device_migration_inventory_v1.json)。
 
 相关物理、反光分离、偏振恢复和跨任务论文分层见 `LITERATURE.md`。
 通用预训练模型的偏振能力、2026 年直接竞争工作、底座选型与公平评测方案见
