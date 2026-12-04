@@ -76,7 +76,7 @@ def main() -> None:
             slide.notes_slide.notes_text_frame.text = note
 
     presentation.core_properties.title = (
-        "单曝光偏振计算成像系统的Stokes物理建模与跨任务共享表征研究"
+        "面向实时三维表面重建的可控照明偏振成像与共享表征研究"
     )
     presentation.core_properties.subject = "开题汇报"
     presentation.core_properties.comments = (
