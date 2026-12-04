@@ -12,7 +12,13 @@ from scripts.run_sfpuel_attribution import (
 class SfpuelAttributionTests(unittest.TestCase):
     def test_modes_keep_matched_twelve_channel_adapter(self) -> None:
         angles = torch.rand(4, 3, 16, 20)
-        for mode in ("B0_s0", "B1_repeat", "B2_raw4"):
+        for mode in (
+            "B0_s0",
+            "B1_repeat",
+            "B2_raw4",
+            "B3_qu",
+            "B4_qu_valid",
+        ):
             intensity, polar = representation(mode, angles)
             self.assertEqual(tuple(intensity.shape), (3, 16, 20))
             self.assertEqual(tuple(polar.shape), (12, 16, 20))

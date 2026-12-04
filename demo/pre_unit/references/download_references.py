@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path("/mnt/ssd/polycamera_offline/references/polarization_opening")
 MANIFEST = Path(__file__).with_name("manifest.json")
+PRE_UNIT = Path(__file__).resolve().parent.parent
 
 
 SOURCES = [
@@ -81,11 +82,11 @@ SOURCES = [
     dict(id="pbp_sam", year=2026, group="foundation", title="PBP-SAM", filename=None, landing="https://doi.org/10.1364/AO.607332", access="abstract-only"),
 
     # Reports, manuals, and locally supplied material.
-    dict(id="ppft_supp", year=2024, group="supplement", title="PPFT Supplemental Material", filename="ikemura2024_ppft_supplement.pdf", local="/home/jiangrui/PolyCamera/depth_research/.cache/papers/ppft_supplemental.pdf"),
-    dict(id="lin_thesis", year=2026, group="thesis", title="基于偏振成像的水下图像去散射技术研究", filename="lin2026_underwater_polarization_thesis.pdf", local="/home/jiangrui/PolyCamera/demo/前人巨作/林滢舒-课题资料/基于偏振成像的水下图像去散射技术研究+2023214568+林滢舒+周倩.pdf"),
+    dict(id="ppft_supp", year=2024, group="supplement", title="PPFT Supplemental Material", filename="ikemura2024_ppft_supplement.pdf", url="https://openaccess.thecvf.com/content/CVPR2024/supplemental/Ikemura_Robust_Depth_Enhancement_CVPR_2024_supplemental.pdf"),
+    dict(id="lin_thesis", year=2026, group="thesis", title="基于偏振成像的水下图像去散射技术研究", filename="lin2026_underwater_polarization_thesis.pdf", local=str(ROOT / "lin2026_underwater_polarization_thesis.pdf")),
     dict(id="lucid_manual", year=2024, group="manufacturer", title="LUCID PHX050S Polarized Technical Reference 1.72.0.0", filename="lucid_phx050s_polarized_1.72.0.0.zip", local="/mnt/ssd/polycamera_offline/cache/PHX050S-Polarized_1.72.0.0_Documentation_English.zip", kind="zip"),
     dict(id="sony_polarsens", year=2021, group="manufacturer", title="Sony Polarization Image Sensor Product Information", filename=None, landing="https://www.sony-semicon.com/en/products/is/industry.html", access="product-page-no-stable-pdf-located"),
-    dict(id="opening_report", year=2026, group="project-report", title="单曝光偏振计算成像系统开题报告—前置实验更新版", filename="polycamera_opening_report_20261130.pdf", local="/home/jiangrui/PolyCamera/demo/pre_unit/单曝光偏振计算成像系统开题报告-前置实验更新版-20261130.pdf"),
+    dict(id="opening_report", year=2026, group="project-report", title="紧凑可控照明偏振三维开题报告v1", filename="polycamera_compact_3d_opening_report_v1.pdf", local=str(PRE_UNIT / "紧凑偏振三维开题报告-v1.pdf")),
     dict(id="umpd2026", year=2026, group="dataset", title="UMPD: An Underwater Multi-Scene Polarization Dataset Acquired under Active Illumination for Image Restoration", filename=None, landing="https://doi.org/10.57760/sciencedb.019z3", access="dataset-open-cc-by-4.0"),
 
     # Target literature for the refocused compact polarimetric 3D proposal.

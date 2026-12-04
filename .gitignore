@@ -5,13 +5,28 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 
-# Large datasets and generated experiment artifacts
+# Data, external repositories, environments and complete runs stay on SSD.
 data/
-depth_research/data/
-depth_research/outputs/
-depth_research/results/
-depth_research/.cache/
+datasets/
+runs/
+cache/
+envs/
+outputs/
 *.zip
 *.pt
 *.pth
 *.ckpt
+*.npy
+*.npz
+*.pcd
+*.ply
+*.obj
+*.stl
+
+# Office lock files and local editor state.
+.~lock.*
+.DS_Store
+
+# Keep only the 1920x1080 slide renders used by export_pptx.py.
+demo/pre_unit/shots/overview.png
+demo/pre_unit/shots/slide-??.png

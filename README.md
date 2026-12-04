@@ -1,221 +1,93 @@
-# 变化反射条件下的工业标识偏振识读课题
+# PolyCamera：紧凑可控照明偏振三维
 
-**建立日期：** 2026-09-21
-**方向更新：** 2026-11-02
-**当前工作目录：** `/home/chocbrownie0524/PolyCamera`
+## 当前唯一主线
 
-## 0. 当前主线
+> **面向单曝光可见表面重建的紧凑可控照明偏振成像与共享表征研究**
 
-当前课题不再从“偏振相机能做什么”或“透明/高反深度怎么补”开始，而从固定工位工业识读的真实失效出发：
+本仓库只维护以下三项研究内容：
 
-> **面向变化反射条件工业标识可靠识读的单曝光偏振自适应表示方法研究**
+1. **怎样采得更有用：**600 mm紧凑近场照明、彩色DoFP RAW标定、测量不确定度与偏振几何净增益；
+2. **怎样恢复可靠几何：**一个视觉基础模型、偏振adapter、light FiLM、法向/深度/可信度/边界头，以及真实尺度锚和断层保持；
+3. **怎样验证复用：**几何主线通过后，完整冻结编码器，以去反光和一个散射恢复任务做有限迁移。
 
-一句话问题定义：
+机械半球架、LED、DoFP单曝光、FiLM、多头和法向积分均不是单独创新。成立证据必须来自同一VFM、同一曝光、同一预算下的偏振净增量、独立扫描真值和完整冻结迁移。
 
-> 光泽表面、包装覆膜和目标姿态变化会移动反射高光，使固定光源、固定相机角度和固定偏振方向无法始终获得最适合识读的图像；本课题研究如何利用单次曝光同时获得的多方向偏振信息，在不机械旋转偏振片的情况下，自适应生成有利于字符识读的表示。
+## 冻结范围
 
-详细研究故事、假设、系统架构、对照实验和 PPT 叙事见：
+- 600 mm外径灯架，LED有效半径约280 mm；
+- 1台彩色DoFP相机；
+- 近轴环形通道＋四个约50°斜照LED；
+- 样件直径≤120 mm、高度≤80 mm；
+- 不透明塑料、陶瓷和涂层树脂；
+- 输出法向、真实锚深度、可见表面点云、可信度和边界；
+- 结构光扫描仪只生成离线GT，不进入部署输入；
+- 只选1个VFM和2个迁移任务，不再增加传感器、材料主线或恢复方向。
 
-- `12_industrial_reading_research_story.md`
-- `13_industrial_reading_experiment_plan.md`
-- `14_offline_gate_p_results.md`
-- `10_advisor_one_page.md`
-
-### 当前执行状态（2026-11-09 更新；其余为 2026-11-03）
-
-- 已建立 `industrial_reading/` 离线代理实验包；
-- Offline E1 仪器矩阵合成恢复及 PDD 120 条件简单重建基线已完成；
-- SHDocs 50 文档双 OCR 后端 E0/E2 第一轮完成；四方向 oracle gap 跨后端重复；
-- 2026-11-09 补充三项不需硬件的对照：连续固定虚拟角**没有**优于 raw I0；强度匹配**没有**
-  消除 oracle gap；但同内容噪声零对照**复现了 gap 的相当大一部分**（测试集上按像素距离锚定
-  Tesseract 约 36%、EasyOCR 约 72%；事后按可读性锚定约 78–126%），因此 oracle gap 不能
-  单独证明偏振互补内容（`14_offline_gate_p_results.md` 第 8 节）；
-- **Offline Gate P 仍 open**：P2 为"未成立也未被否定"，任务字符体系和可部署选择器尚未
-  通过；正式工业 Gate 1 仍关闭；
-- 清晰合成 sanity 表明固定日期格式可达 99.56% exact，而任意字母数字序列仍不足，
-  因此下一步优先把主任务收窄为固定格式日期/批次码；
-- 已完成的 HAMMER/PPFT 数据、代码和证据全部保留，作为“偏振质量具有任务与场景
-  依赖性”的前期探索，不冒充工业识读实验。
-
-## 1. 从工业需求到研究问题
+## 仓库结构
 
 ```text
-产品追溯 / 自动分拣 / 出入口管理需要稳定读取工业标识
-        ↓
-光泽、覆膜、曲面与姿态变化造成局部过曝和字符对比度下降
-        ↓
-调光、调角度和固定偏振片是成熟方案，但固定配置不能覆盖持续变化的反射
-        ↓
-机械旋转、多曝光和多光源分时会增加结构、维护、错位风险和工位节拍
-        ↓
-单曝光 DoFP 同时采集 0°/45°/90°/135° 多方向信息
-        ↓
-按帧或按区域自适应生成识读友好的偏振表示
-        ↓
-提高跨材质、跨姿态和跨光照条件下的识读可靠性
+demo/pre_unit/          开题报告、PPT、实验协议、参考文献审计与页面资源
+polar_representation/   当前算法、配置、测试、紧凑证据与迁移清单
+hardware/               机械CAD、BOM、坐标、灯控固件和标定资料契约
 ```
 
-研究对象是**变化反射下的识读可靠性**；偏振相机是实现单曝光、多方向、无运动部件采集的技术手段。
-
-## 2. 主任务与扩展边界
-
-### 主任务
-
-> 可控工业喷码工位中的字符检测与完整字符串识读。
-
-优先对象：
-
-- 金属罐、金属板；
-- 光泽塑料件或塑料瓶；
-- 覆膜纸箱、标签、包装袋；
-- 轻微曲面和褶皱表面。
-
-### 外部验证
-
-在主任务成立后，再选择一项：
-
-- 二维码/一维码解码；或
-- 物流出入口车辆号牌/车辆标识识读。
-
-二维码和车牌不与工业喷码同时作为三个并列主课题，避免范围失控。
-
-## 3. 当前核心研究问题
-
-1. 是否存在“没有一个固定偏振方向在所有条件下始终最优”的稳定现象？
-2. 单曝光四方向观测是否保留互补的字符笔画与反射信息？
-3. 全局虚拟检偏角或局部融合能否优于训练集最佳固定方向？
-4. 增益是否体现在 worst-group、误读率和低分位可靠性，而不只体现在平均图像质量？
-5. 四方向均过曝、低照或低调制度时，系统能否回退或拒绝输出？
-6. 单曝光方案的采集、推理延迟和机械复杂度是否满足固定工位要求？
-
-## 4. 研究路径
+大数据、外部模型、checkpoint和完整run不进入Git，统一位于：
 
 ```text
-Offline P  公开数据前置验证
-           SHDocs OCR + 四方向代理；PDD 去马赛克；HAMMER 可靠性探索
-             ↓
-Phase 0  工业问题证明
-         RGB/S0/四固定方向在多材质、多姿态、多光照下的识读失效统计
-            ↓
-Phase 1  偏振测量链
-         RAW、暗场/平场、四方向响应、配准、Stokes 与质量图
-            ↓
-Phase 2  固定表示与全局自适应
-         最佳固定方向、虚拟检偏角、帧级方向/权重选择
-            ↓
-Phase 3  局部自适应表示
-         只在全局方法不足且实验支持时研究空间权重与质量门控
-            ↓
-Phase 4  跨条件验证
-         leave-one-material / light / SKU / batch
-            ↓
-Phase 5  外部场景
-         二维码或物流车辆标识二选一
+/mnt/ssd/polycamera_offline/
 ```
 
-进入复杂模型前，必须先证明固定方向确有稳定局限，并且四方向存在可用于识读的互补信息。
+## 当前可复现实验
 
-## 5. 主评价指标
+- DSINE和Metric3D v2同传感器S₀能力基线；
+- SfPUEL B0 S₀、B1 repeat、B2 raw4、B3 Q/U、B4 Q/U＋valid三seed development矩阵；
+- RAW/Stokes协方差及Q/U、DoLP、AoLP噪声传播；
+- 透视log-depth法向积分、mask/confidence、真实深度锚和合成敏感性扫描；
+- P19共享编码器参数收益与负迁移摘要。
 
-### 识读结果
+状态、数字和边界见：
 
-- 完整字符串准确率 `exact-read rate`；
-- Character Error Rate / 字符准确率；
-- 字符检测 recall / precision；
-- 误读率、漏读率与拒绝率；
-- 扩展任务的二维码解码成功率。
+- `polar_representation/RESULTS.md`
+- `polar_representation/P19_MULTITASK_SHARED_ENCODER.md`
+- `polar_representation/P20_COMPACT_3D_SOFTWARE_PREPARATION.md`
 
-### 可靠性
+## 开题材料
 
-- worst-group exact-read rate；
-- 跨材质、姿态、光照分组结果；
-- P5/P10 低分位性能；
-- risk-coverage 与置信度校准；
-- 连续运行失败 burst。
+- 报告源文件：`demo/pre_unit/紧凑偏振三维开题报告-v1.md`
+- 报告DOCX/PDF：`demo/pre_unit/紧凑偏振三维开题报告-v1.docx`、`demo/pre_unit/紧凑偏振三维开题报告-v1.pdf`
+- HTML/PPTX：`demo/pre_unit/index.html`、`demo/pre_unit/单曝光偏振计算成像系统开题汇报.pptx`
+- 实验协议：`demo/pre_unit/紧凑偏振三维实验协议-v1.*`
 
-### 工程性
+## 环境与测试
 
-- 单次曝光；
-- 采集与推理延迟、FPS、工位节拍；
-- 标定重复性；
-- BOM、运动部件数和维护复杂度。
+推荐环境快照：
 
-PSNR、SSIM、局部对比度和高光面积只作为解释指标，不能代替识读准确率。
+```text
+polar_representation/evidence/p20_software_environment_v1.txt
+```
 
-## 6. “低成本”的严谨表述
+运行当前18项测试：
 
-DoFP 相机本身未必比普通相机便宜。当前主张应写成：
+```bash
+export PYTHONPATH=$PWD/polar_representation/src
+/mnt/ssd/polycamera_offline/envs/polrep/bin/python \
+  -m unittest discover -s polar_representation/tests -p 'test_*.py'
+```
 
-> **通过单相机、单次曝光和无电机偏振切换，以较低附加机械复杂度实现反射条件自适应。**
+## 换机与数据
 
-只有在比较相机/光源/机构 BOM、曝光次数、节拍和维护成本后，才能进一步声称总成本优势。
+- 人工指南：`polar_representation/DEVICE_MIGRATION_GUIDE.md`
+- 机器清单：`polar_representation/configs/device_migration_v1.json`
+- 实测体积：`polar_representation/evidence/device_migration_inventory_v1.json`
+- 关键校验：`polar_representation/evidence/device_migration_checksums_v1.sha256`
 
-## 7. 既有深度研究如何处理
+当前SSD约307 GB；新设备便携必需集约41.7 GiB，即用集约81 GiB。旧SSD保留为冷归档，不清理原始数据和完整run。
 
-2026-10 至 2026-11 完成的 HAMMER 7,207 帧审计、PPFT 复现与偏振—深度调研均保留，不删除也不伪装成新识读课题的直接实验结果。
+## 数据与主张边界
 
-它们当前的作用是：
-
-- 证明偏振信息具有明显的场景和质量依赖性；
-- 提供 Stokes、DoLP/AoLP、质量评估和受控消融代码基础；
-- 提醒新课题必须做材料内部、跨条件和可靠性评价；
-- 作为已完成的技术储备或备选深度路线。
-
-这些结果**不能直接证明偏振会提高工业字符识读率**。新主线必须重新采集识读数据并以字符串 ground truth 独立验证。
-
-在开题 PPT 中可将其单列为“前期探索与方法论迁移”：报告已经完成的数据审计、
-PPFT 结果级复现和弱偏振反例，并明确它只支持“偏振不能被无条件使用、必须评估
-质量与负迁移”这一研究方法，不作为工业 OCR 精度证据。
-
-历史深度路线文件：
-
-- `06_depth_enhancement_research_architecture.md`
-- `07_depth_enhancement_execution_plan.md`
-- `08_depth_landscape_and_gap.md`
-- `depth_research/README.md`
-- `09_execution_log.md`
-
-## 8. 文件说明
-
-- `10_advisor_one_page.md`：当前面向导师的一页式方向说明。
-- `12_industrial_reading_research_story.md`：当前主线的完整问题链、研究假设、装置、实验、指标和 PPT 故事。
-- `13_industrial_reading_experiment_plan.md`：E0–E13 实验、基线、统计、Gate、动态节拍与成本协议。
-- `14_offline_gate_p_results.md`：无硬件阶段 E0/E1/E2 公开代理结果、双后端对照、
-  2026-11-09 补充对照（密集固定角、强度匹配、噪声零对照）和当前 Gate 判定。
-- `15_shared_polarization_encoder_pretraining_controls.md`：候选共享偏振编码器新主线的
-  PolaRGB 发布版审计、无学习基线、负对照、仿真要求与训练前 Gate A0。
-- `polar_representation/`：共享偏振表示P0--P10的数据/RAW冻结、无学习与官方基线、物理审计、
-  解析仿真、质量风险、MiT/DINO轻量归因、同预算正则对照、测试与证据索引；当前结果见
-  `polar_representation/RESULTS.md`，论文分层见
-  `polar_representation/LITERATURE.md`。
-- `01_topic_and_research_questions.md`：当前研究问题、可证伪假设、候选贡献和停止条件。
-- `02_datasets_and_prior_work.md`：工业 OCR、高光去除、偏振反射去除、公开数据与候选缺口。
-- `03_one_month_plan.md`：首月文献、工位、标定、pilot、Gate 1/2 和开题交付。
-- `04_hardware_and_data_collection.md`：当前相机、镜头、照明、工位、标定、manifest、数据划分和成本方案。
-- `05_polarization_camera_physical_models.md`：Stokes、Mueller、DoFP、标定和偏振物理基础，继续有效。
-- `06_...`、`07_...`、`08_...`、`depth_research/`：已完成的偏振辅助深度研究资产，转为历史技术储备。
-- `09_execution_log.md`：按日期保留方向决策、实际实验结果和失败，不覆盖历史。
-- `11_compute_and_data_deployment_plan.md`：双机器数据与训练环境记录。
-- `literature_matrix_template.csv`：含单曝光、入射偏振、工业场景和识读指标字段的文献矩阵。
-- `industrial_reading_capture_manifest_template.csv`：工业采集元数据模板。
-- `industrial_reading_results_template.tsv`：实验、泛化、可靠性、延迟和节拍登记模板。
-- `industrial_reading/`：Offline E0–E2/Gate P 的代码、协议、测试与小型证据（补充对照见
-  `evidence/offline_extension_controls.json`，其中钉有各 JSONL 与源码的 SHA-256）；大数据和
-  运行结果保存在仓库外 `/home/chocbrownie0524/poldepth/`，2026-11-09 的补充实验在本机
-  `/mnt/ssd/polycamera_offline/`（根盘空间不足）。
-- `demo/tsinghua-ppt/index.html`：18 页清华学术风 HTML PPT；新增相关工作、P0–P3 前置对照、
-  共享编码器验证矩阵与参考文献，并保留演讲备注、计时和观众屏。
-- `demo/tsinghua-ppt/images/SOURCES.md`：网络实拍图作者、许可和本项目原创示意图说明。
-- `demo/tsinghua-ppt/shots/`：1600×900 逐页预览与总览图。
-- `demo/前人巨作/`：用户提供的参考答辩材料，未修改。
-
-## 9. 当前决策原则
-
-1. 先用识读准确率证明工业问题，再介绍偏振相机和模型。
-2. 先比较 RGB、S0、四固定方向和最佳固定方向，再做自适应融合。
-3. 主任务只选工业喷码；二维码或车牌只做一个外部验证。
-4. 第一阶段固定成熟 OCR，避免把更大识读网络误认为偏振收益。
-5. 报告跨材质/光照的最差组和拒绝策略，不只报告平均准确率。
-6. DoFP 四子像素并非四张完整分辨率图，必须完成响应、空间和去马赛克误差标定。
-7. 如果一个固定方向已在所有条件下足够稳定，应停止复杂自适应方法。
-8. 不在没有 BOM、延迟和维护对照时笼统宣称“低成本”。
+- 已查看test不得继续选择表示、灯位、checkpoint或阈值；
+- SfPUEL real1/sync上的公开RGB结果只作能力诊断；
+- Metric3D/DSINE当前使用假设FOV，不作度量深度结论；
+- 扫描网格作为GT时，不声称本方法比扫描仪本身更准确；
+- `synthetic raw3`、`B2d derived-polarization`和measured raw4严格分开；
+- 论文结果、本地复现、已有P19证据和拟执行实验严格分层。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train one matched SfPUEL B0/B1/B2 compact surface-normal run."""
+"""Train one matched SfPUEL B0--B4 compact surface-normal run."""
 
 from __future__ import annotations
 

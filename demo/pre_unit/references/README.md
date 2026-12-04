@@ -19,7 +19,7 @@
 ## 重新执行
 
 ```bash
-cd /home/jiangrui/PolyCamera/demo/pre_unit
+cd /path/to/PolyCamera/demo/pre_unit
 python references/download_references.py
 ```
 

@@ -1,6 +1,7 @@
 # P20：紧凑偏振三维软件前置实验
 
 **冻结日期：** 2026-12-04
+
 **范围：** 用户负责设备采购、标准件、结构光相机和机械图；本阶段只推进RGB几何基线、偏振表示、法向积分和RAW不确定度软件链。
 
 ## 1. RGB公开基线准备
@@ -46,7 +47,7 @@ B3相对B0、B1和B2在三个seed上均改善，平均比raw4低约2.706°。B4�
 
 该结果只来自合成development。real1/sync继续关闭，不允许用它们选择表示、valid阈值、预算或checkpoint。正式自采RAW需重新验证Q/U是否优于raw4。
 
-证据：`evidence/sfpuel_geometry_representation_summary_v1.json`及六个单seed紧凑证据文件。
+紧凑证据：`evidence/sfpuel_geometry_representation_summary_v1.json`；六个单seed完整结果与checkpoint保留在SSD的`runs/sfpuel_geometry_representation_v1/`。
 
 ## 3. RAW噪声传播仿真
 
