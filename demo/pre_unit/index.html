@@ -432,10 +432,10 @@
   .cover-campus-panel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:3.6vw 3.6vw;opacity:.72}
   .cover-campus-panel::after{content:"THU";position:absolute;right:-.55vw;bottom:5.2vh;color:rgba(255,255,255,.055);font:700 min(17vw,30vh)/.8 var(--sans-latin);letter-spacing:-.08em}
   .cover-school-lockup{position:relative;z-index:3;display:flex;align-items:center;gap:1.05vw;width:max-content}
-  .cover-thu-seal{position:relative;width:4.7vw;min-width:66px;max-width:90px;aspect-ratio:1;display:grid;place-items:center;border:2px solid rgba(255,255,255,.88);border-radius:50%;color:#fff}
+  .cover-thu-seal{position:relative;width:clamp(82px,5.25vw,100px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px solid rgba(255,255,255,.88);border-radius:50%;color:#fff}
   .cover-thu-seal::before{content:"";position:absolute;inset:7%;border:1px solid rgba(255,255,255,.46);border-radius:50%}
   .cover-thu-seal strong{position:relative;z-index:1;font:700 clamp(17px,1.38vw,27px)/1 var(--serif);letter-spacing:.08em}
-  .cover-thu-seal small{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);font:600 clamp(7px,.47vw,9px)/1 var(--sans-latin);letter-spacing:.12em}
+  .cover-thu-seal small{font:600 24px/1 var(--sans-latin);letter-spacing:.04em}
   .cover-school-name{display:flex;flex-direction:column;gap:.52vh}
   .cover-school-name strong{font:700 clamp(23px,1.72vw,33px)/1.05 var(--serif);letter-spacing:.14em}
   .cover-school-name span{font:600 clamp(10px,.69vw,13px)/1 var(--sans-latin);letter-spacing:.18em}
