@@ -39,10 +39,12 @@ hardware/               机械CAD、BOM、坐标、灯控固件和标定资料�
 
 ## 当前可复现实验
 
-- DSINE和Metric3D v2同传感器S₀能力基线；
+- DSINE、Metric3D v2、MoGe/MoGe-2同传感器S₀能力基线；
+- 解析SfP、SfPUEL官方checkpoint与Poppy直接竞争能力线；
 - SfPUEL B0 S₀、B1 repeat、B2 raw4、B3 Q/U、B4 Q/U＋valid三seed development矩阵；
 - RAW/Stokes协方差及Q/U、DoLP、AoLP噪声传播；
-- 透视log-depth法向积分、mask/confidence、真实深度锚和合成敏感性扫描；
+- 彩色DoFP采样/去马赛克、表示抗扰动与风险—覆盖诊断；
+- 透视log-depth、官方BiNI、中心射线控制、真实深度锚和断层敏感性扫描；
 - P19共享编码器参数收益与负迁移摘要。
 
 状态、数字和边界见：
@@ -50,6 +52,7 @@ hardware/               机械CAD、BOM、坐标、灯控固件和标定资料�
 - `polar_representation/RESULTS.md`
 - `polar_representation/P19_MULTITASK_SHARED_ENCODER.md`
 - `polar_representation/P20_COMPACT_3D_SOFTWARE_PREPARATION.md`
+- `polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md`
 
 ## 开题材料
 
@@ -66,7 +69,7 @@ hardware/               机械CAD、BOM、坐标、灯控固件和标定资料�
 polar_representation/evidence/p20_software_environment_v1.txt
 ```
 
-运行当前18项测试：
+运行当前26项测试：
 
 ```bash
 export PYTHONPATH=$PWD/polar_representation/src

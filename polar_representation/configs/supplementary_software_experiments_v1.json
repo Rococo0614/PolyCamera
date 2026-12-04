@@ -1,0 +1,93 @@
+{
+  "protocol": "compact-polar-3d-supplementary-software-v1",
+  "frozen_on": "2026-12-04",
+  "selection_boundary": "Synthetic development may diagnose robustness. Previously viewed SfPUEL real1/sync are capability-only and cannot select a VFM, representation, optimizer, threshold or checkpoint.",
+  "S1_rgb_geometry": {
+    "repository": "/mnt/ssd/polycamera_offline/cache/geometry_baselines/MoGe",
+    "revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+    "models": {
+      "moge_v1_vitl": {
+        "checkpoint": "Ruicheng/moge-vitl",
+        "revision": "ad326bfb61facd6c52b5a825bc1e34d7c97d9672",
+        "sha256": "da96b09a0485a3c45a5aa455e67743c8b4efc4dd8437c1f2aa93c2b4303d957f",
+        "role": "frozen original MoGe point-map capability baseline"
+      },
+      "moge2_vits_normal": {
+        "checkpoint": "Ruicheng/moge-2-vits-normal",
+        "revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+        "sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+        "role": "supplementary current-family metric point-map and native-normal anchor"
+      },
+      "moge2_vitl_normal": {
+        "checkpoint": "Ruicheng/moge-2-vitl-normal",
+        "revision": "cb0e8bbd6b1e243589717c78e750b1ba4c093acf",
+        "sha256": "280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01",
+        "role": "supplementary matched RGB backbone for the frozen Poppy capability run"
+      }
+    },
+    "input": "same-sensor S0 capability manifest; assumed 60-degree FOV",
+    "resolution_level": 9
+  },
+  "S2_public_polar": {
+    "analytic_sfp": {
+      "refractive_index": 1.5,
+      "deployable_rule": "diffuse candidates plus fixed mask-centroid convexity prior",
+      "oracle": "minimum over two diffuse and four specular candidates; diagnostic lower bound only"
+    },
+    "poppy": {
+      "repository": "/mnt/ssd/polycamera_offline/cache/geometry_supplement/poppy",
+      "revision": "eda424a5a5cdc2d26f4799f688040b0230a33b76",
+      "backbone": "Ruicheng/moge-2-vitl-normal",
+      "backbone_revision": "cb0e8bbd6b1e243589717c78e750b1ba4c093acf",
+      "backbone_sha256": "280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01",
+      "num_opt": 100,
+      "image_lr": 1e-5,
+      "fs_lr": 1e-2,
+      "normal_lr": 1e-3,
+      "boundary": "official defaults on already-viewed public capability sets; no feedback into project selection"
+    }
+  },
+  "S3_color_dofp": {
+    "layout": "canonical synthetic 4x4 CPFA; replace phase after camera SKU confirmation",
+    "size": 128,
+    "scenes": ["smooth", "chromatic_edge", "polarization_edge"],
+    "conditions": ["clean", "nominal_12bit", "low_light", "quantized_8bit", "saturation"],
+    "methods": ["full_reference", "channel_tent", "native_superpixel_stokes"],
+    "boundary": "measurement-chain simulation, not a Qiu 2021 reproduction and not a real-camera threshold"
+  },
+  "S4_normal_integration": {
+    "bini_repository": "/mnt/ssd/polycamera_offline/cache/geometry_supplement/bilateral_normal_integration",
+    "bini_revision": "93ad6d5b2fdc4d1eeafaaa4c4ae1251a039ec216",
+    "generic_repository": "/mnt/ssd/polycamera_offline/cache/geometry_supplement/surface_normal_integration",
+    "generic_revision": "f68e47cfadc590120e1322df417067cf42442de7",
+    "auxiliary_edges_status": "paper available; no official source code released",
+    "methods": [
+      "perspective_log_depth_ls",
+      "known_boundary_weighted_log_depth_proxy",
+      "central_ray_local_plane_control",
+      "official_bini",
+      "official_generic_central_selected_smoke"
+    ],
+    "boundary": "boundary proxy is not an Auxiliary Edges reproduction; central-ray control is an independent compact formulation, not bitwise ICCV reproduction"
+  },
+  "S5_representation_robustness": {
+    "samples": "first lexicographic sample from each of the first 64 sorted synthetic-development groups",
+    "modes": ["B0_s0", "B1_repeat", "B2_raw4", "B3_qu", "B4_qu_valid"],
+    "seeds": [20261206, 20261207, 20261208],
+    "conditions": ["clean", "low_signal", "shot_read", "quantized_8bit", "angle_offset_1deg", "saturation", "blur_shift"],
+    "checkpoint_policy": "existing selected development checkpoints only; no retraining",
+    "boundary": "stress diagnosis only; it cannot freeze real-camera representation or rejection thresholds"
+  },
+  "P1_frozen_transfer_harness": {
+    "fractions": [0.01, 0.05, 0.1, 0.25, 1.0],
+    "requirements": ["encoder state hash unchanged", "encoder gradients absent", "head-only trainable parameters", "nested scene fractions"],
+    "boundary": "contract smoke only before the final geometry checkpoint exists"
+  },
+  "P2_near_field_coverage": {
+    "effective_radius_mm": 280,
+    "object_envelope_mm": [120, 120, 80],
+    "candidate_polar_angles_deg": [15, 25, 50, 70],
+    "relative_power_levels": [0.3333333333, 0.6666666667, 1.0],
+    "boundary": "geometry-only narrowing aid; cannot freeze CAD, optical power or exposure"
+  }
+}

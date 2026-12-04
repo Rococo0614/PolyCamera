@@ -1,0 +1,503 @@
+{
+  "checkpoint": "/mnt/ssd/polycamera_offline/cache/huggingface/hub/models--Ruicheng--moge-2-vitl-normal/snapshots/cb0e8bbd6b1e243589717c78e750b1ba4c093acf/model.pt",
+  "checkpoint_sha256": "280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01",
+  "claim_boundary": "Capability-only on previously viewed SfPUEL real1/sync. The manifest uses an assumed 60-degree FOV; neither metric scale nor this public result may select the final project VFM.",
+  "experiment": "moge2_vitl_normal-same-sensor-s0-capability-v1",
+  "manifest": "/mnt/ssd/polycamera_offline/cache/geometry_baseline_inputs/sfpuel_v1/manifest.json",
+  "manifest_sha256": "7f628321ad530cb30139a39d4ace0be856472a211d0976ecb08b83037b3e6a9a",
+  "mean_elapsed_ms": 180.70674353601555,
+  "mean_normal_mae": 10.878149549332365,
+  "model_name": "moge2_vitl_normal",
+  "model_version": "v2",
+  "repository": "/mnt/ssd/polycamera_offline/cache/geometry_baselines/MoGe",
+  "repository_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+  "resolution_level": 9,
+  "rows": [
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 883.9408250059932,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.9988176451574489,
+        "acc_22_50": 0.9991451319303857,
+        "acc_30_00": 0.9992727241795818,
+        "mean": 4.396972845249229,
+        "median": 4.275237938616106,
+        "p90": 6.645749718201174,
+        "rmse": 4.929156249440002,
+        "valid_pixels": 235124
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "real1/ballblack"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 122.39932990632951,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.22638378341871931,
+        "acc_22_50": 0.980559012803072,
+        "acc_30_00": 0.9944233793549259,
+        "mean": 14.285035889560685,
+        "median": 14.869112820938291,
+        "p90": 19.315493582628385,
+        "rmse": 15.337868937588317,
+        "valid_pixels": 103647
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "real1/bird"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 124.80676698032767,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.8656568137776686,
+        "acc_22_50": 0.9748191817462267,
+        "acc_30_00": 0.9881055705668823,
+        "mean": 8.494903947324907,
+        "median": 7.092705419739402,
+        "p90": 13.558531761336262,
+        "rmse": 10.813903923200094,
+        "valid_pixels": 183195
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "real1/kettle"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 124.02908399235457,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.5365377020604377,
+        "acc_22_50": 0.8808200896079312,
+        "acc_30_00": 0.9812408928109382,
+        "mean": 12.428625072264106,
+        "median": 10.66641853499405,
+        "p90": 23.68534167415532,
+        "rmse": 14.441612394827454,
+        "valid_pixels": 146862
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "real1/owlblue"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 124.81155199930072,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.40538280163640394,
+        "acc_22_50": 0.8703774611555591,
+        "acc_30_00": 0.9685919268051832,
+        "mean": 14.37083772395366,
+        "median": 12.891214196784139,
+        "p90": 23.805366353436163,
+        "rmse": 17.87863175633298,
+        "valid_pixels": 99242
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "real1/pineapple"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 122.99831199925393,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.5840353583293783,
+        "acc_22_50": 0.9372923588039868,
+        "acc_30_00": 0.9742277725043506,
+        "mean": 11.37938606810264,
+        "median": 10.241230011871728,
+        "p90": 19.03935521090381,
+        "rmse": 13.476240357527828,
+        "valid_pixels": 202272
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "real1/rooster"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 124.51321305707097,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.7504720898617833,
+        "acc_22_50": 0.9843920364123955,
+        "acc_30_00": 0.9919222756819205,
+        "mean": 7.214177740086382,
+        "median": 6.202430781504489,
+        "p90": 14.798068489149479,
+        "rmse": 9.927404034776558,
+        "valid_pixels": 215531
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "sync/apple"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 123.49550402723253,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.3452102124549426,
+        "acc_22_50": 0.7089749339711965,
+        "acc_30_00": 0.8357668477267819,
+        "mean": 18.458719241731107,
+        "median": 15.14694059653703,
+        "p90": 36.319592844996386,
+        "rmse": 22.543043737614493,
+        "valid_pixels": 60201
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "sync/armadillo"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 126.57524202950299,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.8716241622613966,
+        "acc_22_50": 0.9591072968967729,
+        "acc_30_00": 0.977253323306275,
+        "mean": 6.629770291596531,
+        "median": 3.858950799766484,
+        "p90": 13.130333888287966,
+        "rmse": 10.407334452100626,
+        "valid_pixels": 226055
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "sync/belt"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 122.96478392090648,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.705230712890625,
+        "acc_22_50": 0.9197731018066406,
+        "acc_30_00": 0.9634208679199219,
+        "mean": 10.42920756393768,
+        "median": 7.858845358778003,
+        "p90": 20.584733553444984,
+        "rmse": 13.633165180114865,
+        "valid_pixels": 262144
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "sync/boat"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 103.99106191471219,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.4885696918441778,
+        "acc_22_50": 0.9197301654421481,
+        "acc_30_00": 0.9667199640572969,
+        "mean": 12.640046566624823,
+        "median": 11.384896174458778,
+        "p90": 20.62667358363093,
+        "rmse": 14.547453947219932,
+        "valid_pixels": 151352
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "sync/chair"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 120.38746406324208,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.35409687402326984,
+        "acc_22_50": 0.9569292264077021,
+        "acc_30_00": 0.9770251055418844,
+        "mean": 12.6894080100039,
+        "median": 12.431535736041186,
+        "p90": 16.700497438808224,
+        "rmse": 14.33763999654243,
+        "valid_pixels": 227161
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "sync/donut"
+    },
+    {
+      "assumed_fov_x_deg": 59.99999999999999,
+      "elapsed_ms": 124.27452707197517,
+      "normal_coordinate_conversion": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "normal_metrics_capability_only": {
+        "acc_11_25": 0.7936733122173518,
+        "acc_22_50": 0.9566813552059388,
+        "acc_30_00": 0.9782509250305448,
+        "mean": 7.9988531808851056,
+        "median": 5.181410560435212,
+        "p90": 16.046217488023284,
+        "rmse": 11.781210583037053,
+        "valid_pixels": 172697
+      },
+      "predicted_intrinsics_normalized": [
+        [
+          0.8660253286361694,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.8660253286361694,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sample_id": "sync/loong"
+    }
+  ],
+  "samples": 13,
+  "subset_mean_normal_mae": {
+    "real1": 10.892626924409205,
+    "sync": 10.865740370695075
+  }
+}

@@ -19,7 +19,7 @@
       "revision": "ef0c2afa32b4dd19cb8ca4567c652802cd92591c",
       "license": "repository license must be rechecked before redistribution",
       "required_outputs": ["normal", "optional uncertainty"],
-      "status": "repository cached; checkpoint download pending"
+      "status": "frozen repository/checkpoint and 13-sample capability run complete"
     },
     "metric3d_v2": {
       "role": "zero-shot metric depth and normal baseline",
@@ -28,16 +28,16 @@
       "license": "BSD-2-Clause",
       "model": "metric3d_vit_small",
       "required_outputs": ["metric depth", "normal", "confidence"],
-      "status": "repository cached; smoke inference pending"
+      "status": "frozen repository/checkpoint and 13-sample capability run complete"
     },
     "moge": {
       "role": "open-domain monocular point-map baseline",
       "repository": "https://github.com/microsoft/MoGe",
       "revision": "74fbce054ebed49800de42d0ad0e83495065719a",
       "license": "MIT",
-      "model": "Ruicheng/moge-2-vits-normal",
-      "required_outputs": ["metric point map", "normal", "mask", "fov"],
-      "status": "repository cached; isolated environment and checkpoint pending"
+      "model": "Ruicheng/moge-vitl",
+      "required_outputs": ["affine-invariant point map", "derived normal", "mask", "fov"],
+      "status": "frozen repository/checkpoint and 13-sample capability run complete; MoGe-2 variants remain supplementary capability anchors"
     }
   },
   "selection_boundary": "These three baselines are fixed before self-captured test data. No additional RGB model is selected from final test performance."

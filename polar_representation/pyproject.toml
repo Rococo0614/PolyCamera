@@ -23,7 +23,11 @@ ml = [
   "opencv-python>=4.8",
   "mmengine>=0.10",
   "mmcv-lite>=2.0",
-  "geffnet>=1.0"
+  "geffnet>=1.0",
+  "diffusers==0.32.2",
+  "trimesh==4.5.3",
+  "imageio>=2.38",
+  "utils3d_moge @ git+https://github.com/EasternJournalist/utils3d-moge.git@62f09d58509485564e24d5d9f6aac9ee9ebc0c37"
 ]
 docs = [
   "python-docx>=1.2",

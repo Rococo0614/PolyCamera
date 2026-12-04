@@ -12,7 +12,7 @@
 |---|---|---|---|
 | DSINE | `ef0c2afa...` | 单RGB法向 | 官方checkpoint已下载并完成13样本能力运行 |
 | Metric3D v2 | `eb5b6fac...` | 单RGB度量深度＋法向 | ViT-S checkpoint已下载并完成13样本能力运行 |
-| MoGe | `74fbce05...` | 单RGB点图 | 仓库已缓存；隔离环境和checkpoint待完成 |
+| MoGe | `74fbce05...` | 单RGB点图 | 原始ViT-L checkpoint及13样本能力运行已完成；MoGe-2另作补充能力锚 |
 
 同一输入契约由`prepare_rgb_geometry_baseline_inputs.py`生成：四方向RGB均值得到同传感器$S_0$显示图，并保存GT法向、mask和相机JSON。当前SfPUEL release无标定内参，能力运行统一假设60°水平FOV；因此深度不作为度量结论，正式自采数据必须使用实测$K$。
 
@@ -89,8 +89,10 @@ B3相对B0、B1和B2在三个seed上均改善，平均比raw4低约2.706°。B4�
 
 ## 5. 当前结论与下一入口
 
-1. RGB公开基线代码链已跑通两项，MoGe待隔离环境；
+1. RGB公开基线代码链已跑通三项；补充实验进一步加入MoGe-2、Poppy和解析SfP能力线；
 2. 合成development上Q/U成为新的双候选之一，但不打开公开真实test；
 3. 固定解析valid未通过额外增量，正式可信度必须由自有RAW噪声和几何误差重新建立；
 4. 透视积分和尺度锚实现已通过单元测试，公开积分方法待接入；
 5. 等用户完成相机、标准件、扫描仪和机械结构后，直接接入同一manifest、坐标和输出契约，不重新扩展实验方向。
+
+后续S1--S5补充实验、彩色DoFP采样、公开积分对照、冻结契约和灯位覆盖见`P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md`。

@@ -1,0 +1,3797 @@
+{
+  "aggregate_rows": [
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "checkpoint_sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "checkpoint_step": 2400,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 16.2621792502866,
+        "mean_error": 18.8854830635503,
+        "risk_at_coverage": {
+          "0.50": 17.878072885154694,
+          "0.80": 16.880290433175933,
+          "0.90": 17.51801517248113,
+          "1.00": 18.8854830635503
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26336639344134605
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.63316661119461,
+      "sample_macro_rmse": 27.29062721133232,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.390042525812323,
+        "mean_error": 18.8854830635503,
+        "risk_at_coverage": {
+          "0.50": 16.45536783736423,
+          "0.80": 17.784606092219093,
+          "0.90": 18.400058195158003,
+          "1.00": 18.8854830635503
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1886946579798124
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "checkpoint_sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "checkpoint_step": 2400,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 16.513672075446937,
+        "mean_error": 20.474800841613686,
+        "risk_at_coverage": {
+          "0.50": 16.49432999858226,
+          "0.80": 18.457626197198874,
+          "0.90": 19.6347776936207,
+          "1.00": 20.474800841613686
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.31605797739927594
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 24.925908014178276,
+      "sample_macro_rmse": 29.78266304731369,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 18.08975258077951,
+        "mean_error": 20.474800841613686,
+        "risk_at_coverage": {
+          "0.50": 18.3631909709471,
+          "0.80": 19.680684229889113,
+          "0.90": 20.066080997832515,
+          "1.00": 20.474800841613686
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.14676151603935925
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "checkpoint_sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "checkpoint_step": 2400,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 16.38285848482414,
+        "mean_error": 18.981750200500947,
+        "risk_at_coverage": {
+          "0.50": 18.04160252077522,
+          "0.80": 16.979697972903153,
+          "0.90": 17.602202123882854,
+          "1.00": 18.981750200500947
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26122169865729433
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.73953215777874,
+      "sample_macro_rmse": 27.378549933433533,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.739114944456315,
+        "mean_error": 18.981750200500947,
+        "risk_at_coverage": {
+          "0.50": 16.966519782306936,
+          "0.80": 18.399028666187363,
+          "0.90": 18.632395747497245,
+          "1.00": 18.981750200500947
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.15267449814842468
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "checkpoint_sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "checkpoint_step": 2400,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 16.2621792502866,
+        "mean_error": 18.8854830635503,
+        "risk_at_coverage": {
+          "0.50": 17.878072885154694,
+          "0.80": 16.880290433175933,
+          "0.90": 17.51801517248113,
+          "1.00": 18.8854830635503
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26336639344134605
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.63316661119461,
+      "sample_macro_rmse": 27.29062721133232,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.562104055514407,
+        "mean_error": 18.8854830635503,
+        "risk_at_coverage": {
+          "0.50": 16.663185742186457,
+          "0.80": 18.243366883305356,
+          "0.90": 18.436870119551724,
+          "1.00": 18.8854830635503
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1689172079320396
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "checkpoint_sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "checkpoint_step": 2400,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 16.336635928857284,
+        "mean_error": 18.952051718324636,
+        "risk_at_coverage": {
+          "0.50": 17.97985827203851,
+          "0.80": 16.96049857652249,
+          "0.90": 17.576425044635027,
+          "1.00": 18.952051718324636
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26151412145475633
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.6951262652874,
+      "sample_macro_rmse": 27.341245532035828,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.62256210586979,
+        "mean_error": 18.952051718324636,
+        "risk_at_coverage": {
+          "0.50": 16.837484645861398,
+          "0.80": 18.249362148473796,
+          "0.90": 18.603358864039052,
+          "1.00": 18.952051718324636
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1596475251756579
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "checkpoint_sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "checkpoint_step": 2400,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 18.216114226296526,
+        "mean_error": 18.99674379779904,
+        "risk_at_coverage": {
+          "0.50": 18.631374077090467,
+          "0.80": 19.048626544558573,
+          "0.90": 19.229604030512267,
+          "1.00": 18.99674379779904
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.014032992580952242
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.90398244559765,
+      "sample_macro_rmse": 27.58383958041668,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 18.65841418853061,
+        "mean_error": 18.99674379779904,
+        "risk_at_coverage": {
+          "0.50": 20.06108793831948,
+          "0.80": 20.007347289430967,
+          "0.90": 19.435239208149422,
+          "1.00": 18.99674379779904
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.052291840839590695
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "checkpoint_sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "checkpoint_step": 2400,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 17.5569736696539,
+        "mean_error": 20.038350755245972,
+        "risk_at_coverage": {
+          "0.50": 18.184164111062444,
+          "0.80": 18.101147642543157,
+          "0.90": 18.641906555461652,
+          "1.00": 20.038350755245972
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2611188049855882
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 24.597365736961365,
+      "sample_macro_rmse": 29.152565896511078,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 18.602898243790914,
+        "mean_error": 20.038350755245972,
+        "risk_at_coverage": {
+          "0.50": 18.911120940644054,
+          "0.80": 19.34563293789608,
+          "0.90": 19.569072764043597,
+          "1.00": 20.038350755245972
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.10897134776492147
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/best.pt",
+      "checkpoint_sha256": "6a93ad05f240596fb75855203f94d9787bd3138cdf0e6691e322bbed95dd8859",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 16.103431684224493,
+        "mean_error": 18.932762773126964,
+        "risk_at_coverage": {
+          "0.50": 17.65107100342169,
+          "0.80": 16.87606278864739,
+          "0.90": 17.52537859429796,
+          "1.00": 18.932762773126964
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2678234695017253
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.664519533514977,
+      "sample_macro_rmse": 27.27901230752468,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.268352862429357,
+        "mean_error": 18.932762773126964,
+        "risk_at_coverage": {
+          "0.50": 16.47646520706246,
+          "0.80": 17.837573306366203,
+          "0.90": 18.453661945524896,
+          "1.00": 18.932762773126964
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20874626441448796
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/best.pt",
+      "checkpoint_sha256": "6a93ad05f240596fb75855203f94d9787bd3138cdf0e6691e322bbed95dd8859",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 16.35928588646869,
+        "mean_error": 20.236468847125767,
+        "risk_at_coverage": {
+          "0.50": 16.316172695677785,
+          "0.80": 18.159774231008804,
+          "0.90": 19.37886447039267,
+          "1.00": 20.236468847125767
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.3021748430781214
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 24.705020047724247,
+      "sample_macro_rmse": 29.574829414486885,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 17.96657969912767,
+        "mean_error": 20.236468847125767,
+        "risk_at_coverage": {
+          "0.50": 18.186658326537927,
+          "0.80": 19.45707636878241,
+          "0.90": 19.832618130038078,
+          "1.00": 20.236468847125767
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.14261044949301152
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/best.pt",
+      "checkpoint_sha256": "6a93ad05f240596fb75855203f94d9787bd3138cdf0e6691e322bbed95dd8859",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 16.201557360035928,
+        "mean_error": 19.013886685307643,
+        "risk_at_coverage": {
+          "0.50": 17.80982219759556,
+          "0.80": 16.942386813942463,
+          "0.90": 17.588241799601487,
+          "1.00": 19.013886685307643
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26727719982355047
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.768545299768448,
+      "sample_macro_rmse": 27.36192798614502,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.647892879544262,
+        "mean_error": 19.013886685307643,
+        "risk_at_coverage": {
+          "0.50": 16.979030000978096,
+          "0.80": 18.431265875651867,
+          "0.90": 18.666896264388086,
+          "1.00": 19.013886685307643
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1715133273618359
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/best.pt",
+      "checkpoint_sha256": "6a93ad05f240596fb75855203f94d9787bd3138cdf0e6691e322bbed95dd8859",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 16.103431684224493,
+        "mean_error": 18.932762773126964,
+        "risk_at_coverage": {
+          "0.50": 17.65107100342169,
+          "0.80": 16.87606278864739,
+          "0.90": 17.52537859429796,
+          "1.00": 18.932762773126964
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2678234695017253
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.664519533514977,
+      "sample_macro_rmse": 27.27901230752468,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.442401925301095,
+        "mean_error": 18.932762773126964,
+        "risk_at_coverage": {
+          "0.50": 16.68693942628889,
+          "0.80": 18.315966222776826,
+          "0.90": 18.49165670043592,
+          "1.00": 18.932762773126964
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18950936921461184
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/best.pt",
+      "checkpoint_sha256": "6a93ad05f240596fb75855203f94d9787bd3138cdf0e6691e322bbed95dd8859",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 16.17782163424535,
+        "mean_error": 18.995720660697643,
+        "risk_at_coverage": {
+          "0.50": 17.775345534468343,
+          "0.80": 16.939190548370114,
+          "0.90": 17.572450588565253,
+          "1.00": 18.995720660697643
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26688849463906067
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.739929482340813,
+      "sample_macro_rmse": 27.346159502863884,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.535219045167278,
+        "mean_error": 18.995720660697643,
+        "risk_at_coverage": {
+          "0.50": 16.855817794854854,
+          "0.80": 18.295488999116024,
+          "0.90": 18.64621213438546,
+          "1.00": 18.995720660697643
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.17757170595939245
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/best.pt",
+      "checkpoint_sha256": "6a93ad05f240596fb75855203f94d9787bd3138cdf0e6691e322bbed95dd8859",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 17.994559114386387,
+        "mean_error": 19.054980984167603,
+        "risk_at_coverage": {
+          "0.50": 18.502504163965572,
+          "0.80": 19.009825533555553,
+          "0.90": 19.258231674755574,
+          "1.00": 19.054980984167603
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.0011407776636795887
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.796417146921158,
+      "sample_macro_rmse": 27.399550169706345,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 18.487511095234957,
+        "mean_error": 19.054980984167603,
+        "risk_at_coverage": {
+          "0.50": 20.05023596677806,
+          "0.80": 20.025065986325938,
+          "0.90": 19.46569203407178,
+          "1.00": 19.054980984167603
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.034240516163748215
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261207/best.pt",
+      "checkpoint_sha256": "6a93ad05f240596fb75855203f94d9787bd3138cdf0e6691e322bbed95dd8859",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 17.758628551904525,
+        "mean_error": 20.208454403014326,
+        "risk_at_coverage": {
+          "0.50": 18.264096676330773,
+          "0.80": 18.20178981250631,
+          "0.90": 18.816320884226013,
+          "1.00": 20.208454403014326
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26703180676133637
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 24.530347988009453,
+      "sample_macro_rmse": 28.98457807302475,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 18.746193995023614,
+        "mean_error": 20.208454403014326,
+        "risk_at_coverage": {
+          "0.50": 19.163229538523417,
+          "0.80": 19.562928312927962,
+          "0.90": 19.772961878442562,
+          "1.00": 20.208454403014326
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.10867729602641235
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/best.pt",
+      "checkpoint_sha256": "8e932fae957b4901a0dd2ac3e398edc708b79317d70bee58d009afaedd0454bb",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 16.308454933122754,
+        "mean_error": 19.007222536479727,
+        "risk_at_coverage": {
+          "0.50": 17.64655031715522,
+          "0.80": 17.02712514733392,
+          "0.90": 17.672746337157413,
+          "1.00": 19.007222536479727
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2570592947591964
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.68678578734398,
+      "sample_macro_rmse": 27.25839963555336,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.455962738557574,
+        "mean_error": 19.007222536479727,
+        "risk_at_coverage": {
+          "0.50": 16.694807133381406,
+          "0.80": 17.956218986454925,
+          "0.90": 18.544737555685796,
+          "1.00": 19.007222536479727
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.19820229322299385
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/best.pt",
+      "checkpoint_sha256": "8e932fae957b4901a0dd2ac3e398edc708b79317d70bee58d009afaedd0454bb",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 16.72889136436226,
+        "mean_error": 20.497726773515307,
+        "risk_at_coverage": {
+          "0.50": 16.5383430359261,
+          "0.80": 18.435746221177645,
+          "0.90": 19.646066081663633,
+          "1.00": 20.497726773515307
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.30325580538354086
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 24.80714838206768,
+      "sample_macro_rmse": 29.585857093334198,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 18.339223552440338,
+        "mean_error": 20.497726773515307,
+        "risk_at_coverage": {
+          "0.50": 18.638792713225616,
+          "0.80": 19.759205148922327,
+          "0.90": 20.114205713925394,
+          "1.00": 20.497726773515307
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1366917917904355
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/best.pt",
+      "checkpoint_sha256": "8e932fae957b4901a0dd2ac3e398edc708b79317d70bee58d009afaedd0454bb",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 16.518321040566256,
+        "mean_error": 19.207803557534653,
+        "risk_at_coverage": {
+          "0.50": 17.912009507177057,
+          "0.80": 17.2553908087044,
+          "0.90": 17.86446228473372,
+          "1.00": 19.207803557534653
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2527631098328519
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.853787645697594,
+      "sample_macro_rmse": 27.385514304041862,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.857931745820466,
+        "mean_error": 19.207803557534653,
+        "risk_at_coverage": {
+          "0.50": 17.275170204290013,
+          "0.80": 18.652069724513474,
+          "0.90": 18.869429552196127,
+          "1.00": 19.207803557534653
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1668853665747659
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/best.pt",
+      "checkpoint_sha256": "8e932fae957b4901a0dd2ac3e398edc708b79317d70bee58d009afaedd0454bb",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 16.308454933122754,
+        "mean_error": 19.007222536479727,
+        "risk_at_coverage": {
+          "0.50": 17.64655031715522,
+          "0.80": 17.02712514733392,
+          "0.90": 17.672746337157413,
+          "1.00": 19.007222536479727
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2570592947591964
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.68678578734398,
+      "sample_macro_rmse": 27.25839963555336,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.625434726659766,
+        "mean_error": 19.007222536479727,
+        "risk_at_coverage": {
+          "0.50": 16.89095969513238,
+          "0.80": 18.418008702548153,
+          "0.90": 18.58052313616683,
+          "1.00": 19.007222536479727
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1796023709863374
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/best.pt",
+      "checkpoint_sha256": "8e932fae957b4901a0dd2ac3e398edc708b79317d70bee58d009afaedd0454bb",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 16.47897779037695,
+        "mean_error": 19.181681501492562,
+        "risk_at_coverage": {
+          "0.50": 17.87131552146566,
+          "0.80": 17.23778972902518,
+          "0.90": 17.838054925172067,
+          "1.00": 19.181681501492562
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2531140114073657
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.821954622864723,
+      "sample_macro_rmse": 27.36716665327549,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.738887411974552,
+        "mean_error": 19.181681501492562,
+        "risk_at_coverage": {
+          "0.50": 17.13822827665306,
+          "0.80": 18.50504914179757,
+          "0.90": 18.836095572825485,
+          "1.00": 19.181681501492562
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.17251040117309926
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/best.pt",
+      "checkpoint_sha256": "8e932fae957b4901a0dd2ac3e398edc708b79317d70bee58d009afaedd0454bb",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 18.135005542409512,
+        "mean_error": 19.127160957360353,
+        "risk_at_coverage": {
+          "0.50": 18.521576454789333,
+          "0.80": 19.110004923112417,
+          "0.90": 19.320062993004615,
+          "1.00": 19.127160957360353
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.01728672839989399
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 22.789583906531334,
+      "sample_macro_rmse": 27.409638583660126,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 18.705839198388606,
+        "mean_error": 19.127160957360353,
+        "risk_at_coverage": {
+          "0.50": 20.248458771082248,
+          "0.80": 20.14049579233148,
+          "0.90": 19.507743175509077,
+          "1.00": 19.127160957360353
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.056941026234853115
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261208/best.pt",
+      "checkpoint_sha256": "8e932fae957b4901a0dd2ac3e398edc708b79317d70bee58d009afaedd0454bb",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 17.889707954628403,
+        "mean_error": 20.180796021013254,
+        "risk_at_coverage": {
+          "0.50": 18.11254243968737,
+          "0.80": 18.180611148790565,
+          "0.90": 18.84303838737286,
+          "1.00": 20.180796021013254
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26269752220468423
+      },
+      "mode": "B0_s0",
+      "sample_macro_mean": 24.442564487457275,
+      "sample_macro_rmse": 28.902719095349312,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 18.752126869373477,
+        "mean_error": 20.180796021013254,
+        "risk_at_coverage": {
+          "0.50": 19.275767383609523,
+          "0.80": 19.602051134869598,
+          "0.90": 19.77965788491354,
+          "1.00": 20.180796021013254
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.10471521104840245
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "checkpoint_sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "checkpoint_step": 2400,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 16.131897688928742,
+        "mean_error": 18.8297837155366,
+        "risk_at_coverage": {
+          "0.50": 17.70462855095037,
+          "0.80": 16.78729608456305,
+          "0.90": 17.44763831543718,
+          "1.00": 18.8297837155366
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26662415982199883
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.672614201903343,
+      "sample_macro_rmse": 27.308668419718742,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.366639631169548,
+        "mean_error": 18.8297837155366,
+        "risk_at_coverage": {
+          "0.50": 16.513492096689053,
+          "0.80": 17.766723805354356,
+          "0.90": 18.366669498060816,
+          "1.00": 18.8297837155366
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18118734515589474
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "checkpoint_sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "checkpoint_step": 2400,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 16.463191846159607,
+        "mean_error": 20.37143509848477,
+        "risk_at_coverage": {
+          "0.50": 16.497280861168782,
+          "0.80": 18.319737811544343,
+          "0.90": 19.5550548657621,
+          "1.00": 20.37143509848477
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.3184220519809327
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 24.850355550646782,
+      "sample_macro_rmse": 29.686960592865944,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 18.025506132250392,
+        "mean_error": 20.37143509848477,
+        "risk_at_coverage": {
+          "0.50": 18.27430698349392,
+          "0.80": 19.59189049346757,
+          "0.90": 19.971736066578988,
+          "1.00": 20.37143509848477
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1455184222459591
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "checkpoint_sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "checkpoint_step": 2400,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 16.267265146186343,
+        "mean_error": 18.941296165177203,
+        "risk_at_coverage": {
+          "0.50": 17.885162556047423,
+          "0.80": 16.90988832853722,
+          "0.90": 17.54931964757361,
+          "1.00": 18.941296165177203
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2638802761357797
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.795164585113525,
+      "sample_macro_rmse": 27.408595696091652,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.734253569806867,
+        "mean_error": 18.941296165177203,
+        "risk_at_coverage": {
+          "0.50": 17.055795801970866,
+          "0.80": 18.39518050408623,
+          "0.90": 18.60707444950637,
+          "1.00": 18.941296165177203
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.14482268284645755
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "checkpoint_sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "checkpoint_step": 2400,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 16.131897688928742,
+        "mean_error": 18.8297837155366,
+        "risk_at_coverage": {
+          "0.50": 17.70462855095037,
+          "0.80": 16.78729608456305,
+          "0.90": 17.44763831543718,
+          "1.00": 18.8297837155366
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26662415982199883
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.672614201903343,
+      "sample_macro_rmse": 27.308668419718742,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.539454482802665,
+        "mean_error": 18.8297837155366,
+        "risk_at_coverage": {
+          "0.50": 16.726758844445765,
+          "0.80": 18.23329027600834,
+          "0.90": 18.404603533312905,
+          "1.00": 18.8297837155366
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1610843280881948
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "checkpoint_sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "checkpoint_step": 2400,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 16.21897034542754,
+        "mean_error": 18.914097443191896,
+        "risk_at_coverage": {
+          "0.50": 17.819919363982354,
+          "0.80": 16.889873148450157,
+          "0.90": 17.52152188482899,
+          "1.00": 18.914097443191896
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2641564572547041
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.75956329703331,
+      "sample_macro_rmse": 27.38608418405056,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.611505101764614,
+        "mean_error": 18.914097443191896,
+        "risk_at_coverage": {
+          "0.50": 16.920505403184727,
+          "0.80": 18.254058714245826,
+          "0.90": 18.579932333849936,
+          "1.00": 18.914097443191896
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1519670750469605
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "checkpoint_sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "checkpoint_step": 2400,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 18.24701092002522,
+        "mean_error": 19.054984139127487,
+        "risk_at_coverage": {
+          "0.50": 18.55791003933107,
+          "0.80": 19.073801081970778,
+          "0.90": 19.30914560047407,
+          "1.00": 19.054984139127487
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.009669357339749685
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.999005302786827,
+      "sample_macro_rmse": 27.613269686698914,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 18.714772344766487,
+        "mean_error": 19.054984139127487,
+        "risk_at_coverage": {
+          "0.50": 20.135744415968,
+          "0.80": 20.026417172948804,
+          "0.90": 19.51697545983422,
+          "1.00": 19.054984139127487
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.05385214362603268
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "checkpoint_sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "checkpoint_step": 2400,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 17.283992321943362,
+        "mean_error": 19.904298967192684,
+        "risk_at_coverage": {
+          "0.50": 17.90558388322935,
+          "0.80": 17.99357848016179,
+          "0.90": 18.513465510697202,
+          "1.00": 19.904298967192684
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26261226965223783
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 24.68236769735813,
+      "sample_macro_rmse": 29.190688103437424,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 18.417106834731015,
+        "mean_error": 19.904298967192684,
+        "risk_at_coverage": {
+          "0.50": 18.861320401440718,
+          "0.80": 19.2547068753126,
+          "0.90": 19.461199590139348,
+          "1.00": 19.904298967192684
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.11286127208355844
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+      "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 16.12842098302058,
+        "mean_error": 18.901891686775947,
+        "risk_at_coverage": {
+          "0.50": 17.635658572871122,
+          "0.80": 16.87686738615225,
+          "0.90": 17.508184034713977,
+          "1.00": 18.901891686775947
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2640105577361526
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.61846897006035,
+      "sample_macro_rmse": 27.200823232531548,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.20827831371045,
+        "mean_error": 18.901891686775947,
+        "risk_at_coverage": {
+          "0.50": 16.48972113639497,
+          "0.80": 17.845212593704343,
+          "0.90": 18.445728671285654,
+          "1.00": 18.901891686775947
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20760813915478654
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+      "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 16.241852560804485,
+        "mean_error": 20.16962595075383,
+        "risk_at_coverage": {
+          "0.50": 16.271155190437064,
+          "0.80": 18.078087442697278,
+          "0.90": 19.3242147709327,
+          "1.00": 20.16962595075383
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.308415383505411
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 24.573199704289436,
+      "sample_macro_rmse": 29.430126935243607,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 17.868766897443752,
+        "mean_error": 20.16962595075383,
+        "risk_at_coverage": {
+          "0.50": 18.089033183783883,
+          "0.80": 19.389457125100243,
+          "0.90": 19.767757869453728,
+          "1.00": 20.16962595075383
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.14884092725473375
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+      "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 16.232014056866152,
+        "mean_error": 18.98508058722097,
+        "risk_at_coverage": {
+          "0.50": 17.79201776800528,
+          "0.80": 16.94822306590513,
+          "0.90": 17.571210025229316,
+          "1.00": 18.98508058722097
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2632312531405765
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.734113082289696,
+      "sample_macro_rmse": 27.296734929084778,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.576042350324933,
+        "mean_error": 18.98508058722097,
+        "risk_at_coverage": {
+          "0.50": 16.97411818603156,
+          "0.80": 18.427045043153317,
+          "0.90": 18.653759378061537,
+          "1.00": 18.98508058722097
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.17233270627933794
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+      "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 16.12842098302058,
+        "mean_error": 18.901891686775947,
+        "risk_at_coverage": {
+          "0.50": 17.635658572871122,
+          "0.80": 16.87686738615225,
+          "0.90": 17.508184034713977,
+          "1.00": 18.901891686775947
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2640105577361526
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.61846897006035,
+      "sample_macro_rmse": 27.200823232531548,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.379583367637537,
+        "mean_error": 18.901891686775947,
+        "risk_at_coverage": {
+          "0.50": 16.695077030894545,
+          "0.80": 18.313732446372775,
+          "0.90": 18.48406375860624,
+          "1.00": 18.901891686775947
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18894422535467958
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+      "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 16.20635776930068,
+        "mean_error": 18.96214282633244,
+        "risk_at_coverage": {
+          "0.50": 17.755881631485565,
+          "0.80": 16.93837264083976,
+          "0.90": 17.549346794883704,
+          "1.00": 18.96214282633244
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26270827747147524
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.700380593538284,
+      "sample_macro_rmse": 27.27605862915516,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.45788672883916,
+        "mean_error": 18.96214282633244,
+        "risk_at_coverage": {
+          "0.50": 16.853295397125898,
+          "0.80": 18.28131392186408,
+          "0.90": 18.621702477549196,
+          "1.00": 18.96214282633244
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1780131149279943
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+      "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 18.300072748904363,
+        "mean_error": 19.282523922415752,
+        "risk_at_coverage": {
+          "0.50": 18.748744226357406,
+          "0.80": 19.213397653247892,
+          "0.90": 19.47179732747655,
+          "1.00": 19.282523922415752
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.0032284206430976195
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.966827392578125,
+      "sample_macro_rmse": 27.518030986189842,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 18.756597140078316,
+        "mean_error": 19.282523922415752,
+        "risk_at_coverage": {
+          "0.50": 20.286501288972755,
+          "0.80": 20.23874294623064,
+          "0.90": 19.663837847357723,
+          "1.00": 19.282523922415752
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.0350416429240812
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261207/best.pt",
+      "checkpoint_sha256": "efda866d371880d4bcdb72c4416f165647b3dfb9d84d87436a01a9084d15e4fd",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 17.61463233928178,
+        "mean_error": 20.081417710229875,
+        "risk_at_coverage": {
+          "0.50": 18.185853653431653,
+          "0.80": 18.195691235928763,
+          "0.90": 18.728648306128775,
+          "1.00": 20.081417710229875
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.25758561877499986
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 24.38716569542885,
+      "sample_macro_rmse": 28.85159359872341,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 18.53652965227698,
+        "mean_error": 20.081417710229875,
+        "risk_at_coverage": {
+          "0.50": 19.039436782204284,
+          "0.80": 19.466410006667303,
+          "0.90": 19.666881045804267,
+          "1.00": 20.081417710229875
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1135000182168957
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/best.pt",
+      "checkpoint_sha256": "a3d6f2db781e18ba106f1592f7781210a52a7f66ccf930ce68a597cccd043baa",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 16.229920489257054,
+        "mean_error": 18.921373908337927,
+        "risk_at_coverage": {
+          "0.50": 17.56079400619637,
+          "0.80": 16.96164440161316,
+          "0.90": 17.61303429451482,
+          "1.00": 18.921373908337927
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2550618499838935
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.66444569826126,
+      "sample_macro_rmse": 27.22031730413437,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.384730549057405,
+        "mean_error": 18.921373908337927,
+        "risk_at_coverage": {
+          "0.50": 16.69977731796529,
+          "0.80": 17.91481194672876,
+          "0.90": 18.485972504527716,
+          "1.00": 18.921373908337927
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.19074956460832201
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/best.pt",
+      "checkpoint_sha256": "a3d6f2db781e18ba106f1592f7781210a52a7f66ccf930ce68a597cccd043baa",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 16.664037036536797,
+        "mean_error": 20.336253379679356,
+        "risk_at_coverage": {
+          "0.50": 16.491390128432624,
+          "0.80": 18.233194525875476,
+          "0.90": 19.491682999522087,
+          "1.00": 20.336253379679356
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.3005337440578597
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 24.510704904794693,
+      "sample_macro_rmse": 29.289322316646576,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 18.15779054034025,
+        "mean_error": 20.336253379679356,
+        "risk_at_coverage": {
+          "0.50": 18.432003711636533,
+          "0.80": 19.602749830844818,
+          "0.90": 19.957118526894188,
+          "1.00": 20.336253379679356
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.139789089099924
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/best.pt",
+      "checkpoint_sha256": "a3d6f2db781e18ba106f1592f7781210a52a7f66ccf930ce68a597cccd043baa",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 16.436377766416925,
+        "mean_error": 19.121885658073598,
+        "risk_at_coverage": {
+          "0.50": 17.819705950400216,
+          "0.80": 17.18816166899397,
+          "0.90": 17.80420550054663,
+          "1.00": 19.121885658073598
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2511356662300115
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.838333874940872,
+      "sample_macro_rmse": 27.3532612323761,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.79357668213282,
+        "mean_error": 19.121885658073598,
+        "risk_at_coverage": {
+          "0.50": 17.28437584005387,
+          "0.80": 18.601668181577097,
+          "0.90": 18.802999063868434,
+          "1.00": 19.121885658073598
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.15908697580055792
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/best.pt",
+      "checkpoint_sha256": "a3d6f2db781e18ba106f1592f7781210a52a7f66ccf930ce68a597cccd043baa",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 16.229920489257054,
+        "mean_error": 18.921373908337927,
+        "risk_at_coverage": {
+          "0.50": 17.56079400619637,
+          "0.80": 16.96164440161316,
+          "0.90": 17.61303429451482,
+          "1.00": 18.921373908337927
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2550618499838935
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.66444569826126,
+      "sample_macro_rmse": 27.22031730413437,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.55082764169262,
+        "mean_error": 18.921373908337927,
+        "risk_at_coverage": {
+          "0.50": 16.89603665564542,
+          "0.80": 18.370263034577036,
+          "0.90": 18.521890179095564,
+          "1.00": 18.921373908337927
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1722800782174635
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/best.pt",
+      "checkpoint_sha256": "a3d6f2db781e18ba106f1592f7781210a52a7f66ccf930ce68a597cccd043baa",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 16.391610185153265,
+        "mean_error": 19.09272896142151,
+        "risk_at_coverage": {
+          "0.50": 17.774696686469593,
+          "0.80": 17.166180835312094,
+          "0.90": 17.774204418360718,
+          "1.00": 19.09272896142151
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2513905109972903
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.800548315048218,
+      "sample_macro_rmse": 27.333828702569008,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.67422970758075,
+        "mean_error": 19.09272896142151,
+        "risk_at_coverage": {
+          "0.50": 17.147196170217164,
+          "0.80": 18.455291135081033,
+          "0.90": 18.76570196730972,
+          "1.00": 19.09272896142151
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.16482703860357836
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/best.pt",
+      "checkpoint_sha256": "a3d6f2db781e18ba106f1592f7781210a52a7f66ccf930ce68a597cccd043baa",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 18.22915082164439,
+        "mean_error": 19.118467336280425,
+        "risk_at_coverage": {
+          "0.50": 18.525311170377773,
+          "0.80": 19.13847209310316,
+          "0.90": 19.33418294139856,
+          "1.00": 19.118467336280425
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.021580949874563715
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 22.82417570054531,
+      "sample_macro_rmse": 27.403080984950066,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 18.698037620245326,
+        "mean_error": 19.118467336280425,
+        "risk_at_coverage": {
+          "0.50": 20.249716223877293,
+          "0.80": 20.141963418708748,
+          "0.90": 19.527658066335015,
+          "1.00": 19.118467336280425
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.05864267008619246
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261208/best.pt",
+      "checkpoint_sha256": "a3d6f2db781e18ba106f1592f7781210a52a7f66ccf930ce68a597cccd043baa",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 17.711539766558783,
+        "mean_error": 20.0641898828126,
+        "risk_at_coverage": {
+          "0.50": 18.04956494223938,
+          "0.80": 18.189255712559167,
+          "0.90": 18.789244990254602,
+          "1.00": 20.0641898828126
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.25309290610422847
+      },
+      "mode": "B1_repeat",
+      "sample_macro_mean": 24.397725820541382,
+      "sample_macro_rmse": 28.85232040286064,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 18.577237572059747,
+        "mean_error": 20.0641898828126,
+        "risk_at_coverage": {
+          "0.50": 19.215229494514045,
+          "0.80": 19.522102268349983,
+          "0.90": 19.69319403708067,
+          "1.00": 20.0641898828126
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.10550768960844784
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "checkpoint_sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "checkpoint_step": 2400,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 15.21112212107359,
+        "mean_error": 17.802517215604286,
+        "risk_at_coverage": {
+          "0.50": 16.71147260470626,
+          "0.80": 15.818546073660224,
+          "0.90": 16.465309152895227,
+          "1.00": 17.802517215604286
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2694185662037449
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.990621879696846,
+      "sample_macro_rmse": 25.99882808327675,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 14.874008934350318,
+        "mean_error": 17.802517215604286,
+        "risk_at_coverage": {
+          "0.50": 15.200940157143483,
+          "0.80": 16.69543781491443,
+          "0.90": 17.327802168533434,
+          "1.00": 17.802517215604286
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21470811909278262
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "checkpoint_sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "checkpoint_step": 2400,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 15.899392107532735,
+        "mean_error": 19.646779627764086,
+        "risk_at_coverage": {
+          "0.50": 15.993778882473032,
+          "0.80": 17.836586578267866,
+          "0.90": 18.97506706741024,
+          "1.00": 19.646779627764086
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.31646004442726094
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 23.263719767332077,
+      "sample_macro_rmse": 28.39645953476429,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.569767774287104,
+        "mean_error": 19.646779627764086,
+        "risk_at_coverage": {
+          "0.50": 17.080425334101538,
+          "0.80": 18.74151074714943,
+          "0.90": 19.18432086258342,
+          "1.00": 19.646779627764086
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.19722893705545044
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "checkpoint_sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "checkpoint_step": 2400,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 15.323841995185065,
+        "mean_error": 17.868042725697673,
+        "risk_at_coverage": {
+          "0.50": 16.853784489191458,
+          "0.80": 15.870457835259325,
+          "0.90": 16.523470320030672,
+          "1.00": 17.868042725697673
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2689764689732986
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 21.04891973733902,
+      "sample_macro_rmse": 26.0333304554224,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 15.237193665552367,
+        "mean_error": 17.868042725697673,
+        "risk_at_coverage": {
+          "0.50": 15.71635594239795,
+          "0.80": 17.24811105131756,
+          "0.90": 17.518593909773404,
+          "1.00": 17.868042725697673
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.17991544943892293
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "checkpoint_sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "checkpoint_step": 2400,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 15.21112212107359,
+        "mean_error": 17.802517215604286,
+        "risk_at_coverage": {
+          "0.50": 16.71147260470626,
+          "0.80": 15.818546073660224,
+          "0.90": 16.465309152895227,
+          "1.00": 17.802517215604286
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2694185662037449
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.990621879696846,
+      "sample_macro_rmse": 25.99882808327675,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 15.041707812469799,
+        "mean_error": 17.802517215604286,
+        "risk_at_coverage": {
+          "0.50": 15.41962503873962,
+          "0.80": 17.14600336953784,
+          "0.90": 17.365075716458584,
+          "1.00": 17.802517215604286
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.19578126578126906
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "checkpoint_sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "checkpoint_step": 2400,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 15.278461673246436,
+        "mean_error": 17.8383151900358,
+        "risk_at_coverage": {
+          "0.50": 16.789196828236875,
+          "0.80": 15.85824809154402,
+          "0.90": 16.49720645312701,
+          "1.00": 17.8383151900358
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2676553362375185
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 21.009833455085754,
+      "sample_macro_rmse": 26.018255308270454,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 15.121221246358628,
+        "mean_error": 17.8383151900358,
+        "risk_at_coverage": {
+          "0.50": 15.583836804023674,
+          "0.80": 17.106791132180167,
+          "0.90": 17.47969764898868,
+          "1.00": 17.8383151900358
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18651288818223272
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "checkpoint_sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "checkpoint_step": 2400,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 16.916807193068102,
+        "mean_error": 17.922079205223,
+        "risk_at_coverage": {
+          "0.50": 17.30039192273131,
+          "0.80": 17.89770090255575,
+          "0.90": 18.157331829614034,
+          "1.00": 17.922079205223
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.006136048961209161
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 21.33862493932247,
+      "sample_macro_rmse": 26.41399346292019,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 17.22685380252481,
+        "mean_error": 17.922079205223,
+        "risk_at_coverage": {
+          "0.50": 18.7423885727013,
+          "0.80": 18.808199738595693,
+          "0.90": 18.371449033928318,
+          "1.00": 17.922079205223
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.031033970788958705
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "checkpoint_sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "checkpoint_step": 2400,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 16.128159894022165,
+        "mean_error": 18.67849444533964,
+        "risk_at_coverage": {
+          "0.50": 17.008943892702877,
+          "0.80": 16.870522796439186,
+          "0.90": 17.37677938566805,
+          "1.00": 18.67849444533964
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24848042430192382
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 22.536685958504677,
+      "sample_macro_rmse": 27.680128917098045,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 16.569449613784418,
+        "mean_error": 18.67849444533964,
+        "risk_at_coverage": {
+          "0.50": 17.50452211223174,
+          "0.80": 18.011076485429903,
+          "0.90": 18.23587450756965,
+          "1.00": 18.67849444533964
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1442523561696193
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/best.pt",
+      "checkpoint_sha256": "f4bea8201f304ddc2c72234e44f2185a06232a3686eb710dc5f56c60061e8ab4",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 15.25613940144044,
+        "mean_error": 18.022594219374117,
+        "risk_at_coverage": {
+          "0.50": 16.98215268063324,
+          "0.80": 16.1052055361476,
+          "0.90": 16.682972385517612,
+          "1.00": 18.022594219374117
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2587924163402027
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.903425127267838,
+      "sample_macro_rmse": 25.81761761009693,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 15.198764011427238,
+        "mean_error": 18.022594219374117,
+        "risk_at_coverage": {
+          "0.50": 15.57285586580943,
+          "0.80": 16.971700256622285,
+          "0.90": 17.574421023087403,
+          "1.00": 18.022594219374117
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20646603715680595
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/best.pt",
+      "checkpoint_sha256": "f4bea8201f304ddc2c72234e44f2185a06232a3686eb710dc5f56c60061e8ab4",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 16.07557381577067,
+        "mean_error": 19.691677107010406,
+        "risk_at_coverage": {
+          "0.50": 16.343930010886307,
+          "0.80": 17.898754877917558,
+          "0.90": 19.047270757305668,
+          "1.00": 19.691677107010406
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.3006510900426186
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 22.899147257208824,
+      "sample_macro_rmse": 28.057085752487183,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 16.541601631060324,
+        "mean_error": 19.691677107010406,
+        "risk_at_coverage": {
+          "0.50": 17.093372891169558,
+          "0.80": 18.768226066361454,
+          "0.90": 19.216753756636713,
+          "1.00": 19.691677107010406
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20127318921851417
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/best.pt",
+      "checkpoint_sha256": "f4bea8201f304ddc2c72234e44f2185a06232a3686eb710dc5f56c60061e8ab4",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 15.313313297077057,
+        "mean_error": 18.03078699873635,
+        "risk_at_coverage": {
+          "0.50": 17.067517535783285,
+          "0.80": 16.078830646337313,
+          "0.90": 16.66995038912884,
+          "1.00": 18.03078699873635
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.26027408709098016
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.949348583817482,
+      "sample_macro_rmse": 25.859496161341667,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 15.474013367534143,
+        "mean_error": 18.03078699873635,
+        "risk_at_coverage": {
+          "0.50": 15.97024556174809,
+          "0.80": 17.44814320453658,
+          "0.90": 17.70395162357833,
+          "1.00": 18.03078699873635
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.17596820825663614
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/best.pt",
+      "checkpoint_sha256": "f4bea8201f304ddc2c72234e44f2185a06232a3686eb710dc5f56c60061e8ab4",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 15.25613940144044,
+        "mean_error": 18.022594219374117,
+        "risk_at_coverage": {
+          "0.50": 16.98215268063324,
+          "0.80": 16.1052055361476,
+          "0.90": 16.682972385517612,
+          "1.00": 18.022594219374117
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2587924163402027
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.903425127267838,
+      "sample_macro_rmse": 25.81761761009693,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 15.360494160223698,
+        "mean_error": 18.022594219374117,
+        "risk_at_coverage": {
+          "0.50": 15.776146830772724,
+          "0.80": 17.42429102833548,
+          "0.90": 17.611199302399132,
+          "1.00": 18.022594219374117
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18901871421576416
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/best.pt",
+      "checkpoint_sha256": "f4bea8201f304ddc2c72234e44f2185a06232a3686eb710dc5f56c60061e8ab4",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 15.286884313014069,
+        "mean_error": 18.00962319295504,
+        "risk_at_coverage": {
+          "0.50": 17.031444351748,
+          "0.80": 16.076514305487617,
+          "0.90": 16.651561013060046,
+          "1.00": 18.00962319295504
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.25909262710142145
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.92262277752161,
+      "sample_macro_rmse": 25.854441553354263,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 15.37581026842313,
+        "mean_error": 18.00962319295504,
+        "risk_at_coverage": {
+          "0.50": 15.852236632839654,
+          "0.80": 17.313668363139275,
+          "0.90": 17.670559722086324,
+          "1.00": 18.00962319295504
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18126920547217365
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/best.pt",
+      "checkpoint_sha256": "f4bea8201f304ddc2c72234e44f2185a06232a3686eb710dc5f56c60061e8ab4",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 17.149019999523876,
+        "mean_error": 18.05309625674246,
+        "risk_at_coverage": {
+          "0.50": 17.746106582221365,
+          "0.80": 18.117400910534386,
+          "0.90": 18.342859639569287,
+          "1.00": 18.05309625674246
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.012714862669396561
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 21.356072083115578,
+      "sample_macro_rmse": 26.42924052476883,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 17.567637763031215,
+        "mean_error": 18.05309625674246,
+        "risk_at_coverage": {
+          "0.50": 19.044459732300812,
+          "0.80": 19.07712893197456,
+          "0.90": 18.56488376056843,
+          "1.00": 18.05309625674246
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.04162400858542303
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261207/best.pt",
+      "checkpoint_sha256": "f4bea8201f304ddc2c72234e44f2185a06232a3686eb710dc5f56c60061e8ab4",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 16.425724376415985,
+        "mean_error": 19.040013614400642,
+        "risk_at_coverage": {
+          "0.50": 17.643172038919243,
+          "0.80": 17.38134869228312,
+          "0.90": 17.802606448127857,
+          "1.00": 19.040013614400642
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.23367261284462942
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 22.282166585326195,
+      "sample_macro_rmse": 27.374743670225143,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 17.006244065033364,
+        "mean_error": 19.040013614400642,
+        "risk_at_coverage": {
+          "0.50": 17.916919278677433,
+          "0.80": 18.41554722704535,
+          "0.90": 18.629605125588757,
+          "1.00": 19.040013614400642
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.12924846034372303
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/best.pt",
+      "checkpoint_sha256": "fefa28015a95c102b23f6927e3cd268b719b45527933f276ddcec40ad7d9931c",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 14.87183345542661,
+        "mean_error": 17.468133655179525,
+        "risk_at_coverage": {
+          "0.50": 16.43803057545754,
+          "0.80": 15.576250158090579,
+          "0.90": 16.14814782193564,
+          "1.00": 17.468133655179525
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2532819903142547
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.22701194137335,
+      "sample_macro_rmse": 25.167758896946907,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.608641162511734,
+        "mean_error": 17.468133655179525,
+        "risk_at_coverage": {
+          "0.50": 14.959707104062854,
+          "0.80": 16.394280337815044,
+          "0.90": 17.000962360381838,
+          "1.00": 17.468133655179525
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20493465048196627
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/best.pt",
+      "checkpoint_sha256": "fefa28015a95c102b23f6927e3cd268b719b45527933f276ddcec40ad7d9931c",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 15.789137182865003,
+        "mean_error": 19.480982666500935,
+        "risk_at_coverage": {
+          "0.50": 15.871681452062449,
+          "0.80": 17.65134833084821,
+          "0.90": 18.867490553209468,
+          "1.00": 19.480982666500935
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.3054264979889395
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 22.605134889483452,
+      "sample_macro_rmse": 27.83869668841362,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.351280313855863,
+        "mean_error": 19.480982666500935,
+        "risk_at_coverage": {
+          "0.50": 16.873174366539313,
+          "0.80": 18.56801902330853,
+          "0.90": 19.00925263133963,
+          "1.00": 19.480982666500935
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1975843508923871
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/best.pt",
+      "checkpoint_sha256": "fefa28015a95c102b23f6927e3cd268b719b45527933f276ddcec40ad7d9931c",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 15.033655343345483,
+        "mean_error": 17.58859866334701,
+        "risk_at_coverage": {
+          "0.50": 16.64905801734353,
+          "0.80": 15.683765281774383,
+          "0.90": 16.256228108274417,
+          "1.00": 17.58859866334701
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2505325316938817
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.35956983268261,
+      "sample_macro_rmse": 25.27304047346115,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.978639844975808,
+        "mean_error": 17.58859866334701,
+        "risk_at_coverage": {
+          "0.50": 15.487845247748393,
+          "0.80": 16.98007567331184,
+          "0.90": 17.247121002409106,
+          "1.00": 17.58859866334701
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1709454511596213
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/best.pt",
+      "checkpoint_sha256": "fefa28015a95c102b23f6927e3cd268b719b45527933f276ddcec40ad7d9931c",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 14.87183345542661,
+        "mean_error": 17.468133655179525,
+        "risk_at_coverage": {
+          "0.50": 16.43803057545754,
+          "0.80": 15.576250158090579,
+          "0.90": 16.14814782193564,
+          "1.00": 17.468133655179525
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2532819903142547
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.22701194137335,
+      "sample_macro_rmse": 25.167758896946907,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.764696116991432,
+        "mean_error": 17.468133655179525,
+        "risk_at_coverage": {
+          "0.50": 15.150773494943303,
+          "0.80": 16.83134913530563,
+          "0.90": 17.038619590972154,
+          "1.00": 17.468133655179525
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18776202298886724
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/best.pt",
+      "checkpoint_sha256": "fefa28015a95c102b23f6927e3cd268b719b45527933f276ddcec40ad7d9931c",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 14.991601678443336,
+        "mean_error": 17.55834594871808,
+        "risk_at_coverage": {
+          "0.50": 16.598834415312528,
+          "0.80": 15.674871358810774,
+          "0.90": 16.229285888565833,
+          "1.00": 17.55834594871808
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24973694796795134
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.321545369923115,
+      "sample_macro_rmse": 25.252236381173134,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.87836738378675,
+        "mean_error": 17.55834594871808,
+        "risk_at_coverage": {
+          "0.50": 15.367472909418735,
+          "0.80": 16.843781628225248,
+          "0.90": 17.2047196832016,
+          "1.00": 17.55834594871808
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.17641039329395208
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/best.pt",
+      "checkpoint_sha256": "fefa28015a95c102b23f6927e3cd268b719b45527933f276ddcec40ad7d9931c",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 16.448280862410954,
+        "mean_error": 17.49717888890648,
+        "risk_at_coverage": {
+          "0.50": 17.00885608583714,
+          "0.80": 17.606836281096122,
+          "0.90": 17.750855234481886,
+          "1.00": 17.49717888890648
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.030157408763778936
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 20.47227755188942,
+      "sample_macro_rmse": 25.564657405018806,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.788634837569784,
+        "mean_error": 17.49717888890648,
+        "risk_at_coverage": {
+          "0.50": 18.36343593543606,
+          "0.80": 18.556526401869142,
+          "0.90": 17.978194430843768,
+          "1.00": 17.49717888890648
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.05003087614966756
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261208/best.pt",
+      "checkpoint_sha256": "fefa28015a95c102b23f6927e3cd268b719b45527933f276ddcec40ad7d9931c",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 15.775203134587857,
+        "mean_error": 18.257816408489397,
+        "risk_at_coverage": {
+          "0.50": 16.82842754625395,
+          "0.80": 16.579330049283822,
+          "0.90": 17.03740978022201,
+          "1.00": 18.257816408489397
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2249393480766756
+      },
+      "mode": "B2_raw4",
+      "sample_macro_mean": 21.21050813794136,
+      "sample_macro_rmse": 26.364535734057426,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 16.243890939182577,
+        "mean_error": 18.257816408489397,
+        "risk_at_coverage": {
+          "0.50": 17.104358331990078,
+          "0.80": 17.621951755038886,
+          "0.90": 17.836784647929818,
+          "1.00": 18.257816408489397
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.12263940838175481
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "checkpoint_sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "checkpoint_step": 2400,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 13.477706667890157,
+        "mean_error": 15.628390650058178,
+        "risk_at_coverage": {
+          "0.50": 14.725734154027473,
+          "0.80": 13.937881564649002,
+          "0.90": 14.443617263569086,
+          "1.00": 15.628390650058178
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2392213030758841
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.31784936785698,
+      "sample_macro_rmse": 23.5321354418993,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 13.096256380364542,
+        "mean_error": 15.628390650058178,
+        "risk_at_coverage": {
+          "0.50": 13.12192918264205,
+          "0.80": 14.58775086204278,
+          "0.90": 15.173619719733296,
+          "1.00": 15.628390650058178
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1961412126809022
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "checkpoint_sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "checkpoint_step": 2400,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 13.266066002635773,
+        "mean_error": 16.35846655583303,
+        "risk_at_coverage": {
+          "0.50": 13.172655389746563,
+          "0.80": 14.52458280063282,
+          "0.90": 15.664554077179845,
+          "1.00": 16.35846655583303
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2942635832018205
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 19.423336289823055,
+      "sample_macro_rmse": 24.851150885224342,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 13.69058515697418,
+        "mean_error": 16.35846655583303,
+        "risk_at_coverage": {
+          "0.50": 13.967672365845107,
+          "0.80": 15.470264704886175,
+          "0.90": 15.905074058624965,
+          "1.00": 16.35846655583303
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1773662589006864
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "checkpoint_sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "checkpoint_step": 2400,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 13.56234196413205,
+        "mean_error": 15.664955740902705,
+        "risk_at_coverage": {
+          "0.50": 14.822919987683083,
+          "0.80": 13.919075049721231,
+          "0.90": 14.449842024076874,
+          "1.00": 15.664955740902705
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24241789684284729
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.395846627652645,
+      "sample_macro_rmse": 23.593869104981422,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 13.334866660197012,
+        "mean_error": 15.664955740902705,
+        "risk_at_coverage": {
+          "0.50": 13.494465641662744,
+          "0.80": 15.0274568881974,
+          "0.90": 15.325766977992442,
+          "1.00": 15.664955740902705
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.16530259283265408
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "checkpoint_sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "checkpoint_step": 2400,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 13.477706667890157,
+        "mean_error": 15.628390650058178,
+        "risk_at_coverage": {
+          "0.50": 14.725734154027473,
+          "0.80": 13.937881564649002,
+          "0.90": 14.443617263569086,
+          "1.00": 15.628390650058178
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2392213030758841
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.31784936785698,
+      "sample_macro_rmse": 23.5321354418993,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 13.233253290319999,
+        "mean_error": 15.628390650058178,
+        "risk_at_coverage": {
+          "0.50": 13.29983198495235,
+          "0.80": 14.985809294725502,
+          "0.90": 15.205271128629319,
+          "1.00": 15.628390650058178
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.17767652120419308
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "checkpoint_sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "checkpoint_step": 2400,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 13.511539090910183,
+        "mean_error": 15.639785329376886,
+        "risk_at_coverage": {
+          "0.50": 14.767647426552987,
+          "0.80": 13.928757085204031,
+          "0.90": 14.43290700424808,
+          "1.00": 15.639785329376886
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24260067719796677
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.36759764701128,
+      "sample_macro_rmse": 23.58232694864273,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 13.257566130573727,
+        "mean_error": 15.639785329376886,
+        "risk_at_coverage": {
+          "0.50": 13.393139161660232,
+          "0.80": 14.914841136827842,
+          "0.90": 15.294389569723997,
+          "1.00": 15.639785329376886
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1726589795587381
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "checkpoint_sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "checkpoint_step": 2400,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 14.830326685798546,
+        "mean_error": 15.894953052761682,
+        "risk_at_coverage": {
+          "0.50": 15.167882810868996,
+          "0.80": 15.936398465334781,
+          "0.90": 16.07509347735435,
+          "1.00": 15.894953052761682
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.008076605038143761
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.786935083568096,
+      "sample_macro_rmse": 24.046194434165955,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 15.273216180567871,
+        "mean_error": 15.894953052761682,
+        "risk_at_coverage": {
+          "0.50": 16.44867973147344,
+          "0.80": 16.76911972385929,
+          "0.90": 16.314762976940823,
+          "1.00": 15.894953052761682
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.024362441422228178
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "checkpoint_sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "checkpoint_step": 2400,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 15.46369102384756,
+        "mean_error": 17.245157774623,
+        "risk_at_coverage": {
+          "0.50": 16.022935603045816,
+          "0.80": 15.613476755023854,
+          "0.90": 16.042182960750647,
+          "1.00": 17.245157774623
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2052537635253997
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 20.546031333506107,
+      "sample_macro_rmse": 25.942829832434654,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 15.337015408903005,
+        "mean_error": 17.245157774623,
+        "risk_at_coverage": {
+          "0.50": 15.847066464679754,
+          "0.80": 16.585714239708082,
+          "0.90": 16.84155633847259,
+          "1.00": 17.245157774623
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1241855317853397
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/best.pt",
+      "checkpoint_sha256": "692fb8402306edd76bd7fc80e8f32bfc96f72ca41b8ed06b97dd890a1036d973",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 13.299419427411989,
+        "mean_error": 15.743250982114105,
+        "risk_at_coverage": {
+          "0.50": 14.71206871486433,
+          "0.80": 14.056795362930375,
+          "0.90": 14.549786627008945,
+          "1.00": 15.743250982114105
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2447330441187089
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.074841126799583,
+      "sample_macro_rmse": 23.068158134818077,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 12.849335076559093,
+        "mean_error": 15.743250982114105,
+        "risk_at_coverage": {
+          "0.50": 13.101638167673368,
+          "0.80": 14.644288435563706,
+          "0.90": 15.25436250136423,
+          "1.00": 15.743250982114105
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.23018793874227628
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/best.pt",
+      "checkpoint_sha256": "692fb8402306edd76bd7fc80e8f32bfc96f72ca41b8ed06b97dd890a1036d973",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 12.975783884056966,
+        "mean_error": 16.34820462605036,
+        "risk_at_coverage": {
+          "0.50": 13.101970076984346,
+          "0.80": 14.456065994547638,
+          "0.90": 15.654326008065432,
+          "1.00": 16.34820462605036
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.30233668429573046
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 19.051897257566452,
+      "sample_macro_rmse": 24.256639003753662,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 13.399613779118654,
+        "mean_error": 16.34820462605036,
+        "risk_at_coverage": {
+          "0.50": 13.759646091672398,
+          "0.80": 15.426373610092048,
+          "0.90": 15.879657640795141,
+          "1.00": 16.34820462605036
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.207115525981416
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/best.pt",
+      "checkpoint_sha256": "692fb8402306edd76bd7fc80e8f32bfc96f72ca41b8ed06b97dd890a1036d973",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 13.398996907739676,
+        "mean_error": 15.801234493219852,
+        "risk_at_coverage": {
+          "0.50": 14.878095997356686,
+          "0.80": 14.090333868324567,
+          "0.90": 14.58789440599308,
+          "1.00": 15.801234493219852
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24524015808623054
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.235140167176723,
+      "sample_macro_rmse": 23.172557175159454,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 13.151632073518664,
+        "mean_error": 15.801234493219852,
+        "risk_at_coverage": {
+          "0.50": 13.539417239231113,
+          "0.80": 15.150199435093345,
+          "0.90": 15.450570076623642,
+          "1.00": 15.801234493219852
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1967040645269345
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/best.pt",
+      "checkpoint_sha256": "692fb8402306edd76bd7fc80e8f32bfc96f72ca41b8ed06b97dd890a1036d973",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 13.299419427411989,
+        "mean_error": 15.743250982114105,
+        "risk_at_coverage": {
+          "0.50": 14.71206871486433,
+          "0.80": 14.056795362930375,
+          "0.90": 14.549786627008945,
+          "1.00": 15.743250982114105
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2447330441187089
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.074841126799583,
+      "sample_macro_rmse": 23.068158134818077,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 12.989646602259297,
+        "mean_error": 15.743250982114105,
+        "risk_at_coverage": {
+          "0.50": 13.285077692402286,
+          "0.80": 15.072480525306778,
+          "0.90": 15.28463101338827,
+          "1.00": 15.743250982114105
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21130861564810677
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/best.pt",
+      "checkpoint_sha256": "692fb8402306edd76bd7fc80e8f32bfc96f72ca41b8ed06b97dd890a1036d973",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 13.348491491152041,
+        "mean_error": 15.778787908743036,
+        "risk_at_coverage": {
+          "0.50": 14.80917368938336,
+          "0.80": 14.082082596850974,
+          "0.90": 14.560697733763568,
+          "1.00": 15.778787908743036
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24651580629847616
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.213330052793026,
+      "sample_macro_rmse": 23.16987445950508,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 13.030476499462498,
+        "mean_error": 15.778787908743036,
+        "risk_at_coverage": {
+          "0.50": 13.4026688618663,
+          "0.80": 15.025904823178893,
+          "0.90": 15.41458882109262,
+          "1.00": 15.778787908743036
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20682229717608244
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/best.pt",
+      "checkpoint_sha256": "692fb8402306edd76bd7fc80e8f32bfc96f72ca41b8ed06b97dd890a1036d973",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 14.75328355472318,
+        "mean_error": 16.02232657258111,
+        "risk_at_coverage": {
+          "0.50": 15.349480604079494,
+          "0.80": 15.926153453284071,
+          "0.90": 16.227215525660046,
+          "1.00": 16.02232657258111
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.0054368668105915985
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.524553269147873,
+      "sample_macro_rmse": 23.557560682296753,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 15.051398935914019,
+        "mean_error": 16.02232657258111,
+        "risk_at_coverage": {
+          "0.50": 16.578721839058648,
+          "0.80": 16.814151595855574,
+          "0.90": 16.44339480562536,
+          "1.00": 16.02232657258111
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.02153827508080771
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261207/best.pt",
+      "checkpoint_sha256": "692fb8402306edd76bd7fc80e8f32bfc96f72ca41b8ed06b97dd890a1036d973",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 15.078220239962441,
+        "mean_error": 17.2768254919967,
+        "risk_at_coverage": {
+          "0.50": 15.900039783125088,
+          "0.80": 15.61505905153955,
+          "0.90": 16.07510630918868,
+          "1.00": 17.2768254919967
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21799235480380363
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 20.08128147572279,
+      "sample_macro_rmse": 25.34120611846447,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 15.005091539842008,
+        "mean_error": 17.2768254919967,
+        "risk_at_coverage": {
+          "0.50": 15.673033078248771,
+          "0.80": 16.549216521043945,
+          "0.90": 16.83711113070776,
+          "1.00": 17.2768254919967
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.15044802777967062
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/best.pt",
+      "checkpoint_sha256": "fd6965a11657eceead1a6e405c35638150f9e5a41a2973dca0a9a657da1249eb",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 13.205545336393326,
+        "mean_error": 15.486907321375806,
+        "risk_at_coverage": {
+          "0.50": 14.27893411281283,
+          "0.80": 13.809586984911723,
+          "0.90": 14.291561854617527,
+          "1.00": 15.486907321375806
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24143242003499724
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 17.874948509037495,
+      "sample_macro_rmse": 22.73681803047657,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 12.78845510438427,
+        "mean_error": 15.486907321375806,
+        "risk_at_coverage": {
+          "0.50": 12.926967611569319,
+          "0.80": 14.407066500907417,
+          "0.90": 15.010755135984404,
+          "1.00": 15.486907321375806
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.22103831813209565
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/best.pt",
+      "checkpoint_sha256": "fd6965a11657eceead1a6e405c35638150f9e5a41a2973dca0a9a657da1249eb",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 13.048227418171706,
+        "mean_error": 16.22861798563205,
+        "risk_at_coverage": {
+          "0.50": 13.01320622496763,
+          "0.80": 14.365909112244488,
+          "0.90": 15.50500552046835,
+          "1.00": 16.22861798563205
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.28496912405271846
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 19.081331960856915,
+      "sample_macro_rmse": 24.158364102244377,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 13.448162005982686,
+        "mean_error": 16.22861798563205,
+        "risk_at_coverage": {
+          "0.50": 13.669927546499471,
+          "0.80": 15.292155595627433,
+          "0.90": 15.755933795909815,
+          "1.00": 16.22861798563205
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20136287179836193
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/best.pt",
+      "checkpoint_sha256": "fd6965a11657eceead1a6e405c35638150f9e5a41a2973dca0a9a657da1249eb",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 13.308005015657589,
+        "mean_error": 15.542823814759354,
+        "risk_at_coverage": {
+          "0.50": 14.431780046572742,
+          "0.80": 13.836431855257395,
+          "0.90": 14.323291548142231,
+          "1.00": 15.542823814759354
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2436857998911707
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.01949702948332,
+      "sample_macro_rmse": 22.833500891923904,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 13.014073578243227,
+        "mean_error": 15.542823814759354,
+        "risk_at_coverage": {
+          "0.50": 13.305927509276778,
+          "0.80": 14.888933350474856,
+          "0.90": 15.187777380165885,
+          "1.00": 15.542823814759354
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1942403538743116
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/best.pt",
+      "checkpoint_sha256": "fd6965a11657eceead1a6e405c35638150f9e5a41a2973dca0a9a657da1249eb",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 13.205545336393326,
+        "mean_error": 15.486907321375806,
+        "risk_at_coverage": {
+          "0.50": 14.27893411281283,
+          "0.80": 13.809586984911723,
+          "0.90": 14.291561854617527,
+          "1.00": 15.486907321375806
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24143242003499724
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 17.874948509037495,
+      "sample_macro_rmse": 22.73681803047657,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 12.92311633589674,
+        "mean_error": 15.486907321375806,
+        "risk_at_coverage": {
+          "0.50": 13.095526694383448,
+          "0.80": 14.817291954019717,
+          "0.90": 15.040653439272551,
+          "1.00": 15.486907321375806
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20320623764886822
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/best.pt",
+      "checkpoint_sha256": "fd6965a11657eceead1a6e405c35638150f9e5a41a2973dca0a9a657da1249eb",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 13.262565708127681,
+        "mean_error": 15.530002245483411,
+        "risk_at_coverage": {
+          "0.50": 14.37423264534256,
+          "0.80": 13.834831963781442,
+          "0.90": 14.302726528873057,
+          "1.00": 15.530002245483411
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24409438783473186
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 17.987487584352493,
+      "sample_macro_rmse": 22.81952501833439,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 12.917732414713486,
+        "mean_error": 15.530002245483411,
+        "risk_at_coverage": {
+          "0.50": 13.16444260098773,
+          "0.80": 14.766788864939148,
+          "0.90": 15.154350232199334,
+          "1.00": 15.530002245483411
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20224612236704306
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/best.pt",
+      "checkpoint_sha256": "fd6965a11657eceead1a6e405c35638150f9e5a41a2973dca0a9a657da1249eb",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 14.611939688018385,
+        "mean_error": 15.84610058268029,
+        "risk_at_coverage": {
+          "0.50": 14.963836660537504,
+          "0.80": 15.758100543151913,
+          "0.90": 16.01982371808446,
+          "1.00": 15.84610058268029
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.0006896620515087415
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 18.380917116999626,
+      "sample_macro_rmse": 23.322454631328583,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.87168251904007,
+        "mean_error": 15.84610058268029,
+        "risk_at_coverage": {
+          "0.50": 16.275625758519322,
+          "0.80": 16.638441045627086,
+          "0.90": 16.249508974626806,
+          "1.00": 15.84610058268029
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.024362155713231606
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261208/best.pt",
+      "checkpoint_sha256": "fd6965a11657eceead1a6e405c35638150f9e5a41a2973dca0a9a657da1249eb",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 15.190994183557603,
+        "mean_error": 17.11818250056823,
+        "risk_at_coverage": {
+          "0.50": 15.690003984746342,
+          "0.80": 15.51710976242527,
+          "0.90": 15.96990886029067,
+          "1.00": 17.11818250056823
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2042711945933285
+      },
+      "mode": "B3_qu",
+      "sample_macro_mean": 20.024782478809357,
+      "sample_macro_rmse": 25.107113912701607,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.926859917606755,
+        "mean_error": 17.11818250056823,
+        "risk_at_coverage": {
+          "0.50": 15.469754431558004,
+          "0.80": 16.35587317445014,
+          "0.90": 16.677706618625223,
+          "1.00": 17.11818250056823
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1592987232508177
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "checkpoint_sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "checkpoint_step": 2400,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 13.506052284411792,
+        "mean_error": 15.52386996795303,
+        "risk_at_coverage": {
+          "0.50": 14.645939723430576,
+          "0.80": 13.856243137614218,
+          "0.90": 14.358241625672445,
+          "1.00": 15.52386996795303
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24333305401663335
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.086698204278946,
+      "sample_macro_rmse": 23.0435321778059,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 12.766425910193425,
+        "mean_error": 15.52386996795303,
+        "risk_at_coverage": {
+          "0.50": 12.926574649153302,
+          "0.80": 14.480229676411586,
+          "0.90": 15.069723137599913,
+          "1.00": 15.52386996795303
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21243673844976133
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "checkpoint_sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "checkpoint_step": 2400,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 13.473314644599752,
+        "mean_error": 16.512007403689605,
+        "risk_at_coverage": {
+          "0.50": 13.421257145728022,
+          "0.80": 14.771629753121399,
+          "0.90": 15.89162900479477,
+          "1.00": 16.512007403689605
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2848566365833651
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 19.60672538727522,
+      "sample_macro_rmse": 25.175492465496063,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 13.598866837745136,
+        "mean_error": 16.512007403689605,
+        "risk_at_coverage": {
+          "0.50": 13.975596956267738,
+          "0.80": 15.58273020821408,
+          "0.90": 16.037844348892527,
+          "1.00": 16.512007403689605
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.19486804204354127
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "checkpoint_sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "checkpoint_step": 2400,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 13.547772903449474,
+        "mean_error": 15.548563503919661,
+        "risk_at_coverage": {
+          "0.50": 14.690263132194307,
+          "0.80": 13.835361663053469,
+          "0.90": 14.348463485653044,
+          "1.00": 15.548563503919661
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24736365147376177
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.134670421481133,
+      "sample_macro_rmse": 23.056531965732574,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 13.015723514039593,
+        "mean_error": 15.548563503919661,
+        "risk_at_coverage": {
+          "0.50": 13.313693328007535,
+          "0.80": 14.912395504805627,
+          "0.90": 15.203921670031221,
+          "1.00": 15.548563503919661
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18071302378559326
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "checkpoint_sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "checkpoint_step": 2400,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 13.506052284411792,
+        "mean_error": 15.52386996795303,
+        "risk_at_coverage": {
+          "0.50": 14.645939723430576,
+          "0.80": 13.856243137614218,
+          "0.90": 14.358241625672445,
+          "1.00": 15.52386996795303
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24333305401663335
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.086698204278946,
+      "sample_macro_rmse": 23.0435321778059,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 12.900173608861024,
+        "mean_error": 15.52386996795303,
+        "risk_at_coverage": {
+          "0.50": 13.105141046137762,
+          "0.80": 14.868455894933026,
+          "0.90": 15.101843276114414,
+          "1.00": 15.52386996795303
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.19441818610922154
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "checkpoint_sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "checkpoint_step": 2400,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 13.5345334074005,
+        "mean_error": 15.551736952689764,
+        "risk_at_coverage": {
+          "0.50": 14.672914960399941,
+          "0.80": 13.853879221063842,
+          "0.90": 14.352137430978082,
+          "1.00": 15.551736952689764
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2475331296469544
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.139606051146984,
+      "sample_macro_rmse": 23.079315707087517,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 12.936219206371355,
+        "mean_error": 15.551736952689764,
+        "risk_at_coverage": {
+          "0.50": 13.209484386210047,
+          "0.80": 14.812524840422734,
+          "0.90": 15.195870098922086,
+          "1.00": 15.551736952689764
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.18923022617020377
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "checkpoint_sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "checkpoint_step": 2400,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 15.057998508922639,
+        "mean_error": 16.05747357905777,
+        "risk_at_coverage": {
+          "0.50": 15.401707106687857,
+          "0.80": 15.973689221484772,
+          "0.90": 16.2417794823929,
+          "1.00": 16.05747357905777
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.02778974890642993
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 19.01385797560215,
+      "sample_macro_rmse": 24.256456404924393,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 15.35793675001448,
+        "mean_error": 16.05747357905777,
+        "risk_at_coverage": {
+          "0.50": 16.58085995708946,
+          "0.80": 16.813894123244314,
+          "0.90": 16.46064745329978,
+          "1.00": 16.05747357905777
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.011308062146418777
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "checkpoint_sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "checkpoint_step": 2400,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 14.96604852895257,
+        "mean_error": 16.77492562500507,
+        "risk_at_coverage": {
+          "0.50": 15.38898393496632,
+          "0.80": 15.089917051720983,
+          "0.90": 15.525691584237327,
+          "1.00": 16.77492562500507
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21277487986942734
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 19.73566683381796,
+      "sample_macro_rmse": 24.902839332818985,
+      "samples": 64,
+      "seed": 20261206,
+      "soft_measurement_confidence": {
+        "aurc": 14.652131366971599,
+        "mean_error": 16.77492562500507,
+        "risk_at_coverage": {
+          "0.50": 15.246542356118878,
+          "0.80": 16.03083587123433,
+          "0.90": 16.344551099834504,
+          "1.00": 16.77492562500507
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.14224033128741315
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/best.pt",
+      "checkpoint_sha256": "4cfd2c38134092e1c6aa59a6ae0a66201030c4cd06f32ae606dc6c1d14871a27",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 13.280892338690888,
+        "mean_error": 15.762085299486271,
+        "risk_at_coverage": {
+          "0.50": 14.675175512678322,
+          "0.80": 14.10003813274372,
+          "0.90": 14.603604397584458,
+          "1.00": 15.762085299486271
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24423568930620382
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.234381087124348,
+      "sample_macro_rmse": 23.351074144244194,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 12.881930977847123,
+        "mean_error": 15.762085299486271,
+        "risk_at_coverage": {
+          "0.50": 13.148223579222277,
+          "0.80": 14.715792122691898,
+          "0.90": 15.302021950983095,
+          "1.00": 15.762085299486271
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.22296505427147473
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/best.pt",
+      "checkpoint_sha256": "4cfd2c38134092e1c6aa59a6ae0a66201030c4cd06f32ae606dc6c1d14871a27",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 13.024288829198499,
+        "mean_error": 16.40479594352904,
+        "risk_at_coverage": {
+          "0.50": 13.27357903701122,
+          "0.80": 14.584961130183189,
+          "0.90": 15.71739762582347,
+          "1.00": 16.40479594352904
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.29326299448457643
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 19.247526317834854,
+      "sample_macro_rmse": 24.713134214282036,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 13.350253689225916,
+        "mean_error": 16.40479594352904,
+        "risk_at_coverage": {
+          "0.50": 13.707509538890545,
+          "0.80": 15.436488776967412,
+          "0.90": 15.917648525312957,
+          "1.00": 16.40479594352904
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21019510196106359
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/best.pt",
+      "checkpoint_sha256": "4cfd2c38134092e1c6aa59a6ae0a66201030c4cd06f32ae606dc6c1d14871a27",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 13.307272520417875,
+        "mean_error": 15.766947100225522,
+        "risk_at_coverage": {
+          "0.50": 14.740342066392913,
+          "0.80": 14.082018795265315,
+          "0.90": 14.588253718609534,
+          "1.00": 15.766947100225522
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24347788119766225
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.286048516631126,
+      "sample_macro_rmse": 23.39838355779648,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 13.129840399052581,
+        "mean_error": 15.766947100225522,
+        "risk_at_coverage": {
+          "0.50": 13.53618568533742,
+          "0.80": 15.149017136016676,
+          "0.90": 15.435156589722624,
+          "1.00": 15.766947100225522
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.19166507117658582
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/best.pt",
+      "checkpoint_sha256": "4cfd2c38134092e1c6aa59a6ae0a66201030c4cd06f32ae606dc6c1d14871a27",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 13.280892338690888,
+        "mean_error": 15.762085299486271,
+        "risk_at_coverage": {
+          "0.50": 14.675175512678322,
+          "0.80": 14.10003813274372,
+          "0.90": 14.603604397584458,
+          "1.00": 15.762085299486271
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24423568930620382
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.234381087124348,
+      "sample_macro_rmse": 23.351074144244194,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 13.01811058452972,
+        "mean_error": 15.762085299486271,
+        "risk_at_coverage": {
+          "0.50": 13.32967396347555,
+          "0.80": 15.135412992112412,
+          "0.90": 15.33426141677061,
+          "1.00": 15.762085299486271
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20494880451804784
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/best.pt",
+      "checkpoint_sha256": "4cfd2c38134092e1c6aa59a6ae0a66201030c4cd06f32ae606dc6c1d14871a27",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 13.27824957233357,
+        "mean_error": 15.773026150159845,
+        "risk_at_coverage": {
+          "0.50": 14.69810020571661,
+          "0.80": 14.084574334734565,
+          "0.90": 14.580870525242023,
+          "1.00": 15.773026150159845
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24553115275809273
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.281059227883816,
+      "sample_macro_rmse": 23.40664714574814,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 13.054808836388956,
+        "mean_error": 15.773026150159845,
+        "risk_at_coverage": {
+          "0.50": 13.434165155908236,
+          "0.80": 15.049398257883942,
+          "0.90": 15.420044440280382,
+          "1.00": 15.773026150159845
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1995903210400822
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/best.pt",
+      "checkpoint_sha256": "4cfd2c38134092e1c6aa59a6ae0a66201030c4cd06f32ae606dc6c1d14871a27",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 14.715829481483132,
+        "mean_error": 15.972054689602244,
+        "risk_at_coverage": {
+          "0.50": 15.354245412725914,
+          "0.80": 15.855142709414247,
+          "0.90": 16.12797707853634,
+          "1.00": 15.972054689602244
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.013304562818350144
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.684524960815907,
+      "sample_macro_rmse": 23.916213750839233,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 15.127215005588948,
+        "mean_error": 15.972054689602244,
+        "risk_at_coverage": {
+          "0.50": 16.655544344780488,
+          "0.80": 16.75241573450786,
+          "0.90": 16.310792249776473,
+          "1.00": 15.972054689602244
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.024845892681592593
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261207/best.pt",
+      "checkpoint_sha256": "4cfd2c38134092e1c6aa59a6ae0a66201030c4cd06f32ae606dc6c1d14871a27",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 14.947314716923684,
+        "mean_error": 17.17050446982176,
+        "risk_at_coverage": {
+          "0.50": 15.6990997717617,
+          "0.80": 15.527910613719486,
+          "0.90": 15.938939066053189,
+          "1.00": 17.17050446982176
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21374290710939983
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 19.982672303915024,
+      "sample_macro_rmse": 25.291672319173813,
+      "samples": 64,
+      "seed": 20261207,
+      "soft_measurement_confidence": {
+        "aurc": 14.802531936458646,
+        "mean_error": 17.17050446982176,
+        "risk_at_coverage": {
+          "0.50": 15.5381293490546,
+          "0.80": 16.432923574133174,
+          "0.90": 16.75531837265217,
+          "1.00": 17.17050446982176
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.1550488620075947
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/best.pt",
+      "checkpoint_sha256": "5697f268c29874df44c576957903d3e18c830a8e53d165e4366a404ea385eb86",
+      "checkpoint_step": 3000,
+      "condition": "clean",
+      "hard_valid_confidence": {
+        "aurc": 13.27993604056443,
+        "mean_error": 15.612980492682999,
+        "risk_at_coverage": {
+          "0.50": 14.478018686833051,
+          "0.80": 13.935280217028858,
+          "0.90": 14.44888578860113,
+          "1.00": 15.612980492682999
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24966563498175529
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.180266104638577,
+      "sample_macro_rmse": 23.1689246147871,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 12.670736937152475,
+        "mean_error": 15.612980492682999,
+        "risk_at_coverage": {
+          "0.50": 12.829985794780022,
+          "0.80": 14.487042800935521,
+          "0.90": 15.120336609417263,
+          "1.00": 15.612980492682999
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.23419621763685589
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/best.pt",
+      "checkpoint_sha256": "5697f268c29874df44c576957903d3e18c830a8e53d165e4366a404ea385eb86",
+      "checkpoint_step": 3000,
+      "condition": "low_signal",
+      "hard_valid_confidence": {
+        "aurc": 13.03084180604137,
+        "mean_error": 16.362258329688547,
+        "risk_at_coverage": {
+          "0.50": 13.228412796530934,
+          "0.80": 14.527917445112093,
+          "0.90": 15.662563372148227,
+          "1.00": 16.362258329688547
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.29435674760181835
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 19.12484297156334,
+      "sample_macro_rmse": 24.505412980914116,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 13.376653849721155,
+        "mean_error": 16.362258329688547,
+        "risk_at_coverage": {
+          "0.50": 13.708690986695727,
+          "0.80": 15.40434071604534,
+          "0.90": 15.874924827098127,
+          "1.00": 16.362258329688547
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.2098629573912454
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/best.pt",
+      "checkpoint_sha256": "5697f268c29874df44c576957903d3e18c830a8e53d165e4366a404ea385eb86",
+      "checkpoint_step": 3000,
+      "condition": "shot_read",
+      "hard_valid_confidence": {
+        "aurc": 13.384826912761511,
+        "mean_error": 15.695019689584097,
+        "risk_at_coverage": {
+          "0.50": 14.597254307052255,
+          "0.80": 13.976931245487089,
+          "0.90": 14.501742002665273,
+          "1.00": 15.695019689584097
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24875149177641434
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.287406034767628,
+      "sample_macro_rmse": 23.236862376332283,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 12.970847471302637,
+        "mean_error": 15.695019689584097,
+        "risk_at_coverage": {
+          "0.50": 13.254204689771992,
+          "0.80": 14.98585163779303,
+          "0.90": 15.321395585471482,
+          "1.00": 15.695019689584097
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20075716285600406
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/best.pt",
+      "checkpoint_sha256": "5697f268c29874df44c576957903d3e18c830a8e53d165e4366a404ea385eb86",
+      "checkpoint_step": 3000,
+      "condition": "quantized_8bit",
+      "hard_valid_confidence": {
+        "aurc": 13.27993604056443,
+        "mean_error": 15.612980492682999,
+        "risk_at_coverage": {
+          "0.50": 14.478018686833051,
+          "0.80": 13.935280217028858,
+          "0.90": 14.44888578860113,
+          "1.00": 15.612980492682999
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24966563498175529
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.180266104638577,
+      "sample_macro_rmse": 23.1689246147871,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 12.804704273607596,
+        "mean_error": 15.612980492682999,
+        "risk_at_coverage": {
+          "0.50": 13.000254306124948,
+          "0.80": 14.883990308890498,
+          "0.90": 15.154244023328053,
+          "1.00": 15.612980492682999
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21591166879102494
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/best.pt",
+      "checkpoint_sha256": "5697f268c29874df44c576957903d3e18c830a8e53d165e4366a404ea385eb86",
+      "checkpoint_step": 3000,
+      "condition": "angle_offset_1deg",
+      "hard_valid_confidence": {
+        "aurc": 13.35226245220448,
+        "mean_error": 15.688325902783882,
+        "risk_at_coverage": {
+          "0.50": 14.561099393756775,
+          "0.80": 13.98249438224016,
+          "0.90": 14.497818046993288,
+          "1.00": 15.688325902783882
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.24899798065187237
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.271884001791477,
+      "sample_macro_rmse": 23.24053131043911,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 12.903768120475672,
+        "mean_error": 15.688325902783882,
+        "risk_at_coverage": {
+          "0.50": 13.143743047337953,
+          "0.80": 14.88242916529937,
+          "0.90": 15.298984124149179,
+          "1.00": 15.688325902783882
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.20657349620653873
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/best.pt",
+      "checkpoint_sha256": "5697f268c29874df44c576957903d3e18c830a8e53d165e4366a404ea385eb86",
+      "checkpoint_step": 3000,
+      "condition": "saturation",
+      "hard_valid_confidence": {
+        "aurc": 14.698376007745756,
+        "mean_error": 15.967702496001875,
+        "risk_at_coverage": {
+          "0.50": 15.180279422868656,
+          "0.80": 15.866265543922689,
+          "0.90": 16.144414900619008,
+          "1.00": 15.967702496001875
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.011332132857317026
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 18.371601909399033,
+      "sample_macro_rmse": 23.39308287203312,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.926372979340712,
+        "mean_error": 15.967702496001875,
+        "risk_at_coverage": {
+          "0.50": 16.425771768416677,
+          "0.80": 16.737992402662627,
+          "0.90": 16.351249741311904,
+          "1.00": 15.967702496001875
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": -0.020044710072863788
+      }
+    },
+    {
+      "checkpoint": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261208/best.pt",
+      "checkpoint_sha256": "5697f268c29874df44c576957903d3e18c830a8e53d165e4366a404ea385eb86",
+      "checkpoint_step": 3000,
+      "condition": "blur_shift",
+      "hard_valid_confidence": {
+        "aurc": 15.101004052674911,
+        "mean_error": 17.31961150898341,
+        "risk_at_coverage": {
+          "0.50": 15.813964809866222,
+          "0.80": 15.636039918375197,
+          "0.90": 16.094063897903215,
+          "1.00": 17.31961150898341
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.21962371880965093
+      },
+      "mode": "B4_qu_valid",
+      "sample_macro_mean": 20.262529008090496,
+      "sample_macro_rmse": 25.494513973593712,
+      "samples": 64,
+      "seed": 20261208,
+      "soft_measurement_confidence": {
+        "aurc": 14.964254463444584,
+        "mean_error": 17.31961150898341,
+        "risk_at_coverage": {
+          "0.50": 15.492674774991833,
+          "0.80": 16.472747844705008,
+          "0.90": 16.831658963280237,
+          "1.00": 17.31961150898341
+        },
+        "samples": 150437,
+        "spearman_confidence_negative_error": 0.16340737442177314
+      }
+    }
+  ],
+  "claim_boundary": "Existing selected checkpoints are evaluated without retraining on a deterministic synthetic-development subset. This stress diagnosis cannot select a real-camera representation, validity threshold or final VFM.",
+  "conditions": {
+    "angle_offset_1deg": {
+      "bits": 12,
+      "kind": "angle",
+      "offset": 1.0,
+      "photon": 4095.0,
+      "read": 2.0
+    },
+    "blur_shift": {
+      "bits": 12,
+      "kind": "blur_shift",
+      "photon": 4095.0,
+      "read": 2.0
+    },
+    "clean": {
+      "bits": 16,
+      "kind": "clean",
+      "photon": 1000000000.0,
+      "read": 0.0
+    },
+    "low_signal": {
+      "bits": 12,
+      "kind": "sensor",
+      "photon": 4095.0,
+      "read": 2.0,
+      "scale": 0.2
+    },
+    "quantized_8bit": {
+      "bits": 8,
+      "kind": "quantize",
+      "photon": 4095.0,
+      "read": 0.0
+    },
+    "saturation": {
+      "bits": 12,
+      "kind": "scale_clip",
+      "photon": 4095.0,
+      "read": 2.0,
+      "scale": 2.2
+    },
+    "shot_read": {
+      "bits": 12,
+      "kind": "sensor",
+      "photon": 4095.0,
+      "read": 2.0,
+      "scale": 1.0
+    }
+  },
+  "experiment": "sfpuel-frozen-representation-corruption-robustness-v1",
+  "identifiers": [
+    "00003_1Pas_001",
+    "00004_1Toy_001",
+    "00022_1Ora_001",
+    "00033_1The_001",
+    "00037_1The_001",
+    "00049_1Pap_001",
+    "00058_1Lap_001",
+    "00060_1Joy_001",
+    "00073_1Red_001",
+    "00079_1San_001",
+    "00081_1Pea_001",
+    "00085_1For_001",
+    "00087_1Box_001",
+    "00092_1Dol_001",
+    "00093_1Sku_001",
+    "00095_1Psy_001",
+    "00101_2ToyHam_001",
+    "00105_1Han_001",
+    "00112_1Asp_001",
+    "00122_1The_001",
+    "00124_1Jee_001",
+    "00135_1Chi_001",
+    "00140_1Hai_001",
+    "00167_1Ric_001",
+    "00171_1Pra_001",
+    "00172_1Gir_001",
+    "00180_1Lan_001",
+    "00183_1Boo_001",
+    "00212_1Che_001",
+    "00216_1Pom_001",
+    "00228_1Orn_001",
+    "00245_1Her_001",
+    "00249_1Wal_001",
+    "00273_1Chi_001",
+    "00285_1Tow_001",
+    "00287_2BamHor_001",
+    "00303_1Pap_001",
+    "00327_1Mer_001",
+    "00333_1Swo_001",
+    "00337_2PenPot_001",
+    "00362_1Ste_001",
+    "00389_1Cuc_001",
+    "00407_1Hel_001",
+    "00414_2SprSyr_001",
+    "00426_1Pea_001",
+    "00432_1Bun_001",
+    "00434_1Ban_001",
+    "00438_1Man_001",
+    "00440_1War_001",
+    "00442_1Par_001",
+    "00443_1Box_001",
+    "00446_1Pin_001",
+    "00456_2ToyRub_001",
+    "00486_1Toy_001",
+    "00491_1Dol_001",
+    "00502_1Whi_001",
+    "00504_1Toy_001",
+    "00517_1Dum_001",
+    "00522_1Plu_001",
+    "00524_1Lot_001",
+    "00534_1Fan_001",
+    "00550_1Boo_001",
+    "00556_1Too_001",
+    "00559_1Din_001"
+  ],
+  "seed": 20261204,
+  "wall_seconds": 916.6687829494476
+}

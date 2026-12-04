@@ -34,11 +34,21 @@ scripts/
   run_metric3d_baseline.py
   run_measurement_uncertainty_sweep.py
   run_normal_integration_sweep.py
+  run_normal_integration_supplement.py
+  run_generic_central_official_smoke.py
+  run_color_dofp_sampling_sweep.py
+  run_analytic_sfp_baseline.py
+  run_moge_baseline.py
+  run_sfpuel_corruption_robustness.py
+  summarize_public_polar_capability.py
+  summarize_supplementary_software.py
+  run_frozen_transfer_harness_smoke.py
+  run_near_field_light_coverage.py
   build_device_migration_inventory.py
 
 configs/      当前冻结协议
 evidence/     当前紧凑证据、split、环境与迁移清单
-tests/        当前18项单元测试
+tests/        当前26项单元测试
 ```
 
 ## 当前结果
@@ -48,13 +58,16 @@ tests/        当前18项单元测试
 - `RESULTS.md`
 - `P19_MULTITASK_SHARED_ENCODER.md`
 - `P20_COMPACT_3D_SOFTWARE_PREPARATION.md`
+- `P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md`
 
 核心结果：
 
 - SfPUEL synthetic development三seed：S₀ `24.526°`、repeat `24.499°`、raw4 `22.224°`、Q/U `19.519°`、Q/U＋固定valid `19.631°`；
 - Q/U三seed均胜S₀/repeat/raw4；固定解析valid未稳定胜Q/U；
 - Metric3D v2与DSINE已在13个同传感器S₀能力样本上跑通，但使用假设FOV，只作能力诊断；
+- MoGe v1、MoGe-2 ViT-S/L将同一能力集均值推进到13.572°、14.436°和10.878°；Poppy＋MoGe-2 ViT-L为8.965°，但需约42.73 s逐样例优化，均不得用于选择最终VFM；
 - RAW噪声传播与透视log-depth＋尺度锚软件链通过测试；
+- 64组冻结抗扰动诊断中Q/U在多数扰动保持最佳，固定valid只在blur＋shift下有小幅收益，仍未形成统一可信度规则；
 - P19共享M3减少63.21%常驻参数，但法向和反光稳定负迁移，共享Gate失败。
 
 ## 环境
