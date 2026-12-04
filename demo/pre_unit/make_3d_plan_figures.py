@@ -189,9 +189,9 @@ def method_landscape() -> None:
     parts.append('<text x="30" y="40" class="kicker">THREE REFERENCE SYSTEMS · DIFFERENT CLAIMS AND PROTOCOLS</text>')
     parts.append('<text x="30" y="83" class="title">强RGB先验、结构光真值与偏振物理分别提供不同能力</text>')
     panels = [
-        (30, INFO, INFO_SOFT, "RGB / VFM", "单幅S₀ RGB", "Metric3D v2 · DSINE · MoGe", "强开放域先验；仍有尺度、纹理复制和反射歧义"),
+        (30, INFO, INFO_SOFT, "RGB / VFM", "单幅S₀ RGB", "Metric3D v2 · DSINE · MoGe-2", "强开放域先验；仍有尺度、纹理复制和反射歧义"),
         (610, AMBER, AMBER_SOFT, "STRUCTURED LIGHT", "投影器＋相机序列", "离线扫描网格 · 真实尺度", "高精度GT；需要专用硬件、扫描和多视角配准"),
-        (1190, SUCCESS, SUCCESS_SOFT, "POLARIMETRIC 3D", "单帧DoFP＋已知灯", "DeepSfP · SPW · Polar-PS", "表面方向物理增量；受光照、噪声、材质与歧义限制"),
+        (1190, SUCCESS, SUCCESS_SOFT, "POLARIMETRIC 3D", "单帧DoFP＋已知灯", "SfPUEL · DINOv3-SfP · Poppy", "表面方向物理增量；受光照、噪声、材质与歧义限制"),
     ]
     for x, stroke, fill, title, input_text, refs, boundary in panels:
         parts.append(f'<rect x="{x}" y="120" width="550" height="415" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>')

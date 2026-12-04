@@ -4,7 +4,7 @@
 
 | 文件 | 来源 | 用途与边界 |
 |---|---|---|
-| `02-method-landscape.svg` | Metric3D v2、DSINE、MoGe、结构光综述、DeepSfP、SPW、Polar-PS的方法边界 | `make_3d_plan_figures.py`原创重绘，只表示输入、输出和协议关系，不跨论文排名 |
+| `02-method-landscape.svg` | Metric3D v2、DSINE、MoGe-2、结构光计量、SfPUEL、DINOv3-SfP、Poppy的方法边界 | `make_3d_plan_figures.py`原创重绘，只表示输入、输出和协议关系，不跨论文排名 |
 | `02-dehaze-comparison.webp` | Schechner等，*Polarization-Based Vision Through Haze*，Applied Optics 2003，Fig. 5 | 裁取“最佳偏振观测/物理恢复”示例；仅说明候选散射任务输出形态 |
 | `03-dehaze-network-focus.webp` | Zhou等，*Learning to Dehaze with Polarization*，NeurIPS 2021，Fig. 2 | 当前文献页中的受控偏振成像链示例，不代表本项目装置 |
 | `03-dino-sfp-architecture.webp` | Li等，*Revisiting Shape from Polarization in the Era of Vision Foundation Models*，arXiv:2603.04817v1，Fig. 2 | 冻结VFM与偏振分支的论文示例；无公开权重时只作能力锚点 |

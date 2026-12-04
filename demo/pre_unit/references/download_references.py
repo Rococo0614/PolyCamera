@@ -98,7 +98,7 @@ SOURCES = [
     dict(id="polar_brdf2020", year=2020, group="polar-geometry", title="Accurate Polarimetric BRDF for Real Polarization Scene Rendering", filename="kondo2020_polarimetric_brdf.pdf", url="https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123640222.pdf"),
     dict(id="deep_polar_3d2021", year=2021, group="polar-geometry", title="Deep Polarization Imaging for 3D Shape and SVBRDF Acquisition", filename="deschaintre2021_deep_polarization_3d.pdf", url="https://openaccess.thecvf.com/content/CVPR2021/papers/Deschaintre_Deep_Polarization_Imaging_for_3D_Shape_and_SVBRDF_Acquisition_CVPR_2021_paper.pdf"),
     dict(id="dofp_temporal_spatial2021", year=2021, group="measurement", title="Temporal and Spatial Error Model for Estimating the Measurement Precision of Division-of-Focal-Plane Polarimeters", filename=None, landing="https://doi.org/10.1364/OE.428202", access="open-landing-no-stable-direct-pdf-located"),
-    dict(id="dofp_noise2022", year=2022, group="measurement", title="Noise Analysis in Stokes Parameter Reconstruction for Division-of-Focal-Plane Polarimeters", filename=None, landing="https://doi.org/10.1364/AO.466540", access="open-landing-no-stable-direct-pdf-located"),
+    dict(id="dofp_noise2022", year=2022, group="measurement", title="Noise Analysis in Stokes Parameter Reconstruction for Division-of-Focal-Plane Polarimeters", filename=None, landing="https://doi.org/10.1364/AO.462059", access="open-landing-no-stable-direct-pdf-located"),
     dict(id="spw2022", year=2022, group="polar-geometry", title="Shape from Polarization for Complex Scenes in the Wild", filename="lei2022_cvpr_spw.pdf", url="https://openaccess.thecvf.com/content/CVPR2022/papers/Lei_Shape_From_Polarization_for_Complex_Scenes_in_the_Wild_CVPR_2022_paper.pdf"),
     dict(id="polar_ps2022", year=2022, group="controlled-light", title="Polar-Photometric Stereo Under Natural Illumination", filename="ding2022_polar_photometric_stereo.pdf", url="https://polarps.github.io/static/file/polarps.pdf"),
     dict(id="bini2022", year=2022, group="geometry", title="Bilateral Normal Integration", filename="cao2022_bilateral_normal_integration.pdf", url="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136610545.pdf"),
@@ -112,6 +112,18 @@ SOURCES = [
     dict(id="lipids2025", year=2025, group="controlled-light", title="LIPIDS: Learning-Based Illumination Planning in Discretized Light Space for Photometric Stereo", filename="tiwari2025_wacv_lipids.pdf", url="https://www.openaccess.thecvf.com/content/WACV2025/papers/Tiwari_LIPIDS_Learning-Based_Illumination_Planning_in_Discretized_Light_Space_for_Photometric_WACV_2025_paper.pdf"),
     dict(id="moge2025", year=2025, group="rgb-geometry", title="MoGe: Unlocking Accurate Monocular Geometry Estimation for Open-Domain Images with Optimal Training Supervision", filename="wang2025_cvpr_moge.pdf", url="https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_MoGe_Unlocking_Accurate_Monocular_Geometry_Estimation_for_Open-Domain_Images_with_CVPR_2025_paper.pdf"),
     dict(id="generic_normal_integration2025", year=2025, group="geometry", title="Discontinuity-Aware Normal Integration for Generic Central Camera Models", filename="milano2025_iccv_generic_normal_integration.pdf", url="https://openaccess.thecvf.com/content/ICCV2025/papers/Milano_Discontinuity-aware_Normal_Integration_for_Generic_Central_Camera_Models_ICCV_2025_paper.pdf"),
+    dict(id="moge2_2025", year=2025, group="rgb-geometry", title="MoGe-2: Accurate Monocular Geometry with Metric Scale and Sharp Details", filename="wang2025_neurips_moge2.pdf", url="https://proceedings.neurips.cc/paper_files/paper/2025/file/336572db3e99930814d6b328d4220cb6-Paper-Conference.pdf"),
+    dict(id="stablenormal2024", year=2024, group="rgb-geometry", title="StableNormal: Reducing Diffusion Variance for Stable and Sharp Normal", filename="ye2024_stablenormal.pdf", url="https://arxiv.org/pdf/2406.16864"),
+    dict(id="sfpuel2024", year=2024, group="polar-geometry", title="SfPUEL: Shape from Polarization under Unknown Environment Light", filename="lyu2024_neurips_sfpuel.pdf", url="https://proceedings.neurips.cc/paper_files/paper/2024/file/b0313c2f4501a81d0e0d4a1e8fbf4995-Paper-Conference.pdf"),
+    dict(id="poppy2026", year=2026, group="polar-geometry", title="Poppy: Polarization-Based Plug-and-Play Guidance for Enhancing Monocular Normal Estimation", filename="kim2026_eccv_poppy.pdf", url="https://arxiv.org/pdf/2603.27891"),
+    dict(id="deep_polar_sss2024", year=2024, group="polar-geometry", title="Deep Polarization Cues for Single-Shot Shape and Subsurface Scattering Estimation", filename="li2024_eccv_deep_polarization_sss.pdf", url="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/08385.pdf"),
+    dict(id="polarized3d2015", year=2015, group="polar-geometry", title="Polarized 3D: High-Quality Depth Sensing with Polarization Cues", filename="kadambi2015_iccv_polarized3d.pdf", url="https://openaccess.thecvf.com/content_iccv_2015/papers/Kadambi_Polarized_3D_High-Quality_ICCV_2015_paper.pdf"),
+    dict(id="coarse_depth_polar3d2024", year=2024, group="polar-geometry", title="High-Precision Polarization Imaging for Three-Dimensional Reconstruction Aided by a Separate Coarse Depth Map", filename=None, landing="https://doi.org/10.1364/AO.517452", access="open-fulltext-browser-pdf-download-blocked"),
+    dict(id="dofp_calibration2013", year=2013, group="measurement", title="Calibration Methods for Division-of-Focal-Plane Polarimeters", filename=None, landing="https://doi.org/10.1364/OE.21.021039", access="open-fulltext-browser-pdf-download-blocked"),
+    dict(id="color_dofp_demosaic2021", year=2021, group="measurement", title="Linear Polarization Demosaicking for Monochrome and Colour Polarization Focal Plane Arrays", filename="qiu2021_color_polarization_demosaicking.pdf", url="https://vccimaging.org/Publications/Simeng2021Demosaic/Simeng2021Demosaic.pdf"),
+    dict(id="vdi2634_part2_2012", year=2012, group="metrology-standard", title="VDI/VDE 2634 Part 2: Optical 3-D Measuring Systems—Optical Systems Based on Area Scanning", filename=None, landing="https://www.dinmedia.de/en/technical-rule/vdi-vde-2634-blatt-2/154896837", access="withdrawn-standard-replaced-by-iso-10360-13"),
+    dict(id="iso10360_13_2021", year=2021, group="metrology-standard", title="ISO 10360-13:2021—Acceptance and Reverification Tests for Optical 3D Coordinate Measuring Systems", filename=None, landing="https://www.iso.org/standard/74957.html", access="official-standard-metadata"),
+    dict(id="icasio2024_structured_light_metrology", year=2024, group="3d-system", title="VDI/VDE 2634-2 and ISO 10360-13 Performance Evaluation Tests, and Systematic Errors in Structured Light Systems", filename=None, landing="https://www.nist.gov/publications/vdivde-2634-2-and-iso-10360-13-performance-evaluation-tests-and-systematic-errors", access="official-landing-fulltext-link"),
     dict(id="gradnorm2018", year=2018, group="transfer", title="GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks", filename="chen2018_gradnorm.pdf", url="https://proceedings.mlr.press/v80/chen18a/chen18a.pdf"),
     dict(id="pcgrad2020", year=2020, group="transfer", title="Gradient Surgery for Multi-Task Learning", filename="yu2020_neurips_pcgrad.pdf", url="https://proceedings.neurips.cc/paper/2020/file/3fe78a8acf5fda99de95303940a2420c-Paper.pdf"),
     dict(id="cagrad2021", year=2021, group="transfer", title="Conflict-Averse Gradient Descent for Multi-Task Learning", filename="liu2021_cagrad.pdf", url="https://arxiv.org/pdf/2110.14048"),
@@ -176,12 +188,21 @@ def main() -> None:
         destination = ROOT / filename
         kind = source.get("kind", "pdf")
         try:
-            if not valid_file(destination, kind):
-                destination.unlink(missing_ok=True)
-                if source.get("local"):
-                    shutil.copy2(source["local"], destination)
+            local = Path(source["local"]) if source.get("local") else None
+            if local is not None:
+                same_file = local.resolve() == destination.resolve()
+                if same_file:
+                    if not valid_file(destination, kind):
+                        raise FileNotFoundError(f"archived local source is unavailable: {local}")
                 else:
-                    fetch(source["url"], destination, kind)
+                    if not valid_file(local, kind):
+                        raise RuntimeError(f"local source failed validation: {local}")
+                    if not valid_file(destination, kind) or sha256(local) != sha256(destination):
+                        destination.unlink(missing_ok=True)
+                        shutil.copy2(local, destination)
+            elif not valid_file(destination, kind):
+                destination.unlink(missing_ok=True)
+                fetch(source["url"], destination, kind)
             if not valid_file(destination, kind):
                 raise RuntimeError("copied/downloaded artifact failed validation")
             row.update(
