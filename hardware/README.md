@@ -11,7 +11,12 @@ hardware/
   bom/          BOM、供应商、料号、价格和采购状态
   firmware/     灯控源码、编译说明和烧录文件
   calibration/  坐标约定、标定步骤和小型参数JSON
+  turntable/    可选自动分度扩展资料；当前固定样件台主线不采购转台
 ```
+
+转台集成资料见 `turntable/README.md`，当前状态为暂停采购，仅供未来自动分度扩展参考。现阶段应先完成固定样件台、统一承力底座和重复定位夹具。
+
+当前结构主线是 `cad/polycamera_concept_v5.json`：680 x 680 mm、40 x 40 mm型材统一底架，600 mm框架实体外径，顶部固定相机，R280斜照灯，150 mm固定重复定位台，四组底架支承、四套独立三角加劲灯架和四个本地控制盒安装板。结构概念、SolidWorks装配和验证结果见 `cad/README.md`；未发布采购草案见 `bom/polycamera_v5_draft_bom.csv`。
 
 必须记录：
 

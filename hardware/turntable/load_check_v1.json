@@ -1,0 +1,77 @@
+{
+  "revision": "v1",
+  "date": "2026-12-06",
+  "status": "provisional_application_assumptions",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "inertia": "kg m2",
+    "torque": "N m",
+    "force": "N",
+    "angular_speed": "deg/s",
+    "angular_acceleration": "deg/s2"
+  },
+  "actuator": {
+    "model": "DGM130R-AZAK",
+    "table_inertia": 0.014738,
+    "permissible_torque": 12.0,
+    "maximum_holding_torque": 12.0,
+    "permissible_axial_load": 2000.0,
+    "permissible_moment": 160.0
+  },
+  "assumptions": {
+    "gravity": 9.80665,
+    "orientation": "horizontal_output_table",
+    "adapter": {
+      "material": "aluminium",
+      "density": 2700.0,
+      "outer_diameter": 0.15,
+      "inner_diameter": 0.062,
+      "thickness": 0.012,
+      "mass": 0.474737,
+      "inertia": 0.00156331
+    },
+    "fixture": {
+      "shape": "solid_disc",
+      "mass": 1.0,
+      "diameter": 0.15,
+      "inertia": 0.0028125
+    },
+    "sample": {
+      "shape": "rectangular_plate",
+      "mass": 5.0,
+      "width": 0.12,
+      "depth": 0.08,
+      "centred_inertia": 0.00866667,
+      "radial_offset": 0.06,
+      "parallel_axis_increment": 0.018
+    },
+    "operating_speed": 180.0,
+    "baseline_acceleration": 720.0,
+    "conservative_acceleration": 1800.0,
+    "commissioning_settle_time_ms": 500
+  },
+  "results": {
+    "external_mass": 6.474737,
+    "centred_total_inertia": 0.02778048,
+    "eccentric_total_inertia": 0.04578048,
+    "eccentric_torque_at_720_deg_s2": 0.575294,
+    "eccentric_torque_at_1800_deg_s2": 1.438236,
+    "torque_utilization_at_1800_deg_s2_percent": 11.9853,
+    "external_axial_load": 63.495,
+    "axial_load_utilization_percent": 3.1748,
+    "static_eccentric_moment": 2.941995,
+    "moment_utilization_percent": 1.83875,
+    "adjacent_45_deg_motion_time_s": 0.5,
+    "adjacent_45_deg_cycle_to_trigger_s": 1.0
+  },
+  "excluded_from_check": [
+    "bearing-life calculation",
+    "fastener stress and fatigue",
+    "mounting-plate stress and deflection",
+    "cable drag and friction",
+    "shock loading",
+    "measured vibration and settling",
+    "actual fixture and sample properties"
+  ]
+}

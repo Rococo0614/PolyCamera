@@ -23,8 +23,15 @@ outputs/
 *.obj
 *.stl
 
+# Licensed factory CAD and locally derived native vendor parts.
+hardware/drawings/FactoryData/
+hardware/cad/vendor/
+
 # Office lock files and local editor state.
 .~lock.*
+~$*.SLDPRT
+~$*.SLDASM
+~$*.SLDDRW
 .DS_Store
 
 # Keep only the 1920x1080 slide renders used by export_pptx.py.

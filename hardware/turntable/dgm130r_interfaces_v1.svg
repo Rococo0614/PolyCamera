@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="240mm" viewBox="0 0 420 240">
+  <style>
+    .outline { fill: none; stroke: #1f2933; stroke-width: 0.8; }
+    .feature { fill: none; stroke: #006d77; stroke-width: 0.8; }
+    .locator { fill: #e9c46a; stroke: #1f2933; stroke-width: 0.6; }
+    .construction { fill: none; stroke: #8d99ae; stroke-width: 0.35; stroke-dasharray: 3 2; }
+    .center { fill: none; stroke: #8d99ae; stroke-width: 0.3; stroke-dasharray: 8 2 1 2; }
+    .note { font: 5px Arial, sans-serif; fill: #1f2933; }
+    .small { font: 4px Arial, sans-serif; fill: #1f2933; }
+    .title { font: bold 7px Arial, sans-serif; fill: #1f2933; }
+  </style>
+  <rect x="1" y="1" width="418" height="238" class="outline"/>
+  <text x="12" y="14" class="title">DGM130R INTERFACE CONTROL - REV v1 - UNITS mm</text>
+  <text x="12" y="22" class="small">CSV coordinates control. View from output-table side. +Y is away from motor. Do not mirror locator pattern.</text>
+
+  <text x="25" y="37" class="title">FIXED SIDE / MOUNTING PLATE</text>
+  <g transform="translate(105 115) scale(1 -1)">
+    <rect x="-65" y="-65" width="130" height="130" class="construction"/>
+    <circle cx="0" cy="0" r="36" class="feature"/>
+    <circle cx="0" cy="-75" r="45" class="feature"/>
+    <line x1="-75" y1="0" x2="75" y2="0" class="center"/>
+    <line x1="0" y1="75" x2="0" y2="-130" class="center"/>
+    <circle cx="-55" cy="55" r="4" class="outline"/>
+    <circle cx="55" cy="55" r="4" class="outline"/>
+    <circle cx="-55" cy="-55" r="4" class="outline"/>
+    <circle cx="55" cy="-55" r="4" class="outline"/>
+    <circle cx="-60" cy="45" r="2.5" class="locator"/>
+    <circle cx="60" cy="-45" r="2.5" class="locator"/>
+  </g>
+  <text x="27" y="194" class="note">4 x M8 at (+/-55, +/-55), 13 N m max recommended</text>
+  <text x="27" y="202" class="note">Round pin (-60,+45); diamond pin (+60,-45)</text>
+  <text x="27" y="210" class="note">Minimum cutout: R36 at O + diameter 90 at (0,-75)</text>
+  <text x="78" y="229" class="note">MOTOR / CABLE DIRECTION (-Y)</text>
+  <line x1="105" y1="215" x2="105" y2="226" class="outline"/>
+  <path d="M102 222 L105 227 L108 222" class="outline"/>
+
+  <text x="235" y="37" class="title">OUTPUT TABLE / LOAD ADAPTER</text>
+  <g transform="translate(310 115) scale(1 -1)">
+    <circle cx="0" cy="0" r="75" class="outline"/>
+    <circle cx="0" cy="0" r="52" class="construction"/>
+    <circle cx="0" cy="0" r="31" class="feature"/>
+    <line x1="-82" y1="0" x2="82" y2="0" class="center"/>
+    <line x1="0" y1="82" x2="0" y2="-82" class="center"/>
+    <circle cx="45.033321" cy="26" r="2.75" class="outline"/>
+    <circle cx="0" cy="52" r="2.75" class="outline"/>
+    <circle cx="-45.033321" cy="26" r="2.75" class="outline"/>
+    <circle cx="-45.033321" cy="-26" r="2.75" class="outline"/>
+    <circle cx="0" cy="-52" r="2.75" class="outline"/>
+    <circle cx="45.033321" cy="-26" r="2.75" class="outline"/>
+    <circle cx="52" cy="0" r="2.5" class="locator"/>
+    <path d="M-54.5 -1.8 L-49.5 -1.8 L-49.5 1.8 L-54.5 1.8 Z" class="locator"/>
+  </g>
+  <text x="233" y="198" class="note">Adapter diameter 150 x 12; central bore diameter 62</text>
+  <text x="233" y="206" class="note">6 x M5 on diameter 104 PCD; first hole 30 deg from +X</text>
+  <text x="233" y="214" class="note">Round pin (+52,0); diamond pin (-52,0), relief along X</text>
+  <text x="233" y="222" class="small">Adapter counterbores and pin retention remain DESIGN REVIEW.</text>
+
+  <rect x="12" y="230" width="396" height="7" class="outline"/>
+  <text x="15" y="235" class="small">SOURCE: Oriental Motor HL-80002-14E and DGM130R dimensional drawing. See README for release gates.</text>
+</svg>

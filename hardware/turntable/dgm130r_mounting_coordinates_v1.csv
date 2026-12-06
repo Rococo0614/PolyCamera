@@ -1,0 +1,21 @@
+interface,feature_id,feature_type,x_mm,y_mm,size,z_spec_mm,quantity,tolerance_or_fit,status,notes
+reference,DATUM-O,output_axis,0,0,NA,NA,1,basic,controlled,"View from output-table side; +Y is away from motor"
+mounting_plate,BASE-M8-1,internal_thread,-55,55,M8,TBD,1,110 mm square,controlled,Actuator clearance hole is diameter 9 through
+mounting_plate,BASE-M8-2,internal_thread,55,55,M8,TBD,1,110 mm square,controlled,Actuator clearance hole is diameter 9 through
+mounting_plate,BASE-M8-3,internal_thread,-55,-55,M8,TBD,1,110 mm square,controlled,Actuator clearance hole is diameter 9 through
+mounting_plate,BASE-M8-4,internal_thread,55,-55,M8,TBD,1,110 mm square,controlled,Actuator clearance hole is diameter 9 through
+mounting_plate,BASE-PIN-R,round_locating_pin,-60,45,diameter 5,5 projection,1,match actuator diameter 5 +0.012/0,design-review,Secure pin to plate
+mounting_plate,BASE-PIN-D,diamond_locating_pin,60,-45,diameter 5,5 projection,1,relief along locator-centre line,design-review,Prevents overconstraint of 150 mm nominal centre distance
+mounting_plate,BASE-CUTOUT-A,minimum_clearance_circle,0,0,diameter 72,through,1,R36 minimum,controlled,Output-axis end of reference keyhole
+mounting_plate,BASE-CUTOUT-B,minimum_clearance_circle,0,-75,diameter 90,through,1,minimum,controlled,Motor-clearance end; may open through plate edge
+mounting_plate,BASE-MATERIAL,plate_requirement,0,0,steel or aluminium,10 minimum,1,flat mounting face,controlled,Outer profile and frame attachment remain open
+load_adapter,ADAPTER-OD,outer_diameter,0,0,diameter 150,12,1,design value,design-review,6061-T6 or 6082-T6 aluminium
+load_adapter,ADAPTER-BORE,through_bore,0,0,diameter 62,through,1,concentric to DATUM-O,design-review,
+load_adapter,ADAPTER-M5-1,through_counterbore,45.033321,26,diameter 5.5,CB diameter 9 x 5.5 deep,1,PCD diameter 104 +/-0.1,design-review,Aligns M5 table thread at 30 degrees
+load_adapter,ADAPTER-M5-2,through_counterbore,0,52,diameter 5.5,CB diameter 9 x 5.5 deep,1,PCD diameter 104 +/-0.1,design-review,Aligns M5 table thread at 90 degrees
+load_adapter,ADAPTER-M5-3,through_counterbore,-45.033321,26,diameter 5.5,CB diameter 9 x 5.5 deep,1,PCD diameter 104 +/-0.1,design-review,Aligns M5 table thread at 150 degrees
+load_adapter,ADAPTER-M5-4,through_counterbore,-45.033321,-26,diameter 5.5,CB diameter 9 x 5.5 deep,1,PCD diameter 104 +/-0.1,design-review,Aligns M5 table thread at 210 degrees
+load_adapter,ADAPTER-M5-5,through_counterbore,0,-52,diameter 5.5,CB diameter 9 x 5.5 deep,1,PCD diameter 104 +/-0.1,design-review,Aligns M5 table thread at 270 degrees
+load_adapter,ADAPTER-M5-6,through_counterbore,45.033321,-26,diameter 5.5,CB diameter 9 x 5.5 deep,1,PCD diameter 104 +/-0.1,design-review,Aligns M5 table thread at 330 degrees
+load_adapter,ADAPTER-PIN-R,round_locating_pin,52,0,diameter 5,5 maximum projection,1,match table diameter 5 +0.012/0,design-review,Retain pin in adapter; table bore depth is 6
+load_adapter,ADAPTER-PIN-D,diamond_locating_pin,-52,0,diameter 5,5 maximum projection,1,relief along X,design-review,Locator centre spacing is 104 +/-0.03

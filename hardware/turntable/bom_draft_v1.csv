@@ -1,0 +1,15 @@
+item_id,category,manufacturer,part_number,description,quantity,unit_cost,currency,supplier,procurement_status,serial_number,datasheet_sha256,notes
+TT-001,actuator,Oriental Motor,DGM130R-AZAK,DGII cross-roller rotary actuator without brake,1,,,Oriental Motor,superseded_by_normalized_bom,,,"Use hardware/bom/turntable_oriental_dgm130r.csv; public US price USD 2393"
+TT-002,driver,Oriental Motor,AZD-KD,24/48 VDC stored-data driver with Modbus RTU,1,,,Oriental Motor,superseded_by_normalized_bom,,,"Use hardware/bom/turntable_oriental_dgm130r.csv; CN1 and CN4 connectors reported included; confirm in quote"
+TT-003,encoder_cable,Oriental Motor,CC010VNF-E2,1 m encoder cable,1,,,Oriental Motor,selected,,,Confirm final cable length
+TT-004,motor_cable,Oriental Motor,CC010VZF2-M,1 m DC-input motor cable,1,,,Oriental Motor,selected,,,Confirm final cable length and bend radius
+TT-005,io_cable,Oriental Motor,CC24D010C-1,1 m assembled I/O cable,1,,,Oriental Motor,do_not_order_for_dc_baseline,,,AC-driver accessory retained only as draft history; use the AZD-KD CN4 connector/harness selected after I/O review
+TT-006,power_supply,MEAN WELL,NDR-120-24,24 VDC 5 A DIN-rail power supply,1,,,TBD,hold_for_insulation_confirmation,,,Nominal current is sufficient; release requires explicit reinforced-insulation evidence and final fusing/disconnect design
+TT-007,trigger_isolator,Phoenix Contact,2980636,PLC-OSC-24DC/48DC/500/W solid-state relay module,1,,,TBD,pending_validation,,,Camera-side electrical approval blocked by PHX050S input limits
+TT-008,camera_gpio_cable,LUCID Vision Labs,GPIO-8P20,8-pin JST GPIO cable 20 cm,1,,,LUCID Vision Labs,required,,,Line0 pin 8 green; OPTO GND pin 6 blue
+TT-009,communications,TBD,TBD,Isolated USB-to-RS-485 adapter,1,,,TBD,open,,,Must support reliable Modbus RTU and galvanic isolation
+TT-010,load_adapter,Custom,DGM130R-ADAPTER-V1,Diameter 150 x 12 aluminium load adapter,1,,,Machine shop,design_review,,,See mounting coordinate CSV
+TT-011,mounting_plate,Custom,DGM130R-BASE-V1,Minimum 10 mm steel or aluminium mounting plate,1,,,Machine shop,open,,,Outline and frame interface not frozen
+TT-012,load_fasteners,TBD,ISO-4762-M5X14,Socket-head screws for output table,6,,,TBD,design_review,,,Candidate only; verify counterbore and bottom clearance; tighten no more than 3.5 N m
+TT-013,locating_pins,TBD,TBD,Round and diamond locating-pin pairs for base and adapter,2,,,TBD,design_review,,,Custom stepped pins may be required
+TT-014,safety,TBD,TBD,Hardwired disconnect and emergency-stop function,1,,,TBD,open,,,Actuator has no brake; PC and Modbus are not safety functions

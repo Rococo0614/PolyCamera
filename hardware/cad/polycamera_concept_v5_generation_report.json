@@ -1,0 +1,113 @@
+{
+  "design_id": "polycamera_concept_v5",
+  "units": "mm",
+  "engineering_status": "connected_load_path_concept_pending_joint_and_stiffness_validation",
+  "triangle_count": 10876,
+  "group_triangle_counts": {
+    "frame": 5472,
+    "brace": 1728,
+    "camera_station": 560,
+    "stage": 192,
+    "pedestal": 24,
+    "base": 980,
+    "frame_support": 192,
+    "controller_panel": 144,
+    "mount": 1104,
+    "camera_lens": 144,
+    "light_bracket": 336
+  },
+  "bounds_mm": [
+    -344.0,
+    -344.0,
+    -188.0,
+    344.0,
+    344.0,
+    390.0
+  ],
+  "light_positions_mm": [
+    [
+      214.492,
+      0.0,
+      179.981
+    ],
+    [
+      0.0,
+      214.492,
+      179.981
+    ],
+    [
+      -214.492,
+      0.0,
+      179.981
+    ],
+    [
+      -0.0,
+      -214.492,
+      179.981
+    ]
+  ],
+  "structural_concept": {
+    "base_outer_size_mm": 680.0,
+    "base_profile_mm": [
+      40.0,
+      40.0
+    ],
+    "base_top_z_mm": -120.0,
+    "frame_centerline_radius_mm": 288.0,
+    "frame_outer_diameter_mm": 600.0,
+    "frame_outer_diameter_target_mm": 600.0,
+    "camera_effective_radius_mm": 350.0,
+    "camera_effective_radius_target_mm": 350.0,
+    "light_effective_radius_mm": 280.0,
+    "light_effective_radius_target_mm": 280.0,
+    "camera_station_plate_size_mm": 120.0,
+    "camera_station_plate_size_target_mm": 120.0,
+    "fixed_camera_station_anchor_radius_mm": 55.0,
+    "fixed_camera_station_anchor_radius_target_mm": 55.0,
+    "stage_stack_bottom_z_mm": -120.0,
+    "stage_to_base_contact_error_mm": 0.0,
+    "frame_support_count": 4,
+    "light_bracket_count": 4,
+    "minimum_primary_rib_to_light_centerline_mm": 151.669,
+    "required_primary_rib_to_light_envelope_mm": 36.45,
+    "minimum_latitude_brace_to_light_centerline_mm": 123.186,
+    "required_latitude_brace_to_light_envelope_mm": 33.45,
+    "equator_ring_to_light_mast_clearance_mm": 15.0,
+    "sample_envelope_mm": [
+      120.0,
+      80.0
+    ],
+    "sample_to_locator_pin_clearance_mm": 8.0,
+    "locator_pin_to_stage_edge_clearance_mm": 3.0,
+    "maximum_direct_head_to_controller_distance_mm": 291.964,
+    "maximum_nominal_routed_head_to_controller_length_mm": 350.246,
+    "available_head_to_controller_cable_length_mm": 600.0,
+    "checks": {
+      "stage_stack_contacts_common_base": true,
+      "frame_outer_diameter_matches_target": true,
+      "camera_effective_radius_within_frozen_range": true,
+      "light_effective_radius_within_frozen_range": true,
+      "camera_effective_radius_matches_frozen_target": true,
+      "light_effective_radius_matches_frozen_target": true,
+      "camera_station_plate_matches_frozen_target": true,
+      "camera_station_anchor_matches_frozen_target": true,
+      "four_direct_frame_supports": true,
+      "four_base_mounted_light_brackets": true,
+      "primary_ribs_clear_light_envelopes": true,
+      "latitude_braces_clear_light_envelopes": true,
+      "light_masts_clear_equator_ring": true,
+      "sample_envelope_clears_locator_pins": true,
+      "locator_pins_remain_on_stage": true,
+      "nominal_controller_cable_routes_fit": true,
+      "controller_panel_is_base_mounted": true,
+      "turntable_excluded": true
+    },
+    "limitations": [
+      "Concept geometry only; extrusion series, fasteners, clamp details, and tolerances are not released.",
+      "Clearance checks use conservative envelope distances, not full OEM-body collision analysis.",
+      "Cable-route length follows a nominal head-to-mast-to-controller polyline and still needs a flexible routing study.",
+      "Stiffness, strength, modal response, and loaded stability still require calculation and test."
+    ]
+  },
+  "status": "complete"
+}

@@ -1,0 +1,13 @@
+action,scope,mexe02_parameter,mexe02_value,modbus_value,modbus_upper,modbus_lower,industrial_read,industrial_write,update,notes
+set,ABZO,Mechanism settings,Prioritize ABZO setting,0,0x0FE0,0x0FE1,0x07F0,0x17F0,D,Copy ABZO fixed information with MEXE02 before other setup
+verify_only,mechanism,Electronic gear A,1,1,0x0380,0x0381,0x01C0,0x11C0,C,Expected DGM motor-vertical factory value
+verify_only,mechanism,Electronic gear B,2,2,0x0382,0x0383,0x01C1,0x11C1,C,Expected for gear ratio 18 and 0.01 degree output step
+verify_only,mechanism,Motor rotation direction,Positive side=Counterclockwise,0,0x0384,0x0385,0x01C2,0x11C2,C,Expected ABZO value; positive output-table rotation is clockwise
+set,coordinate,Initial coordinate generation & wrap coordinate setting,Manual setting,1,0x0FE4,0x0FE5,0x07F2,0x17F2,D,Required to define 0 through 360 degree coordinates
+set,coordinate,Wrap setting,Enable,1,0x038E,0x038F,0x01C7,0x11C7,C,
+set,coordinate,Initial coordinate generation & wrap setting range,18.0 rev,180,0x0392,0x0393,0x01C9,0x11C9,C,Network unit is 0.1 motor revolution
+set,coordinate,Initial coordinate generation & wrap range offset ratio,0.00 percent,0,0x0396,0x0397,0x01CB,0x11CB,C,Creates 0 through 359.99 degree output coordinates
+set,coordinate,Initial coordinate generation & wrap range offset value,0 steps,0,0x0398,0x0399,0x01CC,0x11CC,C,
+set,coordinate,The number of the RND-ZERO output in wrap range,1 division,1,0x039A,0x039B,0x01CD,0x11CD,C,One zero indication per output-table revolution
+set,motion,Starting speed,5 deg/s,500,0x0284,0x0285,0x0142,0x1142,B,Expected DGM unit conversion is 100 Hz per deg/s
+set,motion,Acceleration/deceleration unit,kHz/s,0,0x028E,0x028F,0x0147,0x1147,C,Required for raw rate value 72000 to mean 72 kHz/s or 720 deg/s2

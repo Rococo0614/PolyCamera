@@ -1,0 +1,17 @@
+scope,mexe02_parameter,set_value,value_name,modbus_upper,modbus_lower,industrial_read,industrial_write,update,notes
+USR-OUT0,User output (USR-OUT0) source A function,138,IN-POS,0x12C0,0x12C1,0x0960,0x1960,C,Completion source A
+USR-OUT0,User output (USR-OUT0) source A inverting mode,0,Non invert,0x12C4,0x12C5,0x0962,0x1962,C,
+USR-OUT0,User output (USR-OUT0) source B function,132,READY,0x12C8,0x12C9,0x0964,0x1964,C,READY remains low through Drive-complete delay
+USR-OUT0,User output (USR-OUT0) source B inverting mode,0,Non invert,0x12CC,0x12CD,0x0966,0x1966,C,
+USR-OUT0,User output (USR-OUT0) logical operation,0,AND,0x12D0,0x12D1,0x0968,0x1968,C,Initial value is OR and must be changed
+VIR-IN0,Virtual input (VIR-IN0) function,80,R0,0x1280,0x1281,0x0940,0x1940,C,General input used only for pulse generation
+VIR-IN0,Virtual input (VIR-IN0) source selection,180,USR-OUT0,0x1288,0x1289,0x0944,0x1944,C,
+VIR-IN0,Virtual input (VIR-IN0) inverting mode,0,Non invert,0x1290,0x1291,0x0948,0x1948,C,
+VIR-IN0,Virtual input (VIR-IN0) ON signal dead time,0,0 ms,0x1298,0x1299,0x094C,0x194C,C,Settling is controlled by per-operation Drive-complete delay
+VIR-IN0,Virtual input (VIR-IN0) 1 shot signal mode,1,Enable,0x12A0,0x12A1,0x0950,0x1950,C,Produces a fixed 250 us R0 pulse
+DOUT0,DOUT0 (normal) output function,80,R0_R,0x10C0,0x10C1,0x0860,0x1860,C,CN4 pin 7
+DOUT0,DOUT0 inverting mode,0,Non invert,0x10E0,0x10E1,0x0870,0x1870,C,
+DOUT0,DOUT0 composite output function,128,CONST-OFF,0x1120,0x1121,0x0890,0x1890,C,Keep default inactive second source
+DOUT0,DOUT0 composite inverting mode,0,Non invert,0x1140,0x1141,0x08A0,0x18A0,C,
+DOUT0,DOUT0 composite logical combination,1,OR,0x1160,0x1161,0x08B0,0x18B0,C,R0_R OR CONST-OFF equals R0_R
+DOUT0,DOUT0 OFF delay time,10,10 ms,0x11C0,0x11C1,0x08E0,0x18E0,C,Expected driver pulse is about 10.25 ms
