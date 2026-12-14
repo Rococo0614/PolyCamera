@@ -136,12 +136,24 @@ class PolarPyramidAdapter(nn.Module):
             ]
         )
 
-    def forward(self, values: torch.Tensor) -> tuple[torch.Tensor, ...]:
-        outputs = []
-        for block, projection in zip(self.blocks, self.projections):
+    def embed_patches(self, values: torch.Tensor) -> torch.Tensor:
+        """Shared first stride-four embedding, before illumination aggregation."""
+
+        for index in range(3):
+            values = self.blocks[0][index](values)
+        return values
+
+    def forward_from_patches(self, values: torch.Tensor) -> tuple[torch.Tensor, ...]:
+        for index in range(3, len(self.blocks[0])):
+            values = self.blocks[0][index](values)
+        outputs = [self.projections[0](values)]
+        for block, projection in zip(self.blocks[1:], self.projections[1:]):
             values = block(values)
             outputs.append(projection(values))
         return tuple(outputs)
+
+    def forward(self, values: torch.Tensor) -> tuple[torch.Tensor, ...]:
+        return self.forward_from_patches(self.embed_patches(values))
 
 
 class MultiScaleRestorationHead(nn.Module):

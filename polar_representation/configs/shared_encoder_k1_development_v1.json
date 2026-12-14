@@ -1,0 +1,117 @@
+{
+  "protocol": "shared-encoder-k1-independent-development-v1",
+  "frozen_on": "2026-12-14",
+  "purpose": "Evaluate the existing shared architecture at K=1 on existing surface-normal and scattering data, with unchanged task heads and paired legacy controls.",
+  "modes": ["legacy_polar", "shared_k1"],
+  "backbone": "nvidia/mit-b0",
+  "pretrained_path": "/mnt/ssd/polycamera_offline/cache/huggingface/hub/models--nvidia--mit-b0/snapshots/80983a413c30d36a39c20203974ae7807835e2b4",
+  "encoder": {
+    "freeze_backbone": true,
+    "capture_context_dim": 8,
+    "num_tasks": 1,
+    "fusion_width": 32,
+    "fusion_mode": "physics_gate",
+    "initial_injection": 0.1,
+    "set_attention_width": 32,
+    "set_num_queries": 4,
+    "set_num_heads": 4,
+    "light_fourier_bands": 4
+  },
+  "head_width": 64,
+  "measurement_loss_weight": 0.0,
+  "physics_policy": "Nominal analyzer Stokes are input evidence in release units. Preserve existing task supervision for the basic comparison; sensor radiometric calibration and task-component supervision are unavailable. No Fresnel or scattering decomposition loss is enabled.",
+  "initialization": "Construct the legacy encoder/head at each seed, retain that exact head initialization for either mode, and restart the seed before constructing the shared encoder. The visual backbone is frozen and SHA-256 audited.",
+  "training_common": {
+    "batch_size": 8,
+    "num_workers": 4,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "gradient_clip_norm": 1.0,
+    "precision": "bfloat16",
+    "augmentation": "aligned random crop only"
+  },
+  "tasks": {
+    "sfpuel": {
+      "split": "polar_representation/evidence/sfpuel_training_split_v1.json",
+      "split_sha256": "96b50cfd104db2e5bfa0d742d6d70657688f3f31bb6ef53285c11c19c95db416",
+      "root": "/mnt/ssd/polycamera_offline/datasets/sfpuel/training/data",
+      "paired_seeds": [20261206, 20261207, 20261208],
+      "input": "Four released RGB analyzer PNGs; nominal Stokes in processed-image units; appearance is their mean. No sensor-linear radiometry claim.",
+      "legacy_representation": "C5_qu",
+      "fit_samples": 17970,
+      "development_samples": 2007,
+      "training": {
+        "steps": 3000,
+        "patch_size": 256,
+        "learning_rate": 0.0002,
+        "sampler": "numeric-source-group-equal with replacement",
+        "loss": "masked cosine normal loss",
+        "validation_steps": [600, 1200, 1800, 2400, 3000]
+      },
+      "validation": {
+        "input_size": 512,
+        "batch_size": 1,
+        "primary": "group_macro_mean",
+        "checkpoint": "lowest group-macro angular MAE; angular RMSE breaks exact ties"
+      }
+    },
+    "umpd": {
+      "split": "polar_representation/evidence/umpd_scene_split_v1.json",
+      "split_sha256": "4248c2bfa638439ae32b2da737da6325e115f1e657b111c2dc6d2ca875ceb652",
+      "audit": "polar_representation/evidence/umpd_v1_audit.json",
+      "root": "/mnt/ssd/polycamera_offline/datasets/umpd/cache_v1",
+      "paired_seeds": [20261202, 20261203, 20261204],
+      "input": "Four cached half-resolution measured monochrome parity planes in the historical nominal angle order; native_channels=1. Absolute angle/radiometric calibration is not established.",
+      "legacy_representation": "C6_raw4",
+      "fit_samples": 74,
+      "development_samples": 20,
+      "residual_scale": 0.1,
+      "training": {
+        "steps": 1000,
+        "patch_size": 256,
+        "learning_rate": 0.00005,
+        "clean_sampling_probability": 0.35,
+        "sampler": "65% degraded scene-equal plus 35% clear scene-equal with replacement; paired deterministic crop seeds",
+        "loss": "MSE + 0.1 L1",
+        "validation_steps": [200, 400, 600, 800, 1000]
+      },
+      "validation": {
+        "short_side": 384,
+        "batch_size": 1,
+        "primary": "group_macro_psnr",
+        "clean_minimum_psnr": 30.0,
+        "checkpoint": "highest degraded scene-macro PSNR among checkpoints with clean scene-macro PSNR >= 30 dB; report an ineligible diagnostic if none qualify"
+      }
+    },
+    "cityscapes": {
+      "split": "polar_representation/evidence/cityscapes_dehaze_split_v1.json",
+      "split_sha256": "23f90d333889c697b2b2ed996652129f657501aefe0e5c033dbc47ffcc81dfd6",
+      "root": "/mnt/ssd/polycamera_offline/cache/cityscapes_dehaze_v1",
+      "paired_seeds": [20261209, 20261210, 20261211],
+      "input": "Existing deterministic synthetic raw3 generator at 0/45/90 degrees; explicit display appearance I0+I90 preserves the historical backbone and residual identity scale. These are not measured camera polarizations.",
+      "legacy_representation": "synthetic_raw3_plus_delta",
+      "fit_samples": 2637,
+      "development_samples": 338,
+      "residual_scale": 0.5,
+      "analyzer_noise_fraction": 0.02,
+      "training": {
+        "steps": 1500,
+        "patch_size": 240,
+        "learning_rate": 0.0001,
+        "sampler": "city-equal with replacement; same crop and synthesis seeds across modes",
+        "loss": "MSE + 0.1 L1",
+        "validation_steps": [300, 600, 900, 1200, 1500]
+      },
+      "validation": {
+        "crop_size": [240, 496],
+        "batch_size": 4,
+        "synthesis_seed": 20261220,
+        "primary": "group_macro_psnr",
+        "checkpoint": "highest city-macro PSNR; city-macro SSIM breaks exact ties"
+      }
+    }
+  },
+  "selection_boundary": "Read only frozen fit/development (UMPD validation). Do not read any public test observations or test metrics. No multi-frame, joint-training or frozen-transfer accuracy claim follows from these independent K=1 runs. Legacy and shared encoders differ in capacity; this is a basic architecture comparison, not a capacity-matched component attribution.",
+  "run_root": "/mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1"
+}

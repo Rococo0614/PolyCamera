@@ -1,0 +1,3016 @@
+{
+  "audit": {
+    "actual_paired_observation_hashes_verified": true,
+    "checkpoint_policy_and_file_hashes_verified": true,
+    "frozen_backbone_and_probe_frontend_updates_verified": true,
+    "full_scheduled_budget_and_development_ids_verified": true,
+    "identical_capacity_across_modes_verified": true,
+    "identical_model_and_head_initialization_verified": true,
+    "instance_city_aggregation_recomputed": true,
+    "public_test_observations_or_metrics_accessed": false
+  },
+  "base_protocol_sha256": "56e68c7299410a2ef8b968e21c6b0b9602432c33da678836568915675570a027",
+  "claim_boundary": "Freeze all weights, seeds, simulation distributions and budgets before formal runs. Read only the existing Cityscapes train-city fit/development cache and synthetic geometry. No public test observations/metrics, no real-camera, multi-light, joint-training or frozen-transfer accuracy claims. Report physical residuals and final quality together, including regressions; no post-hoc retuning.",
+  "code_sha256": {
+    "audit_helpers": "7240c9b07a73e796b725497c2059ebb160abcd910e66eb0ac1e220a56652dfbf",
+    "base_runner": "4666a885d9c996463d4570e7d51c440cf6d206618a9fa27b3c58e551436e5f5d",
+    "constraints": "db0bab2a542cbc2b32de8df5f9ccfdbce3eb11ebff52cb86ee70871553e3f4c5",
+    "encoder": "90b58979e84932fa84656240415d3d43d405f60037e7091140b771934796a774",
+    "input": "99c0a7d65cef88111bdebcdc775962c2b1dbd0bbe3daadbd4cbb71805eb7bada",
+    "losses": "fc102059df7e8d831af8e537860accd83ae0350c976b07607ee0c9e49f0b46a8",
+    "normal_head": "eaa5dad83762fd61cb4447539856b40b8e05ebcb66621fb7359bdd0f2e689337",
+    "restoration_head": "f2787934beca1ec3f77160918687de416c056e858f8a3f92c8cd4e0e1afd9d32",
+    "runner": "4d2df4cebaddcec3f18ab9c412eed085da46c4ffe87a16d9285cf4e7d1e8df63",
+    "set_frontend": "bda3e44d9a88ad81370507397ddb161a061ebf370b425015260dfbe63ff49c03",
+    "simulator": "01d5f709b20ed55663818bf9ed7a55ff35db390eb384b98b240fe15c05fde3c3",
+    "summarizer": "6fff3a55f2e3528bd03bb87471882444ca50b55cd961c34d3365b1b2bc3246e3"
+  },
+  "completed_runs": 24,
+  "config": "/home/jiangrui/PolyCamera/polar_representation/configs/simulation_physics_ablation_v1.json",
+  "config_sha256": "c5bee878c4c02701f3472f02a19db7cb985b6cf88e6faeb2ca2ca5fe137e64d1",
+  "experiment": "calibrated-simulation-physics-summary-v1",
+  "kind": "full-budget paired physical-loss ablation",
+  "paired_seeds": [
+    20261221,
+    20261222,
+    20261223
+  ],
+  "protocol": "calibrated-simulation-physics-ablation-v1",
+  "run_root": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1",
+  "tasks": {
+    "dehaze": {
+      "aggregation": "city macro",
+      "data": {
+        "calibrated_synthetic_observations": true,
+        "development_instances": 386,
+        "development_plan_sha256": "2be2974ee176849dcf020b6b9914e85a75020c2930e7fa43efc05e8e41f6a63e",
+        "fit_instances": 2637,
+        "public_test_accessed": false
+      },
+      "final_all_losses_vs_task_only": {
+        "all_pair_deltas_including_diagnostics": {
+          "clean_psnr": {
+            "mean": 5.196786996377384,
+            "n": 3,
+            "sample_sd": 1.5223657942741444
+          },
+          "clean_ssim": {
+            "mean": 0.153831603936851,
+            "n": 3,
+            "sample_sd": 0.052911441986266565
+          },
+          "formation_noise_normalized_rms": {
+            "mean": 0.37718509637051084,
+            "n": 3,
+            "sample_sd": 0.008721501847687465
+          },
+          "probe_analyzer_mae": {
+            "mean": -0.19231526930233808,
+            "n": 3,
+            "sample_sd": 0.008504360617170921
+          },
+          "probe_noise_normalized_rms": {
+            "mean": -69.16499380666644,
+            "n": 3,
+            "sample_sd": 3.6846650209124574
+          },
+          "psnr": {
+            "mean": -0.4263688105946007,
+            "n": 3,
+            "sample_sd": 0.05314723636272839
+          },
+          "ssim": {
+            "mean": -0.0216650832600954,
+            "n": 3,
+            "sample_sd": 0.00872232301960595
+          }
+        },
+        "delta_convention": "to minus from",
+        "eligible_pairs": 3,
+        "eligible_quality_pair_deltas": {
+          "clean_psnr": {
+            "mean": 5.196786996377384,
+            "n": 3,
+            "sample_sd": 1.5223657942741444
+          },
+          "clean_ssim": {
+            "mean": 0.153831603936851,
+            "n": 3,
+            "sample_sd": 0.052911441986266565
+          },
+          "formation_noise_normalized_rms": {
+            "mean": 0.37718509637051084,
+            "n": 3,
+            "sample_sd": 0.008721501847687465
+          },
+          "probe_analyzer_mae": {
+            "mean": -0.19231526930233808,
+            "n": 3,
+            "sample_sd": 0.008504360617170921
+          },
+          "probe_noise_normalized_rms": {
+            "mean": -69.16499380666644,
+            "n": 3,
+            "sample_sd": 3.6846650209124574
+          },
+          "psnr": {
+            "mean": -0.4263688105946007,
+            "n": 3,
+            "sample_sd": 0.05314723636272839
+          },
+          "ssim": {
+            "mean": -0.0216650832600954,
+            "n": 3,
+            "sample_sd": 0.00872232301960595
+          }
+        },
+        "from_mode": "task_only",
+        "probe_residual_reduced_pairs": 3,
+        "quality_improved_pairs": 0,
+        "rows": [
+          {
+            "both_eligible": true,
+            "delta": {
+              "clean_psnr": 5.377834530654695,
+              "clean_ssim": 0.14733473149438692,
+              "formation_noise_normalized_rms": 0.36849929241745194,
+              "probe_analyzer_mae": -0.1841099460928921,
+              "probe_noise_normalized_rms": -65.73849849018248,
+              "psnr": -0.47936766301820555,
+              "ssim": -0.0316784189165345
+            },
+            "probe_residual_reduced": true,
+            "quality_improved": false,
+            "seed": 20261221,
+            "task_physical_residual_reduced": false
+          },
+          {
+            "both_eligible": true,
+            "delta": {
+              "clean_psnr": 6.62053333537073,
+              "clean_ssim": 0.20969148073345423,
+              "formation_noise_normalized_rms": 0.3859418630647209,
+              "probe_analyzer_mae": -0.20109004528689844,
+              "probe_noise_normalized_rms": -73.06252709204625,
+              "psnr": -0.4266643459302877,
+              "ssim": -0.015720998431836997
+            },
+            "probe_residual_reduced": true,
+            "quality_improved": false,
+            "seed": 20261222,
+            "task_physical_residual_reduced": false
+          },
+          {
+            "both_eligible": true,
+            "delta": {
+              "clean_psnr": 3.5919931231067252,
+              "clean_ssim": 0.10446859958271182,
+              "formation_noise_normalized_rms": 0.37711413362935975,
+              "probe_analyzer_mae": -0.1917458165272237,
+              "probe_noise_normalized_rms": -68.69395583777059,
+              "psnr": -0.3730744228353089,
+              "ssim": -0.017595832431914704
+            },
+            "probe_residual_reduced": true,
+            "quality_improved": false,
+            "seed": 20261223,
+            "task_physical_residual_reduced": false
+          }
+        ],
+        "scope": "fixed final budget",
+        "task_physical_residual_reduced_pairs": 0,
+        "to_mode": "measurement_noise_task"
+      },
+      "input_and_truth_diagnostics": {
+        "gt_formation_noise_normalized_rms": 1.00004145039385,
+        "input_psnr": 12.161282138705204,
+        "input_ssim": 0.4700484248026234
+      },
+      "interpretation": "All-mode means and all-pair deltas retain ineligible diagnostic checkpoints. Only eligible pairs support quality claims. Physical residuals use those same checkpoints, with the fixed final budget reported separately. Three-seed sample SD is descriptive, not a significance claim.",
+      "modes": {
+        "measurement": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "clean_psnr": {
+              "mean": 31.857391008201475,
+              "n": 3,
+              "sample_sd": 1.3372629773801783
+            },
+            "clean_ssim": {
+              "mean": 0.7457374715142779,
+              "n": 3,
+              "sample_sd": 0.05945868933680959
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.405515108476034,
+              "n": 3,
+              "sample_sd": 0.15213989135131134
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.0460966985406585,
+              "n": 3,
+              "sample_sd": 0.004245927720118259
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 12.105327521844766,
+              "n": 3,
+              "sample_sd": 0.7338031316435323
+            },
+            "psnr": {
+              "mean": 21.03948677030365,
+              "n": 3,
+              "sample_sd": 0.1733527427753591
+            },
+            "ssim": {
+              "mean": 0.37343020347841466,
+              "n": 3,
+              "sample_sd": 0.01733409085937773
+            }
+          },
+          "mean_loss_components": {
+            "measurement": {
+              "mean": 20.21581056733926,
+              "n": 3,
+              "sample_sd": 1.074980733139722
+            },
+            "task": {
+              "mean": 0.013693060826741809,
+              "n": 3,
+              "sample_sd": 0.0002434951914053333
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 403587,
+              "trainable": 403587
+            }
+          },
+          "peak_gpu_memory_mib_max": 4548.794921875,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement/seed_20261221/best.pt",
+              "checkpoint_sha256": "73c8ab7360929b6059bd1d2eaa85644d584807564f9b97a8f58986a6d8cc4e07",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 33.1050595177343,
+                "clean_ssim": 0.800812187915047,
+                "formation_noise_normalized_rms": 6.444645267604408,
+                "probe_analyzer_mae": 0.04991434653819613,
+                "probe_noise_normalized_rms": 12.734972489533492,
+                "psnr": 21.070465411506017,
+                "ssim": 0.37095365594611157
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement/seed_20261221/result.json",
+              "full_result_sha256": "993290609e2164e9898bef1efee9f6396095b33fe86f52a8191c25d051676d8c",
+              "initial_head_sha256": "edce281583ca970e86e261ae504eee9be5249b62e0403d3b981b6a75ff1a1b96",
+              "initial_model_sha256": "1081dc1b4221627ceac1ad0ae92982e0cd1e57e7b3997904637944ec701a097f",
+              "observed_data_sha256": "9fa889077185b8041af6591e30b2fae4df8ea02519cbaaf8704a606dc9bbc181",
+              "plan_sha256": "07f6ddddab95551b8f913c824f03266724943d2fd3e84b8934ebea6bcc01c67c",
+              "seed": 20261221,
+              "selected_metrics": {
+                "clean_psnr": 33.1050595177343,
+                "clean_ssim": 0.800812187915047,
+                "formation_noise_normalized_rms": 6.444645267604408,
+                "probe_analyzer_mae": 0.04991434653819613,
+                "probe_noise_normalized_rms": 12.734972489533492,
+                "psnr": 21.070465411506017,
+                "ssim": 0.37095365594611157
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement/seed_20261222/best.pt",
+              "checkpoint_sha256": "29f966eefe44eb608b7a072db2eb3798998960bafb59fe4758bb021f1da0d1bb",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 30.4456705063081,
+                "clean_ssim": 0.6826977549741665,
+                "formation_noise_normalized_rms": 6.237632229827145,
+                "probe_analyzer_mae": 0.04152384094044219,
+                "probe_noise_normalized_rms": 11.299457741899454,
+                "psnr": 21.195261620706447,
+                "ssim": 0.3918693708306955
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement/seed_20261222/result.json",
+              "full_result_sha256": "8f2c8eed4d15ecacd4e8a8eb075600cffe020020b5b4943e4613e9ce8cb66bdc",
+              "initial_head_sha256": "e79bed456e385b6a75635972d0beae757d14e0bd70549d61cb90366b1bc19161",
+              "initial_model_sha256": "d0ec4fc104dc30549fca4fe2470cf132fb2685f4d71a601d8cc087b7ee537bed",
+              "observed_data_sha256": "b40b5a063d7a943d32f4444086bc0f20ec37a3aa8b1268a287f81e67790bf34b",
+              "plan_sha256": "6ea1795b4e3aef66f95c707df8981bdf4c03d1c9c23a8194c22c442fa4a38675",
+              "seed": 20261222,
+              "selected_metrics": {
+                "clean_psnr": 30.4456705063081,
+                "clean_ssim": 0.6826977549741665,
+                "formation_noise_normalized_rms": 6.237632229827145,
+                "probe_analyzer_mae": 0.04152384094044219,
+                "probe_noise_normalized_rms": 11.299457741899454,
+                "psnr": 21.195261620706447,
+                "ssim": 0.3918693708306955
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement/seed_20261223/best.pt",
+              "checkpoint_sha256": "444c31155978b00f81e68fbed1873a1099a7fd9b6953dab9263b2c65778739e3",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 32.02144300056202,
+                "clean_ssim": 0.7537024716536204,
+                "formation_noise_normalized_rms": 6.5342678279965485,
+                "probe_analyzer_mae": 0.046851908143337194,
+                "probe_noise_normalized_rms": 12.28155233410135,
+                "psnr": 20.852733278698484,
+                "ssim": 0.35746758365843684
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement/seed_20261223/result.json",
+              "full_result_sha256": "861e3e2db98dc640be47e3237e9591cde1bacfa6578a05a7101db29a28a8318b",
+              "initial_head_sha256": "26d0353bdbf566e9c8986836cfd76bcd7f28f1f31e7e7e263bcac760398e8a83",
+              "initial_model_sha256": "df1e14e4aaa265629f1ad84db9560b22a9c07225c477d914adc577fdd734a9c4",
+              "observed_data_sha256": "f74ce0c4d52bbfd33f92dfaeaa01f74b202307a1824b2b9107bee2ea8ab8850d",
+              "plan_sha256": "f55cbb169efec7621412b9f99263115509db3dbbf21bae4c0f9a95d35cbc29de",
+              "seed": 20261223,
+              "selected_metrics": {
+                "clean_psnr": 31.317189855805847,
+                "clean_ssim": 0.7254563669363657,
+                "formation_noise_normalized_rms": 6.631412114831394,
+                "probe_analyzer_mae": 0.04896585312751935,
+                "probe_noise_normalized_rms": 12.883196776978343,
+                "psnr": 20.863928929827914,
+                "ssim": 0.3397354800847636
+              },
+              "selected_step": 600
+            }
+          ],
+          "selected_metrics": {
+            "clean_psnr": {
+              "mean": 31.622639959949414,
+              "n": 3,
+              "sample_sd": 1.355751563935881
+            },
+            "clean_ssim": {
+              "mean": 0.7363221032751931,
+              "n": 3,
+              "sample_sd": 0.05980219884648997
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.437896537420983,
+              "n": 3,
+              "sample_sd": 0.19697666988201007
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.04680134686871922,
+              "n": 3,
+              "sample_sd": 0.004594993096270522
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 12.30587566947043,
+              "n": 3,
+              "sample_sd": 0.8747287542714749
+            },
+            "psnr": {
+              "mean": 21.043218654013458,
+              "n": 3,
+              "sample_sd": 0.16733836187974366
+            },
+            "ssim": {
+              "mean": 0.3675195022871902,
+              "n": 3,
+              "sample_sd": 0.02623605724174276
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 61.69655810533368,
+            "n": 3,
+            "sample_sd": 0.5755066757650591
+          }
+        },
+        "measurement_noise": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "clean_psnr": {
+              "mean": 31.862082774246808,
+              "n": 3,
+              "sample_sd": 1.6224570326761434
+            },
+            "clean_ssim": {
+              "mean": 0.7447769507351849,
+              "n": 3,
+              "sample_sd": 0.07252784130073513
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.398597257760098,
+              "n": 3,
+              "sample_sd": 0.15828420500750773
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.046076501860051605,
+              "n": 3,
+              "sample_sd": 0.002418529925194104
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 12.164448128485567,
+              "n": 3,
+              "sample_sd": 0.7153135284460755
+            },
+            "psnr": {
+              "mean": 21.049703319306637,
+              "n": 3,
+              "sample_sd": 0.17898983592455442
+            },
+            "ssim": {
+              "mean": 0.37435677181696936,
+              "n": 3,
+              "sample_sd": 0.01747143588892502
+            }
+          },
+          "mean_loss_components": {
+            "measurement": {
+              "mean": 21.737390749255816,
+              "n": 3,
+              "sample_sd": 1.6737285255039187
+            },
+            "task": {
+              "mean": 0.013694968388784522,
+              "n": 3,
+              "sample_sd": 0.0002718155126528547
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 403587,
+              "trainable": 403587
+            }
+          },
+          "peak_gpu_memory_mib_max": 4548.794921875,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise/seed_20261221/best.pt",
+              "checkpoint_sha256": "c52f2ee42408bc5c46cd63c442afa359316e73fe8ea7d53cd8fe06f736619270",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 33.44656451372824,
+                "clean_ssim": 0.8146316589166721,
+                "formation_noise_normalized_rms": 6.446479328051794,
+                "probe_analyzer_mae": 0.043291974187403104,
+                "probe_noise_normalized_rms": 11.338480257705323,
+                "psnr": 21.08425137167477,
+                "ssim": 0.3709938690859818
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise/seed_20261221/result.json",
+              "full_result_sha256": "48468b7628a056b91fee3f5138887ce3b71be2d7796a7419cd5913b62a079bf6",
+              "initial_head_sha256": "edce281583ca970e86e261ae504eee9be5249b62e0403d3b981b6a75ff1a1b96",
+              "initial_model_sha256": "1081dc1b4221627ceac1ad0ae92982e0cd1e57e7b3997904637944ec701a097f",
+              "observed_data_sha256": "9fa889077185b8041af6591e30b2fae4df8ea02519cbaaf8704a606dc9bbc181",
+              "plan_sha256": "07f6ddddab95551b8f913c824f03266724943d2fd3e84b8934ebea6bcc01c67c",
+              "seed": 20261221,
+              "selected_metrics": {
+                "clean_psnr": 33.44656451372824,
+                "clean_ssim": 0.8146316589166721,
+                "formation_noise_normalized_rms": 6.446479328051794,
+                "probe_analyzer_mae": 0.043291974187403104,
+                "probe_noise_normalized_rms": 11.338480257705323,
+                "psnr": 21.08425137167477,
+                "ssim": 0.3709938690859818
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise/seed_20261222/best.pt",
+              "checkpoint_sha256": "fbda73ad8fb544fa940227ae92a65c9b481c6847da11b64bc2569f126de7c84f",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 30.204145632238678,
+                "clean_ssim": 0.6698430025329193,
+                "formation_noise_normalized_rms": 6.221900305991376,
+                "probe_analyzer_mae": 0.04728412759291282,
+                "probe_noise_normalized_rms": 12.57993232526942,
+                "psnr": 21.20890077926828,
+                "ssim": 0.39326521467654746
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise/seed_20261222/result.json",
+              "full_result_sha256": "6cb48f62e15a1bfd27d41e6ba4099f622eb155e30b20cdd0ae398c47f6f68cd8",
+              "initial_head_sha256": "e79bed456e385b6a75635972d0beae757d14e0bd70549d61cb90366b1bc19161",
+              "initial_model_sha256": "d0ec4fc104dc30549fca4fe2470cf132fb2685f4d71a601d8cc087b7ee537bed",
+              "observed_data_sha256": "b40b5a063d7a943d32f4444086bc0f20ec37a3aa8b1268a287f81e67790bf34b",
+              "plan_sha256": "6ea1795b4e3aef66f95c707df8981bdf4c03d1c9c23a8194c22c442fa4a38675",
+              "seed": 20261222,
+              "selected_metrics": {
+                "clean_psnr": 30.204145632238678,
+                "clean_ssim": 0.6698430025329193,
+                "formation_noise_normalized_rms": 6.221900305991376,
+                "probe_analyzer_mae": 0.04728412759291282,
+                "probe_noise_normalized_rms": 12.57993232526942,
+                "psnr": 21.20890077926828,
+                "ssim": 0.39326521467654746
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise/seed_20261223/best.pt",
+              "checkpoint_sha256": "6963437e30e400ac5d461b9f23494f25d64a44250ab27a08c0bcd4073cb30a69",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 31.935538176773502,
+                "clean_ssim": 0.7498561907559633,
+                "formation_noise_normalized_rms": 6.527412139237125,
+                "probe_analyzer_mae": 0.0476534037998389,
+                "probe_noise_normalized_rms": 12.574931802481958,
+                "psnr": 20.85595780697686,
+                "ssim": 0.35881123168837875
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise/seed_20261223/result.json",
+              "full_result_sha256": "8eec9fcf02342a179334481065c85002d18edd42cb2bca38a1c654977090c3f7",
+              "initial_head_sha256": "26d0353bdbf566e9c8986836cfd76bcd7f28f1f31e7e7e263bcac760398e8a83",
+              "initial_model_sha256": "df1e14e4aaa265629f1ad84db9560b22a9c07225c477d914adc577fdd734a9c4",
+              "observed_data_sha256": "f74ce0c4d52bbfd33f92dfaeaa01f74b202307a1824b2b9107bee2ea8ab8850d",
+              "plan_sha256": "f55cbb169efec7621412b9f99263115509db3dbbf21bae4c0f9a95d35cbc29de",
+              "seed": 20261223,
+              "selected_metrics": {
+                "clean_psnr": 31.26900402030819,
+                "clean_ssim": 0.7222650063534578,
+                "formation_noise_normalized_rms": 6.626117909122255,
+                "probe_analyzer_mae": 0.05015081549434347,
+                "probe_noise_normalized_rms": 13.151340530700041,
+                "psnr": 20.868895960073342,
+                "ssim": 0.3413462572078549
+              },
+              "selected_step": 600
+            }
+          ],
+          "selected_metrics": {
+            "clean_psnr": {
+              "mean": 31.639904722091703,
+              "n": 3,
+              "sample_sd": 1.652723675844705
+            },
+            "clean_ssim": {
+              "mean": 0.735579889267683,
+              "n": 3,
+              "sample_sd": 0.07330691191571063
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.431499181055141,
+              "n": 3,
+              "sample_sd": 0.20252474237299775
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.046908972424886466,
+              "n": 3,
+              "sample_sd": 0.0034447760549156923
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 12.356584371224928,
+              "n": 3,
+              "sample_sd": 0.926838078513457
+            },
+            "psnr": {
+              "mean": 21.054016037005464,
+              "n": 3,
+              "sample_sd": 0.17200712446253316
+            },
+            "ssim": {
+              "mean": 0.3685351136567947,
+              "n": 3,
+              "sample_sd": 0.02604666283527306
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 61.711780801332985,
+            "n": 3,
+            "sample_sd": 0.6692073289835289
+          }
+        },
+        "measurement_noise_task": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "clean_psnr": {
+              "mean": 37.06494463788166,
+              "n": 3,
+              "sample_sd": 1.0865908806575404
+            },
+            "clean_ssim": {
+              "mean": 0.8856785347064337,
+              "n": 3,
+              "sample_sd": 0.029057538021925334
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.4553562860163565,
+              "n": 3,
+              "sample_sd": 0.15242342818693874
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.04745702113374682,
+              "n": 3,
+              "sample_sd": 0.007886842410905074
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 12.417806969513848,
+              "n": 3,
+              "sample_sd": 1.8084411407915006
+            },
+            "psnr": {
+              "mean": 20.98626303854456,
+              "n": 3,
+              "sample_sd": 0.16278632162090617
+            },
+            "ssim": {
+              "mean": 0.38061938217527314,
+              "n": 3,
+              "sample_sd": 0.021122071116830836
+            }
+          },
+          "mean_loss_components": {
+            "measurement": {
+              "mean": 21.606481519142786,
+              "n": 3,
+              "sample_sd": 2.348850773850314
+            },
+            "task": {
+              "mean": 0.013534145197069544,
+              "n": 3,
+              "sample_sd": 0.00026130928004804296
+            },
+            "task_physics": {
+              "mean": 4.90716278710713,
+              "n": 3,
+              "sample_sd": 0.1542002236776603
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 403587,
+              "trainable": 403587
+            }
+          },
+          "peak_gpu_memory_mib_max": 4548.794921875,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise_task/seed_20261221/best.pt",
+              "checkpoint_sha256": "14426dd860b3ec207a38f7e105e16e736fc5048526a3937f0bbeec2dee443d0a",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 38.23772312697306,
+                "clean_ssim": 0.9188367041448752,
+                "formation_noise_normalized_rms": 6.432537130427423,
+                "probe_analyzer_mae": 0.04337369721556562,
+                "probe_noise_normalized_rms": 11.363723610413686,
+                "psnr": 21.03975921981551,
+                "ssim": 0.3798415750207149
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise_task/seed_20261221/result.json",
+              "full_result_sha256": "62832b9b3b164efb94b6d17f7936ff036405683a5df46de98f942eb311a00ca0",
+              "initial_head_sha256": "edce281583ca970e86e261ae504eee9be5249b62e0403d3b981b6a75ff1a1b96",
+              "initial_model_sha256": "1081dc1b4221627ceac1ad0ae92982e0cd1e57e7b3997904637944ec701a097f",
+              "observed_data_sha256": "9fa889077185b8041af6591e30b2fae4df8ea02519cbaaf8704a606dc9bbc181",
+              "plan_sha256": "07f6ddddab95551b8f913c824f03266724943d2fd3e84b8934ebea6bcc01c67c",
+              "seed": 20261221,
+              "selected_metrics": {
+                "clean_psnr": 38.23772312697306,
+                "clean_ssim": 0.9188367041448752,
+                "formation_noise_normalized_rms": 6.432537130427423,
+                "probe_analyzer_mae": 0.04337369721556562,
+                "probe_noise_normalized_rms": 11.363723610413686,
+                "psnr": 21.03975921981551,
+                "ssim": 0.3798415750207149
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise_task/seed_20261222/best.pt",
+              "checkpoint_sha256": "6c2b7a7e4bc1c5f675b252460d7294e580c14b9ee4ead94369ad66ad983e0148",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 36.86471948225607,
+                "clean_ssim": 0.8735426881661018,
+                "formation_noise_normalized_rms": 6.315628952158128,
+                "probe_analyzer_mae": 0.04244906377340903,
+                "probe_noise_normalized_rms": 11.383714265431834,
+                "psnr": 21.115569443034776,
+                "ssim": 0.4021196132874847
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise_task/seed_20261222/result.json",
+              "full_result_sha256": "620ffdcf474f5b009d01c57cfcc258784a5eae61c5cd4a07eaf331bdfc56f5f7",
+              "initial_head_sha256": "e79bed456e385b6a75635972d0beae757d14e0bd70549d61cb90366b1bc19161",
+              "initial_model_sha256": "d0ec4fc104dc30549fca4fe2470cf132fb2685f4d71a601d8cc087b7ee537bed",
+              "observed_data_sha256": "b40b5a063d7a943d32f4444086bc0f20ec37a3aa8b1268a287f81e67790bf34b",
+              "plan_sha256": "6ea1795b4e3aef66f95c707df8981bdf4c03d1c9c23a8194c22c442fa4a38675",
+              "seed": 20261222,
+              "selected_metrics": {
+                "clean_psnr": 36.86471948225607,
+                "clean_ssim": 0.8735426881661018,
+                "formation_noise_normalized_rms": 6.315628952158128,
+                "probe_analyzer_mae": 0.04244906377340903,
+                "probe_noise_normalized_rms": 11.383714265431834,
+                "psnr": 21.115569443034776,
+                "ssim": 0.4021196132874847
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise_task/seed_20261223/best.pt",
+              "checkpoint_sha256": "f33c97e78a39f460a3950bda29f8c5d972f29e0f52eb4cdb4ad81f52e15ecb9f",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 36.09239130441585,
+                "clean_ssim": 0.8646562118083239,
+                "formation_noise_normalized_rms": 6.61790277546352,
+                "probe_analyzer_mae": 0.056548302412265807,
+                "probe_noise_normalized_rms": 14.50598303269602,
+                "psnr": 20.803460452783394,
+                "ssim": 0.35989695821761974
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise_task/seed_20261223/result.json",
+              "full_result_sha256": "e15e3876476ad22e96181b2580a40b007305b7c4e3428db92732183230892919",
+              "initial_head_sha256": "26d0353bdbf566e9c8986836cfd76bcd7f28f1f31e7e7e263bcac760398e8a83",
+              "initial_model_sha256": "df1e14e4aaa265629f1ad84db9560b22a9c07225c477d914adc577fdd734a9c4",
+              "observed_data_sha256": "f74ce0c4d52bbfd33f92dfaeaa01f74b202307a1824b2b9107bee2ea8ab8850d",
+              "plan_sha256": "f55cbb169efec7621412b9f99263115509db3dbbf21bae4c0f9a95d35cbc29de",
+              "seed": 20261223,
+              "selected_metrics": {
+                "clean_psnr": 36.09239130441585,
+                "clean_ssim": 0.8646562118083239,
+                "formation_noise_normalized_rms": 6.61790277546352,
+                "probe_analyzer_mae": 0.056548302412265807,
+                "probe_noise_normalized_rms": 14.50598303269602,
+                "psnr": 20.803460452783394,
+                "ssim": 0.35989695821761974
+              },
+              "selected_step": 800
+            }
+          ],
+          "selected_metrics": {
+            "clean_psnr": {
+              "mean": 37.06494463788166,
+              "n": 3,
+              "sample_sd": 1.0865908806575404
+            },
+            "clean_ssim": {
+              "mean": 0.8856785347064337,
+              "n": 3,
+              "sample_sd": 0.029057538021925334
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.4553562860163565,
+              "n": 3,
+              "sample_sd": 0.15242342818693874
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.04745702113374682,
+              "n": 3,
+              "sample_sd": 0.007886842410905074
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 12.417806969513848,
+              "n": 3,
+              "sample_sd": 1.8084411407915006
+            },
+            "psnr": {
+              "mean": 20.98626303854456,
+              "n": 3,
+              "sample_sd": 0.16278632162090617
+            },
+            "ssim": {
+              "mean": 0.38061938217527314,
+              "n": 3,
+              "sample_sd": 0.021122071116830836
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 63.09706756999973,
+            "n": 3,
+            "sample_sd": 0.9007129084230031
+          }
+        },
+        "task_only": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "clean_psnr": {
+              "mean": 31.868157641504276,
+              "n": 3,
+              "sample_sd": 1.4178402241162515
+            },
+            "clean_ssim": {
+              "mean": 0.7318469307695826,
+              "n": 3,
+              "sample_sd": 0.05915714227412241
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.078171189645846,
+              "n": 3,
+              "sample_sd": 0.1560315921561221
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.2397722904360849,
+              "n": 3,
+              "sample_sd": 0.010904616724501805
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 81.58280077618029,
+              "n": 3,
+              "sample_sd": 3.930013539843994
+            },
+            "psnr": {
+              "mean": 21.41263184913916,
+              "n": 3,
+              "sample_sd": 0.20479213353271328
+            },
+            "ssim": {
+              "mean": 0.4022844654353685,
+              "n": 3,
+              "sample_sd": 0.021701564604923826
+            }
+          },
+          "mean_loss_components": {
+            "task": {
+              "mean": 0.01332798003338515,
+              "n": 3,
+              "sample_sd": 0.0003019639956256945
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 403587,
+              "trainable": 403587
+            }
+          },
+          "peak_gpu_memory_mib_max": 4550.138671875,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/task_only/seed_20261221/best.pt",
+              "checkpoint_sha256": "2b46b0e1b87bdefda9cc9bd12f17484b7b1268668399d455eacb22ac47b144d1",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 32.85988859631836,
+                "clean_ssim": 0.7715019726504883,
+                "formation_noise_normalized_rms": 6.064037838009971,
+                "probe_analyzer_mae": 0.22748364330845772,
+                "probe_noise_normalized_rms": 77.10222210059617,
+                "psnr": 21.519126882833717,
+                "ssim": 0.4115199939372494
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/task_only/seed_20261221/result.json",
+              "full_result_sha256": "d13d659251e1190f6fae1f39cf582350e70f449f6adaacd088770e24a662d0bf",
+              "initial_head_sha256": "edce281583ca970e86e261ae504eee9be5249b62e0403d3b981b6a75ff1a1b96",
+              "initial_model_sha256": "1081dc1b4221627ceac1ad0ae92982e0cd1e57e7b3997904637944ec701a097f",
+              "observed_data_sha256": "9fa889077185b8041af6591e30b2fae4df8ea02519cbaaf8704a606dc9bbc181",
+              "plan_sha256": "07f6ddddab95551b8f913c824f03266724943d2fd3e84b8934ebea6bcc01c67c",
+              "seed": 20261221,
+              "selected_metrics": {
+                "clean_psnr": 32.09256078170084,
+                "clean_ssim": 0.7619667028387388,
+                "formation_noise_normalized_rms": 5.917818916083778,
+                "probe_analyzer_mae": 0.2297122290770867,
+                "probe_noise_normalized_rms": 78.00217825698518,
+                "psnr": 21.524553430440676,
+                "ssim": 0.4430173095277223
+              },
+              "selected_step": 600
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/task_only/seed_20261222/best.pt",
+              "checkpoint_sha256": "844d3bd787a27fe2a7a227c08ca73835d7397308ae3c4774a0605be6359cf329",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 30.24418614688534,
+                "clean_ssim": 0.6638512074326476,
+                "formation_noise_normalized_rms": 5.929687089093407,
+                "probe_analyzer_mae": 0.24353910906030748,
+                "probe_noise_normalized_rms": 84.44624135747809,
+                "psnr": 21.542233788965063,
+                "ssim": 0.4178406117193217
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/task_only/seed_20261222/result.json",
+              "full_result_sha256": "c36676a02d46a5c63b7124c93fb94b8990520c1e579a43b6a73e70bb373fd026",
+              "initial_head_sha256": "e79bed456e385b6a75635972d0beae757d14e0bd70549d61cb90366b1bc19161",
+              "initial_model_sha256": "d0ec4fc104dc30549fca4fe2470cf132fb2685f4d71a601d8cc087b7ee537bed",
+              "observed_data_sha256": "b40b5a063d7a943d32f4444086bc0f20ec37a3aa8b1268a287f81e67790bf34b",
+              "plan_sha256": "6ea1795b4e3aef66f95c707df8981bdf4c03d1c9c23a8194c22c442fa4a38675",
+              "seed": 20261222,
+              "selected_metrics": {
+                "clean_psnr": 30.24418614688534,
+                "clean_ssim": 0.6638512074326476,
+                "formation_noise_normalized_rms": 5.929687089093407,
+                "probe_analyzer_mae": 0.24353910906030748,
+                "probe_noise_normalized_rms": 84.44624135747809,
+                "psnr": 21.542233788965063,
+                "ssim": 0.4178406117193217
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/task_only/seed_20261223/best.pt",
+              "checkpoint_sha256": "08eb75ce87af45ecf3a9e5c50f74ff684f6cd22f00acbfefc1b88ae5671e3c77",
+              "eligible": true,
+              "final_metrics": {
+                "clean_psnr": 32.50039818130912,
+                "clean_ssim": 0.760187612225612,
+                "formation_noise_normalized_rms": 6.24078864183416,
+                "probe_analyzer_mae": 0.2482941189394895,
+                "probe_noise_normalized_rms": 83.19993887046661,
+                "psnr": 21.176534875618703,
+                "ssim": 0.37749279064953445
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/task_only/seed_20261223/result.json",
+              "full_result_sha256": "a81c281a5c603869e81a32a6136e95761104a0fd54591e5e826198653b1b2a8a",
+              "initial_head_sha256": "26d0353bdbf566e9c8986836cfd76bcd7f28f1f31e7e7e263bcac760398e8a83",
+              "initial_model_sha256": "df1e14e4aaa265629f1ad84db9560b22a9c07225c477d914adc577fdd734a9c4",
+              "observed_data_sha256": "f74ce0c4d52bbfd33f92dfaeaa01f74b202307a1824b2b9107bee2ea8ab8850d",
+              "plan_sha256": "f55cbb169efec7621412b9f99263115509db3dbbf21bae4c0f9a95d35cbc29de",
+              "seed": 20261223,
+              "selected_metrics": {
+                "clean_psnr": 32.50039818130912,
+                "clean_ssim": 0.760187612225612,
+                "formation_noise_normalized_rms": 6.24078864183416,
+                "probe_analyzer_mae": 0.2482941189394895,
+                "probe_noise_normalized_rms": 83.19993887046661,
+                "psnr": 21.176534875618703,
+                "ssim": 0.37749279064953445
+              },
+              "selected_step": 800
+            }
+          ],
+          "selected_metrics": {
+            "clean_psnr": {
+              "mean": 31.612381703298436,
+              "n": 3,
+              "sample_sd": 1.2023111687792032
+            },
+            "clean_ssim": {
+              "mean": 0.7286685074989995,
+              "n": 3,
+              "sample_sd": 0.05614047632297979
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 6.029431549003782,
+              "n": 3,
+              "sample_sd": 0.18313677648120966
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.24051515235896123,
+              "n": 3,
+              "sample_sd": 0.009652973288750455
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 81.8827861616433,
+              "n": 3,
+              "sample_sd": 3.4179900167428863
+            },
+            "psnr": {
+              "mean": 21.41444069834148,
+              "n": 3,
+              "sample_sd": 0.20622205055095114
+            },
+            "ssim": {
+              "mean": 0.4127835706321928,
+              "n": 3,
+              "sample_sd": 0.03305368197299933
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 64.48407859333383,
+            "n": 3,
+            "sample_sd": 1.2832105012748114
+          }
+        }
+      },
+      "paired_comparisons": [
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "clean_psnr": {
+              "mean": 0.010258256650980494,
+              "n": 3,
+              "sample_sd": 1.1102738138885073
+            },
+            "clean_ssim": {
+              "mean": 0.007653595776193622,
+              "n": 3,
+              "sample_sd": 0.038043993477775886
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.4084649884172009,
+              "n": 3,
+              "sample_sd": 0.11052595108500358
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.193713805490242,
+              "n": 3,
+              "sample_sd": 0.012126198045620928
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -69.57691049217286,
+              "n": 3,
+              "sample_sd": 3.9915473021000136
+            },
+            "psnr": {
+              "mean": -0.37122204432802164,
+              "n": 3,
+              "sample_sd": 0.07379252416273567
+            },
+            "ssim": {
+              "mean": -0.04526406834500257,
+              "n": 3,
+              "sample_sd": 0.023945588032942576
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "clean_psnr": {
+              "mean": 0.010258256650980494,
+              "n": 3,
+              "sample_sd": 1.1102738138885073
+            },
+            "clean_ssim": {
+              "mean": 0.007653595776193622,
+              "n": 3,
+              "sample_sd": 0.038043993477775886
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.4084649884172009,
+              "n": 3,
+              "sample_sd": 0.11052595108500358
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.193713805490242,
+              "n": 3,
+              "sample_sd": 0.012126198045620928
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -69.57691049217286,
+              "n": 3,
+              "sample_sd": 3.9915473021000136
+            },
+            "psnr": {
+              "mean": -0.37122204432802164,
+              "n": 3,
+              "sample_sd": 0.07379252416273567
+            },
+            "ssim": {
+              "mean": -0.04526406834500257,
+              "n": 3,
+              "sample_sd": 0.023945588032942576
+            }
+          },
+          "from_mode": "task_only",
+          "probe_residual_reduced_pairs": 3,
+          "quality_improved_pairs": 0,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 1.0124987360334572,
+                "clean_ssim": 0.03884548507630825,
+                "formation_noise_normalized_rms": 0.5268263515206302,
+                "probe_analyzer_mae": -0.17979788253889056,
+                "probe_noise_normalized_rms": -65.26720576745169,
+                "psnr": -0.4540880189346588,
+                "ssim": -0.07206365358161071
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 0.20148435942276066,
+                "clean_ssim": 0.018846547541518932,
+                "formation_noise_normalized_rms": 0.3079451407337386,
+                "probe_analyzer_mae": -0.2020152681198653,
+                "probe_noise_normalized_rms": -73.14678361557863,
+                "psnr": -0.3469721682586169,
+                "ssim": -0.02597124088862618
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261222,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": -1.1832083255032764,
+                "clean_ssim": -0.034731245289246315,
+                "formation_noise_normalized_rms": 0.390623472997234,
+                "probe_analyzer_mae": -0.19932826581197013,
+                "probe_noise_normalized_rms": -70.31674209348827,
+                "psnr": -0.31260594579078926,
+                "ssim": -0.03775731056477083
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": false
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 0,
+          "to_mode": "measurement"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "clean_psnr": {
+              "mean": 0.027523018793268978,
+              "n": 3,
+              "sample_sd": 1.2940224841968557
+            },
+            "clean_ssim": {
+              "mean": 0.006911381768683593,
+              "n": 3,
+              "sample_sd": 0.04530078172334091
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.4020676320513597,
+              "n": 3,
+              "sample_sd": 0.11910897806351223
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.19360617993407475,
+              "n": 3,
+              "sample_sd": 0.006294408552884134
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -69.52620179041836,
+              "n": 3,
+              "sample_sd": 2.6403530078507202
+            },
+            "psnr": {
+              "mean": -0.3604246613360165,
+              "n": 3,
+              "sample_sd": 0.07035869231086378
+            },
+            "ssim": {
+              "mean": -0.04424845697539809,
+              "n": 3,
+              "sample_sd": 0.02473984800493351
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "clean_psnr": {
+              "mean": 0.027523018793268978,
+              "n": 3,
+              "sample_sd": 1.2940224841968557
+            },
+            "clean_ssim": {
+              "mean": 0.006911381768683593,
+              "n": 3,
+              "sample_sd": 0.04530078172334091
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.4020676320513597,
+              "n": 3,
+              "sample_sd": 0.11910897806351223
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.19360617993407475,
+              "n": 3,
+              "sample_sd": 0.006294408552884134
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -69.52620179041836,
+              "n": 3,
+              "sample_sd": 2.6403530078507202
+            },
+            "psnr": {
+              "mean": -0.3604246613360165,
+              "n": 3,
+              "sample_sd": 0.07035869231086378
+            },
+            "ssim": {
+              "mean": -0.04424845697539809,
+              "n": 3,
+              "sample_sd": 0.02473984800493351
+            }
+          },
+          "from_mode": "task_only",
+          "probe_residual_reduced_pairs": 3,
+          "quality_improved_pairs": 0,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 1.354003732027401,
+                "clean_ssim": 0.05266495607793331,
+                "formation_noise_normalized_rms": 0.5286604119680156,
+                "probe_analyzer_mae": -0.18642025488968358,
+                "probe_noise_normalized_rms": -66.66369799927985,
+                "psnr": -0.440302058765905,
+                "ssim": -0.07202344044174047
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": -0.04004051464666247,
+                "clean_ssim": 0.005991795100271702,
+                "formation_noise_normalized_rms": 0.2922132168979692,
+                "probe_analyzer_mae": -0.19625498146739467,
+                "probe_noise_normalized_rms": -71.86630903220866,
+                "psnr": -0.3333330096967835,
+                "ssim": -0.024575397042774227
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261222,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": -1.2313941610009316,
+                "clean_ssim": -0.037922605872154236,
+                "formation_noise_normalized_rms": 0.38532926728809436,
+                "probe_analyzer_mae": -0.19814330344514602,
+                "probe_noise_normalized_rms": -70.04859833976657,
+                "psnr": -0.30763891554536116,
+                "ssim": -0.03614653344167956
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": false
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 0,
+          "to_mode": "measurement_noise"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "clean_psnr": {
+              "mean": 5.4525629345832245,
+              "n": 3,
+              "sample_sd": 1.62873706045208
+            },
+            "clean_ssim": {
+              "mean": 0.15701002720743415,
+              "n": 3,
+              "sample_sd": 0.05261158033033784
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.425924737012575,
+              "n": 3,
+              "sample_sd": 0.07702397947492284
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.1930581312252144,
+              "n": 3,
+              "sample_sd": 0.007462802053163008
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -69.46497919212945,
+              "n": 3,
+              "sample_sd": 3.280706395869968
+            },
+            "psnr": {
+              "mean": -0.4281776597969203,
+              "n": 3,
+              "sample_sd": 0.05587526586153118
+            },
+            "ssim": {
+              "mean": -0.032164188456919686,
+              "n": 3,
+              "sample_sd": 0.026873141646344464
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "clean_psnr": {
+              "mean": 5.4525629345832245,
+              "n": 3,
+              "sample_sd": 1.62873706045208
+            },
+            "clean_ssim": {
+              "mean": 0.15701002720743415,
+              "n": 3,
+              "sample_sd": 0.05261158033033784
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.425924737012575,
+              "n": 3,
+              "sample_sd": 0.07702397947492284
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.1930581312252144,
+              "n": 3,
+              "sample_sd": 0.007462802053163008
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -69.46497919212945,
+              "n": 3,
+              "sample_sd": 3.280706395869968
+            },
+            "psnr": {
+              "mean": -0.4281776597969203,
+              "n": 3,
+              "sample_sd": 0.05587526586153118
+            },
+            "ssim": {
+              "mean": -0.032164188456919686,
+              "n": 3,
+              "sample_sd": 0.026873141646344464
+            }
+          },
+          "from_mode": "task_only",
+          "probe_residual_reduced_pairs": 3,
+          "quality_improved_pairs": 0,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 6.145162345272219,
+                "clean_ssim": 0.15687000130613638,
+                "formation_noise_normalized_rms": 0.5147182143436444,
+                "probe_analyzer_mae": -0.18633853186152108,
+                "probe_noise_normalized_rms": -66.63845464657149,
+                "psnr": -0.48479421062516437,
+                "ssim": -0.06317573450700736
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 6.62053333537073,
+                "clean_ssim": 0.20969148073345423,
+                "formation_noise_normalized_rms": 0.3859418630647209,
+                "probe_analyzer_mae": -0.20109004528689844,
+                "probe_noise_normalized_rms": -73.06252709204625,
+                "psnr": -0.4266643459302877,
+                "ssim": -0.015720998431836997
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261222,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 3.5919931231067252,
+                "clean_ssim": 0.10446859958271182,
+                "formation_noise_normalized_rms": 0.37711413362935975,
+                "probe_analyzer_mae": -0.1917458165272237,
+                "probe_noise_normalized_rms": -68.69395583777059,
+                "psnr": -0.3730744228353089,
+                "ssim": -0.017595832431914704
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": false
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 0,
+          "to_mode": "measurement_noise_task"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "clean_psnr": {
+              "mean": 0.017264762142288486,
+              "n": 3,
+              "sample_sd": 0.29697439770979583
+            },
+            "clean_ssim": {
+              "mean": -0.00074221400751003,
+              "n": 3,
+              "sample_sd": 0.013504713557899213
+            },
+            "formation_noise_normalized_rms": {
+              "mean": -0.006397356365841193,
+              "n": 3,
+              "sample_sd": 0.008834798072822394
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.00010762555616723966,
+              "n": 3,
+              "sample_sd": 0.006261234059710105
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 0.050708701754498264,
+              "n": 3,
+              "sample_sd": 1.351664282943807
+            },
+            "psnr": {
+              "mean": 0.010797382992005092,
+              "n": 3,
+              "sample_sd": 0.005049767077805367
+            },
+            "ssim": {
+              "mean": 0.0010156113696044855,
+              "n": 3,
+              "sample_sd": 0.0008515282487050776
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "clean_psnr": {
+              "mean": 0.017264762142288486,
+              "n": 3,
+              "sample_sd": 0.29697439770979583
+            },
+            "clean_ssim": {
+              "mean": -0.00074221400751003,
+              "n": 3,
+              "sample_sd": 0.013504713557899213
+            },
+            "formation_noise_normalized_rms": {
+              "mean": -0.006397356365841193,
+              "n": 3,
+              "sample_sd": 0.008834798072822394
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.00010762555616723966,
+              "n": 3,
+              "sample_sd": 0.006261234059710105
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 0.050708701754498264,
+              "n": 3,
+              "sample_sd": 1.351664282943807
+            },
+            "psnr": {
+              "mean": 0.010797382992005092,
+              "n": 3,
+              "sample_sd": 0.005049767077805367
+            },
+            "ssim": {
+              "mean": 0.0010156113696044855,
+              "n": 3,
+              "sample_sd": 0.0008515282487050776
+            }
+          },
+          "from_mode": "measurement",
+          "probe_residual_reduced_pairs": 1,
+          "quality_improved_pairs": 3,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 0.3415049959939438,
+                "clean_ssim": 0.013819471001625061,
+                "formation_noise_normalized_rms": 0.0018340604473854327,
+                "probe_analyzer_mae": -0.006622372350793028,
+                "probe_noise_normalized_rms": -1.3964922318281694,
+                "psnr": 0.013785960168753775,
+                "ssim": 4.021313987023767e-05
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": true,
+              "seed": 20261221,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": -0.24152487406942313,
+                "clean_ssim": -0.01285475244124723,
+                "formation_noise_normalized_rms": -0.01573192383576938,
+                "probe_analyzer_mae": 0.0057602866524706295,
+                "probe_noise_normalized_rms": 1.2804745833699656,
+                "psnr": 0.013639158561833398,
+                "ssim": 0.0013958438458519518
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": true,
+              "seed": 20261222,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": -0.048185835497655205,
+                "clean_ssim": -0.0031913605829079206,
+                "formation_noise_normalized_rms": -0.005294205709139632,
+                "probe_analyzer_mae": 0.0011849623668241174,
+                "probe_noise_normalized_rms": 0.26814375372169863,
+                "psnr": 0.004967030245428106,
+                "ssim": 0.001610777123091267
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": true,
+              "seed": 20261223,
+              "task_physical_residual_reduced": true
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 2,
+          "to_mode": "measurement_noise"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "clean_psnr": {
+              "mean": 5.425039915789956,
+              "n": 3,
+              "sample_sd": 1.070125108936821
+            },
+            "clean_ssim": {
+              "mean": 0.15009864543875054,
+              "n": 3,
+              "sample_sd": 0.05019312045149145
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.023857104961215292,
+              "n": 3,
+              "sample_sd": 0.06057824707140635
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.0005480487088603547,
+              "n": 3,
+              "sample_sd": 0.005630776478210776
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 0.06122259828891904,
+              "n": 3,
+              "sample_sd": 1.275810832789827
+            },
+            "psnr": {
+              "mean": -0.06775299846090377,
+              "n": 3,
+              "sample_sd": 0.024501929650151324
+            },
+            "ssim": {
+              "mean": 0.0120842685184784,
+              "n": 3,
+              "sample_sd": 0.00560009580911368
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "clean_psnr": {
+              "mean": 5.425039915789956,
+              "n": 3,
+              "sample_sd": 1.070125108936821
+            },
+            "clean_ssim": {
+              "mean": 0.15009864543875054,
+              "n": 3,
+              "sample_sd": 0.05019312045149145
+            },
+            "formation_noise_normalized_rms": {
+              "mean": 0.023857104961215292,
+              "n": 3,
+              "sample_sd": 0.06057824707140635
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.0005480487088603547,
+              "n": 3,
+              "sample_sd": 0.005630776478210776
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 0.06122259828891904,
+              "n": 3,
+              "sample_sd": 1.275810832789827
+            },
+            "psnr": {
+              "mean": -0.06775299846090377,
+              "n": 3,
+              "sample_sd": 0.024501929650151324
+            },
+            "ssim": {
+              "mean": 0.0120842685184784,
+              "n": 3,
+              "sample_sd": 0.00560009580911368
+            }
+          },
+          "from_mode": "measurement_noise",
+          "probe_residual_reduced_pairs": 1,
+          "quality_improved_pairs": 0,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 4.791158613244818,
+                "clean_ssim": 0.10420504522820306,
+                "formation_noise_normalized_rms": -0.013942197624371211,
+                "probe_analyzer_mae": 8.172302816251281e-05,
+                "probe_noise_normalized_rms": 0.02524335270836353,
+                "psnr": -0.044492151859259366,
+                "ssim": 0.008847705934733108
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 6.660573850017393,
+                "clean_ssim": 0.20369968563318253,
+                "formation_noise_normalized_rms": 0.0937286461667517,
+                "probe_analyzer_mae": -0.004835063819503785,
+                "probe_noise_normalized_rms": -1.1962180598375856,
+                "psnr": -0.0933313362335042,
+                "ssim": 0.00885439861093723
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261222,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "clean_psnr": 4.823387284107657,
+                "clean_ssim": 0.14239120545486605,
+                "formation_noise_normalized_rms": -0.008215133658734608,
+                "probe_analyzer_mae": 0.006397486917922336,
+                "probe_noise_normalized_rms": 1.3546425019959791,
+                "psnr": -0.06543550728994774,
+                "ssim": 0.01855070100976486
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": true
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 2,
+          "to_mode": "measurement_noise_task"
+        }
+      ],
+      "primary_metric": "psnr",
+      "quality_unit": "linear-RGB dB"
+    },
+    "geometry": {
+      "aggregation": "instance macro",
+      "data": {
+        "calibrated_synthetic_observations": true,
+        "development_instances": 128,
+        "development_plan_sha256": "ca53791955a0f857abd5e846c283cb6edb291e2587cb3b71c7423f267a568e2b",
+        "fit_instances": 1024,
+        "public_test_accessed": false
+      },
+      "final_all_losses_vs_task_only": {
+        "all_pair_deltas_including_diagnostics": {
+          "curl_abs": {
+            "mean": -1.0773535307186346,
+            "n": 3,
+            "sample_sd": 0.0526223871145554
+          },
+          "mae": {
+            "mean": 6.432940188795328,
+            "n": 3,
+            "sample_sd": 0.3607009396972457
+          },
+          "probe_analyzer_mae": {
+            "mean": -0.2826273807271112,
+            "n": 3,
+            "sample_sd": 0.05738057368862147
+          },
+          "probe_noise_normalized_rms": {
+            "mean": -87.46417698139946,
+            "n": 3,
+            "sample_sd": 16.83751627539063
+          },
+          "rmse": {
+            "mean": 6.191779091954231,
+            "n": 3,
+            "sample_sd": 0.36561782944000987
+          }
+        },
+        "delta_convention": "to minus from",
+        "eligible_pairs": 3,
+        "eligible_quality_pair_deltas": {
+          "curl_abs": {
+            "mean": -1.0773535307186346,
+            "n": 3,
+            "sample_sd": 0.0526223871145554
+          },
+          "mae": {
+            "mean": 6.432940188795328,
+            "n": 3,
+            "sample_sd": 0.3607009396972457
+          },
+          "probe_analyzer_mae": {
+            "mean": -0.2826273807271112,
+            "n": 3,
+            "sample_sd": 0.05738057368862147
+          },
+          "probe_noise_normalized_rms": {
+            "mean": -87.46417698139946,
+            "n": 3,
+            "sample_sd": 16.83751627539063
+          },
+          "rmse": {
+            "mean": 6.191779091954231,
+            "n": 3,
+            "sample_sd": 0.36561782944000987
+          }
+        },
+        "from_mode": "task_only",
+        "probe_residual_reduced_pairs": 3,
+        "quality_improved_pairs": 0,
+        "rows": [
+          {
+            "both_eligible": true,
+            "delta": {
+              "curl_abs": -1.1338496326934546,
+              "mae": 6.2720299661159515,
+              "probe_analyzer_mae": -0.277194597372727,
+              "probe_noise_normalized_rms": -86.97777812555432,
+              "rmse": 5.980909109115601
+            },
+            "probe_residual_reduced": true,
+            "quality_improved": false,
+            "seed": 20261221,
+            "task_physical_residual_reduced": true
+          },
+          {
+            "both_eligible": true,
+            "delta": {
+              "curl_abs": -1.029733890434727,
+              "mae": 6.846090495586395,
+              "probe_analyzer_mae": -0.22815641466149827,
+              "probe_noise_normalized_rms": -70.87513008154929,
+              "rmse": 6.613958120346069
+            },
+            "probe_residual_reduced": true,
+            "quality_improved": false,
+            "seed": 20261222,
+            "task_physical_residual_reduced": true
+          },
+          {
+            "both_eligible": true,
+            "delta": {
+              "curl_abs": -1.0684770690277219,
+              "mae": 6.180700104683638,
+              "probe_analyzer_mae": -0.34253113014710834,
+              "probe_noise_normalized_rms": -104.53962273709476,
+              "rmse": 5.980470046401024
+            },
+            "probe_residual_reduced": true,
+            "quality_improved": false,
+            "seed": 20261223,
+            "task_physical_residual_reduced": true
+          }
+        ],
+        "scope": "fixed final budget",
+        "task_physical_residual_reduced_pairs": 3,
+        "to_mode": "measurement_noise_task"
+      },
+      "input_and_truth_diagnostics": {
+        "gt_curl_abs": 8.209562327721187e-06
+      },
+      "interpretation": "All-mode means and all-pair deltas retain ineligible diagnostic checkpoints. Only eligible pairs support quality claims. Physical residuals use those same checkpoints, with the fixed final budget reported separately. Three-seed sample SD is descriptive, not a significance claim.",
+      "modes": {
+        "measurement": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "curl_abs": {
+              "mean": 0.40153644264986116,
+              "n": 3,
+              "sample_sd": 0.066212908826958
+            },
+            "mae": {
+              "mean": 27.05309934789936,
+              "n": 3,
+              "sample_sd": 0.08731747053519197
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.028124265193279523,
+              "n": 3,
+              "sample_sd": 0.003635700112185442
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 7.3236845806241035,
+              "n": 3,
+              "sample_sd": 0.7876402087591834
+            },
+            "rmse": {
+              "mean": 27.638208540777367,
+              "n": 3,
+              "sample_sd": 0.08284396230640517
+            }
+          },
+          "mean_loss_components": {
+            "measurement": {
+              "mean": 9.9128305281202,
+              "n": 3,
+              "sample_sd": 0.4553543272858803
+            },
+            "task": {
+              "mean": 0.1499580501578748,
+              "n": 3,
+              "sample_sd": 0.008988674221389636
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 402051,
+              "trainable": 402051
+            }
+          },
+          "peak_gpu_memory_mib_max": 4530.462890625,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement/seed_20261221/best.pt",
+              "checkpoint_sha256": "7e6ec88572f4a98cd9427f508509286a42c68c19dbfccc5a458186901ad82608",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.34229661081917584,
+                "mae": 26.989059954881668,
+                "probe_analyzer_mae": 0.03013320175523404,
+                "probe_noise_normalized_rms": 7.88474490121007,
+                "rmse": 27.57588928192854
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement/seed_20261221/result.json",
+              "full_result_sha256": "a5b7e2edffbef8f23831b21354e944d6c98daba15e0524758628ba7197252ae3",
+              "initial_head_sha256": "87b27679c9c74cf0bddf35b68eaccf0d9409d5f35231b5f79f4d58c399495d1d",
+              "initial_model_sha256": "e6b6073f4e426815980536fe50445abd46f7c6c9b83c5baaf6efa303203f621b",
+              "observed_data_sha256": "7e82d3ebabddb83a1a2d09cf4165f6a2ac08235e08a39481df1366931a2f8ab5",
+              "plan_sha256": "dc32efced3e6b2776a6bb94f573e0b8dbb550485afa5eccfc03f6139d45e8ab3",
+              "seed": 20261221,
+              "selected_metrics": {
+                "curl_abs": 0.3417824195930734,
+                "mae": 26.941905241459608,
+                "probe_analyzer_mae": 0.04043366701080231,
+                "probe_noise_normalized_rms": 10.134858474135399,
+                "rmse": 27.526310723274946
+              },
+              "selected_step": 600
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement/seed_20261222/best.pt",
+              "checkpoint_sha256": "75ee7f82304b66b8c8061453a1c06d960486dcdda4853600445f3608de2b5888",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.38929789420217276,
+                "mae": 27.15256204083562,
+                "probe_analyzer_mae": 0.023927392532641534,
+                "probe_noise_normalized_rms": 6.423246696591377,
+                "rmse": 27.732220016419888
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement/seed_20261222/result.json",
+              "full_result_sha256": "a0885c18bb5a5a1a14ddcaf5fe21dfcd7f51783585386aabd978dc6e5dc0de3c",
+              "initial_head_sha256": "1978c49496375a0d882f9029531541b8eb1bea971d03f0222c6df4e5c42d6abd",
+              "initial_model_sha256": "3b5899a6e114c2891cc3805c9b79b312219d81629cf5c7b608e5f105078e9fb8",
+              "observed_data_sha256": "583db7f0476774b3edf9006f59d635b6132ed1cdcddf296505aff52b5110f71b",
+              "plan_sha256": "f96ccaa6fbdad99abddce8e28045911ee3f3fe58aab42852f0212b70f2467dbd",
+              "seed": 20261222,
+              "selected_metrics": {
+                "curl_abs": 0.4270700281485915,
+                "mae": 27.070843640714884,
+                "probe_analyzer_mae": 0.05327862523699878,
+                "probe_noise_normalized_rms": 12.712887628003955,
+                "rmse": 27.63361570239067
+              },
+              "selected_step": 200
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement/seed_20261223/best.pt",
+              "checkpoint_sha256": "fb22392f261e440c52eec0b75c6339dbd5d84253a143b475db4d7b55514a32da",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.47301482292823493,
+                "mae": 27.017676047980785,
+                "probe_analyzer_mae": 0.030312201291962992,
+                "probe_noise_normalized_rms": 7.663062144070864,
+                "rmse": 27.60651632398367
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement/seed_20261223/result.json",
+              "full_result_sha256": "fcbad3a9728b1b335b2bc63030eadaf2cbb268d65e46c1bc7d9c0b20e2b5debb",
+              "initial_head_sha256": "089de8e679982fb4eec4006f90e86beeac207d13341222bb0481445578d9c2b1",
+              "initial_model_sha256": "a36452d711e2e85e7ef80a5da1683e331f50546fb31cd7953acebe264dec058a",
+              "observed_data_sha256": "f0fe79d117bf078b3d4744fd4e31a6ab90b793b0a44a730ebedb033f0baac5fc",
+              "plan_sha256": "6cc8f90e10e9d39913312f928094bf2fefc529990682ff1d6a30164db88efd00",
+              "seed": 20261223,
+              "selected_metrics": {
+                "curl_abs": 0.4662639554589987,
+                "mae": 26.842802558094263,
+                "probe_analyzer_mae": 0.03688272475847043,
+                "probe_noise_normalized_rms": 8.892681872472167,
+                "rmse": 27.42269628867507
+              },
+              "selected_step": 600
+            }
+          ],
+          "selected_metrics": {
+            "curl_abs": {
+              "mean": 0.41170546773355454,
+              "n": 3,
+              "sample_sd": 0.06364719538554232
+            },
+            "mae": {
+              "mean": 26.951850480089586,
+              "n": 3,
+              "sample_sd": 0.11434537449871587
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.04353167233542384,
+              "n": 3,
+              "sample_sd": 0.008625811026737661
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 10.58014265820384,
+              "n": 3,
+              "sample_sd": 1.9486409384711367
+            },
+            "rmse": {
+              "mean": 27.527540904780228,
+              "n": 3,
+              "sample_sd": 0.10546508796959857
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 48.89285527166794,
+            "n": 3,
+            "sample_sd": 1.996354187069417
+          }
+        },
+        "measurement_noise": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "curl_abs": {
+              "mean": 0.40138343050299835,
+              "n": 3,
+              "sample_sd": 0.06637643296656341
+            },
+            "mae": {
+              "mean": 27.053833191593487,
+              "n": 3,
+              "sample_sd": 0.08823891891721325
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.02843207659073717,
+              "n": 3,
+              "sample_sd": 0.003983203011178914
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 7.422239664321144,
+              "n": 3,
+              "sample_sd": 0.8628053707000849
+            },
+            "rmse": {
+              "mean": 27.63897993415594,
+              "n": 3,
+              "sample_sd": 0.08362110343593387
+            }
+          },
+          "mean_loss_components": {
+            "measurement": {
+              "mean": 9.955942999819914,
+              "n": 3,
+              "sample_sd": 0.5046451463968369
+            },
+            "task": {
+              "mean": 0.14995857493175813,
+              "n": 3,
+              "sample_sd": 0.008986328270970834
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 402051,
+              "trainable": 402051
+            }
+          },
+          "peak_gpu_memory_mib_max": 4530.462890625,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise/seed_20261221/best.pt",
+              "checkpoint_sha256": "71f5648d8818bab11096a3123ee92b147c7056435079870e0a159c6b780612d6",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.3426074309973046,
+                "mae": 26.988910898566246,
+                "probe_analyzer_mae": 0.030324109429784585,
+                "probe_noise_normalized_rms": 7.948496226221323,
+                "rmse": 27.57593235000968
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise/seed_20261221/result.json",
+              "full_result_sha256": "f89c797a74e461578ff2ddd6b779d004d2b485d9993b4baa1b4bf549ca77e8fc",
+              "initial_head_sha256": "87b27679c9c74cf0bddf35b68eaccf0d9409d5f35231b5f79f4d58c399495d1d",
+              "initial_model_sha256": "e6b6073f4e426815980536fe50445abd46f7c6c9b83c5baaf6efa303203f621b",
+              "observed_data_sha256": "7e82d3ebabddb83a1a2d09cf4165f6a2ac08235e08a39481df1366931a2f8ab5",
+              "plan_sha256": "dc32efced3e6b2776a6bb94f573e0b8dbb550485afa5eccfc03f6139d45e8ab3",
+              "seed": 20261221,
+              "selected_metrics": {
+                "curl_abs": 0.3423178025986999,
+                "mae": 26.942570116370916,
+                "probe_analyzer_mae": 0.03855630352336448,
+                "probe_noise_normalized_rms": 9.514848219230771,
+                "rmse": 27.52703070640564
+              },
+              "selected_step": 600
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise/seed_20261222/best.pt",
+              "checkpoint_sha256": "390e2097de017c32524666fd3ba63a4c105f8a221ff160f7d4ce0c26a2a70f27",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.388170171296224,
+                "mae": 27.154301166534424,
+                "probe_analyzer_mae": 0.023855486520915292,
+                "probe_noise_normalized_rms": 6.426497139036655,
+                "rmse": 27.733838081359863
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise/seed_20261222/result.json",
+              "full_result_sha256": "4e965ff644733d83bf4bce8cd04d554332bfde96fc6c313387446af593ab7e57",
+              "initial_head_sha256": "1978c49496375a0d882f9029531541b8eb1bea971d03f0222c6df4e5c42d6abd",
+              "initial_model_sha256": "3b5899a6e114c2891cc3805c9b79b312219d81629cf5c7b608e5f105078e9fb8",
+              "observed_data_sha256": "583db7f0476774b3edf9006f59d635b6132ed1cdcddf296505aff52b5110f71b",
+              "plan_sha256": "f96ccaa6fbdad99abddce8e28045911ee3f3fe58aab42852f0212b70f2467dbd",
+              "seed": 20261222,
+              "selected_metrics": {
+                "curl_abs": 0.42678895546123385,
+                "mae": 27.070196121931076,
+                "probe_analyzer_mae": 0.05338692916848231,
+                "probe_noise_normalized_rms": 12.717400215566158,
+                "rmse": 27.632948230952024
+              },
+              "selected_step": 200
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise/seed_20261223/best.pt",
+              "checkpoint_sha256": "a3bd6abc48a70e6b22895fcddd2f16d89c4d271963917db6441ae9ecc401a1d6",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.4733726892154664,
+                "mae": 27.018287509679794,
+                "probe_analyzer_mae": 0.03111663382151164,
+                "probe_noise_normalized_rms": 7.891725627705455,
+                "rmse": 27.60716937109828
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise/seed_20261223/result.json",
+              "full_result_sha256": "5c5ab31bc632dd93708b1ba50dd88fd25f2b02a6ce0cf2e15e94cdfbfd6ca0fb",
+              "initial_head_sha256": "089de8e679982fb4eec4006f90e86beeac207d13341222bb0481445578d9c2b1",
+              "initial_model_sha256": "a36452d711e2e85e7ef80a5da1683e331f50546fb31cd7953acebe264dec058a",
+              "observed_data_sha256": "f0fe79d117bf078b3d4744fd4e31a6ab90b793b0a44a730ebedb033f0baac5fc",
+              "plan_sha256": "6cc8f90e10e9d39913312f928094bf2fefc529990682ff1d6a30164db88efd00",
+              "seed": 20261223,
+              "selected_metrics": {
+                "curl_abs": 0.46605273173190653,
+                "mae": 26.842590507119894,
+                "probe_analyzer_mae": 0.03957410511793569,
+                "probe_noise_normalized_rms": 9.459003824740648,
+                "rmse": 27.422401819378138
+              },
+              "selected_step": 600
+            }
+          ],
+          "selected_metrics": {
+            "curl_abs": {
+              "mean": 0.41171982993061346,
+              "n": 3,
+              "sample_sd": 0.06322888643723779
+            },
+            "mae": {
+              "mean": 26.951785581807297,
+              "n": 3,
+              "sample_sd": 0.11408230614692562
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.04383911260326082,
+              "n": 3,
+              "sample_sd": 0.008284297248035966
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 10.563750753179193,
+              "n": 3,
+              "sample_sd": 1.8653241418661644
+            },
+            "rmse": {
+              "mean": 27.527460252245266,
+              "n": 3,
+              "sample_sd": 0.10527386303770465
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 49.64578948599956,
+            "n": 3,
+            "sample_sd": 2.271313351544607
+          }
+        },
+        "measurement_noise_task": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "curl_abs": {
+              "mean": 0.31873055252557,
+              "n": 3,
+              "sample_sd": 0.06738366228695723
+            },
+            "mae": {
+              "mean": 27.05595587193966,
+              "n": 3,
+              "sample_sd": 0.08879725042477865
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.030230336082847014,
+              "n": 3,
+              "sample_sd": 0.0048659133027348
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 7.82011116668582,
+              "n": 3,
+              "sample_sd": 1.05130232351224
+            },
+            "rmse": {
+              "mean": 27.64023607596755,
+              "n": 3,
+              "sample_sd": 0.08430760715968325
+            }
+          },
+          "mean_loss_components": {
+            "measurement": {
+              "mean": 10.097859063247839,
+              "n": 3,
+              "sample_sd": 0.5217576296210159
+            },
+            "task": {
+              "mean": 0.14997375491230439,
+              "n": 3,
+              "sample_sd": 0.009000962175926103
+            },
+            "task_physics": {
+              "mean": 0.9765833788768699,
+              "n": 3,
+              "sample_sd": 0.22098602675919143
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 402051,
+              "trainable": 402051
+            }
+          },
+          "peak_gpu_memory_mib_max": 4530.462890625,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise_task/seed_20261221/best.pt",
+              "checkpoint_sha256": "44e9c669f6b36260cc1672d98cbd552b0c7d98f7e2d668b17ddb0a0fc781f827",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.27404191833920777,
+                "mae": 26.99066996574402,
+                "probe_analyzer_mae": 0.033494238428829703,
+                "probe_noise_normalized_rms": 8.638598781079054,
+                "rmse": 27.57691205665469
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise_task/seed_20261221/result.json",
+              "full_result_sha256": "c934502b85529b5ce0dfcf490a8209fdf10b96355eac8ee43d2e3fc3fbfbabc4",
+              "initial_head_sha256": "87b27679c9c74cf0bddf35b68eaccf0d9409d5f35231b5f79f4d58c399495d1d",
+              "initial_model_sha256": "e6b6073f4e426815980536fe50445abd46f7c6c9b83c5baaf6efa303203f621b",
+              "observed_data_sha256": "7e82d3ebabddb83a1a2d09cf4165f6a2ac08235e08a39481df1366931a2f8ab5",
+              "plan_sha256": "dc32efced3e6b2776a6bb94f573e0b8dbb550485afa5eccfc03f6139d45e8ab3",
+              "seed": 20261221,
+              "selected_metrics": {
+                "curl_abs": 0.27211279864422977,
+                "mae": 26.945420522242785,
+                "probe_analyzer_mae": 0.04249994226847775,
+                "probe_noise_normalized_rms": 10.262597957625985,
+                "rmse": 27.52958093583584
+              },
+              "selected_step": 600
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise_task/seed_20261222/best.pt",
+              "checkpoint_sha256": "749dcfef58025096c68fc913373494239f7c236a47b804fb58fe49ce7e9a3b44",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.2859137200284749,
+                "mae": 27.157069727778435,
+                "probe_analyzer_mae": 0.024637662958411966,
+                "probe_noise_normalized_rms": 6.634468561038375,
+                "rmse": 27.735931858420372
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise_task/seed_20261222/result.json",
+              "full_result_sha256": "f4209a752c56e6db893a8db23881003c468de630652bc15e593b5e3ba8d8889f",
+              "initial_head_sha256": "1978c49496375a0d882f9029531541b8eb1bea971d03f0222c6df4e5c42d6abd",
+              "initial_model_sha256": "3b5899a6e114c2891cc3805c9b79b312219d81629cf5c7b608e5f105078e9fb8",
+              "observed_data_sha256": "583db7f0476774b3edf9006f59d635b6132ed1cdcddf296505aff52b5110f71b",
+              "plan_sha256": "f96ccaa6fbdad99abddce8e28045911ee3f3fe58aab42852f0212b70f2467dbd",
+              "seed": 20261222,
+              "selected_metrics": {
+                "curl_abs": 0.3364315803628415,
+                "mae": 27.068461649119854,
+                "probe_analyzer_mae": 0.05345091731578577,
+                "probe_noise_normalized_rms": 12.736861292272806,
+                "rmse": 27.630647137761116
+              },
+              "selected_step": 200
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise_task/seed_20261223/best.pt",
+              "checkpoint_sha256": "8b95fec4466aa34566a15b0797dfe2e54ea21345a18571260e3ecbf949202898",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 0.3962360192090273,
+                "mae": 27.020127922296524,
+                "probe_analyzer_mae": 0.03255910686129937,
+                "probe_noise_normalized_rms": 8.18726615794003,
+                "rmse": 27.607864312827587
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise_task/seed_20261223/result.json",
+              "full_result_sha256": "b514989247fa81bf4c25f07b34eb9c4d9cba43cb8bcf6999eedd092dff409fd6",
+              "initial_head_sha256": "089de8e679982fb4eec4006f90e86beeac207d13341222bb0481445578d9c2b1",
+              "initial_model_sha256": "a36452d711e2e85e7ef80a5da1683e331f50546fb31cd7953acebe264dec058a",
+              "observed_data_sha256": "f0fe79d117bf078b3d4744fd4e31a6ab90b793b0a44a730ebedb033f0baac5fc",
+              "plan_sha256": "6cc8f90e10e9d39913312f928094bf2fefc529990682ff1d6a30164db88efd00",
+              "seed": 20261223,
+              "selected_metrics": {
+                "curl_abs": 0.3929339195601642,
+                "mae": 26.844099931418896,
+                "probe_analyzer_mae": 0.04189084946119692,
+                "probe_noise_normalized_rms": 9.820573907345533,
+                "rmse": 27.422934029251337
+              },
+              "selected_step": 600
+            }
+          ],
+          "selected_metrics": {
+            "curl_abs": {
+              "mean": 0.3338260995224118,
+              "n": 3,
+              "sample_sd": 0.060452685735648645
+            },
+            "mae": {
+              "mean": 26.95266070092718,
+              "n": 3,
+              "sample_sd": 0.11235595326001903
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.04594723634848682,
+              "n": 3,
+              "sample_sd": 0.006505510706794953
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 10.940011052414775,
+              "n": 3,
+              "sample_sd": 1.5717345207174722
+            },
+            "rmse": {
+              "mean": 27.52772070094943,
+              "n": 3,
+              "sample_sd": 0.10386904840746959
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 51.073958981332304,
+            "n": 3,
+            "sample_sd": 2.2814288393961877
+          }
+        },
+        "task_only": {
+          "eligible_final_checkpoints": 3,
+          "eligible_selected_checkpoints": 3,
+          "final_metrics": {
+            "curl_abs": {
+              "mean": 1.3960840832442045,
+              "n": 3,
+              "sample_sd": 0.07523092042269305
+            },
+            "mae": {
+              "mean": 20.62301568314433,
+              "n": 3,
+              "sample_sd": 0.27689796728318505
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.3128577168099582,
+              "n": 3,
+              "sample_sd": 0.06117692117061505
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 95.28428814808528,
+              "n": 3,
+              "sample_sd": 17.610993594597165
+            },
+            "rmse": {
+              "mean": 21.44845698401332,
+              "n": 3,
+              "sample_sd": 0.2831780996732108
+            }
+          },
+          "mean_loss_components": {
+            "task": {
+              "mean": 0.12783736898719023,
+              "n": 3,
+              "sample_sd": 0.013508221440625223
+            }
+          },
+          "parameters": {
+            "encoder": {
+              "total": 4898952,
+              "trainable": 1579560
+            },
+            "head": {
+              "total": 402051,
+              "trainable": 402051
+            }
+          },
+          "peak_gpu_memory_mib_max": 4530.712890625,
+          "rows": [
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/task_only/seed_20261221/best.pt",
+              "checkpoint_sha256": "1629d3a0b312015541cdeb0042cf4a4f09c411ca6e2c3284cace9c6ef6dbf2a6",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 1.4078915510326624,
+                "mae": 20.718639999628067,
+                "probe_analyzer_mae": 0.3106888358015567,
+                "probe_noise_normalized_rms": 95.61637690663338,
+                "rmse": 21.59600294753909
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/task_only/seed_20261221/result.json",
+              "full_result_sha256": "b80c4c70f9722bbc101d6c07ae1832d00f00f0d431d457c360437cefa549ca9f",
+              "initial_head_sha256": "87b27679c9c74cf0bddf35b68eaccf0d9409d5f35231b5f79f4d58c399495d1d",
+              "initial_model_sha256": "e6b6073f4e426815980536fe50445abd46f7c6c9b83c5baaf6efa303203f621b",
+              "observed_data_sha256": "7e82d3ebabddb83a1a2d09cf4165f6a2ac08235e08a39481df1366931a2f8ab5",
+              "plan_sha256": "dc32efced3e6b2776a6bb94f573e0b8dbb550485afa5eccfc03f6139d45e8ab3",
+              "seed": 20261221,
+              "selected_metrics": {
+                "curl_abs": 1.4078915510326624,
+                "mae": 20.718639999628067,
+                "probe_analyzer_mae": 0.3106888358015567,
+                "probe_noise_normalized_rms": 95.61637690663338,
+                "rmse": 21.59600294753909
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/task_only/seed_20261222/best.pt",
+              "checkpoint_sha256": "f34fabd9b48c102ecafb83b7ee1f12cc1e5de6da78b8d95cbe59d773bb0188d3",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 1.315647610463202,
+                "mae": 20.31097923219204,
+                "probe_analyzer_mae": 0.25279407761991024,
+                "probe_noise_normalized_rms": 77.50959864258766,
+                "rmse": 21.121973738074303
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/task_only/seed_20261222/result.json",
+              "full_result_sha256": "c1e998d64e12b5388a0e0b6d749c6e76c35ed5c1c7470811fb315bca081251a5",
+              "initial_head_sha256": "1978c49496375a0d882f9029531541b8eb1bea971d03f0222c6df4e5c42d6abd",
+              "initial_model_sha256": "3b5899a6e114c2891cc3805c9b79b312219d81629cf5c7b608e5f105078e9fb8",
+              "observed_data_sha256": "583db7f0476774b3edf9006f59d635b6132ed1cdcddf296505aff52b5110f71b",
+              "plan_sha256": "f96ccaa6fbdad99abddce8e28045911ee3f3fe58aab42852f0212b70f2467dbd",
+              "seed": 20261222,
+              "selected_metrics": {
+                "curl_abs": 1.315647610463202,
+                "mae": 20.31097923219204,
+                "probe_analyzer_mae": 0.25279407761991024,
+                "probe_noise_normalized_rms": 77.50959864258766,
+                "rmse": 21.121973738074303
+              },
+              "selected_step": 800
+            },
+            {
+              "checkpoint": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/task_only/seed_20261223/best.pt",
+              "checkpoint_sha256": "7825aeaf611e65edf5cc6d8b26d4ef2cf1b6292f12a47aaf889842c8da8d95ce",
+              "eligible": true,
+              "final_metrics": {
+                "curl_abs": 1.4647130882367492,
+                "mae": 20.839427817612886,
+                "probe_analyzer_mae": 0.3750902370084077,
+                "probe_noise_normalized_rms": 112.72688889503479,
+                "rmse": 21.627394266426563
+              },
+              "full_result": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/task_only/seed_20261223/result.json",
+              "full_result_sha256": "8fd6f1b4a3cd71c0baaa95f34918fb9e09e7f9557adcd49762d62f7f6823f444",
+              "initial_head_sha256": "089de8e679982fb4eec4006f90e86beeac207d13341222bb0481445578d9c2b1",
+              "initial_model_sha256": "a36452d711e2e85e7ef80a5da1683e331f50546fb31cd7953acebe264dec058a",
+              "observed_data_sha256": "f0fe79d117bf078b3d4744fd4e31a6ab90b793b0a44a730ebedb033f0baac5fc",
+              "plan_sha256": "6cc8f90e10e9d39913312f928094bf2fefc529990682ff1d6a30164db88efd00",
+              "seed": 20261223,
+              "selected_metrics": {
+                "curl_abs": 1.4647130882367492,
+                "mae": 20.839427817612886,
+                "probe_analyzer_mae": 0.3750902370084077,
+                "probe_noise_normalized_rms": 112.72688889503479,
+                "rmse": 21.627394266426563
+              },
+              "selected_step": 800
+            }
+          ],
+          "selected_metrics": {
+            "curl_abs": {
+              "mean": 1.3960840832442045,
+              "n": 3,
+              "sample_sd": 0.07523092042269305
+            },
+            "mae": {
+              "mean": 20.62301568314433,
+              "n": 3,
+              "sample_sd": 0.27689796728318505
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.3128577168099582,
+              "n": 3,
+              "sample_sd": 0.06117692117061505
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 95.28428814808528,
+              "n": 3,
+              "sample_sd": 17.610993594597165
+            },
+            "rmse": {
+              "mean": 21.44845698401332,
+              "n": 3,
+              "sample_sd": 0.2831780996732108
+            }
+          },
+          "training_wall_seconds": {
+            "mean": 52.18962909099961,
+            "n": 3,
+            "sample_sd": 2.578517328324033
+          }
+        }
+      },
+      "paired_comparisons": [
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "curl_abs": {
+              "mean": -0.98437861551065,
+              "n": 3,
+              "sample_sd": 0.08959825514931355
+            },
+            "mae": {
+              "mean": 6.328834796945254,
+              "n": 3,
+              "sample_sd": 0.38913731855034533
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.2693260444745344,
+              "n": 3,
+              "sample_sd": 0.06935069806091293
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -84.70414548988144,
+              "n": 3,
+              "sample_sd": 19.530354711632267
+            },
+            "rmse": {
+              "mean": 6.07908392076691,
+              "n": 3,
+              "sample_sd": 0.38063957249368185
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "curl_abs": {
+              "mean": -0.98437861551065,
+              "n": 3,
+              "sample_sd": 0.08959825514931355
+            },
+            "mae": {
+              "mean": 6.328834796945254,
+              "n": 3,
+              "sample_sd": 0.38913731855034533
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.2693260444745344,
+              "n": 3,
+              "sample_sd": 0.06935069806091293
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -84.70414548988144,
+              "n": 3,
+              "sample_sd": 19.530354711632267
+            },
+            "rmse": {
+              "mean": 6.07908392076691,
+              "n": 3,
+              "sample_sd": 0.38063957249368185
+            }
+          },
+          "from_mode": "task_only",
+          "probe_residual_reduced_pairs": 3,
+          "quality_improved_pairs": 0,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -1.066109131439589,
+                "mae": 6.223265241831541,
+                "probe_analyzer_mae": -0.2702551687907544,
+                "probe_noise_normalized_rms": -85.48151843249798,
+                "rmse": 5.930307775735855
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.8885775823146105,
+                "mae": 6.759864408522844,
+                "probe_analyzer_mae": -0.19951545238291146,
+                "probe_noise_normalized_rms": -64.7967110145837,
+                "rmse": 6.511641964316368
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261222,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.9984491327777505,
+                "mae": 6.003374740481377,
+                "probe_analyzer_mae": -0.3382075122499373,
+                "probe_noise_normalized_rms": -103.83420702256262,
+                "rmse": 5.7953020222485065
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": true
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 3,
+          "to_mode": "measurement"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "curl_abs": {
+              "mean": -0.9843642533135911,
+              "n": 3,
+              "sample_sd": 0.08922073742415944
+            },
+            "mae": {
+              "mean": 6.328769898662965,
+              "n": 3,
+              "sample_sd": 0.38877760136987854
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.2690186042066974,
+              "n": 3,
+              "sample_sd": 0.06810790155502024
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -84.72053739490609,
+              "n": 3,
+              "sample_sd": 19.274982967055784
+            },
+            "rmse": {
+              "mean": 6.079003268231948,
+              "n": 3,
+              "sample_sd": 0.3802298361461986
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "curl_abs": {
+              "mean": -0.9843642533135911,
+              "n": 3,
+              "sample_sd": 0.08922073742415944
+            },
+            "mae": {
+              "mean": 6.328769898662965,
+              "n": 3,
+              "sample_sd": 0.38877760136987854
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.2690186042066974,
+              "n": 3,
+              "sample_sd": 0.06810790155502024
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -84.72053739490609,
+              "n": 3,
+              "sample_sd": 19.274982967055784
+            },
+            "rmse": {
+              "mean": 6.079003268231948,
+              "n": 3,
+              "sample_sd": 0.3802298361461986
+            }
+          },
+          "from_mode": "task_only",
+          "probe_residual_reduced_pairs": 3,
+          "quality_improved_pairs": 0,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -1.0655737484339625,
+                "mae": 6.223930116742849,
+                "probe_analyzer_mae": -0.27213253227819223,
+                "probe_noise_normalized_rms": -86.1015286874026,
+                "rmse": 5.9310277588665485
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.8888586550019681,
+                "mae": 6.759216889739037,
+                "probe_analyzer_mae": -0.19940714845142793,
+                "probe_noise_normalized_rms": -64.7921984270215,
+                "rmse": 6.510974492877722
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261222,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.9986603565048426,
+                "mae": 6.003162689507008,
+                "probe_analyzer_mae": -0.335516131890472,
+                "probe_noise_normalized_rms": -103.26788507029414,
+                "rmse": 5.795007552951574
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": true
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 3,
+          "to_mode": "measurement_noise"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "curl_abs": {
+              "mean": -1.0622579837217927,
+              "n": 3,
+              "sample_sd": 0.07871442831381373
+            },
+            "mae": {
+              "mean": 6.329645017782847,
+              "n": 3,
+              "sample_sd": 0.3868031364870658
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.2669104804614714,
+              "n": 3,
+              "sample_sd": 0.06693727024553985
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -84.3442770956705,
+              "n": 3,
+              "sample_sd": 19.086821536084347
+            },
+            "rmse": {
+              "mean": 6.0792637169361115,
+              "n": 3,
+              "sample_sd": 0.3782302799260084
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "curl_abs": {
+              "mean": -1.0622579837217927,
+              "n": 3,
+              "sample_sd": 0.07871442831381373
+            },
+            "mae": {
+              "mean": 6.329645017782847,
+              "n": 3,
+              "sample_sd": 0.3868031364870658
+            },
+            "probe_analyzer_mae": {
+              "mean": -0.2669104804614714,
+              "n": 3,
+              "sample_sd": 0.06693727024553985
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -84.3442770956705,
+              "n": 3,
+              "sample_sd": 19.086821536084347
+            },
+            "rmse": {
+              "mean": 6.0792637169361115,
+              "n": 3,
+              "sample_sd": 0.3782302799260084
+            }
+          },
+          "from_mode": "task_only",
+          "probe_residual_reduced_pairs": 3,
+          "quality_improved_pairs": 0,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -1.1357787523884326,
+                "mae": 6.2267805226147175,
+                "probe_analyzer_mae": -0.26818889353307895,
+                "probe_noise_normalized_rms": -85.35377894900739,
+                "rmse": 5.933577988296747
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.9792160301003605,
+                "mae": 6.7574824169278145,
+                "probe_analyzer_mae": -0.19934316030412447,
+                "probe_noise_normalized_rms": -64.77273735031486,
+                "rmse": 6.508673399686813
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261222,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -1.071779168676585,
+                "mae": 6.004672113806009,
+                "probe_analyzer_mae": -0.3331993875472108,
+                "probe_noise_normalized_rms": -102.90631498768926,
+                "rmse": 5.795539762824774
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": true
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 3,
+          "to_mode": "measurement_noise_task"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "curl_abs": {
+              "mean": 1.4362197058896223e-05,
+              "n": 3,
+              "sample_sd": 0.0004525668254886486
+            },
+            "mae": {
+              "mean": -6.4898282289505e-05,
+              "n": 3,
+              "sample_sd": 0.0006684569835335541
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.00030744026783698547,
+              "n": 3,
+              "sample_sd": 0.0022908724418866967
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -0.016391905024647713,
+              "n": 3,
+              "sample_sd": 0.593442309581808
+            },
+            "rmse": {
+              "mean": -8.065253496170044e-05,
+              "n": 3,
+              "sample_sd": 0.00071801514696426
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "curl_abs": {
+              "mean": 1.4362197058896223e-05,
+              "n": 3,
+              "sample_sd": 0.0004525668254886486
+            },
+            "mae": {
+              "mean": -6.4898282289505e-05,
+              "n": 3,
+              "sample_sd": 0.0006684569835335541
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.00030744026783698547,
+              "n": 3,
+              "sample_sd": 0.0022908724418866967
+            },
+            "probe_noise_normalized_rms": {
+              "mean": -0.016391905024647713,
+              "n": 3,
+              "sample_sd": 0.593442309581808
+            },
+            "rmse": {
+              "mean": -8.065253496170044e-05,
+              "n": 3,
+              "sample_sd": 0.00071801514696426
+            }
+          },
+          "from_mode": "measurement",
+          "probe_residual_reduced_pairs": 1,
+          "quality_improved_pairs": 2,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": 0.0005353830056264997,
+                "mae": 0.0006648749113082886,
+                "probe_analyzer_mae": -0.001877363487437833,
+                "probe_noise_normalized_rms": -0.6200102549046278,
+                "rmse": 0.0007199831306934357
+              },
+              "probe_residual_reduced": true,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": false
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.0002810726873576641,
+                "mae": -0.0006475187838077545,
+                "probe_analyzer_mae": 0.00010830393148353323,
+                "probe_noise_normalized_rms": 0.004512587562203407,
+                "rmse": -0.0006674714386463165
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": true,
+              "seed": 20261222,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.00021122372709214687,
+                "mae": -0.00021205097436904907,
+                "probe_analyzer_mae": 0.0026913803594652563,
+                "probe_noise_normalized_rms": 0.5663219522684813,
+                "rmse": -0.00029446929693222046
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": true,
+              "seed": 20261223,
+              "task_physical_residual_reduced": true
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 2,
+          "to_mode": "measurement_noise"
+        },
+        {
+          "all_pair_deltas_including_diagnostics": {
+            "curl_abs": {
+              "mean": -0.07789373040820162,
+              "n": 3,
+              "sample_sd": 0.010891712390815817
+            },
+            "mae": {
+              "mean": 0.0008751191198825836,
+              "n": 3,
+              "sample_sd": 0.002357336511798167
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.0021081237452259907,
+              "n": 3,
+              "sample_sd": 0.0019482207538456591
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 0.37626029923558235,
+              "n": 3,
+              "sample_sd": 0.36436649891904627
+            },
+            "rmse": {
+              "mean": 0.00026044870416323346,
+              "n": 3,
+              "sample_sd": 0.0024370521933810368
+            }
+          },
+          "delta_convention": "to minus from",
+          "eligible_pairs": 3,
+          "eligible_quality_pair_deltas": {
+            "curl_abs": {
+              "mean": -0.07789373040820162,
+              "n": 3,
+              "sample_sd": 0.010891712390815817
+            },
+            "mae": {
+              "mean": 0.0008751191198825836,
+              "n": 3,
+              "sample_sd": 0.002357336511798167
+            },
+            "probe_analyzer_mae": {
+              "mean": 0.0021081237452259907,
+              "n": 3,
+              "sample_sd": 0.0019482207538456591
+            },
+            "probe_noise_normalized_rms": {
+              "mean": 0.37626029923558235,
+              "n": 3,
+              "sample_sd": 0.36436649891904627
+            },
+            "rmse": {
+              "mean": 0.00026044870416323346,
+              "n": 3,
+              "sample_sd": 0.0024370521933810368
+            }
+          },
+          "from_mode": "measurement_noise",
+          "probe_residual_reduced_pairs": 0,
+          "quality_improved_pairs": 1,
+          "rows": [
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.07020500395447016,
+                "mae": 0.0028504058718681335,
+                "probe_analyzer_mae": 0.003943638745113276,
+                "probe_noise_normalized_rms": 0.7477497383952141,
+                "rmse": 0.0025502294301986694
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": false,
+              "seed": 20261221,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.09035737509839237,
+                "mae": -0.0017344728112220764,
+                "probe_analyzer_mae": 6.398814730346203e-05,
+                "probe_noise_normalized_rms": 0.019461076706647873,
+                "rmse": -0.002301093190908432
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": true,
+              "seed": 20261222,
+              "task_physical_residual_reduced": true
+            },
+            {
+              "both_eligible": true,
+              "delta": {
+                "curl_abs": -0.07311881217174232,
+                "mae": 0.0015094242990016937,
+                "probe_analyzer_mae": 0.0023167443432612345,
+                "probe_noise_normalized_rms": 0.3615700826048851,
+                "rmse": 0.0005322098731994629
+              },
+              "probe_residual_reduced": false,
+              "quality_improved": false,
+              "seed": 20261223,
+              "task_physical_residual_reduced": true
+            }
+          ],
+          "scope": "frozen quality-selected checkpoint",
+          "task_physical_residual_reduced_pairs": 3,
+          "to_mode": "measurement_noise_task"
+        }
+      ],
+      "primary_metric": "mae",
+      "quality_unit": "degrees"
+    }
+  }
+}

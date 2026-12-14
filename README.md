@@ -59,6 +59,22 @@ hardware/               机械CAD、BOM、坐标、灯控固件和标定资料�
 - `polar_representation/P20_COMPACT_3D_SOFTWARE_PREPARATION.md`
 - `polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md`
 
+## 当前网络结构优化
+
+统一输入、双流偏振物理融合与 K=1 独立任务结果见：
+
+- `polar_representation/NETWORK_DESIGN.md`
+- `polar_representation/SHARED_ENCODER_K1_RESULTS.md`
+- `polar_representation/SIMULATION_PHYSICS_ABLATION_RESULTS.md`
+- `polar_representation/src/polrep/polar_input.py`
+- `polar_representation/src/polrep/polar_set.py`
+- `polar_representation/src/polrep/polar_encoder.py`
+- `polar_representation/src/polrep/polar_constraints.py`
+
+同一观测接口支持单色/RGB、标定Stokes和缺失偏振；空间固定-query注意力将单帧/变长照明帧集合接入同一双流编码器，并编码方向、实测强度、近场位置及未知状态。每帧保留自己的Stokes重投影，输出原有四尺度特征；一帧内同时亮多盏灯不会被伪装成多帧。99项测试、CPU/CUDA五帧结构smoke及18个独立K=1基础run已完成。基础对照中新编码器的UMPD/Cityscapes PSNR平均增加0.688/0.033 dB，但法向MAE增加0.301°、两个散射任务SSIM下降，当前同步延迟约三倍。
+
+新增的**24个受控仿真物理损失run已完成并通过统一审计**，保持同一encoder和原64宽头，逐层开启测量重投影、局部噪声权重及可积性/散射形成项。全部损失降低了probe残差，但相对task-only的法向MAE增加6.330°、去雾PSNR下降0.428 dB，均0/3 seed改善；散射clear PSNR提高5.453 dB，degraded SSIM和形成残差仍退化。固定800步结果方向一致。该oracle-noise、已配准raw4仿真完成软件闭环，物理损失质量Gate未通过；最终数字、证据和实拍接续计划见上述结果文档。
+
 ## 开题材料
 
 - 报告源文件：`demo/pre_unit/紧凑偏振三维开题报告-v1.md`
@@ -74,7 +90,7 @@ hardware/               机械CAD、BOM、坐标、灯控固件和标定资料�
 polar_representation/evidence/p20_software_environment_v1.txt
 ```
 
-运行当前26项测试：
+运行全部单元测试：
 
 ```bash
 export PYTHONPATH=$PWD/polar_representation/src
