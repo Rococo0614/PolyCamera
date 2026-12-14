@@ -14,14 +14,14 @@ hardware/
   turntable/    可选自动分度扩展资料；当前固定样件台主线不采购转台
 ```
 
-转台集成资料见 `turntable/README.md`，当前状态为暂停采购，仅供未来自动分度扩展参考。现阶段应先完成固定样件台、统一承力底座和重复定位夹具。
+转台集成资料见 `turntable/README.md`，当前状态为暂停采购，仅供未来自动分度扩展参考。现阶段优先完成双工位单相机快换接口、统一承力底座、固定重复定位台和远距光路。
 
-当前结构主线是 `cad/polycamera_concept_v5.json`：680 x 680 mm、40 x 40 mm型材统一底架，600 mm框架实体外径，顶部固定相机，R280斜照灯，150 mm固定重复定位台，四组底架支承、四套独立三角加劲灯架和四个本地控制盒安装板。结构概念、SolidWorks装配和验证结果见 `cad/README.md`；未发布采购草案见 `bom/polycamera_v5_draft_bom.csv`。
+`cad/polycamera_concept_v5.json`继续作为顶部固定相机概念基线。v6双模式机械概念已完成：同一物理相机卡匣在`theta=45 deg, phi=45 deg`近距固定座和球顶朝外`+Z`远距固定座之间换位，两模式共用底架、框架和可转向灯架。两态OEM装配均为12组件、零组件干涉，STEP已独立回读；详细边界见`dual_mode_v6_design_plan.md`，草案BOM见`bom/polycamera_v6_draft_bom.csv`。该结果仍不是生产发布，最终相机、镜头、接头、刚度、布线和Speos门槛未冻结。
 
 必须记录：
 
 - 600 mm外径、LED有效半径、相机工作距离和样件包络；
-- 相机、灯、夹具和扫描仪坐标定义；
+- `frame_id/mode_id/station_id/camera_id/lens_id/focus_id/light_state_id/medium_scene_id/calibration_id/acquisition_config_id`及夹具、扫描仪坐标定义；
 - LED型号、光谱、透镜、驱动器、扩散片和偏振片；
 - 装配版本、加工偏差、序列号和重新标定日期；
 - 灯通道、恒流值、触发时序和frame ID绑定。

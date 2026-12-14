@@ -1,0 +1,251 @@
+{
+  "design_id": "polycamera_concept_v6_mode_b",
+  "units": "mm",
+  "engineering_status": "dual_receiver_connected_load_path_concept_pending_joint_stiffness_and_internal_collision_validation",
+  "triangle_count": 13824,
+  "group_triangle_counts": {
+    "frame": 5472,
+    "brace": 1728,
+    "stage": 192,
+    "pedestal": 24,
+    "base": 980,
+    "frame_support": 192,
+    "controller_panel": 144,
+    "mount": 240,
+    "camera_station": 1152,
+    "kinematic_interface": 736,
+    "camera_station_support": 228,
+    "light_bracket": 336,
+    "light_gimbal": 2400
+  },
+  "bounds_mm": [
+    -344.0,
+    -344.0,
+    -188.0,
+    344.0,
+    344.0,
+    378.0
+  ],
+  "light_positions_mm": [
+    [
+      214.492,
+      0.0,
+      179.981
+    ],
+    [
+      0.0,
+      214.492,
+      179.981
+    ],
+    [
+      -214.492,
+      0.0,
+      179.981
+    ],
+    [
+      -0.0,
+      -214.492,
+      179.981
+    ]
+  ],
+  "structural_concept": {
+    "base_outer_size_mm": 680.0,
+    "base_profile_mm": [
+      40.0,
+      40.0
+    ],
+    "base_top_z_mm": -120.0,
+    "frame_centerline_radius_mm": 288.0,
+    "frame_outer_diameter_mm": 600.0,
+    "frame_outer_diameter_target_mm": 600.0,
+    "camera_effective_radius_mm": 350.0,
+    "camera_effective_radius_target_mm": 350.0,
+    "light_effective_radius_mm": 280.0,
+    "light_effective_radius_target_mm": 280.0,
+    "camera_station_plate_size_mm": 120.0,
+    "camera_station_plate_size_target_mm": 120.0,
+    "fixed_camera_station_anchor_radius_mm": 72.0,
+    "fixed_camera_station_anchor_radius_target_mm": 72.0,
+    "stage_stack_bottom_z_mm": -120.0,
+    "stage_to_base_contact_error_mm": 0.0,
+    "frame_support_count": 4,
+    "light_bracket_count": 4,
+    "minimum_primary_rib_to_light_centerline_mm": 82.083,
+    "required_primary_rib_to_light_envelope_mm": 36.45,
+    "minimum_latitude_brace_to_light_centerline_mm": 123.186,
+    "required_latitude_brace_to_light_envelope_mm": 33.45,
+    "equator_ring_to_light_mast_clearance_mm": 15.0,
+    "sample_envelope_mm": [
+      120.0,
+      80.0
+    ],
+    "sample_to_locator_pin_clearance_mm": 8.0,
+    "locator_pin_to_stage_edge_clearance_mm": 3.0,
+    "maximum_direct_head_to_controller_distance_mm": 291.964,
+    "maximum_nominal_routed_head_to_controller_length_mm": 350.246,
+    "available_head_to_controller_cable_length_mm": 600.0,
+    "checks": {
+      "stage_stack_contacts_common_base": true,
+      "frame_outer_diameter_matches_target": true,
+      "camera_effective_radius_within_frozen_range": true,
+      "light_effective_radius_within_frozen_range": true,
+      "camera_effective_radius_matches_frozen_target": true,
+      "light_effective_radius_matches_frozen_target": true,
+      "camera_station_plate_matches_frozen_target": true,
+      "camera_station_anchor_matches_frozen_target": true,
+      "four_direct_frame_supports": true,
+      "four_base_mounted_light_brackets": true,
+      "primary_ribs_clear_light_envelopes": true,
+      "latitude_braces_clear_light_envelopes": true,
+      "light_masts_clear_equator_ring": true,
+      "sample_envelope_clears_locator_pins": true,
+      "locator_pins_remain_on_stage": true,
+      "nominal_controller_cable_routes_fit": true,
+      "controller_panel_is_base_mounted": true,
+      "turntable_excluded": true
+    },
+    "limitations": [
+      "Concept geometry only; extrusion series, fasteners, clamp details, and tolerances are not released.",
+      "Clearance checks use conservative envelope distances, not full OEM-body collision analysis.",
+      "Cable-route length follows a nominal head-to-mast-to-controller polyline and still needs a flexible routing study.",
+      "Stiffness, strength, modal response, and loaded stability still require calculation and test.",
+      "The two state files are mutually exclusive representations of one physical camera cartridge.",
+      "The light yokes and polarizer carriers are envelope-level concepts; bearings, clamps, heat limits, and cable loops are not released.",
+      "Mesh checks reject malformed triangles but do not prove absence of intersections between bodies inside one multibody part."
+    ]
+  },
+  "status": "complete",
+  "design_family": "polycamera_concept_v6",
+  "mode_id": "mode_b_remote",
+  "station_id": "mode_b_apex_outward",
+  "physical_camera_id": "CAMERA_DOFPCAM_01",
+  "physical_camera_quantity": 1,
+  "common_structure_signature_sha256": "a72a2f705286f5ff16c5af2c0262f10583b7efa11a67ed54829583fc5c4517a7",
+  "state_accessory_signature_sha256": "b3a7425f2c299f4e7b43eeddc870f3365546a700ef8df6828c159cb71ca1609c",
+  "state_accessory_triangle_count": 3104,
+  "state_accessory_group_triangle_counts": {
+    "camera_cartridge": 1376,
+    "camera_lens_envelope": 192,
+    "polarizer_carrier": 1536
+  },
+  "state_accessory_bounds_mm": [
+    -238.435,
+    -238.435,
+    191.047,
+    238.435,
+    238.435,
+    430.0
+  ],
+  "optical_datums": {
+    "camera_interface_center_mm": [
+      0.0,
+      0.0,
+      374.0
+    ],
+    "camera_c_mount_target_mm": [
+      0.0,
+      0.0,
+      350.0
+    ],
+    "camera_view_axis_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "lens_front_mm": [
+      0.0,
+      0.0,
+      430.0
+    ],
+    "ring_front_target_mm": [
+      0.0,
+      0.0,
+      434.0
+    ],
+    "light_aim_axes_world": [
+      [
+        -0.075841562,
+        0.0,
+        0.997119881
+      ],
+      [
+        -0.0,
+        -0.075841562,
+        0.997119881
+      ],
+      [
+        0.075841562,
+        -0.0,
+        0.997119881
+      ],
+      [
+        0.0,
+        0.075841562,
+        0.997119881
+      ]
+    ]
+  },
+  "edge_ray_clearance": {
+    "minimum_primary_arch_centerline_mm": 130.0,
+    "required_clearance_mm": 5.0,
+    "passed": true
+  },
+  "camera_support_interface_clearance": {
+    "apex_support_to_quick_plate_radial_margin_mm": 8.101,
+    "oblique_support_to_quick_plate_radial_margin_mm": 7.655,
+    "required_margin_mm": 2.0,
+    "passed": true
+  },
+  "light_gimbal_sweep": {
+    "mode_a_to_remote_pitch_deg": {
+      "target_1000_mm": [
+        115.342,
+        115.342,
+        115.342,
+        115.342
+      ],
+      "target_3000_mm": [
+        125.65,
+        125.65,
+        125.65,
+        125.65
+      ]
+    },
+    "maximum_required_deg": 125.65,
+    "concept_travel_limit_deg": 135.0,
+    "passed": true
+  },
+  "mesh_health": {
+    "structure": {
+      "finite_vertices": true,
+      "degenerate_triangle_count": 0,
+      "duplicate_triangle_count": 0
+    },
+    "state_accessories": {
+      "finite_vertices": true,
+      "degenerate_triangle_count": 0,
+      "duplicate_triangle_count": 0
+    }
+  },
+  "v6_checks": {
+    "manifest_matches_state": true,
+    "two_discrete_camera_receivers": true,
+    "legacy_camera_rail_disabled": true,
+    "one_physical_camera_declared": true,
+    "active_station_is_unique": true,
+    "primary_arches_rotated_to_22_5_deg": true,
+    "mode_a_station_is_theta45_phi45": true,
+    "mode_b_station_is_apex_outward": true,
+    "four_two_axis_light_supports_present": true,
+    "four_source_polarizer_carriers_present": true,
+    "camera_supports_clear_quick_change_plate_envelope": true,
+    "camera_edge_rays_clear_primary_arches": true,
+    "light_gimbal_travel_covers_both_remote_paths": true,
+    "structure_mesh_has_finite_vertices": true,
+    "structure_mesh_has_no_degenerate_triangles": true,
+    "structure_mesh_has_no_duplicate_triangles": true,
+    "accessory_mesh_has_finite_vertices": true,
+    "accessory_mesh_has_no_degenerate_triangles": true,
+    "accessory_mesh_has_no_duplicate_triangles": true
+  }
+}

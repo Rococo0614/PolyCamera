@@ -1,0 +1,23 @@
+{
+  "design_family": "polycamera_concept_v6",
+  "status": "concept_two_state_validation",
+  "physical_camera_id": "CAMERA_DOFPCAM_01",
+  "physical_camera_quantity": 1,
+  "state_design_ids": [
+    "polycamera_concept_v6_mode_a",
+    "polycamera_concept_v6_mode_b"
+  ],
+  "frozen_topology": {
+    "mode_a_station": "theta_45_deg_phi_45_deg_fixed_receiver",
+    "mode_b_station": "apex_outward_plus_z_fixed_receiver",
+    "camera_strategy": "one_keyed_quick_change_cartridge",
+    "camera_rail": "excluded",
+    "remote_setup": "dry_camera_and_lights_through_tank_or_fog_box_window"
+  },
+  "remote_scene_placeholders_mm": {
+    "water_optical_path": 1000.0,
+    "fog_optical_path": 3000.0,
+    "nominal_mechanical_aim_target": 3000.0
+  },
+  "authority": "Each state assembly is authoritative only for that mutually exclusive acquisition pose."
+}

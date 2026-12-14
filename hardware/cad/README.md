@@ -1,6 +1,6 @@
 # PolyCamera 概念机械模型
 
-`polycamera_concept_v1/v2/v3/v4/v5` 是用于结构与包络评审的概念模型，不是可直接加工的发布版工程图。
+`polycamera_concept_v1/v2/v3/v4/v5/v6` 是用于结构与包络评审的概念模型，不是可直接加工的发布版工程图。
 
 ## v1 当前假设
 
@@ -72,6 +72,17 @@ v5按冻结实验范围回到顶部固定相机和固定样件台，并替代v4�
 - 四个调平脚只表示载荷落点。型材系列、连接件、台面固定方式、夹具3-2-1基准、紧固件、材料壁厚和加工公差尚未发布。
 
 `polycamera_concept_v5_generation_report.json`记录可机器检查的概念结果：样件台堆叠与底架顶面间隙为0 mm；框架实体外径为600 mm；相机候选工作半径为350 mm；灯发光中心半径为280 mm；主弧至灯包络裕量为151.669 mm对36.45 mm要求；25 deg加强环至灯包络裕量为123.186 mm对33.45 mm要求；灯架立柱至赤道环净距为15 mm；120 mm样件包络至定位销内缘净距为8 mm。上述值是包络和名义路径检查，不替代镜头光学选型、完整OEM几何干涉、柔性布线、刚度、强度、模态和加载稳定性验证。
+
+## v6双模式机械概念
+
+v6不改写v5，并使用两个互斥静态装配表示同一公共结构和同一物理相机卡匣。完整需求与未完成光学门见`../dual_mode_v6_design_plan.md`。
+
+- 模式A冻结为`theta=45 deg, phi=45 deg`单固定接收座，光轴朝测量中心；模式B冻结为球顶接收座，光轴朝外`+Z`。
+- 主弧平面为22.5/112.5 deg；旧连续相机轨被排除。两个120 mm接收板使用52 mm通孔、R48三点定位和R58不对称键位，单个108 x 6 mm快换板在两座间换位。
+- 四个R280灯位使用概念两轴灯架和50 mm偏振片载具。近距到3 m目标的最大名义瞄准变化为125.65 deg，低于135 deg概念限位。
+- 公共结构为13,824个三角面、129个SolidWorks实体，包络为`[-344,-344,-188]..[344,344,378] mm`；A/B公共结构SHA-256签名均为`a72a2f705286f5ff16c5af2c0262f10583b7efa11a67ed54829583fc5c4517a7`。
+- 模式A边缘光线至主弧中心线最小距离为61.842 mm，对17 mm要求通过。相机支撑至快换板的保守径向裕量为顶座8.101 mm、斜座7.655 mm，对2 mm要求通过。
+- 当前12 mm和50 mm镜头均为机械候选包络。最终单色DoFP SKU、真实镜头、窗口/介质、功率和完整FOV/MTF仍未冻结。
 
 ## 重新生成
 
@@ -219,3 +230,33 @@ powershell -ExecutionPolicy Bypass -File hardware/cad/verify_polycamera_concept_
 - 装配STEP独立回读：242个实体、零加载错误，包络 `[-358.25,-358.25,-188.0]..[358.25,358.25,438.1] mm`。验证器同时比较实体数和六向包络；中性文件回读实体数是当前SolidWorks导入器的冻结回归值，不等同于源组件实体数之和。
 - SLDPRT、STEP、SLDASM、SLDDRW、PDF、DXF和三张装配评审图均已生成；SolidWorks保存错误和警告均为0。PDF和DXF包含“CONCEPT ONLY - NOT FOR FABRICATION”状态标记。
 - 草案集成BOM位于 `../bom/polycamera_v5_draft_bom.csv`，所有型材、接头、自制件、镜头和环灯控制器均保持未发布状态，不应据此直接采购或加工。
+
+## v6 SolidWorks工作流
+
+v6使用独立生成器和状态包装器，公共v1--v5脚本保持不变：
+
+```powershell
+python hardware/cad/generate_polycamera_concept_v6.py --config hardware/cad/polycamera_concept_v6_mode_a.json
+python hardware/cad/generate_polycamera_concept_v6.py --config hardware/cad/polycamera_concept_v6_mode_b.json
+powershell -ExecutionPolicy Bypass -File hardware/cad/import_polycamera_concept_v6_to_solidworks.ps1 -State all
+powershell -ExecutionPolicy Bypass -File hardware/cad/assemble_polycamera_concept_v6.ps1 -State all
+powershell -ExecutionPolicy Bypass -File hardware/cad/verify_polycamera_concept_v6_step.ps1 -State all
+```
+
+主要输出：
+
+- `polycamera_concept_v6_manifest.json`及两份状态JSON：冻结拓扑、单相机库存和状态参数。
+- `polycamera_concept_v6_mode_a/b.SLDPRT/.step`：相同公共结构的两个状态文件。
+- `polycamera_concept_v6_mode_a/b_accessories.SLDPRT/.step`：互斥的相机卡匣、镜头包络和四个偏振片载具；A为9实体，B为13实体。
+- `polycamera_concept_v6_mode_a/b_assembly.SLDASM/.step`：每态12组件的权威OEM装配。
+- `polycamera_concept_v6_mode_a/b_generation_report.json`、`_assembly_report.json`和`_step_verification.json`：生成、基准/干涉和中性文件回读证据。
+- `../drawings/polycamera_concept_v6_mode_a/b_assembly.SLDDRW/.pdf`、DXF和三张装配评审图。
+- `../bom/polycamera_v6_draft_bom.csv`：仅供冻结和询价的草案BOM，不可直接采购或加工。
+
+当前验证结果：
+
+- A/B生成检查全部通过；公共结构签名一致，结构网格无非有限顶点、退化三角形或重复三角形。
+- 两态装配均为12组件、恰好一台相机和一个状态附件；所有已记录机械基准误差及相机/环灯/灯头光轴误差为0，SolidWorks组件间干涉为0。
+- 模式A STEP回读287实体、加载错误0，包络`[-358.25,-358.25,-188]..[358.25,358.25,378] mm`，最大包络误差0.000009 mm。
+- 模式B STEP回读291实体、加载错误0，包络`[-358.25,-358.25,-188]..[358.25,358.25,434] mm`，最大包络误差0.000006 mm。
+- STEP实体数是当前SolidWorks中性文件回读的冻结回归值，不等于装配报告中源组件可见实体数之和。
