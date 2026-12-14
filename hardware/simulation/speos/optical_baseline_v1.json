@@ -1,0 +1,814 @@
+{
+  "manifest_id": "polycamera-speos-optical-baseline-v1",
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "engineering_status": "INPUT BASELINE WITH MODE B CONSTRUCTION PROOF - NO FULL A/B VALIDATION RESULT HAS BEEN RUN OR ACCEPTED",
+  "claim_boundary": [
+    "The manifest is a traceable input specification, not a simulation result.",
+    "A reduced Mode B source-window-medium-target-sensor model has been exported and CPU-traced only as a construction proof; it is not a validated descattering result.",
+    "Absolute irradiance, exposure, saturation, CNR, color and quantitative polarimetry remain blocked until the missing source and serial-camera data are supplied.",
+    "Relative geometry, field-of-view, material and medium sensitivity studies may proceed with the assumptions identified below."
+  ],
+  "provenance_states": [
+    "verified",
+    "derived",
+    "assumed",
+    "blocked"
+  ],
+  "units": {
+    "length": "mm unless a field suffix states otherwise",
+    "angle": "deg",
+    "wavelength": "nm",
+    "attenuation": "m^-1"
+  },
+  "coordinate_contract": {
+    "source": "hardware/coordinate_convention.md",
+    "world_frame": "W",
+    "mode_a_station": "theta=45 deg, phi=45 deg, optical axis inward to W origin",
+    "mode_b_station": "theta=0 deg, optical axis outward along W +Z",
+    "status": "verified"
+  },
+  "geometry_assets": {
+    "mode_a": {
+      "path": "hardware/cad/polycamera_concept_v6_mode_a_assembly.step",
+      "sha256": "dfda4b5d29ad4e7cd15389a1edca051186405ee450c11eb7daf7e35045c0254d",
+      "step_body_count": 287,
+      "status": "verified"
+    },
+    "mode_b": {
+      "path": "hardware/cad/polycamera_concept_v6_mode_b_assembly.step",
+      "sha256": "e91ef1d24b5004b9db42b311da62f1d6d55bf6d1d75c065f5b41bca9d91cfa50",
+      "step_body_count": 291,
+      "status": "verified"
+    },
+    "common_structure_sha256": "a72a2f705286f5ff16c5af2c0262f10583b7efa11a67ed54829583fc5c4517a7"
+  },
+  "camera": {
+    "camera_id": "CAMERA_DOFPCAM_01",
+    "manufacturer": "LUCID Vision Labs",
+    "model": "PHX050S-QC",
+    "sensor": "Sony IMX250MYR",
+    "chroma": "color polarization",
+    "mount": "C-mount",
+    "connector_option": null,
+    "connector_status": "blocked",
+    "resolution_px": [
+      2448,
+      2048
+    ],
+    "pixel_pitch_um": 3.45,
+    "active_raster_mm": [
+      8.4456,
+      7.0656
+    ],
+    "active_raster_diagonal_mm": 11.011397,
+    "sensor_format": "2/3 inch",
+    "shutter": "global",
+    "maximum_frame_rate_fps": 22.0,
+    "adc_bits": 12,
+    "documented_pixel_formats": [
+      "Bayer8",
+      "Bayer10",
+      "Bayer12",
+      "Bayer16",
+      "RGB8",
+      "BGR8"
+    ],
+    "color_filter_pattern": "BayerRG",
+    "polarizer_tile_deg": [
+      [
+        90,
+        45
+      ],
+      [
+        135,
+        0
+      ]
+    ],
+    "combined_color_polar_period_px": [
+      4,
+      4
+    ],
+    "native_linear_samples_per_analyzer_px": [
+      1224,
+      1024
+    ],
+    "pass_1_detector_model": "Four ideal 0/45/90/135 deg analyzer renders at the nominal sensor plane; Bayer/DoFP resampling is post-processing, not four co-located physical pixels.",
+    "serial_instrument_matrix": null,
+    "spectral_response_table": null,
+    "polarizer_extinction_table": null,
+    "quantitative_polarimetry_status": "blocked",
+    "status": "verified",
+    "sources": [
+      "lucid_user_pdf",
+      "lucid_product_page",
+      "lucid_local_document_audit"
+    ]
+  },
+  "lenses": {
+    "mode_a_reference": {
+      "lens_id": "LENS_A_CITRINE_23_1001917",
+      "manufacturer": "Schneider-Kreuznach",
+      "model": "CITRINE 1.4/23 C",
+      "standard_id": "1001917",
+      "nominal_focal_length_mm": 23.0,
+      "effective_focal_length_mm": 22.52,
+      "mount": "C-mount",
+      "sensor_format": "2/3 inch",
+      "image_circle_mm": 11.0,
+      "sensor_diagonal_minus_nominal_image_circle_mm": 0.011397,
+      "corner_coverage_note": "The 11 mm catalog image circle is rounded and is 0.0114 mm below the pixel-derived sensor diagonal. Schneider's current calculator lists Sony IMX250 compatibility, but corner illumination must be verified on the real lens.",
+      "aperture_f_number": [
+        1.4,
+        11.0
+      ],
+      "recommended_working_distance_mm": [
+        207.0,
+        null
+      ],
+      "minimum_working_distance_without_extension_mm": 128.0,
+      "catalog_barrel_diameter_mm": 34.0,
+      "catalog_length_mm": 40.6,
+      "mass_g": 95.0,
+      "coating_range_nm": [
+        400,
+        1000
+      ],
+      "published_mtf_chart_limit_lp_per_mm": 80.0,
+      "sensor_nyquist_lp_per_mm": 144.927536,
+      "field_model": {
+        "working_distance_datum": "object to first mechanical element",
+        "working_distance_mm": 350.0,
+        "horizontal_field_mm": 139.28,
+        "vertical_field_mm": 116.52183,
+        "raw_horizontal_photosites_across_120_mm": 2109.13,
+        "method": "Schneider lens calculator plus digitized manufacturer distortion chart",
+        "status": "derived"
+      },
+      "mechanical_fit": {
+        "current_cad_placeholder_mm": [
+          26.0,
+          36.0
+        ],
+        "catalog_barrel_exceeds_placeholder": true,
+        "official_step_integration_required": true,
+        "status": "blocked"
+      },
+      "selection_scope": "Selected for the first-pass planar calibration field and the smaller procedural targets. It does not resolve the full 120 x 80 mm volume conflict recorded in requirement_conflicts.",
+      "status": "derived",
+      "sources": [
+        "schneider_citrine_23_product",
+        "schneider_citrine_23_datasheet",
+        "schneider_lens_calculator"
+      ]
+    },
+    "mode_b_reference": {
+      "lens_id": "LENS_B_KOWA_LM50JC10M",
+      "manufacturer": "Kowa",
+      "model": "LM50JC10M",
+      "nominal_focal_length_mm": 50.0,
+      "mount": "C-mount",
+      "sensor_format": "2/3 inch",
+      "aperture_f_number": [
+        2.8,
+        16.0
+      ],
+      "minimum_object_distance_mm": 100.0,
+      "catalog_barrel_diameter_mm": 38.0,
+      "catalog_length_mm": 77.0,
+      "mass_g": 170.0,
+      "coating_range_nm": [
+        400,
+        1000
+      ],
+      "published_distortion_percent": -0.02,
+      "mechanical_fit": {
+        "current_cad_placeholder_mm": [
+          40.0,
+          80.0
+        ],
+        "catalog_envelope_within_placeholder": true,
+        "official_step_integration_required": true,
+        "status": "derived"
+      },
+      "selection_scope": "One fixed Mode B lens for both the 1 m water-path screening target and 3 m fog target. Scene-specific target sizes preserve field margin.",
+      "status": "verified",
+      "sources": [
+        "kowa_lm50jc10m_product"
+      ]
+    },
+    "image_quality_boundary": {
+      "pass_1": "Use manufacturer field data for Mode A and a thin-lens/flat-port screening model for Mode B.",
+      "required_before_mtf_claim": [
+        "actual lens serial and focus setting",
+        "official optical model or measured distortion",
+        "center and worst-field MTF at the required object frequency",
+        "window stack and defocus",
+        "measured camera slanted-edge response"
+      ],
+      "status": "blocked"
+    }
+  },
+  "lights": {
+    "ring": {
+      "source_id": "SOURCE_RING_01",
+      "manufacturer": "CCS",
+      "model": "LDR2-90SW2",
+      "electrical_voltage_vdc": 24.0,
+      "electrical_power_w": 14.0,
+      "typical_cct_k": 5500,
+      "outer_diameter_mm": 90.0,
+      "inner_diameter_mm": 50.0,
+      "height_mm": 20.0,
+      "built_in_polarizer": false,
+      "compatible_separate_polarizer": "PL-LDR-90",
+      "installed_polarizer": null,
+      "absolute_spectrum": null,
+      "ray_or_intensity_file": null,
+      "radiant_output": null,
+      "pass_1_geometry_model": "Uniform normalized annular emitter",
+      "pass_1_hardware_polarization": "unpolarized",
+      "status": "verified_geometry_blocked_radiometry",
+      "sources": [
+        "ccs_ldr2_90sw2_product"
+      ]
+    },
+    "spots": {
+      "source_ids": [
+        "SOURCE_SPOT_0",
+        "SOURCE_SPOT_90",
+        "SOURCE_SPOT_180",
+        "SOURCE_SPOT_270"
+      ],
+      "mechanical_mount_count": 4,
+      "pilot_required_head_count": 2,
+      "pilot_scope": "source characterization and scene prototyping only; not evidence that two heads meet deployment requirements",
+      "optional_expansion_head_count": 2,
+      "manufacturer": "TPL Vision",
+      "family": "TSPOT4",
+      "installed_order_code": null,
+      "reference_order_code_if_inventory_label_confirms": "TSPOT4-WHI-9-POL",
+      "catalog_option_meanings": {
+        "WHI": "broadband white",
+        "630": "nominal 630 nm red",
+        "525": "nominal 525 nm green",
+        "470": "nominal 470 nm blue",
+        "9": "nominal +/-9 deg lens, approximately 18 deg full angle before version-specific diffuser effects",
+        "NL": "no lens",
+        "DS": "satin diffuser",
+        "DO": "opaque diffuser",
+        "POL": "visible source polarizer"
+      },
+      "led_count": 4,
+      "electrical_voltage_vdc": 24.0,
+      "maximum_electrical_power_w": 6.0,
+      "ingress_rating": "IP66",
+      "head_envelope_mm": [
+        38.0,
+        30.0,
+        28.0
+      ],
+      "absolute_spectrum": null,
+      "ray_or_intensity_file": null,
+      "radiant_output": null,
+      "pass_1_geometry_model": "Normalized cosine-power point source scanned at the selected candidate's assumed 9 deg bound and a separate WHI-9-DS-derived 21 deg alternative; see tspot4_sensitivity_config_v1.json",
+      "hardware_polarization": "TSPOT4-WHI-9-POL is the verified candidate order code; installed-unit Stokes response remains blocked until procurement and measurement",
+      "sensitivity_config": "hardware/simulation/speos/tspot4_sensitivity_config_v1.json",
+      "status": "candidate_configuration_verified_radiometry_assumed",
+      "sources": [
+        "tpl_tspot4_product"
+      ]
+    },
+    "simulation_profiles": {
+      "hardware_conservative": {
+        "ring_degree_of_linear_polarization": 0.0,
+        "spot_degree_of_linear_polarization": 0.0,
+        "absolute_power_scale": null,
+        "use": "geometry and unpolarized relative baseline only"
+      },
+      "ideal_source_polarized_sensitivity": {
+        "ring_degree_of_linear_polarization": 1.0,
+        "spot_degree_of_linear_polarization": 1.0,
+        "source_axes_deg": [
+          0,
+          90
+        ],
+        "absolute_power_scale": null,
+        "use": "sensitivity bound only; not a claim about installed hardware"
+      }
+    }
+  },
+  "source_polarizer_carriers": {
+    "spot_carrier_count": 4,
+    "ring_carrier_count": 0,
+    "inserted_optical_elements": 0,
+    "state": "empty",
+    "note": "The mechanical carriers remain in CAD. No separate optical polarizer is inserted in the first-pass hardware baseline.",
+    "status": "verified"
+  },
+  "targets": {
+    "geometry_definitions": {
+      "near_sphere_80": {
+        "shape": "solid sphere",
+        "diameter_mm": 80.0,
+        "stage_contact_z_mm": -40.0,
+        "screening_projection_mm": [
+          80.0,
+          80.0
+        ],
+        "status": "assumed"
+      },
+      "near_stair_90x50x40": {
+        "shape": "four-step solid staircase",
+        "bounding_box_mm": [
+          90.0,
+          50.0,
+          40.0
+        ],
+        "step_run_mm": 22.5,
+        "step_rise_mm": 10.0,
+        "stage_contact_z_mm": -40.0,
+        "screening_projection_mm": [
+          98.995,
+          98.284
+        ],
+        "projection_basis": "orthographic bounding projection for theta=45 deg, phi=45 deg",
+        "status": "derived"
+      },
+      "water_sphere_100": {
+        "shape": "solid sphere",
+        "diameter_mm": 100.0,
+        "screening_projection_mm": [
+          100.0,
+          100.0
+        ],
+        "status": "assumed"
+      },
+      "water_stair_100x60x60": {
+        "shape": "four-step solid staircase",
+        "bounding_box_mm": [
+          100.0,
+          60.0,
+          60.0
+        ],
+        "step_run_mm": 25.0,
+        "step_rise_mm": 15.0,
+        "screening_projection_mm": [
+          100.0,
+          60.0
+        ],
+        "status": "assumed"
+      },
+      "fog_sphere_150": {
+        "shape": "solid sphere",
+        "diameter_mm": 150.0,
+        "screening_projection_mm": [
+          150.0,
+          150.0
+        ],
+        "status": "assumed"
+      },
+      "fog_stair_150x90x90": {
+        "shape": "four-step solid staircase",
+        "bounding_box_mm": [
+          150.0,
+          90.0,
+          90.0
+        ],
+        "step_run_mm": 37.5,
+        "step_rise_mm": 22.5,
+        "screening_projection_mm": [
+          150.0,
+          90.0
+        ],
+        "status": "assumed"
+      }
+    },
+    "material_sweep": [
+      "MAT_PLASTIC_MATTE_20",
+      "MAT_GLASS_NBK7_SMOOTH"
+    ],
+    "comparison_rule": "For each scene, duplicate the identical geometry and transform; change only the material assignment.",
+    "transparent_target_emphasis": "Keep Fresnel reflection, refraction and transmission enabled for the N-BK7 target; do not add an opaque diffuse layer."
+  },
+  "materials": {
+    "MAT_PLASTIC_MATTE_20": {
+      "description": "Weak-reflectance common matte plastic screening material",
+      "surface_model": "Lambertian",
+      "spectral_reflectance": {
+        "wavelength_nm": [
+          400,
+          450,
+          500,
+          550,
+          600,
+          650,
+          700
+        ],
+        "value": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      },
+      "specular_fraction": 0.0,
+      "transmission": 0.0,
+      "polarization_model": "depolarizing diffuse assumption",
+      "status": "assumed"
+    },
+    "MAT_GLASS_NBK7_SMOOTH": {
+      "description": "Smooth solid N-BK7 reference glass",
+      "surface_model": "uncoated Fresnel dielectric",
+      "sellmeier_wavelength_unit": "um",
+      "sellmeier_B": [
+        1.03961212,
+        0.231792344,
+        1.01046945
+      ],
+      "sellmeier_C_um2": [
+        0.00600069867,
+        0.0200179144,
+        103.560653
+      ],
+      "reference_index_550nm": 1.518522,
+      "surface_roughness": 0.0,
+      "bulk_absorption_model": "zero absorption in pass 1; replace with a vendor spectral internal-transmittance table before quantitative transmission claims",
+      "status": "assumed_from_reference_glass"
+    }
+  },
+  "windows": {
+    "water_flat_port": {
+      "material": "MAT_GLASS_NBK7_SMOOTH",
+      "thickness_mm": 10.0,
+      "clear_aperture_mm": 160.0,
+      "coating": "none",
+      "wedge_deg": 0.0,
+      "surface_normal": "mode B optical axis",
+      "air_gap_entrance_pupil_to_outer_surface_mm": 100.0,
+      "status": "assumed"
+    },
+    "fog_chamber_window": {
+      "material": "MAT_GLASS_NBK7_SMOOTH",
+      "thickness_mm": 6.0,
+      "clear_aperture_mm": 160.0,
+      "coating": "none",
+      "wedge_deg": 0.0,
+      "surface_normal": "mode B optical axis",
+      "status": "assumed"
+    }
+  },
+  "media": {
+    "air": {
+      "refractive_index": 1.0,
+      "absorption_coefficient_m-1": 0.0,
+      "scattering_coefficient_m-1": 0.0,
+      "status": "assumed_ideal"
+    },
+    "water": {
+      "path_length_mm": 1000.0,
+      "refractive_index": 1.333,
+      "wavelength_grid_nm": [
+        400,
+        425,
+        450,
+        475,
+        500,
+        525,
+        550,
+        575,
+        600,
+        625,
+        650,
+        675,
+        700
+      ],
+      "pure_water_absorption_m-1": [
+        0.00663,
+        0.00473,
+        0.00922,
+        0.018,
+        0.0295,
+        0.043,
+        0.0619,
+        0.085,
+        0.173,
+        0.246,
+        0.351,
+        0.432,
+        0.624
+      ],
+      "molecular_scattering_m-1": [
+        0.0076,
+        0.0058,
+        0.0045,
+        0.0035,
+        0.0028,
+        0.0022,
+        0.0018,
+        0.0015,
+        0.0012,
+        0.001,
+        0.00085,
+        0.00072,
+        0.00061
+      ],
+      "particulate_model": "b(lambda)=b550*(lambda/550 nm)^-1",
+      "particulate_phase_function": "Henyey-Greenstein",
+      "particulate_g": 0.9,
+      "states": [
+        {
+          "medium_scene_id": "WATER_CLEAR",
+          "particulate_b550_m-1": 0.0
+        },
+        {
+          "medium_scene_id": "WATER_LOW",
+          "particulate_b550_m-1": 0.1
+        },
+        {
+          "medium_scene_id": "WATER_MEDIUM",
+          "particulate_b550_m-1": 1.0
+        },
+        {
+          "medium_scene_id": "WATER_HIGH",
+          "particulate_b550_m-1": 10.0
+        }
+      ],
+      "polarization_boundary": "Scalar HG screening only; no Mueller depolarization claim until the installed Speos volume-scattering capability is unit-tested.",
+      "status": "assumed_literature_screening"
+    },
+    "fog": {
+      "path_length_mm": 3000.0,
+      "extinction_model": "Koschmieder beta_ext=3.912/visibility",
+      "single_scattering_albedo": 1.0,
+      "phase_function": "Henyey-Greenstein",
+      "g": 0.85,
+      "spectral_model": "neutral over 400-700 nm in pass 1",
+      "states": [
+        {
+          "medium_scene_id": "FOG_CLEAR",
+          "meteorological_visibility_m": null,
+          "extinction_m-1": 0.0
+        },
+        {
+          "medium_scene_id": "FOG_LOW",
+          "meteorological_visibility_m": 100.0,
+          "extinction_m-1": 0.03912
+        },
+        {
+          "medium_scene_id": "FOG_MEDIUM",
+          "meteorological_visibility_m": 20.0,
+          "extinction_m-1": 0.1956
+        },
+        {
+          "medium_scene_id": "FOG_HIGH",
+          "meteorological_visibility_m": 5.0,
+          "extinction_m-1": 0.7824
+        }
+      ],
+      "polarization_boundary": "Scalar HG screening only; aerosol Mueller matrix and droplet-size distribution are not defined.",
+      "status": "assumed_literature_screening"
+    }
+  },
+  "scenes": {
+    "NEARFIELD_POLAR_3D": {
+      "geometry_asset": "mode_a",
+      "lens_id": "LENS_A_CITRINE_23_1001917",
+      "working_distance_mm": 350.0,
+      "field_mm": [
+        139.28,
+        116.52183
+      ],
+      "field_model": "manufacturer calculator and distortion chart",
+      "target_geometry_ids": [
+        "near_sphere_80",
+        "near_stair_90x50x40"
+      ],
+      "material_ids": [
+        "MAT_PLASTIC_MATTE_20",
+        "MAT_GLASS_NBK7_SMOOTH"
+      ],
+      "medium_scene_ids": [
+        "AIR_CLEAR"
+      ],
+      "light_profiles": [
+        "hardware_conservative",
+        "ideal_source_polarized_sensitivity"
+      ],
+      "minimum_linear_field_margin_each_side_percent": 5.0,
+      "execution_status": "not_run"
+    },
+    "REMOTE_POLAR_DESCATTERING_WATER": {
+      "geometry_asset": "mode_b",
+      "lens_id": "LENS_B_KOWA_LM50JC10M",
+      "air_gap_mm": 100.0,
+      "window_id": "water_flat_port",
+      "water_path_mm": 1000.0,
+      "field_mm": [
+        144.519857,
+        120.955473
+      ],
+      "field_model": "thin lens plus Snell-law paraxial screening through air, 10 mm N-BK7 and water",
+      "target_geometry_ids": [
+        "water_sphere_100",
+        "water_stair_100x60x60"
+      ],
+      "material_ids": [
+        "MAT_PLASTIC_MATTE_20",
+        "MAT_GLASS_NBK7_SMOOTH"
+      ],
+      "medium_scene_ids": [
+        "WATER_CLEAR",
+        "WATER_LOW",
+        "WATER_MEDIUM",
+        "WATER_HIGH"
+      ],
+      "light_profiles": [
+        "hardware_conservative",
+        "ideal_source_polarized_sensitivity"
+      ],
+      "minimum_linear_field_margin_each_side_percent": 5.0,
+      "execution_status": "not_run"
+    },
+    "REMOTE_POLAR_DESCATTERING_FOG": {
+      "geometry_asset": "mode_b",
+      "lens_id": "LENS_B_KOWA_LM50JC10M",
+      "target_distance_mm": 3000.0,
+      "window_id": "fog_chamber_window",
+      "field_mm": [
+        506.736,
+        423.936
+      ],
+      "field_model": "50 mm thin-lens screening in air",
+      "target_geometry_ids": [
+        "fog_sphere_150",
+        "fog_stair_150x90x90"
+      ],
+      "material_ids": [
+        "MAT_PLASTIC_MATTE_20",
+        "MAT_GLASS_NBK7_SMOOTH"
+      ],
+      "medium_scene_ids": [
+        "FOG_CLEAR",
+        "FOG_LOW",
+        "FOG_MEDIUM",
+        "FOG_HIGH"
+      ],
+      "light_profiles": [
+        "hardware_conservative",
+        "ideal_source_polarized_sensitivity"
+      ],
+      "minimum_linear_field_margin_each_side_percent": 5.0,
+      "raw_horizontal_photosites_across_150_mm": 724.638,
+      "execution_status": "not_run"
+    }
+  },
+  "solver_baseline": {
+    "software": "Ansys Speos 2026 R1",
+    "api": "ansys-speos-core 0.10.0",
+    "spectral_range_nm": [
+      400,
+      700
+    ],
+    "spectral_step_nm": 25,
+    "analyzer_angles_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "preview_rays_per_source": 100000,
+    "convergence_rays_per_source": [
+      1000000,
+      2000000
+    ],
+    "random_seeds": [
+      31001,
+      31002,
+      31003,
+      31004,
+      31005
+    ],
+    "required_unit_tests_before_scene_results": [
+      "ideal analyzer 0/45/90/135 response",
+      "air-to-n=1.5 Fresnel DoLP at 45 deg",
+      "volume-scattering polarization capability audit"
+    ],
+    "result_artifacts": [],
+    "execution_status": "not_run"
+  },
+  "sensitivity_screening": {
+    "config_path": "hardware/simulation/speos/tspot4_sensitivity_config_v1.json",
+    "analytic_result_path": "hardware/simulation/speos/tspot4_sensitivity_results_v1.json",
+    "analytic_row_table_path": "hardware/simulation/speos/tspot4_sensitivity_results_v1.csv",
+    "analytic_execution_status": "analytic_proxy_completed",
+    "analytic_row_count": 9504,
+    "two_head_geometry_screen": "selected TSPOT4-WHI-9-POL 9 deg proxy fails the near-field gate; a separate WHI-9-DS-derived 21 deg proxy passes it; both bounds pass remote geometry gates",
+    "absolute_power_decision": "blocked until minimum target illuminance, camera return or CNR is released",
+    "procurement_decision": "not derived from the analytic screen; two heads are a characterization pilot and two expansion positions/channels remain reserved",
+    "pyspeos_smoke_audit": "hardware/simulation/speos/pyspeos_tspot4_smoke_v1.json",
+    "pyspeos_smoke_status": "standalone_unpolarized_binary_ray_cpu_compute_passed",
+    "polarized_ray_source_status": "PySpeos polarized text ray is valid offline but rejected by the local Speos 2026 R1 SourceRayFile interface",
+    "ab_speos_scene_status": "not_run",
+    "status": "assumption_range_screening_only"
+  },
+  "mode_b_construction_proof": {
+    "config_path": "hardware/simulation/speos/mode_b_descattering_construction_config_v1.json",
+    "audit_path": "hardware/simulation/speos/mode_b_descattering_construction_v1.json",
+    "diagram_path": "hardware/simulation/speos/mode_b_descattering_optical_path_v1.svg",
+    "artifact_directory": "hardware/simulation/speos/results/mode_b_descattering_construction_v1",
+    "scene_id": "REMOTE_POLAR_DESCATTERING_WATER_CONSTRUCTION_PROOF",
+    "execution_status": "construction_proof_cpu_compute_passed",
+    "runtime_medium": "homogeneous_volume_optic_total_extinction_proxy",
+    "intended_hg_material_status": "offline_file_generated_not_active_in_scene",
+    "validated_descattering_result": false,
+    "full_ab_scene_status": "not_run",
+    "status": "reduced_model_construction_and_cpu_trace_only"
+  },
+  "requirement_conflicts": {
+    "mode_a_full_120x80_volume": {
+      "requirement": "At theta=45 deg, image the entire 120 mm diameter by 80 mm high allowed volume with 5% margin on each side while 120 mm spans at least 2000 raw horizontal photosites.",
+      "orthographic_lower_bound_projection_mm": [
+        120.0,
+        141.421356
+      ],
+      "required_field_after_5_percent_each_side_mm": [
+        132.0,
+        155.563492
+      ],
+      "available_sensor_aspect_ratio": 1.195055,
+      "minimum_horizontal_field_implied_by_vertical_requirement_mm": 185.946986,
+      "maximum_raw_horizontal_photosites_across_120_mm": 1579.805,
+      "conclusion": "No focal length can meet both the vertical full-volume field and the 2000-horizontal-photosite requirement with this sensor and pose.",
+      "baseline_scope": "The selected 23 mm lens is valid only for the planar 120 mm calibration field and the smaller procedural targets in this manifest.",
+      "resolution_required": "Revise the maximum volume, sampling threshold, sensor, pose or margin before G0/G3 can pass.",
+      "status": "blocked"
+    }
+  },
+  "blocked_inputs": [
+    "PHX050S-QC connector and complete order configuration",
+    "serial camera analyzer response, spectral response and instrument matrix",
+    "Mode A official lens STEP integrated into the cartridge and checked for interference",
+    "released TSPOT4 procurement configuration and received-unit order codes for the two-head pilot and any two-head expansion",
+    "ring and spot source SPD, radiant output and ray/intensity distributions",
+    "measured source Stokes vectors and polarizer transmission/extinction",
+    "released water tank and fog chamber dimensions, window specification and safety review",
+    "measured water inherent optical properties and fog aerosol distribution",
+    "Speos polarized volume-scattering unit-test result",
+    "absolute exposure and power budget"
+  ],
+  "sources": {
+    "lucid_user_pdf": {
+      "title": "Phoenix Flexible Camera Module / Polarization Models Available",
+      "filename": "2737-Phoenix-datasheet(1).pdf",
+      "sha256": "e8317ef0b60875a148907e850386cc976bfbca447d7e210d9fd14340a0042f07",
+      "status": "verified"
+    },
+    "lucid_product_page": {
+      "url": "https://thinklucid.com/product/phoenix-5-0-mp-polarized-model/",
+      "status": "verified"
+    },
+    "lucid_local_document_audit": {
+      "path": "polar_representation/evidence/lucid_phx050s_document_audit_v1.json",
+      "status": "verified"
+    },
+    "schneider_citrine_23_product": {
+      "url": "https://schneiderkreuznach.com/en/industrial-optics/lenses/c-mount-lenses/citrine/f1-4-23mm-c",
+      "status": "verified"
+    },
+    "schneider_citrine_23_datasheet": {
+      "url": "https://schneiderkreuznach.com/download_file/force/3066/3860",
+      "status": "verified"
+    },
+    "schneider_lens_calculator": {
+      "url": "https://schneiderkreuznach.com/en/industrial-optics/lens-calculator",
+      "status": "verified"
+    },
+    "kowa_lm50jc10m_product": {
+      "url": "https://www.kowa-lenses.com/",
+      "catalog_model": "LM50JC10M in the JC10M series",
+      "status": "verified_manufacturer_catalog"
+    },
+    "ccs_ldr2_90sw2_product": {
+      "url": "https://www.ccs-grp.com/products/series/2",
+      "status": "verified"
+    },
+    "tpl_tspot4_product": {
+      "url": "https://www.tpl-vision.com/overview/spot-lights/tspot-4/",
+      "technical_sheet_url": "https://www.tpl-vision.com/documents/techsheets/TPL_TSPOT4_TechSheet_EN.pdf",
+      "local_mechanical_drawing": "hardware/drawings/FactoryData/Extracted/SpotLight/EC-03-072-199-REV-B.PDF",
+      "status": "verified_family_and_candidate_order_code"
+    },
+    "pure_water_absorption": {
+      "citation": "Pope and Fry, Applied Optics 36(33), 1997, DOI 10.1364/AO.36.008710",
+      "status": "literature_baseline"
+    },
+    "fog_extinction": {
+      "citation": "Koschmieder visibility relation beta_ext=3.912/V",
+      "status": "literature_baseline"
+    }
+  }
+}

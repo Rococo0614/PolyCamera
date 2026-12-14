@@ -1,0 +1,242 @@
+{
+  "manifest_id": "polycamera-tspot4-sensitivity-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "engineering_status": "ASSUMPTION-RANGE SCREENING INPUT - NOT MEASURED SOURCE DATA",
+  "claim_boundary": [
+    "This configuration deliberately scans uncertain source parameters instead of substituting them for measured TSPOT4-WHI-9-POL data.",
+    "The analytic model predicts scalar incident photometric proxies only. Source DoLP and axis states are recorded inputs but are not propagated into analyzer or aggregate-DoLP outputs without a common-frame Stokes/Mueller model.",
+    "The beam half angles are interpreted as half-power half angles of a normalized cosine-power intensity distribution. The manufacturer has not confirmed that convention.",
+    "The water wavelength sweep applies wavelength-dependent attenuation to the same luminous-flux proxy at every wavelength. Without an SPD or radiant-flux calibration, values at different wavelengths are sensitivity bounds and must not be compared as absolute spectral power.",
+    "No absolute minimum illuminance or camera-return threshold has been released, so light-count decisions remain geometry screens rather than power acceptance tests.",
+    "The near-field surfaces are conservative 120 mm diameter by 80 mm envelope proxies loaded from the Mode A CAD configuration, not the baseline sphere or staircase targets and not a CAD occlusion solve."
+  ],
+  "dependencies": {
+    "optical_baseline": "hardware/simulation/speos/optical_baseline_v1.json",
+    "mode_a_geometry": "hardware/cad/polycamera_concept_v6_mode_a.json",
+    "mode_b_geometry": "hardware/cad/polycamera_concept_v6_mode_b.json"
+  },
+  "source_model": {
+    "manufacturer": "TPL Vision",
+    "family": "TSPOT4",
+    "candidate_order_code": "TSPOT4-WHI-9-POL",
+    "emitting_face_mm": [
+      32.6,
+      26.6
+    ],
+    "analytic_geometry": "point source at the nominal luminous center",
+    "angular_distribution": "I(theta)=I0*cos(theta)^n over the forward hemisphere, n=log(0.5)/log(cos(half_power_half_angle))",
+    "beam_half_power_half_angles_deg": [
+      9.0,
+      21.0
+    ],
+    "beam_angle_provenance": {
+      "9.0": "derived from the catalog +/-9 deg order-code description, with an assumed half-power interpretation",
+      "21.0": "derived from the separate WHI-9-DS diffuser option's published lighting-area table, which implies approximately +/-20.6 to +/-21.8 deg; this is not the selected TSPOT4-WHI-9-POL configuration"
+    },
+    "reference_luminous_flux_before_polarizer_lm": 365.0,
+    "reference_flux_provenance": "derived proxy: mean of illuminance times stated lighting area for the public WHI-9-DS table; not a manufacturer total-flux rating",
+    "flux_scale_levels": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "flux_scale_provenance": "assumed broad stress range around the 365 lm proxy",
+    "polarizer_transmission_levels": [
+      0.35,
+      0.5,
+      0.65
+    ],
+    "polarizer_transmission_provenance": "assumed visible-polarizer stress range",
+    "degree_of_linear_polarization_levels": [
+      0.0,
+      0.95,
+      0.99,
+      1.0
+    ],
+    "degree_of_linear_polarization_provenance": "unpolarized lower bound plus assumed high-polarization range",
+    "screening_wavelengths_nm": [
+      470.0,
+      525.0,
+      555.0,
+      630.0
+    ],
+    "reference_wavelength_nm": 555.0
+  },
+  "geometry": {
+    "mode_a_geometry_source": "Light positions, camera position and sample-envelope dimensions are loaded from the mode_a_geometry dependency.",
+    "mode_b_geometry_source": "Light offsets are loaded from the mode_b_geometry dependency, placed on z=0 and re-aimed at each remote field center.",
+    "mode_b_source_launch_plane": "The four source centers retain their Mode A lateral offsets but are placed on z=0 and re-aimed at the remote field center.",
+    "polarization_axis_handling": "metadata_only_no_stokes_propagation"
+  },
+  "light_states": [
+    {
+      "state_id": "ONE_CAMERA_SIDE_0",
+      "light_indices": [
+        0
+      ],
+      "polarization_axes_deg": [
+        0.0
+      ],
+      "axis_strategy": "single_0_deg"
+    },
+    {
+      "state_id": "TWO_ADJACENT_SAME_AXIS",
+      "light_indices": [
+        0,
+        1
+      ],
+      "polarization_axes_deg": [
+        0.0,
+        0.0
+      ],
+      "axis_strategy": "simultaneous_same_0_deg"
+    },
+    {
+      "state_id": "TWO_ADJACENT_CROSSED_AXES",
+      "light_indices": [
+        0,
+        1
+      ],
+      "polarization_axes_deg": [
+        0.0,
+        90.0
+      ],
+      "axis_strategy": "simultaneous_crossed_0_90_deg"
+    },
+    {
+      "state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+      "light_indices": [
+        0,
+        1,
+        3
+      ],
+      "polarization_axes_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_strategy": "simultaneous_same_0_deg"
+    },
+    {
+      "state_id": "FOUR_SAME_AXIS",
+      "light_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "polarization_axes_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_strategy": "simultaneous_same_0_deg"
+    },
+    {
+      "state_id": "FOUR_CROSSED_AXES",
+      "light_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "polarization_axes_deg": [
+        0.0,
+        90.0,
+        0.0,
+        90.0
+      ],
+      "axis_strategy": "simultaneous_alternating_0_90_deg"
+    }
+  ],
+  "scenes": {
+    "NEARFIELD_POLAR_3D": {
+      "scene_type": "camera_visible_surface",
+      "medium_state_ids": [
+        "AIR_CLEAR"
+      ],
+      "wavelengths_nm": [
+        555.0
+      ],
+      "proxy_scope": "camera-visible portions of the Mode A 120 mm diameter by 80 mm allowed envelope; not the procedural target geometry and not a CAD occlusion model",
+      "surface_proxies": {
+        "upper_hemisphere_envelope": {
+          "equal_area_elevation_samples": 36,
+          "azimuth_samples": 72
+        },
+        "cylinder_side_envelope": {
+          "height_samples": 24,
+          "azimuth_samples": 72
+        }
+      },
+      "ring_light_state": "off_unmodeled"
+    },
+    "REMOTE_POLAR_DESCATTERING_WATER": {
+      "scene_type": "remote_field_plane",
+      "target_distance_mm": 1000.0,
+      "field_mm": [
+        144.519857,
+        120.955473
+      ],
+      "field_samples": [
+        65,
+        55
+      ],
+      "medium_state_ids": [
+        "WATER_CLEAR",
+        "WATER_LOW",
+        "WATER_MEDIUM",
+        "WATER_HIGH"
+      ],
+      "wavelengths_nm": [
+        470.0,
+        525.0,
+        555.0,
+        630.0
+      ]
+    },
+    "REMOTE_POLAR_DESCATTERING_FOG": {
+      "scene_type": "remote_field_plane",
+      "target_distance_mm": 3000.0,
+      "field_mm": [
+        506.736,
+        423.936
+      ],
+      "field_samples": [
+        65,
+        55
+      ],
+      "medium_state_ids": [
+        "FOG_CLEAR",
+        "FOG_LOW",
+        "FOG_MEDIUM",
+        "FOG_HIGH"
+      ],
+      "wavelengths_nm": [
+        555.0
+      ]
+    }
+  },
+  "screening_gates": {
+    "status": "assumed engineering screens, not released system requirements",
+    "near_field": {
+      "minimum_positive_coverage": 0.95,
+      "minimum_coverage_above_10pct_peak": 0.9,
+      "minimum_normalized_p10": 0.1,
+      "maximum_uniformity_cv_positive": 0.65
+    },
+    "remote_field": {
+      "minimum_positive_coverage": 1.0,
+      "minimum_coverage_above_10pct_peak": 0.95,
+      "minimum_normalized_p10": 0.1
+    },
+    "minimum_absolute_illuminance_lux": null,
+    "minimum_camera_return_or_cnr": null
+  },
+  "outputs": {
+    "json": "hardware/simulation/speos/tspot4_sensitivity_results_v1.json",
+    "csv": "hardware/simulation/speos/tspot4_sensitivity_results_v1.csv"
+  }
+}

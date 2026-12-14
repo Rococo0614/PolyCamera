@@ -1,0 +1,197 @@
+{
+  "artifacts": [
+    {
+      "file_size": 6136,
+      "path": "hardware/simulation/speos/results/mode_b_descattering_construction_v1/ModeB_Descattering_Construction_Proof_export.speos",
+      "role": "speos_model",
+      "sha256": "9777448fc7d8e27baecc2d7196e65a9394a1446d73d7099396680a6a254d4104"
+    },
+    {
+      "file_size": 230,
+      "path": "hardware/simulation/speos/results/mode_b_descattering_construction_v1/water_medium_intended_scalar_hg.material",
+      "role": "offline_intended_hg_medium_material",
+      "sha256": "0f8356ff192b395e329e0cdf6ff02d97cbc950d187810ede1d50fd16b2522714"
+    },
+    {
+      "file_size": 124,
+      "path": "hardware/simulation/speos/results/mode_b_descattering_construction_v1/target_white_lambertian.simplescattering",
+      "role": "target_surface_material",
+      "sha256": "1d82dac87dda4d910dc4143addb5c9928701d5be4ae9931598f32e1b4022c68a"
+    },
+    {
+      "file_size": 24980,
+      "path": "hardware/simulation/speos/results/mode_b_descattering_construction_v1/SENSOR_FORWARD_PATH.xmp",
+      "role": "solver_result",
+      "sha256": "8542281deb76da3dafe898ea710f8cf73e6f851421a33c5856458cf7661ea8a9",
+      "transport": "local_path"
+    },
+    {
+      "file_size": 19613,
+      "path": "hardware/simulation/speos/results/mode_b_descattering_construction_v1/SENSOR_BACKWARD_IRRADIANCE.xmp",
+      "role": "solver_result",
+      "sha256": "a144fe5fc225dc5cfea48a277244178d3a8fec98ee1ae464741ef8c4b588a466",
+      "transport": "local_path"
+    },
+    {
+      "file_size": 35100,
+      "path": "hardware/simulation/speos/results/mode_b_descattering_construction_v1/ModeB_Descattering_Construction_Proof.html",
+      "role": "solver_result",
+      "sha256": "331218b39f58f61e6056f87bf125e7eb32b3254c800af46313f1f1f384016a6d",
+      "transport": "local_path"
+    },
+    {
+      "file_size": 5306,
+      "path": "hardware/simulation/speos/mode_b_descattering_optical_path_v1.svg",
+      "role": "optical_path_diagram",
+      "sha256": "8f1ae637e05763cdda12102a1026b35bc72b8ba76a704a002c231e2b263e4d18"
+    }
+  ],
+  "audit_id": "polycamera-mode-b-descattering-construction-v1",
+  "capability_boundary": {
+    "backward_sensor_scope": "all_backward_paths_no_target_sequence_filter",
+    "intended_hg_material": "offline_file_generated_not_active_in_scene",
+    "local_hg_vop_commit": "blocked_by_rpc_server_disconnect",
+    "runtime_medium": "homogeneous_volume_optic_total_extinction_proxy",
+    "volumetric_backscatter_result": "not_available"
+  },
+  "claim_boundary": [
+    "This scene proves that a Mode B source-window-medium-target scene with forward and backward irradiance sensors was built, exported and traced in Speos.",
+    "The geometry is a reduced optical-path model, not the full PolyCamera CAD assembly or a calibrated camera/lens model.",
+    "The runtime medium is a homogeneous volume-optic total-extinction proxy. The intended scalar Henyey-Greenstein material is archived offline but is not active in the solve because the local 2026 R1 RPC server rejects its commit.",
+    "The solve therefore does not predict volumetric backscatter, Mueller scattering, source polarization, DoLP/AoLP recovery, camera DN, CNR or image restoration quality.",
+    "The 1 W source and receiver planes are normalization/proof settings, not measured TSPOT4 or PHX050S-QC performance.",
+    "The backward sensor integrates all backward-going paths and does not isolate rays that first reach the target.",
+    "A completed construction-proof solve must not change the full A/B validation scenes from not_run."
+  ],
+  "config_path": "hardware/simulation/speos/mode_b_descattering_construction_config_v1.json",
+  "construction_proof_status": "construction_proof_cpu_compute_passed",
+  "date": "2026-12-14",
+  "evidence_class": "speos_model_construction_and_cpu_trace_proof",
+  "execution_status": "passed",
+  "full_ab_scene_status": "not_run",
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "input_sha256": {
+    "config": "b45cb2788ba65c232dc1f0c425f002c2d5ac6f57fc2375598b92509695a3a47c",
+    "mode_b_geometry": "3eb4edb0bc71022c01a36a608af22831ba2b72feac394a54c8981c06e6e2bee4",
+    "optical_baseline": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "script": "96106ce16622e47d0f51d0d3d7532b08d8e13db1cae3a5dd2f3e23aa39e3b633",
+    "sensitivity_config": "5dadeeb69ac7b340fc691bedd220571b2256c0d61d8c4557005043ea7cf79441"
+  },
+  "inputs": {
+    "medium": {
+      "absorption_m-1_at_550nm": 0.0619,
+      "anisotropy_g": 0.9,
+      "intended_hg_material_use": "offline_definition_only_not_committed_to_scene",
+      "path_length_mm": 1000.0,
+      "phase_function": "Henyey-Greenstein",
+      "polarization_model": "none_scalar_only",
+      "refractive_index": 1.333,
+      "runtime_speos_model": "homogeneous_volume_optic_total_extinction_proxy",
+      "runtime_total_extinction_m-1_at_550nm": 1.0637,
+      "scattering_m-1_at_550nm": 1.0018,
+      "state_id": "WATER_MEDIUM"
+    },
+    "solver": {
+      "max_impacts": 20,
+      "maximum_stopped_by_max_impacts": 100,
+      "maximum_stopped_power_w": 1e-05,
+      "sensor_layer_type": "none",
+      "sensor_type": "radiometric",
+      "simulation_type": "direct",
+      "stop_condition_rays": 100000,
+      "threads": 1
+    },
+    "source": {
+      "distribution": "cosine_power",
+      "half_power_half_angle_deg": 9.0,
+      "polarization": "unpolarized_scalar_proof",
+      "radiant_flux_w": 1.0,
+      "total_emission_angle_deg": 18.0,
+      "type": "SourceSurface",
+      "wavelength_nm": 550.0
+    },
+    "target": {
+      "absorption_percent": 0.0,
+      "lambertian_percent": 100.0,
+      "surface": "ideal_lambertian_reflection_proxy"
+    },
+    "window": {
+      "coating": "none",
+      "material": "N-BK7 scalar index proxy",
+      "refractive_index_550nm": 1.518522,
+      "surface": "optical_polished"
+    }
+  },
+  "last_completed_stage": "export_reload_verified",
+  "model_inventory": {
+    "geometry_bodies": [
+      "SOURCE_ACTIVE_PLANE",
+      "WINDOW_NBK7",
+      "WATER_MEDIUM_EXTINCTION_PROXY",
+      "TARGET_WHITE_LAMBERTIAN"
+    ],
+    "optical_properties": [
+      "OP_WINDOW_NBK7",
+      "OP_WATER_MEDIUM_EXTINCTION_PROXY",
+      "OP_TARGET_WHITE_LAMBERTIAN"
+    ],
+    "sensors": [
+      "SENSOR_FORWARD_PATH",
+      "SENSOR_BACKWARD_IRRADIANCE"
+    ],
+    "simulation": "ModeB_Descattering_Construction_Proof",
+    "sources": [
+      "SOURCE_MODE_B_NORMALIZED"
+    ]
+  },
+  "model_reload_generated_files_removed": 1,
+  "model_reload_status": "passed_topology_and_bindings",
+  "model_reload_verification": {
+    "body_names": [
+      "SOURCE_ACTIVE_PLANE",
+      "TARGET_WHITE_LAMBERTIAN",
+      "WATER_MEDIUM_EXTINCTION_PROXY",
+      "WINDOW_NBK7"
+    ],
+    "optical_property_geometry_bodies": {
+      "OP_TARGET_WHITE_LAMBERTIAN": [
+        "TARGET_WHITE_LAMBERTIAN"
+      ],
+      "OP_WATER_MEDIUM_EXTINCTION_PROXY": [
+        "WATER_MEDIUM_EXTINCTION_PROXY"
+      ],
+      "OP_WINDOW_NBK7": [
+        "WINDOW_NBK7"
+      ]
+    },
+    "simulation_sensors": [
+      "SENSOR_BACKWARD_IRRADIANCE",
+      "SENSOR_FORWARD_PATH"
+    ],
+    "simulation_sources": [
+      "SOURCE_MODE_B_NORMALIZED"
+    ],
+    "source_geometry_bodies": [
+      "SOURCE_ACTIVE_PLANE"
+    ],
+    "source_reverse_normals": [
+      false
+    ]
+  },
+  "scene_id": "REMOTE_POLAR_DESCATTERING_WATER_CONSTRUCTION_PROOF",
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "python": "3.13.13"
+  },
+  "solver_license_checkout": "demonstrated_by_completed_cpu_compute",
+  "solver_report": {
+    "active_model_tokens_verified": true,
+    "emitted_rays": 100000,
+    "sensor_count": 2,
+    "stopped_by_max_impacts": 4,
+    "stopped_power_w": 0.0,
+    "total_errors": 0
+  },
+  "validated_descattering_result": false
+}

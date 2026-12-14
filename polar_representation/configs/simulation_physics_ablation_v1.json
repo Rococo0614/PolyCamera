@@ -1,0 +1,77 @@
+{
+  "protocol": "calibrated-simulation-physics-ablation-v1",
+  "frozen_on": "2026-12-14",
+  "purpose": "Close the proposal-stage software experiments with paired physical-loss ablations on calibrated synthetic observations; not a real-camera or SOTA benchmark.",
+  "base_protocol": "polar_representation/configs/shared_encoder_k1_development_v1.json",
+  "base_protocol_sha256": "56e68c7299410a2ef8b968e21c6b0b9602432c33da678836568915675570a027",
+  "paired_seeds": [20261221, 20261222, 20261223],
+  "modes": {
+    "task_only": {"measurement": 0.0, "noise_weighted": false, "task_physics": 0.0},
+    "measurement": {"measurement": 0.001, "noise_weighted": false, "task_physics": 0.0},
+    "measurement_noise": {"measurement": 0.001, "noise_weighted": true, "task_physics": 0.0},
+    "measurement_noise_task": {"measurement": 0.001, "noise_weighted": true, "task_physics": 1.0}
+  },
+  "sensor": {
+    "analyzer_angles_deg": [0.0, 45.0, 90.0, 135.0],
+    "angle_offsets_deg": [0.4, -0.3, 0.2, -0.2],
+    "analyzer_gains": [1.02, 0.98, 1.01, 0.99],
+    "band_gains": [1.0, 0.97, 1.03],
+    "diattenuation": [0.98, 0.99, 0.97, 0.985],
+    "photon_scale": 8000.0,
+    "read_noise_electrons": 2.0,
+    "quantization_levels": 4095,
+    "policy": "Black-corrected linear RGB measurements; calibrated response; known Poisson/read/quantization variance evaluated at the simulated expected radiance; clipped/quantized endpoint measurements are masked. This is an oracle-noise, registered analyzer simulation, without DoFP spatial sampling or demosaicking. Four synthetic analyzers, not an invented fourth observation for the historical raw3 dataset."
+  },
+  "training": {
+    "steps": 800,
+    "batch_size": 4,
+    "size": 128,
+    "num_workers": 4,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_steps": 50,
+    "gradient_clip_norm": 1.0,
+    "precision": "bfloat16",
+    "validation_steps": [200, 400, 600, 800]
+  },
+  "tasks": {
+    "geometry": {
+      "fit_instances": 1024,
+      "development_instances": 128,
+      "fit_seed": 20261224,
+      "development_seed": 20261225,
+      "families": ["plane", "quadratic", "waves", "bowl"],
+      "scene_policy": "Actual perspective planes and smooth log-depth quadratic/wave/bowl surfaces; known synthetic diffuse-dielectric polarization and unpolarized directional shading, not a calibrated near-field LED renderer.",
+      "focal_length_per_pixel_size": 3.2,
+      "central_depth_m_range": [0.35, 0.45],
+      "refractive_index": 1.5,
+      "learning_rate": 0.0002,
+      "integrability_weight": 0.0002,
+      "task_loss": "masked cosine normal loss",
+      "task_physics": "perspective log-depth-gradient integrability on the valid continuous surface; calibrated K; signed denominator floor 0.2",
+      "selection": "minimum development instance-macro angular MAE; angular RMSE breaks ties",
+      "display": "sRGB encoding of half the measured, calibrated S0 estimate; no GT Stokes in model inputs"
+    },
+    "dehaze": {
+      "source_task": "cityscapes",
+      "scene_policy": "Inverse-sRGB Cityscapes clear images are hypothetical linear clear radiance; cached reference transmission supplies synthetic depth via -log(t_ref)/0.01. Evaluate fixed 128x128 central crops, not the historical raw3 benchmark or real Cityscapes radiometry.",
+      "fit_instances": 2637,
+      "development_degraded_instances": 338,
+      "development_clear_per_city": 16,
+      "fit_seed": 20261226,
+      "development_seed": 20261227,
+      "clean_sampling_probability": 0.35,
+      "learning_rate": 0.0001,
+      "formation_weight": 0.001,
+      "task_loss": "MSE + 0.1 L1 on final linear clear RGB",
+      "task_physics": "reproject t_direct*S_clean(predicted clear RGB, known synthetic clean q/u)+S_back; synthetic component labels are loss-only, never inference inputs",
+      "selection": "maximum degraded city-macro PSNR with clear city-macro PSNR >= 30 dB; SSIM breaks ties; diagnostic checkpoint if none eligible",
+      "clean_minimum_psnr": 30.0,
+      "display": "measured calibrated S0 estimate in linear units; original restoration head residual scale 0.5"
+    }
+  },
+  "measurement_loss": "Four-scale Smooth-L1 re-projection. The uniform control uses each sample/band's spatial-mean calibrated variance; noise weighting uses local calibrated variance, with identical lambda. Pooled variances are conservative, not IID-mean variance claims.",
+  "architecture": "Same shared singleton physics_gate encoder and original 64-wide heads as the base protocol, trained independently per task. All modes retain the same physical front end and hard Stokes parameterization; only additional losses are ablated.",
+  "selection_boundary": "Freeze all weights, seeds, simulation distributions and budgets before formal runs. Read only the existing Cityscapes train-city fit/development cache and synthetic geometry. No public test observations/metrics, no real-camera, multi-light, joint-training or frozen-transfer accuracy claims. Report physical residuals and final quality together, including regressions; no post-hoc retuning.",
+  "run_root": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1"
+}

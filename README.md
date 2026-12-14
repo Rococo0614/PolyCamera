@@ -17,14 +17,15 @@
 
 - v5保留为已完成CAD几何、OEM装配和包络检查的球顶固定相机概念基线；v6双模式机械概念已按独立文件名完成两态CAD、OEM装配、零组件干涉和STEP回读，不覆盖v5；
 - 600 mm框架实体外径、约680 x 680 mm公共底架和LED有效半径约280 mm作为v6起始约束；
-- 模式A机械工位冻结为从球顶`+Z`量起的`theta=45 deg, phi=45 deg`单固定座；当前12 mm镜头只作机械包络；
-- 模式B机械工位冻结为球顶朝外`+Z`，干式相机/灯通过窗口工作；1 m水中光程、3 m雾光程和50 mm镜头均为待G0确认的占位值；
-- 近轴环灯与四个斜照灯均需检查真实配光、源偏振片、扫掠包络和线缆；
+- 彩色偏振相机已选为LUCID `PHX050S-QC`（Sony `IMX250MYR`）；连接器完整订货配置和逐机标定仍待冻结；
+- 模式A机械工位冻结为从球顶`+Z`量起的`theta=45 deg, phi=45 deg`单固定座；首轮光学参考为Schneider `CITRINE 1.4/23 C`，旧26×36 mm镜头实体仍只是过小的机械占位；
+- 模式B机械工位冻结为球顶朝外`+Z`，干式相机/灯通过窗口工作；首轮参考为Kowa `LM50JC10M`，1 m水中光程和3 m雾光程是可校验筛选基线而非实测场景；
+- 标准CCS `LDR2-90SW2`环灯不自带偏振片；有效候选`TSPOT4-WHI-9-POL`按2头表征/原型试点加2头可选扩展管理，机械保留四灯位和四通道。解析扫描不证明二灯满足部署要求；首轮外置偏振片载具为空，真实配光、SPD、POL通量、Stokes、扫掠包络和线缆仍须检查；
 - 样件直径≤120 mm、高度≤80 mm；
-- 不透明塑料、陶瓷和涂层树脂；
-- 三维输出为法向、真实锚深度、可见表面点云、可信度和边界；远距输出为灰度去雾/水下去散射及物理量；
+- 首轮程序目标为球体和阶梯，分别比较20% Lambertian塑料与光滑N-BK7；透明目标是探索项，不自动扩展正式三维指标范围；
+- 三维输出为法向、真实锚深度、可见表面点云、可信度和边界；远距输出为彩色偏振去雾/水下去散射及物理量；
 - 结构光扫描仪只生成离线GT，不进入部署输入；
-- 详细硬件要求和最近一周计划见`hardware/dual_mode_v6_design_plan.md`。
+- 详细硬件要求和最近一周计划见`hardware/dual_mode_v6_design_plan.md`；机器可读首轮光学输入见`hardware/simulation/speos/optical_baseline_v1.json`，9504组合灯源范围扫描见`hardware/simulation/speos/tspot4_sensitivity_results_v1.json`。
 
 ## 仓库结构
 
@@ -58,11 +59,21 @@ hardware/               机械CAD、BOM、坐标、灯控固件和标定资料�
 - `polar_representation/P19_MULTITASK_SHARED_ENCODER.md`
 - `polar_representation/P20_COMPACT_3D_SOFTWARE_PREPARATION.md`
 - `polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md`
+- `polar_representation/SHARED_ENCODER_K1_RESULTS.md`
+- `polar_representation/SIMULATION_PHYSICS_ABLATION_RESULTS.md`
+
+## 当前网络结构优化
+
+当前软件已加入统一线性偏振输入、单帧/变长照明集合、共享视觉/偏振patch前端、空间保留的集合聚合、四尺度物理引导融合，以及几何/恢复任务头兼容接口。结构与输入契约见`polar_representation/NETWORK_DESIGN.md`。
+
+分支快照记录了18个K=1基础对照和24个受控物理损失run。结果是混合/负结论：共享结构提高两个散射任务的PSNR，但法向、SSIM和执行成本退化；附加物理损失降低probe残差，却没有提高最终任务质量。整合审查随后修复了无效像素对多尺度不确定度的污染，并补齐源码与视觉主干配对审计。由于完整run位于外部SSD且本机未重跑，现有数字保留为提交`ee664daf088ec3efd173bc2a40661e63f96d3aa5`的历史快照，不标记为当前源码已复验。
 
 ## 开题材料
 
-- 报告源文件：`demo/pre_unit/紧凑偏振三维开题报告-v1.md`
-- 报告DOCX/PDF：`demo/pre_unit/紧凑偏振三维开题报告-v1.docx`、`demo/pre_unit/紧凑偏振三维开题报告-v1.pdf`
+- 当前v2源文件：`demo/pre_unit/紧凑偏振三维开题报告-v2.md`
+- 当前v2 DOCX/PDF：`demo/pre_unit/紧凑偏振三维开题报告-v2.docx`、`demo/pre_unit/紧凑偏振三维开题报告-v2.pdf`
+- 构建说明与发布哈希：`demo/pre_unit/OPENING_REPORT_BUILD.md`、`demo/pre_unit/opening_report_v2_build.json`
+- 历史v1快照：`demo/pre_unit/紧凑偏振三维开题报告-v1.md`、同名DOCX/PDF；v2结果不反向写入v1
 - HTML/PPTX：`demo/pre_unit/index.html`、`demo/pre_unit/单曝光偏振计算成像系统开题汇报.pptx`
 - 实验协议：`demo/pre_unit/紧凑偏振三维实验协议-v1.*`
 
@@ -74,7 +85,7 @@ hardware/               机械CAD、BOM、坐标、灯控固件和标定资料�
 polar_representation/evidence/p20_software_environment_v1.txt
 ```
 
-运行当前26项测试：
+运行完整`unittest`套件：
 
 ```bash
 export PYTHONPATH=$PWD/polar_representation/src
@@ -98,4 +109,5 @@ export PYTHONPATH=$PWD/polar_representation/src
 - Metric3D/DSINE当前使用假设FOV，不作度量深度结论；
 - 扫描网格作为GT时，不声称本方法比扫描仪本身更准确；
 - `synthetic raw3`、`B2d derived-polarization`和measured raw4严格分开；
+- 外部run摘要必须同时匹配配置、完整源码清单和配对骨干审计，历史快照不自动代表当前源码复验；
 - 论文结果、本地复现、已有P19证据和拟执行实验严格分层。

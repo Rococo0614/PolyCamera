@@ -1,0 +1,1145 @@
+{
+  "claim_boundary": [
+    "This configuration deliberately scans uncertain source parameters instead of substituting them for measured TSPOT4-WHI-9-POL data.",
+    "The analytic model predicts scalar incident photometric proxies only. Source DoLP and axis states are recorded inputs but are not propagated into analyzer or aggregate-DoLP outputs without a common-frame Stokes/Mueller model.",
+    "The beam half angles are interpreted as half-power half angles of a normalized cosine-power intensity distribution. The manufacturer has not confirmed that convention.",
+    "The water wavelength sweep applies wavelength-dependent attenuation to the same luminous-flux proxy at every wavelength. Without an SPD or radiant-flux calibration, values at different wavelengths are sensitivity bounds and must not be compared as absolute spectral power.",
+    "No absolute minimum illuminance or camera-return threshold has been released, so light-count decisions remain geometry screens rather than power acceptance tests.",
+    "The near-field surfaces are conservative 120 mm diameter by 80 mm envelope proxies loaded from the Mode A CAD configuration, not the baseline sphere or staircase targets and not a CAD occlusion solve."
+  ],
+  "config_path": "hardware/simulation/speos/tspot4_sensitivity_config_v1.json",
+  "date": "2026-12-14",
+  "execution_status": "analytic_proxy_completed",
+  "experiment_id": "polycamera-tspot4-sensitivity-results-v1",
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "input_sha256": {
+    "config": "5dadeeb69ac7b340fc691bedd220571b2256c0d61d8c4557005043ea7cf79441",
+    "mode_a_geometry": "68faf9fe39198d3f61e0048043818d70f978f253a20b1084d161db07ecb8a513",
+    "mode_b_geometry": "3eb4edb0bc71022c01a36a608af22831ba2b72feac394a54c8981c06e6e2bee4",
+    "optical_baseline": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "script": "9a59cb472cb6a4d6b2b5d9ba14df8b95ac7a9b2d07c1e0ad2304ba799e105785"
+  },
+  "model": "normalized cosine-power point sources, direct incident scalar illuminance and scalar Beer-Lambert attenuation",
+  "row_table": {
+    "columns": [
+      "scene_id",
+      "surface_id",
+      "sample_count",
+      "medium_state_id",
+      "wavelength_nm",
+      "light_state_id",
+      "light_count",
+      "axis_strategy",
+      "beam_half_power_half_angle_deg",
+      "cosine_power_exponent",
+      "flux_scale",
+      "polarizer_transmission",
+      "source_dolp",
+      "post_polarizer_flux_lm_per_head",
+      "extinction_m-1",
+      "one_way_transmittance",
+      "round_trip_transmittance",
+      "positive_coverage",
+      "coverage_above_10pct_peak",
+      "coverage_above_25pct_peak",
+      "normalized_p10",
+      "normalized_p50",
+      "normalized_p90",
+      "uniformity_cv_positive",
+      "illuminance_lux_p10",
+      "illuminance_lux_p50",
+      "illuminance_lux_p90",
+      "illuminance_lux_peak",
+      "two_way_return_proxy_lux_p50"
+    ],
+    "path": "hardware/simulation/speos/tspot4_sensitivity_results_v1.csv",
+    "row_count": 9504,
+    "sha256": "7daf1a37f82546f9390b2a07bcbbec1a5d4f4a4cc43bd231b5918f32f2387b96"
+  },
+  "runtime": {
+    "numpy": "2.5.0rc1",
+    "python": "3.13.13"
+  },
+  "schema_version": 1,
+  "speos_execution_status": "not_run",
+  "summary": {
+    "geometry_gate_evaluations": [
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 4,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.6585197265062056,
+        "minimum_coverage_above_10pct_peak": 0.8951612903225806,
+        "minimum_normalized_p10": 0.0995111281500513,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": false,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 4,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.2898918726958467,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.37261628863000756,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 1,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "maximum_uniformity_cv_positive": 0.9317077299026377,
+        "minimum_coverage_above_10pct_peak": 0.44086021505376344,
+        "minimum_normalized_p10": 0.0,
+        "minimum_positive_coverage": 0.6774193548387096,
+        "passes_assumed_geometry_gate": false,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 1,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "maximum_uniformity_cv_positive": 0.6107328283095806,
+        "minimum_coverage_above_10pct_peak": 0.6061827956989247,
+        "minimum_normalized_p10": 0.0,
+        "minimum_positive_coverage": 0.6774193548387096,
+        "passes_assumed_geometry_gate": false,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 3,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.6646203236676295,
+        "minimum_coverage_above_10pct_peak": 0.8897849462365591,
+        "minimum_normalized_p10": 0.09756349347326801,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": false,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 3,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.30725141470807615,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.36487851762296386,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 2,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.6707237576919769,
+        "minimum_coverage_above_10pct_peak": 0.8844086021505376,
+        "minimum_normalized_p10": 0.09524307348410038,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": false,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 2,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.4188487428313921,
+        "minimum_coverage_above_10pct_peak": 0.9795441262419637,
+        "minimum_normalized_p10": 0.2629480729527805,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_ids": [
+          "cylinder_side_envelope",
+          "upper_hemisphere_envelope"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 4,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.07664238321555923,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.7936821656932229,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 4,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.01721691105598485,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.9500922531909252,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 1,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "maximum_uniformity_cv_positive": 0.07708629897432034,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.7932708006997968,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 1,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "maximum_uniformity_cv_positive": 0.019970215125177423,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.9431593114054218,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 3,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.07672358139556608,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.7949744745734469,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 3,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.017556046858840126,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.9493155740917422,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 2,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.076867655390361,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.7936402563945019,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 2,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.01845703615484959,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.9474209345971664,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 4,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.05307889976813827,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.8529144303621838,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 4,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.011704437071768575,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.9658521103293234,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 1,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "maximum_uniformity_cv_positive": 0.057510709851268195,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.8418301976360423,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 1,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "maximum_uniformity_cv_positive": 0.027882839531114124,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.9235710475446696,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 3,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.0537885300593934,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.8510611044779044,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 3,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.014488908118304333,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.958559593939706,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "light_count": 2,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.055223696584886586,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.8481038867797133,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "light_count": 2,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "maximum_uniformity_cv_positive": 0.02030826786406305,
+        "minimum_coverage_above_10pct_peak": 1.0,
+        "minimum_normalized_p10": 0.9464743437240799,
+        "minimum_positive_coverage": 1.0,
+        "passes_assumed_geometry_gate": true,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_ids": [
+          "field_plane"
+        ]
+      }
+    ],
+    "linear_two_to_four_head_gain_db": 3.010299956639812,
+    "linearity_note": "Flux scale and polarizer transmission scale every scalar photometric proxy linearly and do not change normalized coverage. DoLP and source-axis strategy are recorded inputs only in this scalar model.",
+    "medium_transmittance": [
+      {
+        "extinction_m-1": 0.0,
+        "medium_state_id": "AIR_CLEAR",
+        "one_way_transmittance": 1.0,
+        "round_trip_transmittance": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 0.019943999999999996,
+        "medium_state_id": "WATER_CLEAR",
+        "one_way_transmittance": 0.9802535659694407,
+        "round_trip_transmittance": 0.9608970535958046,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 470.0
+      },
+      {
+        "extinction_m-1": 0.0452,
+        "medium_state_id": "WATER_CLEAR",
+        "one_way_transmittance": 0.9558063014554083,
+        "round_trip_transmittance": 0.9135656859018669,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 525.0
+      },
+      {
+        "extinction_m-1": 0.06826,
+        "medium_state_id": "WATER_CLEAR",
+        "one_way_transmittance": 0.9340175974293509,
+        "round_trip_transmittance": 0.872388872307697,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 0.26797000000000004,
+        "medium_state_id": "WATER_CLEAR",
+        "one_way_transmittance": 0.764930728680509,
+        "round_trip_transmittance": 0.5851190196796945,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 630.0
+      },
+      {
+        "extinction_m-1": 0.13696527659574467,
+        "medium_state_id": "WATER_LOW",
+        "one_way_transmittance": 0.8720005044324498,
+        "round_trip_transmittance": 0.7603848797304469,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 470.0
+      },
+      {
+        "extinction_m-1": 0.14996190476190477,
+        "medium_state_id": "WATER_LOW",
+        "one_way_transmittance": 0.8607407659249081,
+        "round_trip_transmittance": 0.7408746661249975,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 525.0
+      },
+      {
+        "extinction_m-1": 0.16735909909909913,
+        "medium_state_id": "WATER_LOW",
+        "one_way_transmittance": 0.8458957963722039,
+        "round_trip_transmittance": 0.7155396983201652,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 0.35527158730158737,
+        "medium_state_id": "WATER_LOW",
+        "one_way_transmittance": 0.700983039262004,
+        "round_trip_transmittance": 0.4913772213329963,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 630.0
+      },
+      {
+        "extinction_m-1": 1.1901567659574468,
+        "medium_state_id": "WATER_MEDIUM",
+        "one_way_transmittance": 0.3041735762669764,
+        "round_trip_transmittance": 0.09252156449904211,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 470.0
+      },
+      {
+        "extinction_m-1": 1.0928190476190476,
+        "medium_state_id": "WATER_MEDIUM",
+        "one_way_transmittance": 0.335270018107363,
+        "round_trip_transmittance": 0.11240598504171152,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 525.0
+      },
+      {
+        "extinction_m-1": 1.059250990990991,
+        "medium_state_id": "WATER_MEDIUM",
+        "one_way_transmittance": 0.34671540606085227,
+        "round_trip_transmittance": 0.12021157279994167,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 1.140985873015873,
+        "medium_state_id": "WATER_MEDIUM",
+        "one_way_transmittance": 0.31950387624501503,
+        "round_trip_transmittance": 0.10208272693558988,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 630.0
+      },
+      {
+        "extinction_m-1": 11.72207165957447,
+        "medium_state_id": "WATER_HIGH",
+        "one_way_transmittance": 8.112766227085503e-06,
+        "round_trip_transmittance": 6.581697585533915e-11,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 470.0
+      },
+      {
+        "extinction_m-1": 10.521390476190476,
+        "medium_state_id": "WATER_HIGH",
+        "one_way_transmittance": 2.695368659221489e-05,
+        "round_trip_transmittance": 7.265012209113447e-10,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 525.0
+      },
+      {
+        "extinction_m-1": 9.97816990990991,
+        "medium_state_id": "WATER_HIGH",
+        "one_way_transmittance": 4.6401911200707734e-05,
+        "round_trip_transmittance": 2.153137363078366e-09,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 8.998128730158731,
+        "medium_state_id": "WATER_HIGH",
+        "one_way_transmittance": 0.00012364095333504218,
+        "round_trip_transmittance": 1.5287085341598075e-08,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "wavelength_nm": 630.0
+      },
+      {
+        "extinction_m-1": 0.0,
+        "medium_state_id": "FOG_CLEAR",
+        "one_way_transmittance": 1.0,
+        "round_trip_transmittance": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 0.03912,
+        "medium_state_id": "FOG_LOW",
+        "one_way_transmittance": 0.8892650001320762,
+        "round_trip_transmittance": 0.7907922404599015,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 0.1956,
+        "medium_state_id": "FOG_MEDIUM",
+        "one_way_transmittance": 0.5561039732311448,
+        "round_trip_transmittance": 0.3092516290434658,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "wavelength_nm": 555.0
+      },
+      {
+        "extinction_m-1": 0.7824,
+        "medium_state_id": "FOG_HIGH",
+        "one_way_transmittance": 0.0956365700660374,
+        "round_trip_transmittance": 0.009146353533996081,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "wavelength_nm": 555.0
+      }
+    ],
+    "nominal_geometry_reference": [
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.5657510227936879,
+        "illuminance_lux_p50": 5028.435349476842,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.0,
+        "positive_coverage": 0.7960257159555816,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.867400708592914
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.9304500292226768,
+        "illuminance_lux_p50": 14895.360805528302,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.1298774398412012,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.5745866873204388
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.9304500292226768,
+        "illuminance_lux_p50": 14895.360805528302,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.1298774398412012,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.5745866873204388
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 20042.325318373278,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.22606034037373768,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.42932694607358685
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 24863.31625193442,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.30942898115675616,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.3201277052494222
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 24863.31625193442,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.30942898115675616,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.3201277052494222
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 0.701344243132671,
+        "illuminance_lux_p50": 2203.0739318895703,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.0,
+        "positive_coverage": 0.7960257159555816,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.6107328283095806
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 0.9795441262419637,
+        "illuminance_lux_p50": 4728.966478623827,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.2629480729527805,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.4188487428313921
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 0.9795441262419637,
+        "illuminance_lux_p50": 4728.966478623827,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.2629480729527805,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.4188487428313921
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 6148.221621130528,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.37838794648769203,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.30725141470807615
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 7868.053887193665,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.48130161490389434,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.2422382089879746
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 7868.053887193665,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.48130161490389434,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "upper_hemisphere_envelope",
+        "uniformity_cv_positive": 0.2422382089879746
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.44086021505376344,
+        "illuminance_lux_p50": 2059.6086826755245,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.0,
+        "positive_coverage": 0.6774193548387096,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.9317077299026377
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.8844086021505376,
+        "illuminance_lux_p50": 7173.427270868089,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.09524307348410038,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.6707237576919769
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.8844086021505376,
+        "illuminance_lux_p50": 7173.427270868089,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.09524307348410038,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.6707237576919769
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.8897849462365591,
+        "illuminance_lux_p50": 7272.145661861053,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.09756349347326801,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.6646203236676295
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.8951612903225806,
+        "illuminance_lux_p50": 7402.538874523609,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.0995111281500513,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.6585197265062056
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 0.8951612903225806,
+        "illuminance_lux_p50": 7402.538874523609,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.0995111281500513,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.6585197265062056
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 0.6061827956989247,
+        "illuminance_lux_p50": 1401.214163903696,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.0,
+        "positive_coverage": 0.6774193548387096,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.5590156498494622
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 2937.8470042352637,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.3605982770636158,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.302021620941966
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 2937.8470042352637,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.3605982770636158,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.302021620941966
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 3007.979335096673,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.36487851762296386,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.2961690191073515
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 3058.05281421345,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.37261628863000756,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.2898918726958467
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 3058.05281421345,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.37261628863000756,
+        "positive_coverage": 1.0,
+        "scene_id": "NEARFIELD_POLAR_3D",
+        "surface_id": "cylinder_side_envelope",
+        "uniformity_cv_positive": 0.2898918726958467
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 1337.9444607540515,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.8418301976360423,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.057510709851268195
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 2672.801408914507,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.8481038867797133,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.055223696584886586
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 2672.801408914507,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.8481038867797133,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.055223696584886586
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 4005.8311329162357,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.8510611044779044,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.0537885300593934
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 5337.472681515082,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.8529144303621838,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.05307889976813827
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 5337.472681515082,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.8529144303621838,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.05307889976813827
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 278.5681857724236,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.9235710475446696,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.027882839531114124
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 554.6706999554065,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.9464743437240799,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.02030826786406305
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 554.6706999554065,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.9464743437240799,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.02030826786406305
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 830.2999534476259,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.958559593939706,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.014488908118304333
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 1105.193384192338,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.9658521103293234,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.011704437071768575
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 1105.193384192338,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.9658521103293234,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_WATER",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.011704437071768575
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 162.63902876992296,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.7932708006997968,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.07708629897432034
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 325.3359127565773,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.7936402563945019,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.076867655390361
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 325.3359127565773,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.7936402563945019,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.076867655390361
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 487.92388623431003,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.7949744745734469,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.07672358139556608
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 650.3004889886575,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.7936821656932229,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.07664238321555923
+      },
+      {
+        "beam_half_power_half_angle_deg": 9.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 650.3004889886575,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.7936821656932229,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.07664238321555923
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 34.66285083415348,
+        "light_state_id": "ONE_CAMERA_SIDE_0",
+        "normalized_p10": 0.9431593114054218,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.019970215125177423
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 69.27637894630584,
+        "light_state_id": "TWO_ADJACENT_SAME_AXIS",
+        "normalized_p10": 0.9474209345971664,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.01845703615484959
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 69.27637894630584,
+        "light_state_id": "TWO_ADJACENT_CROSSED_AXES",
+        "normalized_p10": 0.9474209345971664,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.01845703615484959
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 103.84643942816857,
+        "light_state_id": "THREE_CAMERA_BIASED_SAME_AXIS",
+        "normalized_p10": 0.9493155740917422,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.017556046858840126
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 138.43777467477727,
+        "light_state_id": "FOUR_SAME_AXIS",
+        "normalized_p10": 0.9500922531909252,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.01721691105598485
+      },
+      {
+        "beam_half_power_half_angle_deg": 21.0,
+        "coverage_above_10pct_peak": 1.0,
+        "illuminance_lux_p50": 138.43777467477727,
+        "light_state_id": "FOUR_CROSSED_AXES",
+        "normalized_p10": 0.9500922531909252,
+        "positive_coverage": 1.0,
+        "scene_id": "REMOTE_POLAR_DESCATTERING_FOG",
+        "surface_id": "field_plane",
+        "uniformity_cv_positive": 0.01721691105598485
+      }
+    ],
+    "polarization_scope": {
+      "axis_strategies_recorded": [
+        "simultaneous_alternating_0_90_deg",
+        "simultaneous_crossed_0_90_deg",
+        "simultaneous_same_0_deg",
+        "single_0_deg"
+      ],
+      "decision_boundary": "DoLP and axis inputs are recorded but no analyzer, aggregate-DoLP or crossed-axis conclusion is computed without a common-frame Stokes/Mueller model.",
+      "input_dolp_levels": [
+        0.0,
+        0.95,
+        0.99,
+        1.0
+      ],
+      "propagation_status": "not_modeled"
+    },
+    "post_polarizer_flux_lm_per_head_range": [
+      63.87499999999999,
+      355.875
+    ],
+    "post_polarizer_flux_range_factor": 5.571428571428572,
+    "row_count": 9504,
+    "two_head_screen": {
+      "absolute_power_decision": "blocked: no released minimum target illuminance, camera-return or CNR threshold",
+      "all_remote_geometry_bounds_pass": true,
+      "candidate_9deg_near_field_pass": false,
+      "interpretation": "The selected 9 degree candidate bound fails the near-field gate. A separate DS-derived 21 degree proxy passes the near-field gate, and both bounds pass the remote geometry gates; this does not validate the selected SKU or two-head sufficiency.",
+      "procurement_boundary": "This screen does not validate two-head sufficiency for TSPOT4-WHI-9-POL. Two heads may be used only as a characterization pilot while two expansion positions and channels remain available.",
+      "separate_ds_21deg_proxy_near_field_pass": true
+    }
+  }
+}
