@@ -31,7 +31,7 @@ from polrep.polar_input import PolarInputAdapter, PolarimetricBatch
 from polrep.polar_set import PolarimetricFrameSet
 from run_shared_encoder_k1 import (
     Record, build_model, crop_origin, frozen_records, image_metrics, move_batch,
-    safe_child, sha256, stable_seed, training_plan, write_json,
+    safe_child, sha256, stable_seed, text_sha256, training_plan, write_json,
 )
 
 
@@ -41,6 +41,12 @@ TASKS = ("geometry", "dehaze")
 MODES = ("task_only", "measurement", "measurement_noise", "measurement_noise_task")
 CODE_FILES = {
     "runner": "polar_representation/scripts/run_simulation_physics_ablation.py",
+    "package_init": "polar_representation/src/polrep/__init__.py",
+    "geometry": "polar_representation/src/polrep/geometry.py",
+    "measurement": "polar_representation/src/polrep/measurement.py",
+    "physics": "polar_representation/src/polrep/physics.py",
+    "analytic_sfp": "polar_representation/src/polrep/sfp.py",
+    "synthetic_generator": "polar_representation/src/polrep/dehaze_synthetic.py",
     "simulator": "polar_representation/src/polrep/calibrated_simulation.py",
     "losses": "polar_representation/src/polrep/physics_regularization.py",
     "encoder": "polar_representation/src/polrep/polar_encoder.py",
@@ -55,7 +61,7 @@ CODE_FILES = {
 
 
 def code_hashes() -> dict[str, str]:
-    return {key: sha256(safe_child(REPO_ROOT, path)) for key, path in CODE_FILES.items()}
+    return {key: text_sha256(safe_child(REPO_ROOT, path)) for key, path in CODE_FILES.items()}
 
 
 def load_protocol(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -70,7 +76,7 @@ def load_protocol(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             or any(type(seed) is not int or not 0 <= seed < 2**32 for seed in seeds)):
         raise ValueError("Expected two tasks and three paired seeds")
     base_path = safe_child(REPO_ROOT, config["base_protocol"])
-    if sha256(base_path) != config["base_protocol_sha256"]:
+    if text_sha256(base_path) != config["base_protocol_sha256"]:
         raise ValueError("Frozen base protocol changed")
     base = json.loads(base_path.read_text(encoding="utf-8"))
     if base["head_width"] != 64 or base["encoder"]["fusion_mode"] != "physics_gate":
@@ -562,7 +568,7 @@ def main() -> None:
     for task in tasks:
         for seed in seeds:
             for mode in MODES if args.mode == "all" else (args.mode,):
-                run_one(task, mode, seed, config, base, sha256(args.config.resolve(strict=True)), root,
+                run_one(task, mode, seed, config, base, text_sha256(args.config.resolve(strict=True)), root,
                         torch.device(args.device), args.smoke_steps)
 
 

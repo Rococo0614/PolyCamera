@@ -43,9 +43,23 @@ WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 W = f"{{{WORD_NS}}}"
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
+CORE_PROPERTIES_NS = "http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+DC_NS = "http://purl.org/dc/elements/1.1/"
+CP = f"{{{CORE_PROPERTIES_NS}}}"
+DC = f"{{{DC_NS}}}"
 WORKSPACE = Path(__file__).resolve().parents[2]
-TEMP_ROOT = Path("/tmp/bluecode")
+TEMP_ROOT_ENV = "POLYCAMERA_REPORT_TEMP"
 REPORT_BODY_HEADINGS = {"选题背景与研究意义", "选题背景、意义"}
+
+
+def temporary_parent() -> Path | None:
+    value = os.environ.get(TEMP_ROOT_ENV)
+    if not value:
+        return None
+    root = Path(value).expanduser().resolve(strict=True)
+    if not root.is_dir():
+        raise RuntimeError(f"{TEMP_ROOT_ENV} must name an existing directory: {root}")
+    return root
 
 
 def table_widths(column_count: int, total: int = 8306) -> list[int]:
@@ -179,9 +193,8 @@ def preserve_cover_and_number_headings(docx: Path, cover: Path, title: str | Non
         if first_heading is None or cover_end is None:
             raise RuntimeError("Could not locate the report body or the end of the original cover")
         cover_blocks = [deepcopy(item) for item in list(source_body)[:cover_end]]
-        # The edited source may already end its cover with a section break. Its
-        # header/footer IDs belong to the source package; front-matter sections
-        # are rebuilt below using the generated package's own relationships.
+        # Source section relationships belong to the input package. Rebuild
+        # front-matter sections below using the generated package's own IDs.
         for block in cover_blocks:
             for properties in block.iter(W + "pPr"):
                 for original_section in properties.findall(W + "sectPr"):
@@ -308,7 +321,7 @@ def preserve_cover_and_number_headings(docx: Path, cover: Path, title: str | Non
 
 
 def prepare_docx(docx: Path) -> None:
-    """Define the table-cell style and explicit table widths before LibreOffice opens the DOCX."""
+    """Define the table-cell style and explicit table widths before an office suite opens the DOCX."""
     temporary = docx.with_suffix(".styled.docx")
     with ZipFile(docx, "r") as source, ZipFile(temporary, "w", ZIP_DEFLATED) as target:
         for item in source.infolist():
@@ -322,6 +335,29 @@ def prepare_docx(docx: Path) -> None:
                 data = xml_bytes(styles, namespaces)
             elif item.filename == "word/document.xml":
                 data = size_tables(data)
+            target.writestr(item, data)
+    os.replace(temporary, docx)
+
+
+def sanitize_docx_metadata(docx: Path) -> None:
+    """Remove local author and WPS device identifiers from a report package."""
+    temporary = docx.with_suffix(".sanitized.docx")
+    with ZipFile(docx, "r") as source, ZipFile(temporary, "w", ZIP_DEFLATED) as target:
+        for item in source.infolist():
+            data = source.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                root, namespaces = xml_root(data)
+                for tag in (DC + "creator", CP + "lastModifiedBy"):
+                    value = root.find(tag)
+                    if value is None:
+                        value = ET.SubElement(root, tag)
+                    value.text = "PolyCamera"
+                data = xml_bytes(root, namespaces)
+            elif item.filename == "docProps/custom.xml":
+                root, namespaces = xml_root(data)
+                for child in list(root):
+                    root.remove(child)
+                data = xml_bytes(root, namespaces)
             target.writestr(item, data)
     os.replace(temporary, docx)
 
@@ -488,7 +524,25 @@ def mathematical_content(element: ET.Element) -> str:
         return ""
     if name == "f":
         numerator, denominator = element.find(M + "num"), element.find(M + "den")
-        return mathematical_content(numerator) + "/" + mathematical_content(denominator)
+        return "fraction(" + mathematical_content(numerator) + ";" + mathematical_content(denominator) + ")"
+    script_slots = {
+        "sSub": ("e", "sub"),
+        "sSup": ("e", "sup"),
+        "sSubSup": ("e", "sub", "sup"),
+        "sPre": ("sub", "sup", "e"),
+        "limLow": ("e", "lim"),
+        "limUpp": ("e", "lim"),
+    }
+    if name in script_slots:
+        parts = []
+        for slot in script_slots[name]:
+            child = element.find(M + slot)
+            parts.append(f"{slot}={mathematical_content(child) if child is not None else ''}")
+        return name + "(" + ";".join(parts) + ")"
+    if name == "rad":
+        degree, base = element.find(M + "deg"), element.find(M + "e")
+        return ("radical(deg=" + (mathematical_content(degree) if degree is not None else "")
+                + ";e=" + (mathematical_content(base) if base is not None else "") + ")")
     if name == "d":
         def delimiter(property_name: str, default: str) -> str:
             item = element.find(M + "dPr/" + M + property_name)
@@ -507,10 +561,13 @@ def mathematical_content(element: ET.Element) -> str:
         if name == "acc":
             # LibreOffice stores the same accents using spacing ASCII glyphs.
             prefix = {"^": "\u0302", "~": "\u0303", "¯": "\u0305"}.get(prefix, prefix)
-    elif name == "rad":
-        prefix = "√"
     elif name == "bar":
         prefix = "\u0305"
+    if name == "nary":
+        lower, upper, base = element.find(M + "sub"), element.find(M + "sup"), element.find(M + "e")
+        return (prefix + "nary(sub=" + (mathematical_content(lower) if lower is not None else "")
+                + ";sup=" + (mathematical_content(upper) if upper is not None else "")
+                + ";e=" + (mathematical_content(base) if base is not None else "") + ")")
     return prefix + "".join(mathematical_content(item) for item in element)
 
 
@@ -521,34 +578,46 @@ def equation_signatures(docx: Path) -> list[str]:
             for equation in document.iter(M + "oMath")]
 
 
-def verify_equation_roundtrip(docx: Path, expected: list[str]) -> None:
+def verify_equation_roundtrip(
+    docx: Path, expected: list[str], *, glyph_equivalences: dict[str, str] | None = None
+) -> None:
     actual = equation_signatures(docx)
     if len(actual) != len(expected):
         raise RuntimeError(f"Equation count changed during export: {len(expected)} -> {len(actual)}")
+    def canonicalize(value: str) -> str:
+        for source, replacement in (glyph_equivalences or {}).items():
+            value = value.replace(source, replacement)
+        return value
+
     differences = [f"Equation {number}: {source!r} -> {exported!r}"
-                   for number, (source, exported) in enumerate(zip(expected, actual), 1)
-                   if source != exported]
+                    for number, (source, exported) in enumerate(zip(expected, actual), 1)
+                    if canonicalize(source) != canonicalize(exported)]
     if differences:
         raise RuntimeError("Mathematical content changed during export:\n" + "\n".join(differences))
-    print(f"Verified all {len(actual)} native Word equations after conversion", flush=True)
+    normalized = sum(source != exported for source, exported in zip(expected, actual))
+    suffix = f" ({normalized} equations contain backend-normalized glyphs)" if normalized else ""
+    print(f"Verified all {len(actual)} native Word equations after conversion{suffix}", flush=True)
 
 
-def update_toc_and_export(docx: Path, pdf: Path, libreoffice: str) -> None:
+def update_toc_and_export_libreoffice(docx: Path, pdf: Path, libreoffice: str) -> None:
     distro_packages = Path("/usr/lib/python3/dist-packages")
     if distro_packages.exists() and str(distro_packages) not in sys.path:
         sys.path.insert(0, str(distro_packages))
-    import uno
+    try:
+        import uno
+    except ImportError as error:
+        raise RuntimeError(
+            "LibreOffice Python UNO bindings are required; run with a Python environment that can import uno"
+        ) from error
 
     expected_equations = equation_signatures(docx)
     port = free_local_port()
-    if not TEMP_ROOT.is_dir():
-        raise RuntimeError(f"Temporary parent directory is missing: {TEMP_ROOT}")
-    with tempfile.TemporaryDirectory(prefix="opening-report-lo-", dir=TEMP_ROOT) as profile:
+    with tempfile.TemporaryDirectory(prefix="opening-report-lo-", dir=temporary_parent()) as profile:
         print("Starting LibreOffice...", flush=True)
         process = subprocess.Popen(
             [
                 libreoffice,
-                f"-env:UserInstallation=file://{Path(profile).resolve()}",
+                f"-env:UserInstallation={Path(profile).resolve().as_uri()}",
                 "--headless",
                 f"--accept=socket,host=127.0.0.1,port={port};urp;StarOffice.ComponentContext",
                 "--norestore",
@@ -615,6 +684,298 @@ def update_toc_and_export(docx: Path, pdf: Path, libreoffice: str) -> None:
                 process.wait(timeout=10)
 
 
+def find_pandoc() -> str | None:
+    """Return Pandoc from PATH or its standard Windows installation directories."""
+    executable = shutil.which("pandoc")
+    if executable:
+        return executable
+    if os.name == "nt":
+        candidates = [
+            Path(os.environ.get("LOCALAPPDATA", "")) / "Pandoc" / "pandoc.exe",
+            Path(os.environ.get("ProgramFiles", "")) / "Pandoc" / "pandoc.exe",
+        ]
+        for candidate in candidates:
+            if candidate.is_file():
+                return str(candidate)
+    return None
+
+
+def find_word() -> str | None:
+    """Return the installed Microsoft Word executable on Windows, if available."""
+    if os.name != "nt":
+        return None
+    executable = shutil.which("WINWORD.EXE")
+    if executable:
+        return executable
+    try:
+        import winreg
+
+        for hive in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
+            try:
+                with winreg.OpenKey(
+                    hive, r"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\WINWORD.EXE"
+                ) as key:
+                    value, _ = winreg.QueryValueEx(key, None)
+            except OSError:
+                continue
+            if Path(value).is_file():
+                return value
+    except ImportError:
+        pass
+    return None
+
+
+def word_processes(powershell: str) -> set[tuple[int, int]]:
+    """Return Word process IDs paired with their UTC start-time ticks."""
+    command = (
+        "$processes = @(Get-Process -Name WINWORD -ErrorAction SilentlyContinue); "
+        "$processes | ForEach-Object { \"$($_.Id),$($_.StartTime.ToUniversalTime().Ticks)\" }; exit 0"
+    )
+    result = subprocess.run(
+        [powershell, "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", command],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    identities = set()
+    for line in result.stdout.splitlines():
+        if not line.strip():
+            continue
+        pid_text, ticks_text = line.strip().split(",", 1)
+        identities.add((int(pid_text), int(ticks_text)))
+    return identities
+
+
+def automation_word_processes(powershell: str) -> set[tuple[int, int]]:
+    """Return only Word processes launched through the COM automation command line."""
+    command = (
+        "$items = @(Get-CimInstance Win32_Process -Filter \"Name = 'WINWORD.EXE'\" "
+        "-ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match '(?i)/Automation\\s+-Embedding' }); "
+        "$items | ForEach-Object { $p = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue; "
+        "if ($null -ne $p) { \"$($p.Id),$($p.StartTime.ToUniversalTime().Ticks)\" } }; exit 0"
+    )
+    result = subprocess.run(
+        [powershell, "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", command],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    identities = set()
+    for line in result.stdout.splitlines():
+        if not line.strip():
+            continue
+        pid_text, ticks_text = line.strip().split(",", 1)
+        identities.add((int(pid_text), int(ticks_text)))
+    return identities
+
+
+def stop_word_process(powershell: str, identity: tuple[int, int]) -> None:
+    """Stop a Word process only when both its PID and start time still match."""
+    pid, ticks = identity
+    command = (
+        f"$p = Get-Process -Id {pid} -ErrorAction SilentlyContinue; "
+        f"if ($null -ne $p -and $p.ProcessName -eq 'WINWORD' "
+        f"-and $p.StartTime.ToUniversalTime().Ticks -eq {ticks}) {{ "
+        f"Stop-Process -Id {pid} -Force; Wait-Process -Id {pid} -Timeout 30 -ErrorAction SilentlyContinue }}"
+    )
+    subprocess.run(
+        [powershell, "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", command],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=45,
+        check=False,
+    )
+
+
+def stop_failed_word_processes(
+    powershell: str, record: Path, processes_before: set[tuple[int, int]]
+) -> None:
+    """Clean up the recorded instance, or the unique new Word process if recording never completed."""
+    recorded = None
+    if record.is_file():
+        try:
+            pid_text, ticks_text = record.read_text(encoding="ascii").strip().split(",", 1)
+            recorded = (int(pid_text), int(ticks_text))
+        except (OSError, ValueError):
+            pass
+    if recorded is not None:
+        stop_word_process(powershell, recorded)
+        return
+    new_processes = automation_word_processes(powershell) - processes_before
+    if len(new_processes) == 1:
+        stop_word_process(powershell, new_processes.pop())
+
+
+def update_toc_and_export_word(docx: Path, pdf: Path) -> None:
+    """Update fields and export PDF through Microsoft Word COM automation."""
+    powershell = shutil.which("powershell.exe") or shutil.which("powershell")
+    if not powershell:
+        raise RuntimeError("PowerShell is required for the Microsoft Word export backend")
+    expected_equations = equation_signatures(docx)
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    script_text = r'''
+param(
+    [Parameter(Mandatory = $true)][string]$Docx,
+    [Parameter(Mandatory = $true)][string]$Pdf,
+    [Parameter(Mandatory = $true)][string]$WordPidFile
+)
+$ErrorActionPreference = "Stop"
+$word = $null
+$document = $null
+$cleanupError = $null
+$wordProcessesBefore = @(Get-Process -Name WINWORD -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+try {
+    $word = New-Object -ComObject Word.Application
+    $word.Visible = $false
+    $word.DisplayAlerts = 0
+    $newWordProcesses = @(Get-Process -Name WINWORD -ErrorAction SilentlyContinue | Where-Object {
+        $_.Id -notin $wordProcessesBefore
+    })
+    if ($newWordProcesses.Count -ne 1) {
+        throw "Could not identify the dedicated Word automation process"
+    }
+    $wordProcess = $newWordProcesses[0]
+    $wordProcessRecord = "$($wordProcess.Id),$($wordProcess.StartTime.ToUniversalTime().Ticks)"
+    [IO.File]::WriteAllText($WordPidFile, $wordProcessRecord, [Text.Encoding]::ASCII)
+    $document = $word.Documents.Open($Docx, $false, $false, $false)
+    if ($document.TablesOfContents.Count -ne 1) {
+        throw "The report must contain exactly one table of contents"
+    }
+    for ($cycle = 0; $cycle -lt 2; $cycle++) {
+        $document.Fields.Update() | Out-Null
+        for ($index = 1; $index -le $document.TablesOfContents.Count; $index++) {
+            $document.TablesOfContents.Item($index).Update()
+        }
+        $document.Repaginate()
+    }
+    $document.Save()
+    $document.ExportAsFixedFormat($Pdf, 17)
+} finally {
+    if ($null -ne $document) {
+        try {
+            $document.Close($false)
+        } catch {
+            $cleanupError = $_
+        }
+        try {
+            [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($document)
+        } catch {
+        }
+        $document = $null
+    }
+    if ($null -ne $word) {
+        try {
+            $word.Quit()
+        } catch {
+            if ($null -eq $cleanupError) {
+                $cleanupError = $_
+            }
+        }
+        try {
+            [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($word)
+        } catch {
+        }
+        $word = $null
+    }
+    if ($null -ne $cleanupError) {
+        throw $cleanupError
+    }
+}
+'''.strip()
+    with tempfile.TemporaryDirectory(prefix="opening-report-word-", dir=temporary_parent()) as directory:
+        script = Path(directory) / "export_report.ps1"
+        word_process_record = Path(directory) / "word-process.txt"
+        script.write_text(script_text, encoding="ascii")
+        print("Updating the contents and exporting with Microsoft Word...", flush=True)
+        processes_before = word_processes(powershell)
+        process = subprocess.Popen(
+            [
+                powershell,
+                "-NoLogo",
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                str(script),
+                "-Docx",
+                str(docx),
+                "-Pdf",
+                str(pdf),
+                "-WordPidFile",
+                str(word_process_record),
+            ],
+        )
+        try:
+            return_code = process.wait(timeout=300)
+        except subprocess.TimeoutExpired as error:
+            subprocess.run(
+                ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+            try:
+                process.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=30)
+            stop_failed_word_processes(powershell, word_process_record, processes_before)
+            raise RuntimeError("Microsoft Word export exceeded the 300 second timeout") from error
+        if return_code:
+            stop_failed_word_processes(powershell, word_process_record, processes_before)
+            raise subprocess.CalledProcessError(return_code, process.args)
+    verify_equation_roundtrip(
+        docx,
+        expected_equations,
+        glyph_equivalences={"\u2212": "-", "\u2113": "l", "\u2032": "'"},
+    )
+
+
+def publish_artifact_pair(staged_docx: Path, staged_pdf: Path, docx: Path, pdf: Path) -> None:
+    """Publish the two report artifacts together, restoring the old pair on partial failure."""
+    pairs = ((staged_docx, docx), (staged_pdf, pdf))
+    backup_root = Path(tempfile.mkdtemp(prefix=".opening-report-backup-", dir=docx.parent))
+    retain_backups = False
+    try:
+        backups: dict[Path, Path] = {}
+        for index, (_, target) in enumerate(pairs):
+            if target.exists():
+                backup = backup_root / f"{index}-{target.name}"
+                shutil.copy2(target, backup)
+                backups[target] = backup
+        published: list[Path] = []
+        try:
+            for staged, target in pairs:
+                os.replace(staged, target)
+                published.append(target)
+        except Exception as publish_error:
+            rollback_errors = []
+            for target in reversed(published):
+                try:
+                    backup = backups.get(target)
+                    if backup is None:
+                        target.unlink(missing_ok=True)
+                    else:
+                        os.replace(backup, target)
+                except Exception as rollback_error:
+                    rollback_errors.append(f"{target}: {rollback_error}")
+            if rollback_errors:
+                retain_backups = True
+                raise RuntimeError(
+                    f"Report publication failed and rollback was incomplete; backups remain in {backup_root}: "
+                    + "; ".join(rollback_errors)
+                ) from publish_error
+            raise
+    finally:
+        if not retain_backups:
+            shutil.rmtree(backup_root, ignore_errors=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--markdown", type=Path, required=True)
@@ -623,6 +984,12 @@ def main() -> None:
     parser.add_argument("--pdf", type=Path, required=True)
     parser.add_argument("--preserve-cover", type=Path, help="Copy the original Word cover, including its filled tables")
     parser.add_argument("--cover-title", help="Fill only an original placeholder title; leave an already filled title intact")
+    parser.add_argument(
+        "--office-backend",
+        choices=("auto", "libreoffice", "word"),
+        default="auto",
+        help="Office suite used to update the TOC and export PDF (default: auto)",
+    )
     args = parser.parse_args()
 
     for name in ("markdown", "reference", "docx", "pdf", "preserve_cover"):
@@ -640,13 +1007,31 @@ def main() -> None:
         raise ValueError("Output files must be distinct from every input")
     if args.docx.suffix != ".docx" or args.pdf.suffix != ".pdf":
         raise ValueError("Output extensions must be .docx and .pdf")
+    if args.docx.parent != args.pdf.parent:
+        raise ValueError("DOCX and PDF outputs must use the same directory for paired publication")
     if args.cover_title and not args.preserve_cover:
         raise ValueError("--cover-title requires --preserve-cover")
 
-    pandoc = shutil.which("pandoc")
-    libreoffice = shutil.which("libreoffice")
-    if not pandoc or not libreoffice:
-        raise RuntimeError("pandoc and libreoffice must both be available")
+    pandoc = find_pandoc()
+    libreoffice = shutil.which("libreoffice") or shutil.which("soffice")
+    word = find_word()
+    if not pandoc:
+        raise RuntimeError("pandoc must be available")
+    backend = args.office_backend
+    if backend == "auto":
+        if os.name == "nt" and word:
+            backend = "word"
+        elif libreoffice:
+            backend = "libreoffice"
+        else:
+            backend = "word" if word else ""
+    if backend == "libreoffice" and not libreoffice:
+        raise RuntimeError("LibreOffice (libreoffice or soffice) is not available")
+    if backend == "word" and not word:
+        raise RuntimeError("Microsoft Word is not available")
+    if not backend:
+        raise RuntimeError("LibreOffice or Microsoft Word must be available")
+    print(f"Using {backend} as the office export backend", flush=True)
     # Publish both artifacts only after the whole conversion succeeds.
     with tempfile.TemporaryDirectory(prefix=".opening-report-build-", dir=args.docx.parent) as directory:
         staged_docx = Path(directory) / args.docx.name
@@ -661,7 +1046,6 @@ def main() -> None:
                 f"--reference-doc={args.reference}",
                 f"--resource-path={args.markdown.parent}",
                 "--metadata=lang:zh-CN",
-                "--number-sections",
                 f"--output={staged_docx}",
             ],
             check=True,
@@ -671,9 +1055,13 @@ def main() -> None:
         if args.preserve_cover:
             preserve_cover_and_number_headings(staged_docx, args.preserve_cover, args.cover_title)
         finalize_report_layout(staged_docx, number_front_matter=args.preserve_cover is not None)
-        update_toc_and_export(staged_docx, staged_pdf, libreoffice)
-        os.replace(staged_docx, args.docx)
-        os.replace(staged_pdf, args.pdf)
+        sanitize_docx_metadata(staged_docx)
+        if backend == "libreoffice":
+            update_toc_and_export_libreoffice(staged_docx, staged_pdf, libreoffice)
+        else:
+            update_toc_and_export_word(staged_docx, staged_pdf)
+        sanitize_docx_metadata(staged_docx)
+        publish_artifact_pair(staged_docx, staged_pdf, args.docx, args.pdf)
     print(f"wrote {args.docx}")
     print(f"wrote {args.pdf}")
 

@@ -52,6 +52,24 @@ class PolarConstraintTests(unittest.TestCase):
         self.assertEqual(float(loss.detach()), 0.0)
         loss.backward()
 
+    def test_invalid_analyzer_variance_does_not_change_multiscale_loss(self):
+        truth = torch.tensor([0.8, 0.24, -0.16]).view(1, 3, 1, 1, 1).expand(1, 3, 1, 2, 2)
+        measurements = measurements_from_stokes(truth)
+        valid = torch.ones_like(measurements)
+        valid[..., 1] = 0
+        variance = torch.full_like(measurements, 1e-4)
+        changed = variance.clone()
+        changed[..., 1] = 1e4
+        adapter = PolarInputAdapter()
+        expected = adapter.from_analyzers(measurements, variance=variance, valid=valid)
+        actual = adapter.from_analyzers(measurements, variance=changed, valid=valid)
+        prediction = truth[..., :1, :1].clone()
+        prediction[:, 1:] *= -1
+        torch.testing.assert_close(
+            polarimetric_consistency_loss(prediction, actual),
+            polarimetric_consistency_loss(prediction, expected),
+        )
+
     def test_extrema_loss_uses_degree_without_an_azimuth(self):
         adapter = PolarInputAdapter()
         batch = adapter.from_extrema(torch.full((1, 1, 4, 6), 0.1), torch.full((1, 1, 4, 6), 0.3))

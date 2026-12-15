@@ -66,6 +66,14 @@ def _masked_resize(
     return torch.where(support > 0, pooled, torch.zeros_like(pooled)), support
 
 
+def _masked_covariance_resize(
+    covariance: torch.Tensor, stokes_mask: torch.Tensor, size: tuple[int, int]
+) -> tuple[torch.Tensor, torch.Tensor]:
+    component_mask = stokes_mask.permute(0, 2, 1, 3, 4)
+    covariance_mask = component_mask.unsqueeze(3) * component_mask.unsqueeze(2)
+    return _masked_resize(covariance, covariance_mask, size)
+
+
 def _rgb(values: torch.Tensor, channel_axis: int) -> torch.Tensor:
     channels = values.shape[channel_axis]
     if channels not in (1, 3):
@@ -179,7 +187,9 @@ class PolarimetricBatch:
         uncertainty = torch.zeros_like(s0)
         noise_known = torch.zeros_like(s0)
         if self.covariance is not None:
-            cov = _resize(self.covariance, size)
+            cov, covariance_support = _masked_covariance_resize(
+                self.covariance, self.stokes_mask, size
+            )
             var_q = (
                 cov[:, :, 1, 1] / denominator.square()
                 + s1.square() * cov[:, :, 0, 0] / denominator.pow(4)
@@ -190,8 +200,22 @@ class PolarimetricBatch:
                 + s2.square() * cov[:, :, 0, 0] / denominator.pow(4)
                 - 2.0 * s2 * cov[:, :, 0, 2] / denominator.pow(3)
             )
-            uncertainty = torch.log1p((var_q + var_u).clamp(0, 1e6))
-            noise_known = torch.ones_like(s0)
+            noise_known = torch.stack(
+                (
+                    covariance_support[:, :, 0, 0],
+                    covariance_support[:, :, 1, 1],
+                    covariance_support[:, :, 0, 1],
+                    covariance_support[:, :, 2, 2],
+                    covariance_support[:, :, 0, 2],
+                    q_mask,
+                    u_mask,
+                )
+            ).amin(dim=0)
+            uncertainty = torch.where(
+                noise_known > 0,
+                torch.log1p((var_q + var_u).clamp(0, 1e6)),
+                torch.zeros_like(var_q),
+            )
 
         availability = torch.cat((q_mask, u_mask, degree_mask), dim=1)
         polar = torch.cat((q_input, u_input, degree_input, uncertainty), dim=1)

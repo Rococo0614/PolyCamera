@@ -5,7 +5,13 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
-from .polar_input import PolarimetricBatch, _masked_resize, _resize, _rgb
+from .polar_input import (
+    PolarimetricBatch,
+    _masked_covariance_resize,
+    _masked_resize,
+    _resize,
+    _rgb,
+)
 from .polar_set import PolarimetricFrameSet
 
 
@@ -72,14 +78,37 @@ def polarimetric_consistency_loss(
             projected = batch.analyzers.project(prediction)
             scale = 0.5 * evidence.stokes[:, 0].clamp_min(intensity_floor).unsqueeze(1)
             if use_uncertainty and batch.analyzers.variance is not None:
-                scale = _resize(batch.analyzers.variance, tuple(prediction.shape[-2:])).clamp_min(1e-8).sqrt()
+                variance, variance_support = _masked_resize(
+                    batch.analyzers.variance,
+                    batch.analyzers.mask,
+                    tuple(prediction.shape[-2:]),
+                )
+                scale = torch.where(
+                    variance_support > 0,
+                    variance.clamp_min(1e-8).sqrt(),
+                    scale,
+                )
             residual = (projected - observed) / scale
         else:
             mask = evidence.stokes_mask
             scale = evidence.stokes[:, :1].clamp_min(intensity_floor)
             if use_uncertainty and batch.covariance is not None:
-                covariance = _resize(batch.covariance, tuple(prediction.shape[-2:]))
-                scale = torch.stack([covariance[:, :, index, index] for index in range(3)], dim=1).clamp_min(1e-8).sqrt()
+                covariance, covariance_support = _masked_covariance_resize(
+                    batch.covariance,
+                    batch.stokes_mask,
+                    tuple(prediction.shape[-2:]),
+                )
+                variance = torch.stack(
+                    [covariance[:, :, index, index] for index in range(3)], dim=1
+                )
+                variance_support = torch.stack(
+                    [covariance_support[:, :, index, index] for index in range(3)], dim=1
+                )
+                scale = torch.where(
+                    variance_support > 0,
+                    variance.clamp_min(1e-8).sqrt(),
+                    scale,
+                )
             residual = (prediction - evidence.stokes) / scale
         loss = _masked_mean(F.smooth_l1_loss(residual, torch.zeros_like(residual), reduction="none"), mask, reduction=reduction)
         amplitude = torch.linalg.vector_norm(prediction[:, 1:], dim=1)

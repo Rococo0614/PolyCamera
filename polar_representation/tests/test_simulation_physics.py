@@ -1,4 +1,5 @@
 import copy
+import importlib.util
 import json
 from pathlib import Path
 import random
@@ -26,6 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import run_simulation_physics_ablation as simulation
 
 
+TRANSFORMERS_AVAILABLE = importlib.util.find_spec("transformers") is not None
+
+
 class SimulationPhysicsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -41,6 +45,16 @@ class SimulationPhysicsTests(unittest.TestCase):
             values, response=response,
             variance=torch.full_like(values, 1e-4) if variance is None else variance,
             valid=mask,
+        )
+
+    def test_code_hash_manifest_covers_import_closure(self):
+        self.assertEqual(
+            set(simulation.code_hashes()),
+            {
+                "runner", "package_init", "geometry", "measurement", "physics", "analytic_sfp",
+                "synthetic_generator", "simulator", "losses", "encoder", "input", "set_frontend",
+                "constraints", "audit_helpers", "restoration_head", "normal_head", "base_runner",
+            },
         )
 
     def test_nonideal_calibration_recovers_signed_stokes(self):
@@ -204,6 +218,7 @@ class SimulationPhysicsTests(unittest.TestCase):
         np.testing.assert_array_equal(clean["backscatter"], np.zeros_like(clean["backscatter"]))
         np.testing.assert_allclose(srgb_from_linear(linear_from_srgb(clear)), clear, atol=1e-7)
 
+    @unittest.skipUnless(TRANSFORMERS_AVAILABLE, "transformers is unavailable")
     def test_component_labels_do_not_enter_inference(self):
         torch.manual_seed(26)
         encoder = PhysicsGuidedPolarEncoder.from_mit_b0(pretrained=False, capture_context_dim=8)
@@ -253,7 +268,7 @@ class SimulationPhysicsTests(unittest.TestCase):
             self.assertEqual(simulation.selection("dehaze", metrics, self.config), (25, 0.8, expected))
 
     def test_protocol_rejects_partial_budget_and_unpaired_seeds(self):
-        with tempfile.TemporaryDirectory(dir="/tmp/bluecode") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             base_path = root / "base.json"
             base_path.write_text(json.dumps(self.base), encoding="utf-8")

@@ -1,4 +1,10 @@
 {
+  "integration_provenance": {
+    "source_commit": "ee664daf088ec3efd173bc2a40661e63f96d3aa5",
+    "status": "historical_snapshot_not_revalidated_against_integrated_source",
+    "current_code_revalidated": false,
+    "reason": "The integration fixes masked multi-scale uncertainty handling in shared input and consistency code. The recorded source hashes and metrics remain the original external-run snapshot; no replacement values were fabricated without those runs."
+  },
   "audit": {
     "actual_paired_observation_hashes_verified": true,
     "checkpoint_policy_and_file_hashes_verified": true,
@@ -26,7 +32,7 @@
     "summarizer": "6fff3a55f2e3528bd03bb87471882444ca50b55cd961c34d3365b1b2bc3246e3"
   },
   "completed_runs": 24,
-  "config": "/home/jiangrui/PolyCamera/polar_representation/configs/simulation_physics_ablation_v1.json",
+  "config": "polar_representation/configs/simulation_physics_ablation_v1.json",
   "config_sha256": "c5bee878c4c02701f3472f02a19db7cb985b6cf88e6faeb2ca2ca5fe137e64d1",
   "experiment": "calibrated-simulation-physics-summary-v1",
   "kind": "full-budget paired physical-loss ablation",

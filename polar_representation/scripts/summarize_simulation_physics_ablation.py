@@ -14,7 +14,7 @@ from typing import Any
 from run_simulation_physics_ablation import (
     DEFAULT_CONFIG, MODES, REPO_ROOT, TASKS, Record, code_hashes, compact_metrics,
     load_protocol, make_plan, plan_sha256, records_for_task, safe_child, selection,
-    sha256, summarize_rows, write_json,
+    sha256, summarize_rows, text_sha256, write_json,
 )
 
 
@@ -25,6 +25,11 @@ def stats(values: list[float]) -> dict[str, float | int] | None:
         raise ValueError("Nonfinite experimental metric")
     return {"n": len(values), "mean": statistics.mean(values),
             "sample_sd": statistics.stdev(values) if len(values) > 1 else 0.0}
+
+
+def portable_path(path: Path) -> str:
+    resolved = path.resolve()
+    return resolved.relative_to(REPO_ROOT).as_posix() if resolved.is_relative_to(REPO_ROOT) else str(resolved)
 
 
 def expected_records(task: str, config: dict[str, Any], base: dict[str, Any],
@@ -269,7 +274,8 @@ def main() -> None:
         parser.error("Write JSON summaries under SSD runs or repository evidence")
     if args.smoke_steps is not None and not output.is_relative_to(root):
         parser.error("Keep execution smoke summaries with the smoke runs")
-    config_hash, hashes = sha256(args.config.resolve(strict=True)), code_hashes()
+    config_path = args.config.resolve(strict=True)
+    config_hash, hashes = text_sha256(config_path), code_hashes()
     seeds = config["paired_seeds"][:1] if args.smoke_steps is not None else config["paired_seeds"]
     tasks = TASKS if args.task == "all" else (args.task,)
     summaries = {}
@@ -284,10 +290,10 @@ def main() -> None:
         summaries[task] = aggregate_task(task, runs, config)
     result = {"experiment": "calibrated-simulation-physics-summary-v1", "protocol": config["protocol"],
               "kind": "execution smoke audit only" if args.smoke_steps is not None else "full-budget paired physical-loss ablation",
-              "config": str(args.config.resolve(strict=True)), "config_sha256": config_hash,
+              "config": portable_path(config_path), "config_sha256": config_hash,
               "base_protocol_sha256": config["base_protocol_sha256"], "run_root": str(root),
               "completed_runs": len(tasks) * len(MODES) * len(seeds), "paired_seeds": seeds,
-              "code_sha256": {**hashes, "summarizer": sha256(Path(__file__))}, "tasks": summaries,
+              "code_sha256": {**hashes, "summarizer": text_sha256(Path(__file__))}, "tasks": summaries,
               "audit": {"full_scheduled_budget_and_development_ids_verified": True,
                         "actual_paired_observation_hashes_verified": True,
                         "identical_model_and_head_initialization_verified": True,

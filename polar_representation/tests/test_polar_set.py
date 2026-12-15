@@ -1,4 +1,5 @@
 from dataclasses import fields, replace
+import importlib.util
 import unittest
 
 import torch
@@ -16,6 +17,9 @@ from polrep.polar_set import (
     light_directions_from_angles_deg,
 )
 from test_polar_encoder import CHANNELS, SmallPyramid, MultiScaleNormalHead
+
+
+TRANSFORMERS_AVAILABLE = importlib.util.find_spec("transformers") is not None
 
 
 class SplitPyramid(SmallPyramid):
@@ -400,6 +404,7 @@ class PolarSetTests(unittest.TestCase):
         self.assertTrue(all(parameter.grad is None for parameter in encoder.parameters()))
         self.assertTrue(all(not parameter.requires_grad for parameter in encoder.set_frontend.parameters()))
 
+    @unittest.skipUnless(TRANSFORMERS_AVAILABLE, "transformers is unavailable")
     def test_mit_set_path_and_mixed_precision_keep_the_full_pyramid(self):
         device = "cuda" if torch.cuda.is_available() else "cpu"
         encoder = PhysicsGuidedPolarEncoder.from_mit_b0(pretrained=False, fusion_width=16,

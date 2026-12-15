@@ -1,0 +1,74 @@
+{
+  "audit_id": "polycamera-pyspeos-tspot4-smoke-v1",
+  "claim_boundary": "This unit smoke test proves local PySpeos model construction, unpolarized binary ray-file ingestion, solver execution and result generation only. The separate polarized text-ray probe is an interface audit, not a successful polarized solve. Neither path contains PolyCamera CAD, targets, media or camera response and neither is an A/B sensitivity result.",
+  "config_path": "hardware/simulation/speos/tspot4_sensitivity_config_v1.json",
+  "date": "2026-12-14",
+  "execution_status": "passed",
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "input_sha256": {
+    "config": "5dadeeb69ac7b340fc691bedd220571b2256c0d61d8c4557005043ea7cf79441",
+    "script": "5dedf030be7eda6aeb1a34dc8173ec4780c02051455a915fe70f9911a9fa98f6"
+  },
+  "inputs": {
+    "beam_half_power_half_angle_deg": 9.0,
+    "emitting_face_mm": [
+      32.6,
+      26.6
+    ],
+    "luminous_flux_lm": 1.0,
+    "ray_count_in_file": 4096,
+    "sensor_distance_mm": 1000.0,
+    "sensor_layer_type": "by_polarization",
+    "sensor_plane_mm": [
+      600.0,
+      600.0
+    ],
+    "sensor_samples": [
+      64,
+      64
+    ],
+    "sensor_type": "radiometric",
+    "simulation_stop_rays": 20000,
+    "source_format": "Speos binary .ray",
+    "source_normalization": "1 lm unit source for solver-path isolation; not a TSPOT4 power claim",
+    "source_polarization": "unpolarized binary .ray for solver-path isolation",
+    "threads": 1,
+    "wavelength_nm": 555.0
+  },
+  "polarized_text_ray_probe": {
+    "error_name": "OPTInvalidFileInput",
+    "failure": "Speos 2026 R1 SourceRayFile rejected the polarized text .ray during source commit.",
+    "failure_type": "_InactiveRpcError",
+    "format_boundary": "PySpeos binary .ray does not carry polarization; the text flavor carries polarization but may not be accepted directly by the Speos ray-file source.",
+    "offline_round_trip": "passed",
+    "ray_count": 4096,
+    "sha256": "6fef4440dfbed712b95919f00093d7eb4f261d6039b5ebabed7f8741a0a5b3ea",
+    "solver_ingestion_status": "blocked"
+  },
+  "ray_file": {
+    "file_size": 131100,
+    "path": "hardware/simulation/speos/results/pyspeos_tspot4_smoke_v1/tspot4_unpolarized.ray",
+    "sha256": "e4e2c361e681ff4a03b43a1dd73e220b1348e1db3289312622ed9ad9ca5bae72"
+  },
+  "results": [
+    {
+      "file_size": 42880,
+      "path": "hardware/simulation/speos/results/pyspeos_tspot4_smoke_v1/Irradiance.Polarization.Smoke.xmp",
+      "sha256": "e0c1ae6ec3e24c7445144335e8c7d969ca7871ee5b585103206a988a62b309ad",
+      "transport": "local_path"
+    },
+    {
+      "file_size": 29536,
+      "path": "hardware/simulation/speos/results/pyspeos_tspot4_smoke_v1/Direct.TSPOT4.Ray.Smoke.html",
+      "sha256": "a66f7170bed0e300fe63375160f130cc4132994f130c4c89d44c33a32776f5d6",
+      "transport": "local_path"
+    }
+  ],
+  "scope": "standalone binary ray-file source to planar irradiance sensor",
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "python": "3.13.13"
+  },
+  "solver_license_checkout": "demonstrated_by_completed_cpu_compute"
+}

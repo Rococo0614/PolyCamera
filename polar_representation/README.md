@@ -12,9 +12,9 @@
 8. SfPUEL、UMPD、Cityscapes 的独立 K=1 同预算三 seed 编码器对照。
 9. 已知相机型面与线性偏振散射的24组物理损失配对消融、质量/残差统一审计及实拍接续计划。
 
-新增网络结构详见 [`NETWORK_DESIGN.md`](NETWORK_DESIGN.md)。共享patch embedding与固定query沿帧集合聚合，方向/强度/位置使用显式已知mask；单帧与多帧接同一MiT，物理probe逐帧重投影，既有头接口保持四尺度tuple。当前99项测试、CPU 128/CUDA 512五帧结构smoke、六个现存数据端到端smoke及18个基础K=1 run已完成。基础结构对照的散射PSNR提高，但法向、SSIM与执行成本存在退化，见 [`SHARED_ENCODER_K1_RESULTS.md`](SHARED_ENCODER_K1_RESULTS.md)。
+新增网络结构详见[`NETWORK_DESIGN.md`](NETWORK_DESIGN.md)。共享patch embedding与固定query沿帧集合聚合，方向/强度/位置使用显式已知mask；单帧与多帧接同一MiT，物理probe逐帧重投影，既有头接口保持四尺度tuple。源分支记录99项测试、CPU 128/CUDA 512五帧结构smoke、六个现存数据端到端smoke及18个基础K=1 run。基础结构对照的散射PSNR提高，但法向、SSIM与执行成本存在退化，见[`SHARED_ENCODER_K1_RESULTS.md`](SHARED_ENCODER_K1_RESULTS.md)。
 
-受控仿真的八种三步CUDA smoke与24个正式物理损失run也已完成并通过配对审计。额外损失降低probe残差，全部损失相对task-only仍使法向MAE增加6.330°、去雾PSNR下降0.428 dB，均0/3 seed改善；clear保真提高，degraded SSIM与形成残差退化。最终质量、物理残差、固定800步结果和实拍计划见 [`SIMULATION_PHYSICS_ABLATION_RESULTS.md`](SIMULATION_PHYSICS_ABLATION_RESULTS.md)。
+受控仿真的八种三步CUDA smoke与24个正式物理损失run也已完成。额外损失降低probe残差，全部损失相对task-only仍使法向MAE增加6.330°、去雾PSNR下降0.428 dB，均0/3 seed改善；clear保真提高，degraded SSIM与形成残差退化。整合后已修复无效像素多尺度不确定度池化并收紧源码/骨干审计，旧18/24-run摘要因此保留为`ee664da`历史快照，而非当前源码复验结果。细节见[`SIMULATION_PHYSICS_ABLATION_RESULTS.md`](SIMULATION_PHYSICS_ABLATION_RESULTS.md)。
 
 大数据、外部仓库、权重、checkpoint和逐样本完整输出位于：
 
@@ -92,6 +92,7 @@ tests/        测量、几何、表示、共享网络与冻结接口单元测试
 - P19共享M3减少63.21%常驻参数，但法向和反光稳定负迁移，共享Gate失败。
 - 新K=1独立对照：法向MAE `19.518°→19.819°`、UMPD PSNR `19.480→20.168 dB`、Cityscapes PSNR `22.790→22.823 dB`；两个散射任务的平均SSIM下降，当前同步延迟约三倍。
 - 新受控仿真：task-only/全部物理损失的法向MAE `20.623°/26.953°`，去雾PSNR `21.414/20.986 dB`；probe残差降低未转化为质量增量，软件闭环通过、附加损失质量Gate未通过。
+- real1/sync历史公开测试差值的紧凑归档为`evidence/sfpuel_historical_public_attribution_v1.json`；它只作溯源，不再用于任何选择。
 
 ## 环境
 
@@ -149,6 +150,8 @@ $PY polar_representation/scripts/summarize_simulation_physics_ablation.py \
 - Q/U优势目前仅来自合成development，必须由自有RAW重测；
 - 固定valid没有额外收益，不声称质量门控成立；
 - 受控仿真为oracle-noise、已配准raw4，未含实际DoFP采样/去马赛克或近场LED；物理残差和最终质量共同决定收益，旧raw3/UMPD结果不与新仿真直接相减；
+- K=1配置中的绝对SSD/模型路径属于原运行溯源；换机后应复制协议并产生新配置哈希，不能修改旧协议后沿用旧摘要；
+- 18/24-run紧凑摘要记录原提交数值；当前源码只有在外部完整run重新通过更严格哈希与配对审计后才能标记为复验；
 - 扫描仪作为GT时，不声称本方法比扫描仪本身更准确；
 - 完整run和原始数据保留SSD，Git只保存当前代码、配置、哈希与紧凑证据。
 

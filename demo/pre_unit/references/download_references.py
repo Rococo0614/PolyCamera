@@ -19,6 +19,7 @@ from urllib.request import Request, urlopen
 ROOT = Path("/mnt/ssd/polycamera_offline/references/polarization_opening")
 MANIFEST = Path(__file__).with_name("manifest.json")
 PRE_UNIT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 SOURCES = [
@@ -138,6 +139,11 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def portable_path(path: Path) -> str:
+    resolved = path.resolve()
+    return resolved.relative_to(REPO_ROOT).as_posix() if resolved.is_relative_to(REPO_ROOT) else str(resolved)
+
+
 def valid_file(path: Path, kind: str) -> bool:
     if not path.exists() or path.stat().st_size < 1024:
         return False
@@ -179,6 +185,8 @@ def main() -> None:
     rows = []
     for source in SOURCES:
         row = dict(source)
+        if source.get("local"):
+            row["local"] = portable_path(Path(source["local"]))
         filename = source.get("filename")
         if not filename:
             row["status"] = source.get("access", "metadata-only")

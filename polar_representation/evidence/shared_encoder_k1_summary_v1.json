@@ -1,4 +1,10 @@
 {
+  "integration_provenance": {
+    "source_commit": "ee664daf088ec3efd173bc2a40661e63f96d3aa5",
+    "status": "historical_snapshot_not_revalidated_against_integrated_source",
+    "current_code_revalidated": false,
+    "reason": "Integration review found that the original K=1 source manifest omitted runtime dependencies and the pair summary did not compare the recorded visual-backbone hash. Current scripts reject the old manifest until the external runs are re-audited or rerun."
+  },
   "audit": {
     "frozen_backbone_and_shared_frontend_updates_verified": true,
     "full_budget_and_development_ids_verified": true,
@@ -15,7 +21,7 @@
     "synthetic_generator": "e75ed34d82adcac5bb8679ba0b9fec65135bc263bcaced27fb96f4859436de2f"
   },
   "completed_runs": 18,
-  "config": "/home/jiangrui/PolyCamera/polar_representation/configs/shared_encoder_k1_development_v1.json",
+  "config": "polar_representation/configs/shared_encoder_k1_development_v1.json",
   "config_sha256": "56e68c7299410a2ef8b968e21c6b0b9602432c33da678836568915675570a027",
   "experiment": "shared-encoder-k1-independent-development-summary-v1",
   "protocol": "shared-encoder-k1-independent-development-v1",

@@ -1,6 +1,6 @@
 # 共享偏振骨架：变长照明集合、双流交互与物理引导
 
-**状态：** 结构验收、18 个基础 K=1 run 和24个受控仿真物理损失run已完成，当前99项测试通过。基础结构对照的散射PSNR有增量，法向、SSIM与执行成本存在退化；新仿真中probe残差下降、最终质量仍退化。结果见 [`SHARED_ENCODER_K1_RESULTS.md`](SHARED_ENCODER_K1_RESULTS.md) 与 [`SIMULATION_PHYSICS_ABLATION_RESULTS.md`](SIMULATION_PHYSICS_ABLATION_RESULTS.md)。重点仍是输入与编码器。
+**状态：** 提交`ee664daf088ec3efd173bc2a40661e63f96d3aa5`完成了18个基础K=1 run和24个受控仿真物理损失run；整合后完整套件为105项，其中102项通过、3项因可选`transformers`未安装而跳过。整合修复改变了相关源码哈希，完整外部run未在本机重跑，因此数值保留为历史快照而非当前源码复验结果。基础结构对照的散射PSNR有增量，法向、SSIM与执行成本存在退化；受控仿真中probe残差下降、最终质量仍退化。结果见 [`SHARED_ENCODER_K1_RESULTS.md`](SHARED_ENCODER_K1_RESULTS.md) 与 [`SIMULATION_PHYSICS_ABLATION_RESULTS.md`](SIMULATION_PHYSICS_ABLATION_RESULTS.md)。重点仍是输入与编码器。
 
 ## 1. 设计结论
 

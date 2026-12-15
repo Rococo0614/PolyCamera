@@ -38,6 +38,22 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = REPO_ROOT / "polar_representation/configs/shared_encoder_k1_development_v1.json"
 TASKS = ("sfpuel", "umpd", "cityscapes")
 MODES = ("legacy_polar", "shared_k1")
+CODE_FILES = {
+    "runner": "polar_representation/scripts/run_shared_encoder_k1.py",
+    "package_init": "polar_representation/src/polrep/__init__.py",
+    "geometry": "polar_representation/src/polrep/geometry.py",
+    "measurement": "polar_representation/src/polrep/measurement.py",
+    "physics": "polar_representation/src/polrep/physics.py",
+    "analytic_sfp": "polar_representation/src/polrep/sfp.py",
+    "synthetic_generator": "polar_representation/src/polrep/dehaze_synthetic.py",
+    "audit_helpers": "polar_representation/src/polrep/frozen_transfer.py",
+    "restoration_head": "polar_representation/src/polrep/pilot.py",
+    "encoder": "polar_representation/src/polrep/polar_encoder.py",
+    "input": "polar_representation/src/polrep/polar_input.py",
+    "set_frontend": "polar_representation/src/polrep/polar_set.py",
+    "constraints": "polar_representation/src/polrep/polar_constraints.py",
+    "normal_head": "polar_representation/scripts/run_sfpuel_attribution.py",
+}
 
 
 def safe_child(root: Path, relative: str) -> Path:
@@ -51,6 +67,17 @@ def safe_child(root: Path, relative: str) -> Path:
     if not child.is_relative_to(root):
         raise ValueError("Dataset path escapes its root")
     return child
+
+
+def code_hashes() -> dict[str, str]:
+    return {key: text_sha256(safe_child(REPO_ROOT, path)) for key, path in CODE_FILES.items()}
+
+
+def text_sha256(path: Path) -> str:
+    """Hash repository text with canonical LF endings on every platform."""
+
+    data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def stable_seed(seed: int, identifier: str) -> int:
@@ -69,7 +96,7 @@ class Record:
 
 def frozen_records(task: str, spec: dict[str, Any]) -> tuple[list[Record], list[Record]]:
     split_path = safe_child(REPO_ROOT, spec["split"])
-    if sha256(split_path) != spec["split_sha256"]:
+    if text_sha256(split_path) != spec["split_sha256"]:
         raise ValueError("Frozen split SHA-256 mismatch")
     split = json.loads(split_path.read_text(encoding="utf-8"))
     development_key = "validation" if task == "umpd" else "development"
@@ -99,7 +126,7 @@ def frozen_records(task: str, spec: dict[str, Any]) -> tuple[list[Record], list[
 
     if task == "umpd":
         audit_path = safe_child(REPO_ROOT, spec["audit"])
-        if sha256(audit_path) != split["source_audit_sha256"]:
+        if text_sha256(audit_path) != split["source_audit_sha256"]:
             raise ValueError("Frozen UMPD inventory SHA-256 mismatch")
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
         inventory = audit["main"]["records"]
@@ -450,19 +477,22 @@ def run_one(task: str, mode: str, seed: int, config: dict[str, Any], config_hash
     train_dataset = K1Dataset(task, fit, spec, training=training, seed=seed)
     development_dataset = K1Dataset(task, development, spec)
     plan_hash = hashlib.sha256(json.dumps(train_dataset.plan, separators=(",", ":")).encode()).hexdigest()
+    hashes = code_hashes()
     run_dir = run_root / task / mode / f"seed_{seed}"
     run_dir.mkdir(parents=True, exist_ok=True)
     result_path = run_dir / "result.json"
     if result_path.exists():
         result = json.loads(result_path.read_text(encoding="utf-8"))
-        if result["config_sha256"] != config_hash or result["training"]["plan_sha256"] != plan_hash:
-            raise ValueError("Existing run uses a different protocol/plan")
+        if (result["config_sha256"] != config_hash or result["training"]["plan_sha256"] != plan_hash
+                or result["code_sha256"] != hashes):
+            raise ValueError("Existing run uses a different protocol, plan, or source snapshot")
         print(f"completed run already present: {result_path}", flush=True)
         return result
     random.seed(seed)
     np.random.seed(seed)
     model = build_model(task, mode, config, seed, device)
-    backbone_before = state_dict_sha256(model.encoder.backbone)
+    visual_backbone = getattr(model.encoder.backbone, "model", model.encoder.backbone)
+    backbone_before = state_dict_sha256(visual_backbone)
     head_initial = state_dict_sha256(model.head)
     frontend = getattr(model.encoder, "set_frontend", None)
     frontend_before = None if frontend is None else state_dict_sha256(frontend)
@@ -482,8 +512,9 @@ def run_one(task: str, mode: str, seed: int, config: dict[str, Any], config_hash
     last_path = run_dir / "last.pt"
     if last_path.exists():
         saved = torch.load(last_path, map_location=device, weights_only=True)
-        if saved["config_sha256"] != config_hash or saved["plan_sha256"] != plan_hash:
-            raise ValueError("Partial run uses a different protocol/plan")
+        if (saved["config_sha256"] != config_hash or saved["plan_sha256"] != plan_hash
+                or saved.get("code_sha256") != hashes):
+            raise ValueError("Partial run uses a different protocol, plan, or source snapshot")
         model.load_state_dict(saved["model"])
         optimizer.load_state_dict(saved["optimizer"])
         scheduler.load_state_dict(saved["scheduler"])
@@ -541,8 +572,9 @@ def run_one(task: str, mode: str, seed: int, config: dict[str, Any], config_hash
             wall = previous_wall + time.perf_counter() - started
             torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                         "scheduler": scheduler.state_dict(), "step": step, "history": history,
-                        "best_any": best_any, "best_eligible": best_eligible, "wall_seconds": wall,
-                        "config_sha256": config_hash, "plan_sha256": plan_hash}, last_path)
+                         "best_any": best_any, "best_eligible": best_eligible, "wall_seconds": wall,
+                         "config_sha256": config_hash, "code_sha256": hashes,
+                         "plan_sha256": plan_hash}, last_path)
             write_json(run_dir / "progress.json", {"step": step, "steps": steps,
                        "development": compact_metrics(metrics), "best_any": best_any,
                        "best_eligible": best_eligible, "wall_seconds": wall})
@@ -553,7 +585,7 @@ def run_one(task: str, mode: str, seed: int, config: dict[str, Any], config_hash
         raise RuntimeError("No development checkpoint evaluated")
     wall = previous_wall + time.perf_counter() - started
     peak_memory = int(torch.cuda.max_memory_allocated(device)) if device.type == "cuda" else None
-    if state_dict_sha256(model.encoder.backbone) != backbone_before:
+    if state_dict_sha256(visual_backbone) != backbone_before:
         raise RuntimeError("Frozen visual backbone changed")
     if any(parameter.grad is not None for parameter in model.encoder.backbone.parameters()):
         raise RuntimeError("Frozen visual backbone received gradients")
@@ -587,10 +619,7 @@ def run_one(task: str, mode: str, seed: int, config: dict[str, Any], config_hash
                         "sha256": sha256(selected_path), "development": compact_metrics(selected_state["development"])},
               "latency": latency, "environment": {"torch": torch.__version__, "cuda": torch.version.cuda,
                         "device": str(device), "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None},
-              "code_sha256": {"runner": sha256(Path(__file__)),
-                        "input": sha256(REPO_ROOT / "polar_representation/src/polrep/polar_input.py"),
-                        "encoder": sha256(REPO_ROOT / "polar_representation/src/polrep/polar_encoder.py"),
-                        "synthetic_generator": sha256(REPO_ROOT / "polar_representation/src/polrep/dehaze_synthetic.py")},
+              "code_sha256": hashes,
               "claim_boundary": config["selection_boundary"]}
     write_json(result_path, result)
     compact = {**result, "history": [{"step": row["step"], "development": compact_metrics(row["development"])}
@@ -642,7 +671,7 @@ def main() -> None:
     pretrained = Path(config["pretrained_path"]).resolve(strict=True)
     if not pretrained.is_dir() or not (pretrained / "config.json").is_file():
         parser.error("An existing offline MiT snapshot with config and weights is required")
-    config_hash = sha256(args.config.resolve(strict=True))
+    config_hash = text_sha256(args.config.resolve(strict=True))
     run_root = (args.run_root or Path(config["run_root"])).resolve()
     if not run_root.is_relative_to(Path("/mnt/ssd/polycamera_offline/runs").resolve(strict=True)):
         parser.error("Keep checkpoints and complete runs in the SSD runs directory")

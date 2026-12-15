@@ -4,6 +4,10 @@
 
 **结论：** 新结构提高了两个散射任务的 PSNR，但法向平均误差、散射 SSIM 和执行成本存在退化，当前证据不支持“统一质量提升”。UMPD 的清晰图虽然满足冻结的 30 dB 门槛，保真度仍明显低于旧结构。
 
+> **整合审计边界：**下列数字是提交`ee664daf088ec3efd173bc2a40661e63f96d3aa5`产生的外部运行快照。后续整合审查发现，原K=1源码清单遗漏运行时依赖，配对摘要也未比较已记录的视觉主干哈希；当前脚本已补齐这些检查，因此旧run在重新审计或重跑前不再标记为“当前源码已复验”。历史数值和负结果保留，不据此伪造新结果。
+
+当前审计器对仓库源码、JSON协议和冻结JSON清单按规范LF字节计算SHA-256，并由`.gitattributes`固定检出换行；checkpoint、完整result和数据仍按原始字节哈希。
+
 ## 1. 冻结协议与实际执行
 
 - 协议：`configs/shared_encoder_k1_development_v1.json`；SHA-256 为 `56e68c7299410a2ef8b968e21c6b0b9602432c33da678836568915675570a027`。
@@ -77,7 +81,7 @@ UMPD degraded 输入基线为 16.760 dB / 0.44753 SSIM，Cityscapes 输入为 11
 
 - 本轮验收时 **82 项单元测试通过**，包括完整观测快路径与逐像素 WLS 的解/梯度一致性、原生 raw3 重投影、分组指标、UMPD eligibility 和配对采样独立性；后续加入受控仿真测试后，完整套件为99项且通过。
 - 六个现存数据端到端 `--smoke-steps 3` 通过，使用独立目录，不作为正式质量结果。
-- 18 个正式 run 的完整预算和每次 development 样本 ID 均已核对；重新生成每个 seed 的采样计划，验证配对头初始化、checkpoint 选择规则、权重文件和完整 result SHA-256。
+- 原提交对18个正式run的完整预算和每次development样本ID进行了核对，并重放采样计划、头初始化、checkpoint选择和权重哈希；整合后的更严格源码/主干检查仍需访问外部完整run后重新执行。
 - 每次训练的冻结视觉主干 SHA-256 不变，主干无梯度；shared 集合前端实际更新，裁剪梯度有限。
 
 仓库根目录执行：
@@ -100,7 +104,7 @@ $PY polar_representation/scripts/summarize_shared_encoder_k1.py \
 /mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1/
 ```
 
-紧凑证据：[`evidence/shared_encoder_k1_summary_v1.json`](evidence/shared_encoder_k1_summary_v1.json)。结构说明：[`NETWORK_DESIGN.md`](NETWORK_DESIGN.md)。
+紧凑证据：[`evidence/shared_encoder_k1_summary_v1.json`](evidence/shared_encoder_k1_summary_v1.json)，其中保留原数字并显式记录当前未复验状态。结构说明：[`NETWORK_DESIGN.md`](NETWORK_DESIGN.md)。
 
 ## 5. 后续判断
 

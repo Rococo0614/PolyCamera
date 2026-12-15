@@ -3,6 +3,14 @@
   "status": "concept_two_state_validation",
   "physical_camera_id": "CAMERA_DOFPCAM_01",
   "physical_camera_quantity": 1,
+  "camera_selection": {
+    "model": "LUCID PHX050S-QC",
+    "sensor": "Sony IMX250MYR",
+    "chroma": "color polarization",
+    "mount": "C-mount",
+    "connector_status": "pending"
+  },
+  "optical_input_baseline": "../simulation/speos/optical_baseline_v1.json",
   "state_design_ids": [
     "polycamera_concept_v6_mode_a",
     "polycamera_concept_v6_mode_b"

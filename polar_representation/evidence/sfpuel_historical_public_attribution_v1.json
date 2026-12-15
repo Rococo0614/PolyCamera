@@ -1,0 +1,34 @@
+{
+  "experiment": "sfpuel-historical-public-test-attribution-v1",
+  "source_commit": "07f78c49388eea5013f67d0c33fa9c70c2edefda",
+  "source_path": "polar_representation/evidence/sfpuel_attribution_summary_v1.json",
+  "seeds": [20261206, 20261207, 20261208],
+  "metric": "group-macro angular mean error in degrees",
+  "comparisons": {
+    "real1": {
+      "raw4_minus_s0": {
+        "per_seed": [-3.3445765177408866, -4.18646748860677, -6.784961859385174],
+        "mean": -4.772001955244277,
+        "all_lower": true
+      },
+      "raw4_minus_repeat_s0": {
+        "per_seed": [-2.352809270222984, -2.976270039876301, -5.473426659901936],
+        "mean": -3.6008353233337402,
+        "all_lower": true
+      }
+    },
+    "sync": {
+      "raw4_minus_s0": {
+        "per_seed": [-2.393793242318292, -2.1437706266130725, -2.8716002873011988],
+        "mean": -2.4697213854108546,
+        "all_lower": true
+      },
+      "raw4_minus_repeat_s0": {
+        "per_seed": [-2.2622472218104797, -1.9326208659580786, -2.8593169621058863],
+        "mean": -2.351395016624815,
+        "all_lower": true
+      }
+    }
+  },
+  "claim_boundary": "These public real1/sync observations were viewed historically and are retained only for provenance. They must not be used to select new representations, backbones, thresholds, budgets, or checkpoints."
+}

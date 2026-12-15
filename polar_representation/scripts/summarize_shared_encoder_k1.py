@@ -12,7 +12,7 @@ from typing import Any
 
 from run_shared_encoder_k1 import (
     DEFAULT_CONFIG, MODES, REPO_ROOT, TASKS, Record, checkpoint_score,
-    compact_metrics, frozen_records, sha256, training_plan, write_json,
+    code_hashes, compact_metrics, frozen_records, sha256, text_sha256, training_plan, write_json,
 )
 
 
@@ -21,6 +21,22 @@ def stats(values: list[float]) -> dict[str, float | int] | None:
         return None
     return {"n": len(values), "mean": statistics.mean(values),
             "sample_sd": statistics.stdev(values) if len(values) > 1 else 0.0}
+
+
+def portable_path(path: Path) -> str:
+    resolved = path.resolve()
+    return resolved.relative_to(REPO_ROOT).as_posix() if resolved.is_relative_to(REPO_ROOT) else str(resolved)
+
+
+def verify_pair_identity(legacy: dict[str, Any], shared: dict[str, Any]) -> None:
+    if (legacy["seed"] != shared["seed"]
+            or legacy["audit"]["initial_head_sha256"] != shared["audit"]["initial_head_sha256"]
+            or legacy["audit"]["backbone_sha256"] != shared["audit"]["backbone_sha256"]
+            or legacy["training"]["plan_sha256"] != shared["training"]["plan_sha256"]
+            or legacy["parameters"]["head"] != shared["parameters"]["head"]):
+        raise ValueError(
+            "Paired seeds must share their sampling plan, visual backbone, and original head initialization/capacity"
+        )
 
 
 def audit_run(
@@ -116,16 +132,13 @@ def aggregate_task(task: str, runs: dict[str, list[dict[str, Any]]], spec: dict[
                       "full_result": result["full_result"], "full_result_sha256": result["full_result_sha256"],
                       "checkpoint": item["path"], "checkpoint_sha256": item["sha256"],
                       "plan_sha256": result["training"]["plan_sha256"],
-                      "initial_head_sha256": result["audit"]["initial_head_sha256"]}
+                      "initial_head_sha256": result["audit"]["initial_head_sha256"],
+                      "backbone_sha256": result["audit"]["backbone_sha256"]}
                      for result, item in zip(results, selected)],
         }
     pairs = []
     for legacy, shared in zip(runs[MODES[0]], runs[MODES[1]]):
-        if (legacy["seed"] != shared["seed"]
-                or legacy["audit"]["initial_head_sha256"] != shared["audit"]["initial_head_sha256"]
-                or legacy["training"]["plan_sha256"] != shared["training"]["plan_sha256"]
-                or legacy["parameters"]["head"] != shared["parameters"]["head"]):
-            raise ValueError("Paired seeds must share their sampling plan and original head initialization/capacity")
+        verify_pair_identity(legacy, shared)
         first, second = (result["selected_checkpoint"] for result in (legacy, shared))
         a, b = first["development"]["primary"], second["development"]["primary"]
         for name in a:
@@ -171,13 +184,8 @@ def main() -> None:
     if output.suffix != ".json" or not any(output.is_relative_to(root) for root in (
             ssd_runs, (REPO_ROOT / "polar_representation/evidence").resolve(strict=True))):
         parser.error("Write JSON evidence under the repository evidence or SSD runs directory")
-    config_hash = sha256(config_path)
-    code_hashes = {name: sha256(REPO_ROOT / relative) for name, relative in {
-        "runner": "polar_representation/scripts/run_shared_encoder_k1.py",
-        "input": "polar_representation/src/polrep/polar_input.py",
-        "encoder": "polar_representation/src/polrep/polar_encoder.py",
-        "synthetic_generator": "polar_representation/src/polrep/dehaze_synthetic.py",
-    }.items()}
+    config_hash = text_sha256(config_path)
+    hashes = code_hashes()
     tasks = TASKS if args.task == "all" else (args.task,)
     summaries = {}
     for task in tasks:
@@ -193,15 +201,16 @@ def main() -> None:
                 if not path.is_relative_to(run_root):
                     raise ValueError("Run result path escapes its root")
                 runs[mode].append(audit_run(path, task, mode, seed, config, config_hash,
-                                            plan_hash, development, code_hashes))
+                                            plan_hash, development, hashes))
         summaries[task] = aggregate_task(task, runs, spec)
     result = {"experiment": "shared-encoder-k1-independent-development-summary-v1",
-              "protocol": config["protocol"], "config": str(config_path), "config_sha256": config_hash,
+              "protocol": config["protocol"], "config": portable_path(config_path), "config_sha256": config_hash,
               "run_root": str(run_root), "completed_runs": sum(2 * len(config["tasks"][task]["paired_seeds"]) for task in tasks),
-              "tasks": summaries, "code_sha256": {**code_hashes, "summarizer": sha256(Path(__file__))},
+              "tasks": summaries, "code_sha256": {**hashes, "summarizer": text_sha256(Path(__file__))},
               "audit": {"full_budget_and_development_ids_verified": True,
-                        "paired_head_initialization_and_sampling_verified": True,
-                        "selected_checkpoint_policy_and_hashes_verified": True,
+                         "paired_head_initialization_and_sampling_verified": True,
+                         "paired_visual_backbone_verified": True,
+                         "selected_checkpoint_policy_and_hashes_verified": True,
                         "frozen_backbone_and_shared_frontend_updates_verified": True,
                         "public_test_observations_or_metrics_accessed": False},
               "claim_boundary": config["selection_boundary"]}

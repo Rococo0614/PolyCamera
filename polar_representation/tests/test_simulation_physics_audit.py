@@ -59,7 +59,7 @@ class SimulationPhysicsAuditTests(unittest.TestCase):
         return result, fit, development, training, config_hash, hashes
 
     def test_full_audit_replays_selection_and_rejects_false_provenance(self):
-        with tempfile.TemporaryDirectory(dir="/tmp/bluecode") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             result, fit, development, training, config_hash, hashes = self.fixture(root)
             path = root / "result.json"

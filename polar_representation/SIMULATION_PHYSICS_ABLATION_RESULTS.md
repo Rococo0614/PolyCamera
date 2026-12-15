@@ -4,6 +4,8 @@
 
 **结论：** 测量重投影监督降低了编码器 Stokes probe 的残差，但额外物理损失没有带来最终任务质量增量。全部损失相对 `task_only` 的法向 MAE 增加 **6.330°**，去雾 PSNR 下降 **0.428 dB**，两个任务均为 **0/3 seed 改善**。去雾清晰保真提高，但退化图像的 PSNR、SSIM 和形成闭环残差同时变差。软件闭环已经验收，附加损失的质量 Gate 未通过。
 
+> **整合审计边界：**下列数字是提交`ee664daf088ec3efd173bc2a40661e63f96d3aa5`产生的外部运行快照。整合后修复了共享输入和一致性损失中的无效像素多尺度不确定度池化；当前源码哈希因此与原run不同。完整外部run未在本机重跑，原负结果继续作为历史快照保留，但不标记为“修复后代码已复验”。
+
 ## 1. 冻结协议与对照含义
 
 - 协议：[`configs/simulation_physics_ablation_v1.json`](configs/simulation_physics_ablation_v1.json)，SHA-256：`c5bee878c4c02701f3472f02a19db7cb985b6cf88e6faeb2ca2ca5fe137e64d1`。
@@ -171,7 +173,7 @@ $PY -m unittest discover -s polar_representation/tests -p 'test_*.py'
 
 训练入口验证完成 run 的 provenance 后自动跳过；部分 run 从同目录 `last.pt` 恢复。完整 run、逐实例 development、`best.pt` / `diagnostic_best.pt` / `last.pt` 保留在 `/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/`，smoke 位于其 `execution_smoke_3/` 子目录。Git 只保存代码、冻结配置和紧凑汇总。
 
-紧凑证据：[`evidence/simulation_physics_ablation_summary_v1.json`](evidence/simulation_physics_ablation_summary_v1.json)。旧 18-run 基础对照：[`SHARED_ENCODER_K1_RESULTS.md`](SHARED_ENCODER_K1_RESULTS.md)。
+紧凑证据：[`evidence/simulation_physics_ablation_summary_v1.json`](evidence/simulation_physics_ablation_summary_v1.json)，其中显式记录当前未复验状态。旧18-run基础对照：[`SHARED_ENCODER_K1_RESULTS.md`](SHARED_ENCODER_K1_RESULTS.md)。
 
 ## 7. 软件收束与实拍接续
 

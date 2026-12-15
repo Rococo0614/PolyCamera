@@ -14,6 +14,7 @@ from polrep.polar_input import PolarInputAdapter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import run_shared_encoder_k1 as k1
+import summarize_shared_encoder_k1 as summary
 
 
 class SharedEncoderK1Tests(unittest.TestCase):
@@ -87,19 +88,24 @@ class SharedEncoderK1Tests(unittest.TestCase):
                 self.assertNotEqual(first, k1.training_plan(task, records, training, 20261203))
 
     def test_dataset_paths_reject_traversal_and_symlink_escape(self):
-        with tempfile.TemporaryDirectory(dir="/tmp/bluecode") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / "data"
             data.mkdir()
-            (data / "escape").symlink_to(root, target_is_directory=True)
             self.assertEqual(k1.safe_child(data, "scene/sample.npz"), data / "scene/sample.npz")
-            for relative in ("../sample.npz", "/sample.npz", "scene/../../sample.npz",
-                             "scene\\sample.npz", "escape/sample.npz"):
+            invalid = ["../sample.npz", "/sample.npz", "scene/../../sample.npz", "scene\\sample.npz"]
+            try:
+                (data / "escape").symlink_to(root, target_is_directory=True)
+            except OSError:
+                pass
+            else:
+                invalid.append("escape/sample.npz")
+            for relative in invalid:
                 with self.subTest(relative=relative), self.assertRaises(ValueError):
                     k1.safe_child(data, relative)
 
     def test_frozen_split_rejects_sample_and_group_overlap_before_image_io(self):
-        with tempfile.TemporaryDirectory(dir="/tmp/bluecode") as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             split_path = root / "split.json"
             for development_id in ("00001_a", "00001_b"):
@@ -110,6 +116,37 @@ class SharedEncoderK1Tests(unittest.TestCase):
                             "root": str(root), "fit_samples": 1, "development_samples": 1}
                     with patch.object(k1, "REPO_ROOT", root), self.assertRaises(ValueError):
                         k1.frozen_records("sfpuel", spec)
+
+    def test_pair_audit_requires_the_same_visual_backbone(self):
+        reference = {
+            "seed": 1,
+            "audit": {"initial_head_sha256": "head", "backbone_sha256": "backbone"},
+            "training": {"plan_sha256": "plan"},
+            "parameters": {"head": {"total": 10, "trainable": 10}},
+        }
+        paired = json.loads(json.dumps(reference))
+        summary.verify_pair_identity(reference, paired)
+        paired["audit"]["backbone_sha256"] = "different"
+        with self.assertRaises(ValueError):
+            summary.verify_pair_identity(reference, paired)
+
+    def test_code_hash_manifest_covers_runtime_dependencies(self):
+        self.assertEqual(
+            set(k1.code_hashes()),
+            {
+                "runner", "package_init", "geometry", "measurement", "physics", "analytic_sfp",
+                "synthetic_generator", "audit_helpers", "restoration_head", "encoder", "input",
+                "set_frontend", "constraints", "normal_head",
+            },
+        )
+
+    def test_repository_text_hash_is_line_ending_independent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lf, crlf = root / "lf.json", root / "crlf.json"
+            lf.write_bytes(b'{\n  "value": 1\n}\n')
+            crlf.write_bytes(b'{\r\n  "value": 1\r\n}\r\n')
+            self.assertEqual(k1.text_sha256(lf), k1.text_sha256(crlf))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<metadata>polycamera-mode-b-descattering-construction-config-v1; construction proof only; not a validated descattering result</metadata>
+<defs>
+  <linearGradient id="water" x1="0" x2="1"><stop offset="0" stop-color="#eaf6fa"/><stop offset="1" stop-color="#cdeaf2"/></linearGradient>
+  <marker id="forward" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d47a21"/></marker>
+  <marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#315f8d"/></marker>
+  <style>
+    text{font-family:"Microsoft YaHei UI","Noto Sans CJK SC",Arial,sans-serif;fill:#252229}
+    .title{font-size:34px;font-weight:750} .sub{font-size:25px;font-weight:700}
+    .body{font-size:21px;font-weight:550;fill:#524d56} .small{font-size:18px;font-weight:550;fill:#77717b}
+    .mono{font-family:"JetBrains Mono",Consolas,monospace;font-size:17px}
+  </style>
+</defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="42" y="48" class="sub" style="fill:#660874">SPEOS MODEL CONSTRUCTION PROOF</text>
+<text x="42" y="92" class="title">Mode B scalar descattering optical path</text>
+<text x="42" y="126" class="body">Built and traced topology, not a calibrated polarization-descattering result</text>
+
+<rect x="55" y="230" width="220" height="250" rx="12" fill="#eaf1f8" stroke="#315f8d" stroke-width="3"/>
+<circle cx="166" cy="330" r="53" fill="#ffffff" stroke="#315f8d" stroke-width="4"/>
+<circle cx="166" cy="330" r="24" fill="#eaf1f8" stroke="#315f8d" stroke-width="3"/>
+<text x="165" y="418" text-anchor="middle" class="sub" style="fill:#315f8d">Backward sensor</text>
+<text x="165" y="449" text-anchor="middle" class="small">all backward-going paths</text>
+
+<rect x="82" y="510" width="168" height="86" rx="8" fill="#fff7e5" stroke="#d47a21" stroke-width="3"/>
+<text x="166" y="546" text-anchor="middle" class="sub" style="fill:#a85d16">SourceSurface</text>
+<text x="166" y="575" text-anchor="middle" class="small">1 W, 550 nm, +/-9 deg</text>
+
+<rect x="360" y="218" width="58" height="338" fill="#e8eef7" stroke="#667a9a" stroke-width="3"/>
+<text x="389" y="590" text-anchor="middle" class="sub">N-BK7</text>
+<text x="389" y="619" text-anchor="middle" class="small">10 mm flat port</text>
+
+<rect x="470" y="190" width="700" height="390" rx="8" fill="url(#water)" stroke="#3e91a8" stroke-width="3"/>
+<text x="820" y="235" text-anchor="middle" class="sub" style="fill:#24788f">Scalar extinction volume proxy</text>
+<text x="820" y="267" text-anchor="middle" class="body">WATER_MEDIUM | 1000 mm | n=1.333</text>
+<text x="820" y="299" text-anchor="middle" class="small">runtime extinction=1.0637 m^-1 | intended HG g=0.9 archived offline</text>
+<circle cx="640" cy="380" r="7" fill="#70b9cb"/><circle cx="760" cy="335" r="5" fill="#70b9cb"/><circle cx="880" cy="430" r="8" fill="#70b9cb"/><circle cx="1010" cy="350" r="6" fill="#70b9cb"/>
+
+<rect x="1285" y="220" width="90" height="335" fill="#f2eaf3" stroke="#660874" stroke-width="4"/>
+<text x="1330" y="590" text-anchor="middle" class="sub" style="fill:#660874">Target</text>
+<text x="1330" y="619" text-anchor="middle" class="small">Lambertian proxy</text>
+<rect x="1215" y="230" width="18" height="315" fill="#eaf4f1" stroke="#2e705e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1224" y="668" text-anchor="middle" class="small">forward sensor</text>
+
+<path d="M250 548 C470 500 790 450 1280 390" fill="none" stroke="#d47a21" stroke-width="7" marker-end="url(#forward)"/>
+<path d="M1285 410 C950 520 565 535 245 365" fill="none" stroke="#315f8d" stroke-width="7" marker-end="url(#return)"/>
+<path d="M820 444 Q760 590 680 650" fill="none" stroke="#70b9cb" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M920 370 Q860 220 790 160" fill="none" stroke="#70b9cb" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="815" y="471" text-anchor="middle" class="body" style="fill:#a85d16">forward illumination</text>
+<text x="770" y="552" text-anchor="middle" class="body" style="fill:#315f8d">backward irradiance (all paths)</text>
+<text x="815" y="650" text-anchor="middle" class="small" style="fill:#24788f">dashed paths: intended scattering topology, not solved by the runtime proxy</text>
+
+<rect x="55" y="700" width="450" height="105" rx="8" fill="#eaf4f1" stroke="#2e705e" stroke-width="3"/>
+<text x="80" y="742" class="sub" style="fill:#2e705e">CPU TRACE COMPLETED</text>
+<text x="80" y="777" class="body">Direct CPU, 100000 rays, 1 thread</text>
+<rect x="535" y="700" width="1010" height="105" rx="8" fill="#fbf9fb" stroke="#b7aab9" stroke-width="2"/>
+<text x="560" y="738" class="mono">SourceSurface -&gt; polished window -&gt; extinction volume -&gt; Lambertian target + two irradiance sensors</text>
+<text x="560" y="774" class="body">Evidence: exported .speos model + material files + XMP maps + HTML solver report + hashed audit JSON</text>
+<rect x="55" y="833" width="1490" height="44" fill="#fbebec"/>
+<text x="800" y="862" text-anchor="middle" class="body" style="fill:#b7353d">NOT VALIDATED: source polarization, Mueller scattering, lens/camera response, CNR, restoration quality, or full CAD occlusion</text>
+</svg>

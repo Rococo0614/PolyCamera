@@ -1,3 +1,25 @@
-hardware/drawings/*.svg -whitespace
-hardware/cad/*.step -whitespace
-hardware/cad/*.mtl -whitespace
+hardware/drawings/*.svg text eol=lf -whitespace
+hardware/cad/*.json text eol=lf
+hardware/cad/*.step binary
+hardware/cad/*.mtl binary
+hardware/bom/*.csv text eol=lf
+hardware/simulation/*.py text eol=lf
+hardware/simulation/*.md text eol=lf
+hardware/simulation/*.txt text eol=lf
+hardware/simulation/speos/*.json text eol=lf
+hardware/simulation/speos/*.csv text eol=lf
+hardware/simulation/speos/*.svg text eol=lf
+hardware/simulation/speos/results/** binary
+polar_representation/**/*.py text eol=lf
+polar_representation/**/*.json text eol=lf
+polar_representation/**/*.md text eol=lf
+demo/pre_unit/*.py text eol=lf
+demo/pre_unit/紧凑偏振三维开题报告-v1.md text eol=lf
+demo/pre_unit/紧凑偏振三维开题报告-v1.docx binary
+demo/pre_unit/紧凑偏振三维开题报告-v1.pdf binary
+demo/pre_unit/*-v2.md text eol=lf
+demo/pre_unit/*-v2.docx binary
+demo/pre_unit/*-v2.pdf binary
+demo/pre_unit/opening_report_reference_v2.docx binary
+demo/pre_unit/OPENING_REPORT_BUILD.md text eol=lf
+demo/pre_unit/*.json text eol=lf

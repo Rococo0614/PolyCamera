@@ -1,0 +1,38 @@
+{
+  "audit_id": "polycamera-pyspeos-environment-v1",
+  "date": "2026-12-14",
+  "scope": "local Windows workstation",
+  "software": {
+    "ansys_release": "2026 R1",
+    "ansys_release_code": 261,
+    "speos_api_path": "C:/Program Files/ANSYS Inc/v261/Optical Products/Speos/bin/SpeosAPI.dll",
+    "speos_api_file_version": "2026.1.0.37510",
+    "speos_rpc_path": "C:/Program Files/ANSYS Inc/v261/Optical Products/SPEOS_RPC/SpeosRPC_Server.exe",
+    "speos_rpc_file_version": "2026.1.0.37094",
+    "pyspeos_distribution": "ansys-speos-core",
+    "pyspeos_version": "0.10.0",
+    "pyspeos_default_release": "261",
+    "pyspeos_default_port": "50098"
+  },
+  "installation_evidence": {
+    "retrieve_speos_install_dir": "C:/Program Files/ANSYS Inc/v261/Optical Products/SPEOS_RPC",
+    "wheelhouse_asset": "ansys_speos_core-v0.10.0-wheelhouse-windows-latest-3.13.zip",
+    "wheelhouse_sha256": "5152c0f658ad579d0e6fb382122f203ffde63650793c38df968eba1a4ab9570b",
+    "temporary_validation_environment": "ephemeral external virtual environment (path intentionally not recorded)",
+    "temporary_environment_policy": "Evidence only. Scripts must not depend on this user-specific path."
+  },
+  "tests": {
+    "python_import": "passed",
+    "package_dependency_check": "passed",
+    "rpc_launch_connect_close": "passed",
+    "rpc_processes_after_close": 0,
+    "listeners_on_port_50098_after_close": 0,
+    "scene_execution": "standalone_binary_ray_source_unit_smoke_passed",
+    "mode_b_construction_proof": "reduced_model_cpu_compute_passed",
+    "ab_sensitivity_scene_execution": "not_run",
+    "solver_license_checkout": "demonstrated_by_completed_cpu_compute",
+    "polarized_text_ray_source_ingestion": "blocked_OPTInvalidFileInput"
+  },
+  "known_warning": "Preview is unavailable without ansys-tools-visualization_interface; this does not block model construction or RPC execution.",
+  "engineering_status": "RPC, STANDALONE CPU SOLVE AND REDUCED MODE B CONSTRUCTION PROOF PASSED - NO FULL A/B SPEOS SCENE RESULT"
+}

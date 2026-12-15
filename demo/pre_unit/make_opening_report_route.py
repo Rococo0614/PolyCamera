@@ -12,24 +12,27 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 IMAGE_ROOT = (Path(__file__).resolve().parent / "images").resolve(strict=True)
-FONT_ROOT = Path("/usr/share/fonts").resolve(strict=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=IMAGE_ROOT / "opening_report_v2_route.png")
+    parser.add_argument("--font", type=Path, help="Explicit CJK TrueType/OpenType font; otherwise use fc-match")
     args = parser.parse_args()
     output = args.output.resolve()
     if not output.is_relative_to(IMAGE_ROOT) or output.suffix != ".png" or not output.parent.is_dir():
         raise ValueError("The figure must be a PNG inside the report's existing images directory")
-    font_match = shutil.which("fc-match")
-    if not font_match:
-        raise RuntimeError("fc-match is required to locate a local Chinese font")
-    font_path = Path(subprocess.check_output(
-        [font_match, "-f", "%{file}", "Noto Sans CJK SC"], text=True,
-    ).strip()).resolve(strict=True)
-    if not font_path.is_relative_to(FONT_ROOT):
-        raise ValueError("The selected font must be inside /usr/share/fonts")
+    if args.font is not None:
+        font_path = args.font.expanduser().resolve(strict=True)
+        if not font_path.is_file():
+            raise ValueError("--font must name an existing font file")
+    else:
+        font_match = shutil.which("fc-match")
+        if not font_match:
+            raise RuntimeError("Pass --font or install fc-match to locate a Chinese font")
+        font_path = Path(subprocess.check_output(
+            [font_match, "-f", "%{file}", "Noto Sans CJK SC"], text=True,
+        ).strip()).resolve(strict=True)
     fonts = {size: ImageFont.truetype(str(font_path), size) for size in (36, 39, 43, 47)}
     image = Image.new("RGB", (1800, 1410), "white")
     draw = ImageDraw.Draw(image)

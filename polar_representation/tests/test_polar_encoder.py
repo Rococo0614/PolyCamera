@@ -1,4 +1,5 @@
 from pathlib import Path
+import importlib.util
 import sys
 import unittest
 
@@ -15,6 +16,7 @@ from scripts.run_sfpuel_attribution import MultiScaleNormalHead
 
 
 CHANNELS = (8, 16, 24, 32)
+TRANSFORMERS_AVAILABLE = importlib.util.find_spec("transformers") is not None
 
 
 class SmallPyramid(nn.Module):
@@ -152,6 +154,7 @@ class PolarEncoderTests(unittest.TestCase):
             self.assertEqual(len(output.features), 4)
             self.assertTrue(all(bool((gate == 0).all()) for gate in output.gates))
 
+    @unittest.skipUnless(TRANSFORMERS_AVAILABLE, "transformers is unavailable")
     def test_untrained_mit_factory_is_offline_and_head_compatible(self):
         encoder = PhysicsGuidedPolarEncoder.from_mit_b0(pretrained=False, fusion_width=16).eval()
         batch = make_batch(size=(64, 64))

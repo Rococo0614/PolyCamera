@@ -129,6 +129,19 @@ class PolarInputTests(unittest.TestCase):
         dark = adapter.from_stokes(constant_stokes((0.08, 0.008, 0.004)), covariance=covariance)
         self.assertGreater(float(dark.evidence().polar[:, 9:].mean()), float(bright.evidence().polar[:, 9:].mean()))
 
+    def test_invalid_covariance_does_not_change_multiscale_evidence(self):
+        stokes = constant_stokes(size=(2, 2))
+        mask = torch.ones_like(stokes)
+        mask[..., 1] = 0
+        covariance = torch.eye(3, dtype=stokes.dtype).view(1, 1, 3, 3, 1, 1).expand(1, 1, 3, 3, 2, 2).clone() * 1e-4
+        changed = covariance.clone()
+        changed[..., 1] *= 1e8
+        adapter = PolarInputAdapter()
+        expected = adapter.from_stokes(stokes, stokes_mask=mask, covariance=covariance).evidence((1, 1))
+        actual = adapter.from_stokes(stokes, stokes_mask=mask, covariance=changed).evidence((1, 1))
+        torch.testing.assert_close(actual.polar, expected.polar)
+        torch.testing.assert_close(actual.context, expected.context)
+
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA is unavailable")
     def test_full_resolution_cuda_wls_handles_large_matrix_batches(self):
         truth = constant_stokes(size=(256, 256), channels=3, dtype=torch.float32).cuda()
