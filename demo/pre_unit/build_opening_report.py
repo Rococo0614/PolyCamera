@@ -114,8 +114,18 @@ def set_property(properties: ET.Element, name: str, **attributes: str) -> ET.Ele
     return element
 
 
+def set_border(borders: ET.Element, name: str, value: str, *, size: str | None = None) -> ET.Element:
+    element = ET.SubElement(borders, W + name)
+    element.set(W + "val", value)
+    if size is not None:
+        element.set(W + "sz", size)
+        element.set(W + "space", "0")
+        element.set(W + "color", "auto")
+    return element
+
+
 def size_tables(document_xml: bytes) -> bytes:
-    """Give Pandoc tables explicit widths; LibreOffice mishandles empty tblGrid elements."""
+    """Give Pandoc tables explicit widths and direct-format standard three-line borders."""
     root, namespaces = xml_root(document_xml)
     section = root.find(W + "body/" + W + "sectPr")
     total = 8306
@@ -142,6 +152,18 @@ def size_tables(document_xml: bytes) -> bytes:
         if layout is None:
             layout = ET.SubElement(table_properties, W + "tblLayout")
         layout.set(W + "type", "fixed")
+        borders = table_properties.find(W + "tblBorders")
+        if borders is None:
+            borders = ET.Element(W + "tblBorders")
+            table_properties.insert(list(table_properties).index(layout), borders)
+        for child in list(borders):
+            borders.remove(child)
+        set_border(borders, "top", "single", size="12")
+        set_border(borders, "left", "nil")
+        set_border(borders, "bottom", "single", size="12")
+        set_border(borders, "right", "nil")
+        set_border(borders, "insideH", "nil")
+        set_border(borders, "insideV", "nil")
 
         grid = table.find(W + "tblGrid")
         if grid is None:
@@ -173,6 +195,11 @@ def size_tables(document_xml: bytes) -> bytes:
                     cell_width = ET.SubElement(cell_properties, W + "tcW")
                 cell_width.set(W + "w", str(widths[min(index, len(widths) - 1)]))
                 cell_width.set(W + "type", "dxa")
+                for old_borders in cell_properties.findall(W + "tcBorders"):
+                    cell_properties.remove(old_borders)
+                if row is rows[0]:
+                    cell_borders = ET.SubElement(cell_properties, W + "tcBorders")
+                    set_border(cell_borders, "bottom", "single", size="6")
     return xml_bytes(root, namespaces)
 
 
@@ -321,7 +348,7 @@ def preserve_cover_and_number_headings(docx: Path, cover: Path, title: str | Non
 
 
 def prepare_docx(docx: Path) -> None:
-    """Define the table-cell style and explicit table widths before an office suite opens the DOCX."""
+    """Define table-cell style, widths and three-line borders before Office opens the DOCX."""
     temporary = docx.with_suffix(".styled.docx")
     with ZipFile(docx, "r") as source, ZipFile(temporary, "w", ZIP_DEFLATED) as target:
         for item in source.infolist():

@@ -13,6 +13,7 @@ from collections import defaultdict
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -38,8 +39,9 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORT = Path(__file__).resolve().parent
 ASSETS = REPORT / "images/opening_v3"
 EVIDENCE = ROOT / "polar_representation/evidence"
-SSD = Path("/mnt/ssd/polycamera_offline").resolve(strict=True)
-TEMP = Path("/tmp/bluecode")
+SSD = Path(os.environ.get("POLYCAMERA_OFFLINE_ROOT", "/mnt/ssd/polycamera_offline")).expanduser().resolve()
+ARCHIVED_SSD = PurePosixPath("/mnt/ssd/polycamera_offline")
+TEMP = Path(os.environ.get("POLYCAMERA_REPORT_TEMP", tempfile.gettempdir())).expanduser().resolve(strict=True)
 HISTORICAL_REVISION = "ee664daf088ec3efd173bc2a40661e63f96d3aa5"
 sys.path[:0] = [str(ROOT / "polar_representation/src"), str(ROOT / "polar_representation/scripts")]
 
@@ -54,6 +56,16 @@ from polrep.pilot import MitB0PolarRestoration  # noqa: E402
 from polrep.physics_regularization import (  # noqa: E402
     analyzer_residual, formation_stokes,
 )
+
+
+TEXT_HASH_SUFFIXES = {".csv", ".json", ".md", ".py", ".svg", ".txt", ".yaml", ".yml"}
+
+
+def sha256(path: Path) -> str:
+    data = Path(path).read_bytes()
+    if Path(path).suffix.lower() in TEXT_HASH_SUFFIXES:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 K1_MODES = ("legacy_polar", "shared_k1")
@@ -121,7 +133,7 @@ def audit_evidence(k1: dict, physics: dict) -> None:
         "color_dofp_sampling_sweep_v1.csv",
     )
     PROVENANCE["evidence_sha256"] = {
-        str((EVIDENCE / name).relative_to(ROOT)): sha256(safe_child(EVIDENCE, name))
+        (EVIDENCE / name).relative_to(ROOT).as_posix(): sha256(safe_child(EVIDENCE, name))
         for name in names
     }
 
@@ -203,16 +215,30 @@ def write_json(path: Path, value: dict) -> None:
 
 
 def configure_font() -> None:
+    path = None
+    font_index = 0
     executable = shutil.which("fc-match")
-    if not executable:
-        raise RuntimeError("fc-match is required")
-    matched = subprocess.check_output([executable, "-f", "%{file}\n%{index}", "Noto Sans CJK SC"], text=True).strip().splitlines()
-    path = Path(matched[0])
-    path = contained(path, Path("/usr/share/fonts"))
-    if path.suffix == ".ttc":
-        # Matplotlib otherwise opens the first (Japanese) face of the collection.
-        extracted = contained(TEMP / "polycamera-noto-sans-cjk-sc.otf", TEMP, exists=False)
-        with TTFont(str(path), fontNumber=int(matched[1])) as face:
+    if executable:
+        matched = subprocess.check_output(
+            [executable, "-f", "%{file}\n%{index}", "Noto Sans CJK SC"], text=True,
+        ).strip().splitlines()
+        if matched and Path(matched[0]).is_file():
+            path = Path(matched[0]).resolve(strict=True)
+            font_index = int(matched[1]) if len(matched) > 1 else 0
+    if path is None and os.name == "nt":
+        for candidate in (
+            Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts/msyh.ttc",
+            Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts/simhei.ttf",
+        ):
+            if candidate.is_file():
+                path = candidate.resolve(strict=True)
+                break
+    if path is None:
+        raise RuntimeError("A CJK font is required to generate report figures")
+    if path.suffix.lower() == ".ttc":
+        # Extract the selected face so Matplotlib uses the intended CJK glyphs.
+        extracted = contained(TEMP / "polycamera-report-cjk.otf", TEMP, exists=False)
+        with TTFont(str(path), fontNumber=font_index) as face:
             face.save(str(extracted))
         path = extracted
     font_manager.fontManager.addfont(str(path))
@@ -229,7 +255,7 @@ def save(fig: plt.Figure, name: str, sources: list[str], kind: str = "本项目�
     path = contained(ASSETS / f"{name}.png", ASSETS, exists=False)
     fig.savefig(path, dpi=240, bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
-    FIGURES[name] = {"path": str(path.relative_to(REPORT)), "kind": kind, "sources": sources, "sha256": sha256(path)}
+    FIGURES[name] = {"path": path.relative_to(REPORT).as_posix(), "kind": kind, "sources": sources, "sha256": sha256(path)}
 
 
 def box(ax, bounds, text, color="#edf3f8", fontsize=9):
@@ -268,11 +294,101 @@ def chain(name: str, rows: list[list[str]], note: str, sources: list[str], *, he
     save(fig, name, sources, kind)
 
 
+def paper_image(name: str) -> np.ndarray:
+    path = contained(REPORT / "images" / name, REPORT / "images")
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+        bottom = {
+            "05-dinov3-sfp-results.webp": 0.94,
+            "02-paper-schechner2001.webp": 0.90,
+            "03-dehaze-network-focus.webp": 0.96,
+            "03-deepsfp-network.webp": 0.97,
+        }.get(name, 1.0)
+        if bottom < 1:
+            image = image.crop((0, 0, image.width, round(image.height * bottom)))
+        difference = ImageChops.difference(image, Image.new("RGB", image.size, "white"))
+        bounds = difference.getbbox()
+        if bounds:
+            image = image.crop(bounds)
+        result = np.asarray(image)
+    PROVENANCE.setdefault("literature_source_sha256", {})[
+        str(path.relative_to(ROOT)).replace("\\", "/")
+    ] = sha256(path)
+    return result
+
+
+def paper_composite(
+    name: str,
+    layout: list[list[str]],
+    panels: dict[str, tuple[str, str]],
+    sources: list[str],
+    *,
+    height: float,
+) -> None:
+    fig, axes = plt.subplot_mosaic(layout, figsize=(6.4, height), layout="constrained")
+    for key, (filename, title) in panels.items():
+        show(axes[key], paper_image(filename))
+        axes[key].set_title(title, fontsize=8.5, pad=3)
+    save(fig, name, sources, "论文原图复合（非本项目结果）")
+
+
+def literature_figures() -> None:
+    paper_composite(
+        "literature_2026",
+        [["a"], ["b"]],
+        {
+            "a": ("03-dino-sfp-architecture.webp", "DINOv3-SfP：冻结视觉基础模型 + 可训练偏振分支"),
+            "b": ("03-general-restoration-priors.webp", "通用偏振恢复：强度恢复先验 + Stokes分支 + 任务条件"),
+        },
+        ["文献[33] Fig. 2", "文献[48] Fig. 3"],
+        height=4.15,
+    )
+    paper_composite(
+        "review_problem",
+        [["a"], ["b"]],
+        {
+            "a": ("05-dinov3-sfp-results.webp", "几何任务：真实物体法向对比"),
+            "b": ("04-general-restoration-results.webp", "恢复任务：复合退化下的强度与偏振结果"),
+        },
+        ["文献[33] Fig. 4", "文献[48] Fig. 5"],
+        height=4.45,
+    )
+    paper_composite(
+        "review_sharing",
+        [["a", "a"], ["b", "c"]],
+        {
+            "a": ("04-ppft-architecture.webp", "PPFT：偏振提示与预训练深度模型融合"),
+            "b": ("04-sharecmp-architecture.webp", "ShareCMP：RGB-P共享特征与任务头"),
+            "c": ("04-sharecmp-rgbp.webp", "同场景四方向偏振观测"),
+        },
+        ["文献[29] Fig. 3", "文献[49] Figs. 2-3"],
+        height=4.65,
+    )
+    paper_composite(
+        "review_physics",
+        [["a"], ["b"]],
+        {
+            "a": ("02-paper-atkinson2006.webp", "解析偏振形状：表面高度与局部法向场"),
+            "b": ("03-deepsfp-network.webp", "DeepSfP：物理候选与学习式法向恢复"),
+        },
+        ["文献[8] Figs. 9-10", "文献[9] Fig. 2"],
+        height=4.35,
+    )
+    paper_composite(
+        "review_lighting",
+        [["a", "b"], ["c", "c"]],
+        {
+            "a": ("02-paper-schechner2001.webp", "经典偏振去雾结果"),
+            "b": ("02-paper-underwater2005.webp", "水下偏振恢复结果"),
+            "c": ("03-dehaze-network-focus.webp", "学习式偏振去雾成像链"),
+        },
+        ["文献[19] Fig. 4", "文献[20] Fig. 11", "文献[22] Fig. 2"],
+        height=4.55,
+    )
+
+
 def planned_figures() -> None:
-    chain("review_problem", [["RGB：外观与语义先验", "偏振：反射 / 散射线索"], ["共同困难：多解、混合材料、低信号与成像条件变化"], ["共享表征", "前处理与物理引导", "可控照明与平台"]], "研究方向按 v3 第一章的三个意义组织", ["开题报告_v3.docx，第一章"], height=2.1)
-    chain("review_sharing", [["同结构：各任务独立训练", "联合训练：共用权重"], ["源几何训练 → 完整冻结编码器 → 只训练目标头"], ["目标质量", "少数据可读性", "参数 / 显存 / 延迟"]], "三种协议分别评价；接口相同不能推出迁移有效", ["polar_representation/NETWORK_DESIGN.md", "文献[44–50]"], height=1.95)
-    chain("review_physics", [["方向响应 / 角零点", "空间错位 / 噪声 / 饱和"], ["线性 RAW → Stokes → q/u、协方差与观测支持"], ["测量残差", "任务成像约束", "独立最终质量"]], "测量一致性、模型适用性与任务质量均须检验", ["polar_representation/NETWORK_DESIGN.md", "文献[13–15,36–43]"], height=1.95)
-    chain("review_lighting", [["模式 A：近距表面反射", "模式 B：目标光 + 积累散射"], ["位置 / 入射方向 / 源偏振 / 功率 / 曝光"], ["亮度与信噪比收益", "偏振相对任务收益"]], "两种成像机制分别建模；固定预算下辨别照明收益", ["hardware/dual_mode_v6_design_plan.md", "文献[16–22]"], height=1.95)
+    literature_figures()
     chain("route", [["相机 / 双工位 / 标定 / 独立参考"], ["线性观测与采集状态 → 共享偏振编码器"], ["几何头：法向 → 带真实锚的可见表面", "去雾 / 水下头：最终清晰图"], ["同协议质量 + 物理证据 + 完整链路成本"]], "完整实机链为拟研究方案；软件与机械概念的实际状态见第四章", ["开题报告_v3.docx", "polar_representation/NETWORK_DESIGN.md", "hardware/dual_mode_v6_design_plan.md"], height=2.55)
 
     fig, ax = plt.subplots(figsize=(6.6, 4.4))
@@ -551,10 +667,17 @@ def select_records(task, records, count):
 
 
 def trusted_checkpoint(row, task, mode, seed):
-    path = contained(Path(row["checkpoint"]), SSD / "runs")
+    archived = PurePosixPath(row["checkpoint"])
+    if not archived.is_absolute() or not archived.is_relative_to(ARCHIVED_SSD):
+        raise ValueError(f"Checkpoint path is outside the archived offline root: {archived}")
+    relative = archived.relative_to(ARCHIVED_SSD)
+    if ".." in relative.parts:
+        raise ValueError(f"Invalid checkpoint path: {archived}")
+    path = contained(SSD.joinpath(*relative.parts), SSD / "runs")
     if path.suffix != ".pt" or sha256(path) != row["checkpoint_sha256"]:
         raise ValueError(f"Checkpoint hash mismatch: {path}")
-    PROVENANCE["checkpoints"].append({"task": task, "mode": mode, "seed": seed, "path": str(path), "sha256": row["checkpoint_sha256"], "step": row.get("selected_step", row.get("checkpoint_step"))})
+    canonical = ARCHIVED_SSD.joinpath(*relative.parts).as_posix()
+    PROVENANCE["checkpoints"].append({"task": task, "mode": mode, "seed": seed, "path": canonical, "sha256": row["checkpoint_sha256"], "step": row.get("selected_step", row.get("checkpoint_step"))})
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     if checkpoint.get("mode") != mode or checkpoint.get("seed") != seed or checkpoint.get("task", task) != task:
         raise ValueError(f"Checkpoint identity mismatch: {path}")
@@ -790,6 +913,49 @@ def inference_figures(k1, physics, reps, robust, *, device_preference="auto") ->
 
 
 def hardware_and_timeline(*, include_timeline: bool = True) -> None:
+    hardware_hashes = PROVENANCE.setdefault("hardware_source_sha256", {})
+    for obsolete in (
+        "hardware/drawings/polycamera_concept_v7_mode_a_assembly_front.png",
+        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.poster.png",
+    ):
+        hardware_hashes.pop(obsolete, None)
+    selection_sources = [
+        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.mp4",
+        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.json",
+        "hardware/bom/polycamera_v7_draft_bom.csv",
+        "hardware/turntable/README.md",
+    ]
+    video = safe_child(ROOT, selection_sources[0])
+    try:
+        import cv2
+    except ImportError as error:
+        raise RuntimeError("opencv-python is required to extract the recorded hardware frames") from error
+    frames = []
+    capture = cv2.VideoCapture(str(video))
+    try:
+        for second in (16, 24, 40):
+            capture.set(cv2.CAP_PROP_POS_MSEC, second * 1000)
+            ok, frame = capture.read()
+            if not ok:
+                raise RuntimeError(f"Could not read hardware video at {second} seconds")
+            frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    finally:
+        capture.release()
+    fig, axes = plt.subplot_mosaic(
+        [["a", "b"], ["c", "c"]], figsize=(6.4, 4.6), layout="constrained",
+    )
+    for key, image, title in (
+        ("a", frames[0], "PHX050S-QC相机：单曝光彩色DoFP观测"),
+        ("b", frames[1], "LDR2-90SW2近轴环灯：强度／信噪比基线"),
+        ("c", frames[2], "X-RST120AK-DE50：八姿态自动分度模块"),
+    ):
+        show(axes[key], image)
+        axes[key].set_title(title, fontsize=8.5, pad=3)
+    save(fig, "hardware_selection", selection_sources, "选型对应的CAD与组件渲染（非实物照片）")
+    hardware_hashes.update({
+        name: sha256(safe_child(ROOT, name)) for name in selection_sources
+    })
+
     images = []
     sources = []
     for version, mode in (("v7", "a"), ("v6", "b")):
@@ -800,54 +966,41 @@ def hardware_and_timeline(*, include_timeline: bool = True) -> None:
             bounds = difference.getbbox()
             if bounds: image = image.crop(bounds)
             images.append(np.asarray(image))
-        sources.append(str(source.relative_to(ROOT)))
+        sources.append(source.relative_to(ROOT).as_posix())
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.0), layout="constrained")
     for ax, image, title in zip(axes, images, ("v7 A：固定相机 + 八姿态转台", "冻结 v6 B：球顶朝外远距")):
         show(ax, image); ax.set_title(title)
     save(fig, "hardware_cad", sources, "v7 模式 A 与冻结 v6 模式 B 的机械概念装配图")
-    PROVENANCE.setdefault("hardware_source_sha256", {}).update({
+    hardware_hashes.update({
         name: sha256(safe_child(ROOT, name)) for name in sources
     })
     if not include_timeline:
         return
     fig, ax = plt.subplots(figsize=(6.4, 2.6), layout="constrained")
-    labels = ("设备 / 标定 / 参考", "共享结构与输入归因", "可信尺度几何", "照明与双工位实测", "完整冻结与恢复", "整合 / 投稿 / 学位论文")
-    spans = ((0, 3), (2, 4), (4, 7), (0, 10), (10, 4), (14, 4))
+    labels = ("装置、标定与小规模采集", "几何主线实验与可信表面", "有限恢复任务与冻结读取", "投稿、学位论文与答辩")
+    spans = ((0, 4), (4, 6), (10, 4), (14, 4))
     for i, (start, duration) in enumerate(spans): ax.barh(i, duration, left=start, color=COLORS[i % len(COLORS)], height=0.55)
-    ax.set(yticks=np.arange(6), yticklabels=labels, xticks=np.arange(0, 19, 3), xlim=(0, 18), xlabel="月序：M0=2026.12，M18=2028.6")
+    ax.set(yticks=np.arange(4), yticklabels=labels, xticks=np.arange(0, 19, 3), xlim=(0, 18), xlabel="月序：M0=2026.12，M18=2028.6")
     ax.invert_yaxis(); ax.grid(axis="x", alpha=0.2)
     save(fig, "gantt", ["开题报告 v3 后续研究计划"], "拟执行进度图")
 
 
 def source_chapter() -> str:
-    pandoc = shutil.which("pandoc")
-    if not pandoc or not TEMP.is_dir(): raise RuntimeError("pandoc and /tmp/bluecode are required")
-    with tempfile.TemporaryDirectory(prefix="v3-source-", dir=TEMP) as directory:
-        path = Path(directory) / "source.md"
-        subprocess.run([pandoc, str(REPORT / "开题报告_v3.docx"), "--from=docx", "--to=markdown+pipe_tables", "--wrap=none", f"--output={path}"], check=True)
-        text = path.read_text(encoding="utf-8")
-    match = re.search(r"^选题背景、意义\n=+\n(?P<body>.*?)^国内外研究动态综述\n=+", text, re.M | re.S)
-    if not match: raise ValueError("Cannot locate the user's v3 first chapter")
-    chapter = "# 选题背景、意义\n" + match.group("body")
-    chapter = re.sub(r"^选题背景\n-+", "## 选题背景", chapter, flags=re.M)
-    chapter = re.sub(r"^选题及意义\n-+", "## 选题及意义", chapter, flags=re.M)
-    chapter = re.sub(r"^\s*\{#section[^\n]*\}\s*$", "", chapter, flags=re.M)
-    chapter = chapter.replace("\\[", "[").replace("\\]", "]")
-    chapter = chapter.replace("【7-8 19-21】", "[7-8,19-21]").replace("【8】", "[8]")
-    corrections = {
-        "受到集合、材料": "受到几何、材料", "单在低纹理": "但在低纹理",
-        "但真实测量不一致": "但与真实测量不一致", "近似为若偏振分量": "近似为弱偏振分量",
-        "进行补充的结合": "进行补充", "学习式形式与材质估计": "学习式形状与材质估计",
-        "低S0S0\u200b": "低$S_0$", "低S0S0": "低$S_0$",
-        "低信号和是失效区域": "低信号和失效区域",
-        "搭建了一套可控偏振照明与双测量形态切换的装置 本课题": "搭建可控偏振照明与双测量形态切换的装置。本课题",
-    }
-    applied = {a: b for a, b in corrections.items() if a in chapter}
-    for old, new in applied.items(): chapter = chapter.replace(old, new)
+    path = contained(REPORT / "opening_report_v3_chapter1.md", REPORT)
+    chapter = path.read_text(encoding="utf-8").strip()
+    if not chapter.startswith("# 选题背景、意义\n"):
+        raise ValueError("The editable first chapter has an unexpected heading")
     if not all(key in chapter for key in ("共享偏振表征与跨任务复用", "偏振信息前处理与物理引导", "可控偏振照明")):
-        raise ValueError("The three user-authored research directions were not preserved")
-    PROVENANCE["first_chapter"] = {"source": "开题报告_v3.docx", "source_sha256": sha256(REPORT / "开题报告_v3.docx"), "minor_text_corrections": applied, "citation_policy": "Normalize citation delimiters and globally renumber by first appearance; preserve the user's argument and order"}
-    return chapter.strip() + "\n\n"
+        raise ValueError("The three research directions are missing from the editable first chapter")
+    PROVENANCE["first_chapter"] = {
+        "source": path.name,
+        "source_sha256": sha256(path),
+        "archived_input": "开题报告_v3.docx",
+        "archived_input_sha256": sha256(REPORT / "开题报告_v3.docx"),
+        "revision_summary": "Condensed background and significance; added two 2026 overlapping methods and one source-attributed composite figure",
+        "citation_policy": "Use the v2 bibliography numbers in editable sources, then globally renumber by first appearance",
+    }
+    return chapter + "\n\n"
 
 
 CITATION = re.compile(r"(?<![!\\])\[(\d+(?:\s*[-,]\s*\d+)*)\]")
@@ -917,7 +1070,14 @@ def assemble() -> None:
     PROVENANCE["figure_table_count"] = PROVENANCE["figure_count"] + PROVENANCE["table_count"]
     PROVENANCE["generation_input_sha256"] = {
         str(source.relative_to(REPORT)): sha256(source)
-        for source in (Path(__file__).resolve(), REPORT / "build_opening_report.py", REPORT / "verify_opening_report_v3.py", REPORT / "opening_report_v3_body.md", REPORT / "紧凑偏振三维开题报告-v2.md")
+        for source in (Path(__file__).resolve(), REPORT / "build_opening_report.py", REPORT / "verify_opening_report_v3.py", REPORT / "opening_report_v3_chapter1.md", REPORT / "opening_report_v3_body.md", REPORT / "紧凑偏振三维开题报告-v2.md")
+    }
+    PROVENANCE["supplementary_evidence_sha256"] = {
+        name: sha256(safe_child(ROOT, name)) for name in (
+            "polar_representation/evidence/multitask_shared_encoder_summary_v3.json",
+            "polar_representation/evidence/dinov3_sfp_release_audit_v1.json",
+            "polar_representation/P19_MULTITASK_SHARED_ENCODER.md",
+        )
     }
     PROVENANCE["supporting_artifact_sha256"] = {
         name: sha256(contained(ASSETS / name, ASSETS))
@@ -933,9 +1093,11 @@ def assemble() -> None:
     for name, data in FIGURES.items():
         provenance = re.sub(r"文献\[([\d,–-]+)\]", translate_source, "；".join(data["sources"]))
         sources += f"| `{name}.png` | {data['kind']} | {provenance} |\n"
-    sources += "\n## 原始 v3 第一章处理记录\n\n保留原封面及第一章论述与三个方向顺序；全文引用按首次出现重编号。仅作以下文字修正，原 DOCX 未覆盖：\n\n| 原文 | 完整版文字 |\n|---|---|\n"
-    for original, corrected in PROVENANCE["first_chapter"]["minor_text_corrections"].items():
-        sources += f"| {original} | {corrected} |\n"
+    first = PROVENANCE["first_chapter"]
+    sources += ("\n## 第一章编辑记录\n\n"
+                f"第一章由`{first['source']}`维护，已精简背景与意义并加入两篇2026年相近工作；"
+                "原`开题报告_v3.docx`继续作为受保护的封面与历史输入，不被覆盖。"
+                "可编辑源使用v2参考文献编号，完整版仍按首次出现顺序统一重编号。\n")
     if "evidence_reuse" in PROVENANCE:
         sources += ("\n## 历史结果与当前实现边界\n\n"
                     f"本次复用提交`{HISTORICAL_REVISION}`对应的历史数值与CPU FP32定性图，未重新训练或重放推理。"
@@ -944,7 +1106,8 @@ def assemble() -> None:
                     "其中两个汇总仅增加历史／当前状态说明及配置路径迁移，全部历史结果内容核对不变。"
                     "`current_recorded_implementation_sha256`单列整合后对应源码哈希，"
                     "`current_code_revalidated=false`表示未复验完整18／24-run。\n\n"
-                    "`--assemble-only --refresh-hardware`只重组正文，并更新v7 A／冻结v6 B装配图和采集拓扑；"
+                    "`--assemble-only`不重放推理，并重建论文复合图与组件／装配图；"
+                    "`--refresh-hardware`另外更新采集拓扑和进度图。"
                     "硬件源文件哈希见`hardware_source_sha256`。完整历史推理重放必须使用原提交的源码与冻结环境，"
                     "当前源码的严格审计会拒绝直接把旧运行当作新实现复验。\n")
     else:
@@ -956,8 +1119,8 @@ def assemble() -> None:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--assemble-only", action="store_true", help="Reuse generated figures and tables to rebuild the text")
-    parser.add_argument("--refresh-hardware", action="store_true", help="With --assemble-only, update the platform and CAD figures without inference")
+    parser.add_argument("--assemble-only", action="store_true", help="Rebuild without model inference; refresh literature and component/CAD composites")
+    parser.add_argument("--refresh-hardware", action="store_true", help="With --assemble-only, also refresh the platform and timeline figures")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto", help="Use CUDA only when at least 2 GiB is free in automatic mode")
     args = parser.parse_args()
     if args.refresh_hardware and not args.assemble_only:
@@ -968,13 +1131,26 @@ def main():
     if args.assemble_only:
         previous = read_json(ASSETS / "manifest.json")
         PROVENANCE.update(previous); FIGURES.update(previous["figures"]); PROVENANCE["figures"] = FIGURES
+        for figure in FIGURES.values():
+            figure["path"] = figure["path"].replace("\\", "/")
         TABLES.update(read_json(ASSETS / "numeric_tables.json")["tables"])
         audit_reused_evidence(previous)
+        configure_font()
+        literature_figures()
+        hardware_and_timeline(include_timeline=args.refresh_hardware)
+        updated = set(previous["evidence_reuse"].get("updated_figures", []))
+        updated.update({
+            "literature_2026", "review_problem", "review_sharing", "review_physics",
+            "review_lighting", "hardware_selection", "hardware_cad",
+        })
         if args.refresh_hardware:
-            configure_font()
             platform_figure()
-            hardware_and_timeline(include_timeline=False)
-            PROVENANCE["evidence_reuse"]["updated_figures"] = ["platform", "hardware_cad"]
+            updated.update({"platform", "gantt"})
+        order = (
+            "literature_2026", "review_problem", "review_sharing", "review_physics",
+            "review_lighting", "platform", "hardware_selection", "hardware_cad", "gantt",
+        )
+        PROVENANCE["evidence_reuse"]["updated_figures"] = [name for name in order if name in updated]
     else:
         configure_font()
         k1 = read_json(EVIDENCE / "shared_encoder_k1_summary_v1.json")

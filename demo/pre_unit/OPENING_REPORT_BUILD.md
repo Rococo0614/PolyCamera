@@ -3,8 +3,8 @@
 ## 当前v3完整版
 
 当前报告为`开题报告_v3_完整版.{md,docx,pdf}`。原始`开题报告_v3.docx`和
-`硕士生选题报告样稿-202111修订(2025).docx`作为输入保留；完整版复制原封面并保留第一章的
-论述和三个研究方向顺序。图像、数值、checkpoint与文献映射记录见
+`硕士生选题报告样稿-202111修订(2025).docx`作为受保护输入保留；完整版复制原封面，第一章由
+`opening_report_v3_chapter1.md`维护，并保留三个研究方向顺序。图像、数值、checkpoint与文献映射记录见
 `images/opening_v3/manifest.json`和`SOURCES.md`，实际页数、图表比例、公式和最终产物哈希见
 `images/opening_v3/VALIDATION.md`。
 
@@ -22,16 +22,19 @@ python demo/pre_unit/build_opening_report.py \
 
 v3生成器使用polrep/PyTorch环境。保存的定性图来自原提交代码和固定checkpoint的CPU FP32推理，
 定量结果沿用原CUDA BF16运行；整合后的源码修复不自动构成历史18/24-run的复验。
-`--refresh-hardware`只更新v7模式A／冻结v6模式B的装配与采集拓扑图。历史实现与证据哈希按
+`--assemble-only`不重放模型推理，但会确定性重建论文复合图以及组件／装配图，因此仍需Matplotlib、
+Pillow和OpenCV；`--refresh-hardware`另外更新采集拓扑和进度图。历史实现与证据哈希按
 `ee664daf088ec3efd173bc2a40661e63f96d3aa5`的Git blob验证，当前源码哈希和证据文件另列；
 两个汇总只允许历史／当前状态元数据与配置路径迁移，历史结果内容必须一致。
-修改正文或图表后必须重新核验实际PDF页数、72个图表标题、原生公式、目录目标页和来源哈希。
+修改正文或图表后必须重新核验实际PDF页数、全部图表标题、原生公式、目录目标页和来源哈希。
+当前发布版为33图＋34表。验收器将manifest中的历史绝对路径安全映射到
+`POLYCAMERA_OFFLINE_ROOT`；19个checkpoint全部不可用时明确延期实体哈希检查，部分可用则失败。
 
-在已存在的临时目录中运行独立验收并记录最终二进制哈希：
+在已存在的临时目录中运行独立验收并记录最终二进制哈希。PowerShell示例：
 
-```bash
-POLYCAMERA_REPORT_TEMP=/tmp/bluecode python demo/pre_unit/verify_opening_report_v3.py \
-  --artifacts --render --record
+```powershell
+$env:POLYCAMERA_REPORT_TEMP = "$env:LOCALAPPDATA\Temp\opencode"
+python demo/pre_unit/verify_opening_report_v3.py --artifacts --render --record
 ```
 
 验收器从整合前提交`1aa6895e861a30096cfb92c9b04bd4a8c5171279`核对原v3、reference和v2
@@ -70,6 +73,8 @@ Word包和PDF可能包含非确定性元数据，因此现有二进制是可校�
 - Pandoc；
 - LibreOffice及与当前Python可导入的UNO绑定，或Windows上的Microsoft Word；
 - Pillow；
+- Poppler的`pdfinfo`、`pdftotext`和`pdftoppm`；Windows版验收器会自动查找winget安装的
+  `oschwartz10612.Poppler`；
 - 路线图使用Noto Sans CJK SC，或通过`--font`传入可用的中文TrueType/OpenType字体。
 
 构建前记录实际版本：

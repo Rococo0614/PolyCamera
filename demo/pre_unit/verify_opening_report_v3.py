@@ -10,9 +10,11 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import statistics
 import subprocess
 import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
@@ -21,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORT = (ROOT / "demo/pre_unit").resolve(strict=True)
 ASSETS = (REPORT / "images/opening_v3").resolve(strict=True)
 TEMP = Path(os.environ.get("POLYCAMERA_REPORT_TEMP", tempfile.gettempdir())).expanduser().resolve(strict=True)
+OFFLINE = Path(os.environ.get("POLYCAMERA_OFFLINE_ROOT", "/mnt/ssd/polycamera_offline")).expanduser().resolve()
+ARCHIVED_OFFLINE = PurePosixPath("/mnt/ssd/polycamera_offline")
 INPUT_REVISION = "1aa6895e861a30096cfb92c9b04bd4a8c5171279"
 HISTORICAL_REVISION = "ee664daf088ec3efd173bc2a40661e63f96d3aa5"
 STEM = "开题报告_v3_完整版"
@@ -29,6 +33,7 @@ M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 WP = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
 CHAPTERS = ["选题背景、意义", "国内外研究动态综述", "课题研究内容与方案", "已经完成的研究工作", "论文工作的总体安排"]
 INPUTS = ["开题报告_v3.docx", "硕士生选题报告样稿-202111修订(2025).docx", "紧凑偏振三维开题报告-v2.md", "紧凑偏振三维开题报告-v2.docx", "紧凑偏振三维开题报告-v2.pdf"]
+TEXT_HASH_SUFFIXES = {".csv", ".json", ".md", ".py", ".svg", ".txt", ".yaml", ".yml"}
 
 
 def inside(path: Path, parent: Path = ROOT) -> Path:
@@ -39,7 +44,11 @@ def inside(path: Path, parent: Path = ROOT) -> Path:
 
 
 def digest(path: Path, parent: Path = ROOT) -> str:
-    return sha256(inside(path, parent).read_bytes()).hexdigest()
+    resolved = inside(path, parent)
+    data = resolved.read_bytes()
+    if resolved.suffix.lower() in TEXT_HASH_SUFFIXES:
+        data = data.replace(b"\r\n", b"\n")
+    return sha256(data).hexdigest()
 
 
 def git_blob(name: str, revision: str) -> bytes:
@@ -53,12 +62,52 @@ def git_blob(name: str, revision: str) -> bytes:
                           cwd=ROOT, check=True, capture_output=True, timeout=120).stdout
 
 
+def checkpoint_location(recorded: str) -> Path:
+    archived = PurePosixPath(recorded)
+    if not archived.is_absolute() or not archived.is_relative_to(ARCHIVED_OFFLINE):
+        raise ValueError(f"Checkpoint path is outside the archived offline root: {recorded}")
+    relative = archived.relative_to(ARCHIVED_OFFLINE)
+    if ".." in relative.parts:
+        raise ValueError(f"Invalid checkpoint path: {recorded}")
+    candidate = OFFLINE.joinpath(*relative.parts).resolve()
+    if not candidate.is_relative_to(OFFLINE):
+        raise ValueError(f"Checkpoint path escapes POLYCAMERA_OFFLINE_ROOT: {recorded}")
+    return candidate
+
+
 def load(path: Path) -> dict:
     return json.loads(inside(path).read_text(encoding="utf-8"))
 
 
+def find_pandoc() -> str:
+    executable = shutil.which("pandoc")
+    if executable:
+        return executable
+    if os.name == "nt":
+        for candidate in (
+            Path(os.environ.get("LOCALAPPDATA", "")) / "Pandoc/pandoc.exe",
+            Path(os.environ.get("ProgramFiles", "")) / "Pandoc/pandoc.exe",
+        ):
+            if candidate.is_file():
+                return str(candidate)
+    raise RuntimeError("pandoc must be available")
+
+
+def find_pdf_tool(name: str) -> str:
+    executable = shutil.which(name)
+    if executable:
+        return executable
+    if os.name == "nt":
+        packages = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/WinGet/Packages"
+        pattern = f"oschwartz10612.Poppler_*/poppler-*/Library/bin/{name}.exe"
+        candidates = sorted(packages.glob(pattern), reverse=True)
+        if candidates:
+            return str(candidates[0])
+    raise RuntimeError(f"{name} must be available from Poppler")
+
+
 def compact(text: str) -> str:
-    return re.sub(r"\s+", "", text)
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
 
 
 def word_text(element: ET.Element) -> str:
@@ -104,41 +153,40 @@ def snapshot_inputs(manifest: dict) -> dict:
 
 
 def first_chapter_check(markdown: str, manifest: dict) -> dict:
-    source = TEMP / "pre_unit_v3_original_for_check.md"
-    subprocess.run(["pandoc", str(inside(REPORT / "开题报告_v3.docx")), "--from=docx", "--to=markdown+pipe_tables", "--wrap=none", f"--output={source}"], check=True)
-    original = source.read_text(encoding="utf-8")
-    original = re.search(r"^选题背景、意义\n=+\n(.*?)^国内外研究动态综述\n=+", original, re.M | re.S).group(1)
+    record = manifest["first_chapter"]
+    source = inside(REPORT / record["source"], REPORT).read_text(encoding="utf-8")
+    original = source.split("# 选题背景、意义\n", 1)[1]
     actual = markdown.split("# 选题背景、意义\n", 1)[1].split("# 国内外研究动态综述\n", 1)[0]
-    for old, new in manifest["first_chapter"]["minor_text_corrections"].items():
-        original = original.replace(old, new)
 
     def prose(text: str) -> str:
-        text = text.replace("\\[", "[").replace("\\]", "]")
-        text = text.replace("【7-8 19-21】", "[7-8,19-21]").replace("【8】", "[8]")
         text = re.sub(r"\[[\d,\s-]+\]", "", text)
-        text = re.sub(r"^\s*\{#section[^\n]*\}\s*$", "", text, flags=re.M)
-        text = re.sub(r"^[-=]+$", "", text, flags=re.M)
-        text = re.sub(r"^#+\s*", "", text, flags=re.M)
         return compact(text)
 
-    assert prose(actual) == prose(original), "The original first-chapter prose changed beyond recorded corrections"
+    assert prose(actual) == prose(original), "The assembled first chapter differs from its editable source"
     mapping = {int(old): new for old, new in manifest["reference_mapping_old_to_new"].items()}
-    source_citations = re.findall(r"\[([\d,\s-]+)\]", original.replace("\\[", "[").replace("\\]", "]").replace("【7-8 19-21】", "[7-8,19-21]").replace("【8】", "[8]"))
+    source_citations = re.findall(r"\[([\d,\s-]+)\]", original)
     actual_citations = re.findall(r"\[([\d,\s-]+)\]", actual)
     assert len(source_citations) == len(actual_citations)
     for old, new in zip(source_citations, actual_citations):
         assert sorted({mapping[number] for number in expand(old)}) == expand(new), (old, new)
     directions = ["共享偏振表征与跨任务复用", "偏振信息前处理与物理引导", "可控偏振照明"]
-    positions = [actual.index(direction, actual.index("本文研究工作的意义在于")) for direction in directions]
+    positions = [actual.index(direction) for direction in directions]
     assert positions == sorted(positions)
-    return {"original_prose_preserved": True, "recorded_corrections": len(manifest["first_chapter"]["minor_text_corrections"]), "citation_groups_checked": len(actual_citations), "research_direction_order": directions}
+    return {
+        "editable_source_preserved": True,
+        "source": record["source"],
+        "citation_groups_checked": len(actual_citations),
+        "research_direction_order": directions,
+    }
 
 
 def source_checks() -> tuple[dict, list[str], dict]:
     manifest = load(ASSETS / "manifest.json")
     inputs = snapshot_inputs(manifest)
     markdown = inside(REPORT / (STEM + ".md")).read_text(encoding="utf-8")
-    assert digest(REPORT / "开题报告_v3.docx") == manifest["first_chapter"]["source_sha256"]
+    first = manifest["first_chapter"]
+    assert digest(REPORT / first["source"]) == first["source_sha256"]
+    assert digest(REPORT / first["archived_input"]) == first["archived_input_sha256"]
     assert digest(REPORT / (STEM + ".md")) == manifest["markdown_sha256"]
     headings = re.findall(r"^# (.+)$", markdown, re.M)
     assert headings == CHAPTERS + ["参考文献 {.unnumbered}"], headings
@@ -166,7 +214,15 @@ def source_checks() -> tuple[dict, list[str], dict]:
     for target in images:
         image = inside(REPORT / target, ASSETS)
         assert digest(image) == manifest["figures"][image.stem]["sha256"]
-    for field, parent in (("evidence_sha256", ROOT), ("generation_input_sha256", REPORT), ("supporting_artifact_sha256", ASSETS), ("hardware_source_sha256", ROOT), ("current_recorded_implementation_sha256", ROOT)):
+    for field, parent in (
+        ("evidence_sha256", ROOT),
+        ("generation_input_sha256", REPORT),
+        ("supporting_artifact_sha256", ASSETS),
+        ("hardware_source_sha256", ROOT),
+        ("literature_source_sha256", ROOT),
+        ("supplementary_evidence_sha256", ROOT),
+        ("current_recorded_implementation_sha256", ROOT),
+    ):
         for name, expected in manifest[field].items():
             assert digest(parent / name) == expected, (field, name)
     revision = manifest["historical_implementation_revision"]
@@ -187,8 +243,13 @@ def source_checks() -> tuple[dict, list[str], dict]:
     reuse = manifest["evidence_reuse"]
     assert reuse["historical_metrics_unchanged"] is True
     assert all(reuse[field] is False for field in ("training_performed", "qualitative_inference_replayed", "current_code_revalidated"))
-    for checkpoint in manifest["checkpoints"]:
-        assert digest(Path(checkpoint["path"]), Path("/mnt/ssd/polycamera_offline/runs")) == checkpoint["sha256"]
+    checkpoint_paths = [checkpoint_location(checkpoint["path"]) for checkpoint in manifest["checkpoints"]]
+    available_checkpoints = [path for path in checkpoint_paths if path.is_file()]
+    if available_checkpoints and len(available_checkpoints) != len(checkpoint_paths):
+        raise AssertionError("Only part of the frozen checkpoint set is available")
+    for checkpoint, path in zip(manifest["checkpoints"], checkpoint_paths):
+        if path.is_file():
+            assert sha256(path.read_bytes()).hexdigest() == checkpoint["sha256"]
     assert manifest["inference_environment"]["training_performed"] is False
     tables = load(ASSETS / "numeric_tables.json")["tables"]
     assert all(table in markdown for table in tables.values()), "A numeric table differs from the saved source"
@@ -206,7 +267,10 @@ def source_checks() -> tuple[dict, list[str], dict]:
     assert f"退化PSNR下降{abs(deltas['selected']['dehaze']):.3f} dB" in markdown
     assert f"法向MAE为+{deltas['final']['geometry']:.3f}°" in markdown
     assert f"散射PSNR为−{abs(deltas['final']['dehaze']):.3f} dB" in markdown
-    ast = json.loads(subprocess.run(["pandoc", str(inside(REPORT / (STEM + ".md"))), "--from=markdown+raw_attribute-implicit_figures", "--to=json"], check=True, capture_output=True, text=True).stdout)
+    ast = json.loads(subprocess.run(
+        [find_pandoc(), str(inside(REPORT / (STEM + ".md"))), "--from=markdown+raw_attribute-implicit_figures", "--to=json"],
+        check=True, capture_output=True, text=True, encoding="utf-8",
+    ).stdout)
     math_types = []
 
     def walk(value):
@@ -221,7 +285,7 @@ def source_checks() -> tuple[dict, list[str], dict]:
 
     walk(ast)
     all_headings = re.findall(r"^#{1,3} (.+?)(?: \{[^}]*\})?$", markdown, re.M)
-    result = {"chapters": headings, "references": len(references), "first_citation_order_verified": first_seen, "original_bibliography_retained": len(old_entries), "first_chapter": first_chapter_check(markdown, manifest), "figure_count": len(figure_numbers), "table_count": len(table_numbers), "numeric_tables_verified": len(tables), "checkpoint_hashes_verified": len(manifest["checkpoints"]), "extra_loss_deltas_selected_and_final": deltas, "native_equations_expected": len(math_types), "display_equations": math_types.count("DisplayMath"), "input_sha256": inputs}
+    result = {"chapters": headings, "references": len(references), "first_citation_order_verified": first_seen, "original_bibliography_retained": len(old_entries), "first_chapter": first_chapter_check(markdown, manifest), "figure_count": len(figure_numbers), "table_count": len(table_numbers), "numeric_tables_verified": len(tables), "checkpoint_hashes_verified": len(available_checkpoints), "checkpoint_hashes_deferred": len(checkpoint_paths) - len(available_checkpoints), "checkpoint_verification_status": "verified" if available_checkpoints else "deferred_offline_root_unavailable", "extra_loss_deltas_selected_and_final": deltas, "native_equations_expected": len(math_types), "display_equations": math_types.count("DisplayMath"), "input_sha256": inputs}
     result["historical_implementation_revision"] = revision
     result["historical_result_content_unchanged"] = True
     result["current_code_revalidated"] = False
@@ -250,15 +314,16 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
         names = {style.get(W + "styleId"): style.find(W + "name").get(W + "val") for style in styles.findall(W + "style") if style.find(W + "name") is not None}
         body = document.find(W + "body")
 
-        def cover_text(doc):
-            texts = []
+        def cover_signature(doc):
+            blocks = []
             for block in doc.find(W + "body"):
                 if block.tag == W + "p" and word_text(block) in {"目录", "填写说明"}:
                     break
-                texts.append(word_text(block))
-            return compact("".join(texts))
+                rows = tuple(len(row.findall(W + "tc")) for row in block.findall(W + "tr"))
+                blocks.append((block.tag, compact(word_text(block)), rows))
+            return blocks
 
-        assert cover_text(document) == cover_text(original_document)
+        assert cover_signature(document) == cover_signature(original_document)
         paragraph_headings = []
         for paragraph in body.findall(W + "p"):
             style = paragraph.find(W + "pPr/" + W + "pStyle")
@@ -266,7 +331,8 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
                 paragraph_headings.append(word_text(paragraph))
         assert paragraph_headings == all_headings, paragraph_headings
         sections = list(document.iter(W + "sectPr"))
-        formats = [section.find(W + "pgNumType").get(W + "fmt") for section in sections]
+        # Word omits w:fmt after round-tripping the default decimal format.
+        formats = [section.find(W + "pgNumType").get(W + "fmt", "decimal") for section in sections]
         starts = [section.find(W + "pgNumType").get(W + "start") for section in sections]
         assert formats == ["decimal", "upperRoman", "decimal"] and starts == ["1", "1", "1"]
         first = next(index for index, block in enumerate(body) if block.tag == W + "p" and word_text(block) == CHAPTERS[0])
@@ -274,6 +340,25 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
         assert len(report_tables) == source["table_count"]
         assert all(table.find(W + "tr/" + W + "trPr/" + W + "tblHeader") is not None for table in report_tables)
         assert all(row.find(W + "trPr/" + W + "cantSplit") is not None for table in report_tables for row in table.findall(W + "tr"))
+        for table in report_tables:
+            borders = table.find(W + "tblPr/" + W + "tblBorders")
+            assert borders is not None
+            expected = {
+                "top": ("single", "12"), "bottom": ("single", "12"),
+                "left": ("nil", None), "right": ("nil", None),
+                "insideH": ("nil", None), "insideV": ("nil", None),
+            }
+            for name, (value, size) in expected.items():
+                border = borders.find(W + name)
+                assert border is not None and border.get(W + "val") == value
+                if size is not None:
+                    assert border.get(W + "sz") == size
+            rows = table.findall(W + "tr")
+            for cell in rows[0].findall(W + "tc"):
+                border = cell.find(W + "tcPr/" + W + "tcBorders/" + W + "bottom")
+                assert border is not None and border.get(W + "val") == "single" and border.get(W + "sz") == "6"
+            assert all(cell.find(W + "tcPr/" + W + "tcBorders") is None
+                       for row in rows[1:] for cell in row.findall(W + "tc"))
         native_math = len(document.findall(".//" + M + "oMath"))
         assert native_math == source["native_equations_expected"], (native_math, source["native_equations_expected"])
         assert len(document.findall(".//" + WP + "inline")) == source["figure_count"]
@@ -287,10 +372,10 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
         assert "目录将在Word或LibreOffice中更新" not in word_text(document)
         assert "此处填写报告题目" not in word_text(document)
 
-    info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    info = subprocess.run([find_pdf_tool("pdfinfo"), str(pdf)], check=True, capture_output=True, text=True).stdout
     expected_pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
     output = TEMP / "pre_unit_v3_pdf.txt"
-    subprocess.run(["pdftotext", "-layout", str(pdf), str(output)], check=True)
+    subprocess.run([find_pdf_tool("pdftotext"), "-layout", str(pdf), str(output)], check=True)
     pages = output.read_text(encoding="utf-8").split("\f")
     if not pages[-1].strip():
         pages.pop()
@@ -325,12 +410,12 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
     pdf_refs = [int(number) for number in re.findall(r"^\s*\[(\d+)\]\s", pdf_body, re.M)]
     assert pdf_refs == list(range(1, source["references"] + 1)), pdf_refs
     ratio = manifest["figure_table_count"] / len(pages)
-    assert 1.5 <= ratio <= 2, ("Requested figure/table-to-page ratio failed", ratio)
-    result = {"pdf_total_pages": len(pages), "body_starts_on_pdf_page": body_start + 1, "body_page_count": len(pages) - body_start, "toc_entries_and_page_targets_verified": len(toc_entries), "complete_pdf_captions_verified": len(caption_texts), "cover_text_and_tables_preserved": True, "page_formats": formats, "native_word_equations": native_math, "repeated_header_tables": len(report_tables), "figure_table_count": manifest["figure_table_count"], "figure_table_per_total_pdf_page": ratio, "requested_ratio_met": 1.5 <= ratio <= 2, "docx_sha256": digest(docx), "pdf_sha256": digest(pdf), "docx_bytes": docx.stat().st_size, "pdf_bytes": pdf.stat().st_size}
+    assert ratio <= 1.75, ("Figure/table density is still too high", ratio)
+    result = {"pdf_total_pages": len(pages), "body_starts_on_pdf_page": body_start + 1, "body_page_count": len(pages) - body_start, "toc_entries_and_page_targets_verified": len(toc_entries), "complete_pdf_captions_verified": len(caption_texts), "cover_text_and_tables_preserved": True, "page_formats": formats, "native_word_equations": native_math, "repeated_header_tables": len(report_tables), "three_line_tables": len(report_tables), "figure_table_count": manifest["figure_table_count"], "figure_table_per_total_pdf_page": ratio, "visual_density_upper_bound_met": ratio <= 1.75, "docx_sha256": digest(docx), "pdf_sha256": digest(pdf), "docx_bytes": docx.stat().st_size, "pdf_bytes": pdf.stat().st_size}
     if "artifacts" in manifest:
         assert result == manifest["artifacts"], "Published artifact acceptance is stale"
     if render:
-        subprocess.run(["pdftoppm", "-png", "-r", "65", str(pdf), str(TEMP / "pre-unit-v3-page")], check=True)
+        subprocess.run([find_pdf_tool("pdftoppm"), "-png", "-r", "65", str(pdf), str(TEMP / "pre-unit-v3-page")], check=True)
         from PIL import Image, ImageDraw
 
         rendered = sorted(TEMP.glob("pre-unit-v3-page-*.png"))
