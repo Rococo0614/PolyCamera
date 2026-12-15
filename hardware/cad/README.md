@@ -1,6 +1,6 @@
 # PolyCamera 概念机械模型
 
-`polycamera_concept_v1/v2/v3/v4/v5/v6` 是用于结构与包络评审的概念模型，不是可直接加工的发布版工程图。
+`polycamera_concept_v1/v2/v3/v4/v5/v6/v7` 是用于结构与包络评审的概念模型，不是可直接加工的发布版工程图。
 
 ## v1 当前假设
 
@@ -44,7 +44,7 @@ v4只完成了光学包络和厂家设备布局，不能作为承力结构或加
 - 控制器背板及设备质量挂在光学框架上，增加了非对称载荷和振动源；下一版应移至统一底座或独立电气背板。
 - SolidWorks的零干涉和基准误差为0只证明几何装配成功，不证明刚度、稳定性、强度或可制造性。
 
-下一版必须采用统一底座：外围框架和中央固定样件台分别落到同一静止底架上；主承力弧保持连续；灯具使用独立、带三角加劲和定位基准的可拆支架，不再让四根小杆同时承担框架续接和灯具定位。当前研究范围明确排除转台主线，因此先按固定150 mm样件台设计，自动分度仅保留模块化升级接口。
+该版本评审要求下一版采用统一底座：外围框架和中央固定样件台分别落到同一静止底架上；主承力弧保持连续；灯具使用独立、带三角加劲和定位基准的可拆支架，不再让四根小杆同时承担框架续接和灯具定位。当时的范围排除了转台主线；该历史决策已由v7模式A正式自动分度范围取代。
 
 - 结构件与设备件分离：Python网格只保留框架、转台、适配支架、控制器安装板和未定型镜头包络；相机与照明使用厂家原生CAD装入SolidWorks装配体。
 - 相机采用LUCID官方 `613-563-B PHX24 C-MOUNT CUBE` 机械模型，安装在极角45 deg、方位角45 deg的当前锁定工位。该CAD表示24 mm C-mount机身系列，具体PHX050S-PC传感器配置仍需在采购时核对。
@@ -260,3 +260,33 @@ powershell -ExecutionPolicy Bypass -File hardware/cad/verify_polycamera_concept_
 - 模式A STEP回读287实体、加载错误0，包络`[-358.25,-358.25,-188]..[358.25,358.25,378] mm`，最大包络误差0.000009 mm。
 - 模式B STEP回读291实体、加载错误0，包络`[-358.25,-358.25,-188]..[358.25,358.25,434] mm`，最大包络误差0.000006 mm。
 - STEP实体数是当前SolidWorks中性文件回读的冻结回归值，不等于装配报告中源组件可见实体数之和。
+
+## v7模式A自动分度工作流
+
+v7不改写任何v6文件。它复制冻结的v6模式A总装，保留10个OEM组件，移除2个v6概念件，并加入12个模块化自制概念件和1个官方Zaber零件。模式B继续使用冻结v6参考。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File hardware/cad/import_zaber_xrst120_to_solidworks.ps1
+python hardware/cad/generate_polycamera_concept_v7.py
+powershell -ExecutionPolicy Bypass -File hardware/cad/import_polycamera_concept_v7_to_solidworks.ps1
+powershell -ExecutionPolicy Bypass -File hardware/cad/assemble_polycamera_concept_v7.ps1
+powershell -ExecutionPolicy Bypass -File hardware/cad/verify_polycamera_concept_v7_step.ps1
+```
+
+`import_zaber_xrst120_to_solidworks.ps1`会在官方STEP缺失时按manifest中的URL下载，并在导入前核对SHA-256。v7还复用四个受许可约束、被Git忽略的v6 OEM零件；新工作站必须先按“v4 SolidWorks工作流”准备这些零件。v7 manifest冻结其本地SHA-256，任一文件缺失或变化都会使生成、装配或STEP验证失败。
+
+权威输入与输出：
+
+- `polycamera_concept_v7_manifest.json`：v6冻结哈希、官方Zaber来源、组件ID和制造边界；
+- `polycamera_concept_v7_mode_a.json`：八工位、绝对误差要求和转台堆叠；
+- `polycamera_concept_v7_mode_a_assembly.SLDASM/.step`：23组件权威总装；
+- `polycamera_concept_v7_mode_a_generation_report.json`、`_assembly_report.json`和`_step_verification.json`：网格、装配和中性文件回读证据；
+- `../drawings/polycamera_concept_v7_mode_a_assembly_isometric/front/top.png`：SolidWorks评审图。
+
+当前验证结果：
+
+- 官方`X-RST120AK-DE50` STEP的SHA-256由manifest冻结，本地转换件包含45个实体；
+- 总装23组件，源组件共350个实体；转台台面顶面定位误差为0 mm；
+- 装配STEP独立回读354个实体、加载错误0，包络`[-358.25,-358.25,-188]..[358.25,358.25,378] mm`，最大包络误差约0.000009 mm；
+- 装配报告记录48个概念连接相交且未发现未分类项。该结果不是“零干涉”证明：紧固件仍是穿过未切孔体积的可视代理；
+- 自制件没有发布孔系、螺纹、配合、公差、材料、扭矩、布线或加工图，制造状态仍为`concept_not_for_fabrication`。
