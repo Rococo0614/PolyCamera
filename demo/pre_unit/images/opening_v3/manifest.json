@@ -1,0 +1,716 @@
+{
+  "selection_rule": "SHA-256(v3-qualitative-v1:task:group:id), one degraded sample per group; fixed first configured seed",
+  "checkpoints": [
+    {
+      "task": "sfpuel",
+      "mode": "legacy_polar",
+      "seed": 20261206,
+      "path": "/mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1/sfpuel/legacy_polar/seed_20261206/best.pt",
+      "sha256": "c749666099ba6633610286db80d961ed47ed375ceee8fa7299d0dc4ee643e744",
+      "step": 2400
+    },
+    {
+      "task": "sfpuel",
+      "mode": "shared_k1",
+      "seed": 20261206,
+      "path": "/mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1/sfpuel/shared_k1/seed_20261206/best.pt",
+      "sha256": "55c4e0228319c0941928763ee7edfcee47e792b4f21ba7690975cafde55a6d47",
+      "step": 2400
+    },
+    {
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "path": "/mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1/umpd/legacy_polar/seed_20261202/best.pt",
+      "sha256": "548c8a5948105fc7b635a53b6f1bb42029a0f6f8d13df0ebc6e0de57bfc68942",
+      "step": 600
+    },
+    {
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "path": "/mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1/umpd/shared_k1/seed_20261202/best.pt",
+      "sha256": "4afa4f467535b4e262ebf31785e0a7f4580e6239badbe17ee21c2a392e827312",
+      "step": 1000
+    },
+    {
+      "task": "cityscapes",
+      "mode": "legacy_polar",
+      "seed": 20261209,
+      "path": "/mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1/cityscapes/legacy_polar/seed_20261209/best.pt",
+      "sha256": "eea82e4eb884a9b3f783fdf3b6da64cc7a46ed58424b99510995fd94720f1ae9",
+      "step": 1200
+    },
+    {
+      "task": "cityscapes",
+      "mode": "shared_k1",
+      "seed": 20261209,
+      "path": "/mnt/ssd/polycamera_offline/runs/shared_encoder_k1_development_v1/cityscapes/shared_k1/seed_20261209/best.pt",
+      "sha256": "1245ce9fa5b515f5588bff27d65580f1ec720288747d4a0eaa8f1a884603a612",
+      "step": 1200
+    },
+    {
+      "task": "representations",
+      "mode": "B0_s0",
+      "seed": 20261206,
+      "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B0_s0/seed_20261206/best.pt",
+      "sha256": "64c99c2bcb3f6c151073cb6e6949bba8f2cad3aeed95f733d084a1f158fe064c",
+      "step": 2400
+    },
+    {
+      "task": "representations",
+      "mode": "B1_repeat",
+      "seed": 20261206,
+      "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B1_repeat/seed_20261206/best.pt",
+      "sha256": "d6caf77fbe3f68c2aee729cff0d3ddae93396757f7603d4e8ec97540aa32316a",
+      "step": 2400
+    },
+    {
+      "task": "representations",
+      "mode": "B2_raw4",
+      "seed": 20261206,
+      "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_attribution_calibration_v2/B2_raw4/seed_20261206/best.pt",
+      "sha256": "86dd42498b5ea176ba43c20b4904511890c51d5d83778ace14207bc3406cb21e",
+      "step": 2400
+    },
+    {
+      "task": "representations",
+      "mode": "B3_qu",
+      "seed": 20261206,
+      "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B3_qu/seed_20261206/best.pt",
+      "sha256": "3b92edfb9f373f59c44042a50bea57dc50da0212131b3c91cc716c3c9fd75a20",
+      "step": 2400
+    },
+    {
+      "task": "representations",
+      "mode": "B4_qu_valid",
+      "seed": 20261206,
+      "path": "/mnt/ssd/polycamera_offline/runs/sfpuel_geometry_representation_v1/B4_qu_valid/seed_20261206/best.pt",
+      "sha256": "466891bb67b4eb5d1128bf4344370619ab4b8157844c2d68252bb6cd1b9a9f91",
+      "step": 2400
+    },
+    {
+      "task": "geometry",
+      "mode": "task_only",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/task_only/seed_20261221/best.pt",
+      "sha256": "1629d3a0b312015541cdeb0042cf4a4f09c411ca6e2c3284cace9c6ef6dbf2a6",
+      "step": 800
+    },
+    {
+      "task": "geometry",
+      "mode": "measurement",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement/seed_20261221/best.pt",
+      "sha256": "7e6ec88572f4a98cd9427f508509286a42c68c19dbfccc5a458186901ad82608",
+      "step": 600
+    },
+    {
+      "task": "geometry",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise/seed_20261221/best.pt",
+      "sha256": "71f5648d8818bab11096a3123ee92b147c7056435079870e0a159c6b780612d6",
+      "step": 600
+    },
+    {
+      "task": "geometry",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/geometry/measurement_noise_task/seed_20261221/best.pt",
+      "sha256": "44e9c669f6b36260cc1672d98cbd552b0c7d98f7e2d668b17ddb0a0fc781f827",
+      "step": 600
+    },
+    {
+      "task": "dehaze",
+      "mode": "task_only",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/task_only/seed_20261221/best.pt",
+      "sha256": "2b46b0e1b87bdefda9cc9bd12f17484b7b1268668399d455eacb22ac47b144d1",
+      "step": 600
+    },
+    {
+      "task": "dehaze",
+      "mode": "measurement",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement/seed_20261221/best.pt",
+      "sha256": "73c8ab7360929b6059bd1d2eaa85644d584807564f9b97a8f58986a6d8cc4e07",
+      "step": 800
+    },
+    {
+      "task": "dehaze",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise/seed_20261221/best.pt",
+      "sha256": "c52f2ee42408bc5c46cd63c442afa359316e73fe8ea7d53cd8fe06f736619270",
+      "step": 800
+    },
+    {
+      "task": "dehaze",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "path": "/mnt/ssd/polycamera_offline/runs/simulation_physics_ablation_v1/dehaze/measurement_noise_task/seed_20261221/best.pt",
+      "sha256": "14426dd860b3ec207a38f7e105e16e736fc5048526a3937f0bbeec2dee443d0a",
+      "step": 800
+    }
+  ],
+  "samples": {
+    "k1_sfpuel": [
+      {
+        "id": "02278_1Sho_004",
+        "group": "02278",
+        "is_clean": false
+      },
+      {
+        "id": "01882_1Tea_001",
+        "group": "01882",
+        "is_clean": false
+      },
+      {
+        "id": "00877_1Sta_002",
+        "group": "00877",
+        "is_clean": false
+      }
+    ],
+    "k1_umpd": [
+      {
+        "id": "S08/S08_LPol_C03_NTU12p4_DoFPraw",
+        "group": "S08",
+        "is_clean": false
+      },
+      {
+        "id": "S19/S19_MPol_C03_NTU17p2_DoFPraw",
+        "group": "S19",
+        "is_clean": false
+      },
+      {
+        "id": "S14/S14_LPol_C08_NTU93p7_DoFPraw",
+        "group": "S14",
+        "is_clean": false
+      },
+      {
+        "id": "S17/S17_MPol_C07_NTU111_DoFPraw",
+        "group": "S17",
+        "is_clean": false
+      },
+      {
+        "id": "S08/clear",
+        "group": "S08",
+        "is_clean": true
+      },
+      {
+        "id": "S19/clear",
+        "group": "S19",
+        "is_clean": true
+      },
+      {
+        "id": "S14/clear",
+        "group": "S14",
+        "is_clean": true
+      },
+      {
+        "id": "S17/clear",
+        "group": "S17",
+        "is_clean": true
+      }
+    ],
+    "k1_cityscapes": [
+      {
+        "id": "train/krefeld/krefeld_000000_018866",
+        "group": "krefeld",
+        "is_clean": false
+      },
+      {
+        "id": "train/cologne/cologne_000152_000019",
+        "group": "cologne",
+        "is_clean": false
+      },
+      {
+        "id": "train/darmstadt/darmstadt_000033_000019",
+        "group": "darmstadt",
+        "is_clean": false
+      }
+    ],
+    "physics_geometry": [
+      {
+        "id": "geometry/development/000088",
+        "group": "plane",
+        "is_clean": false
+      },
+      {
+        "id": "geometry/development/000105",
+        "group": "quadratic",
+        "is_clean": false
+      },
+      {
+        "id": "geometry/development/000118",
+        "group": "waves",
+        "is_clean": false
+      },
+      {
+        "id": "geometry/development/000031",
+        "group": "bowl",
+        "is_clean": false
+      }
+    ],
+    "physics_dehaze": [
+      {
+        "id": "train/cologne/cologne_000053_000019",
+        "group": "cologne",
+        "is_clean": false
+      },
+      {
+        "id": "train/krefeld/krefeld_000000_030400",
+        "group": "krefeld",
+        "is_clean": false
+      },
+      {
+        "id": "train/darmstadt/darmstadt_000030_000019",
+        "group": "darmstadt",
+        "is_clean": false
+      }
+    ]
+  },
+  "figures": {
+    "review_problem": {
+      "path": "images/opening_v3/review_problem.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "开题报告_v3.docx，第一章"
+      ],
+      "sha256": "ded11ca3eed34ea3e6a8d0e49e24c62b62df5fc2531befc1bf34c718b6de0596"
+    },
+    "review_sharing": {
+      "path": "images/opening_v3/review_sharing.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "polar_representation/NETWORK_DESIGN.md",
+        "文献[44–50]"
+      ],
+      "sha256": "6eba663a222ea9bfffd1b0271725100fb1204fd989e505ba3bfbb1928205eafc"
+    },
+    "review_physics": {
+      "path": "images/opening_v3/review_physics.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "polar_representation/NETWORK_DESIGN.md",
+        "文献[13–15,36–43]"
+      ],
+      "sha256": "664c5c8a16a8677bb334e4443afb22a870cfbf65490e188fc005af7b2b870a5b"
+    },
+    "review_lighting": {
+      "path": "images/opening_v3/review_lighting.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "hardware/dual_mode_v6_design_plan.md",
+        "文献[16–22]"
+      ],
+      "sha256": "c50d7a5f462598e1fcfbfc42abeac16b26f4fb82d8f0ee9a08961261a70613b9"
+    },
+    "route": {
+      "path": "images/opening_v3/route.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "开题报告_v3.docx",
+        "polar_representation/NETWORK_DESIGN.md",
+        "hardware/dual_mode_v6_design_plan.md"
+      ],
+      "sha256": "5840557f6b67dd24128596e333520e8db687bd490352a8fac26dc4a9f8ee4281"
+    },
+    "network": {
+      "path": "images/opening_v3/network.png",
+      "kind": "已实现软件架构原创图",
+      "sources": [
+        "polar_representation/src/polrep/polar_input.py",
+        "polar_representation/src/polrep/polar_set.py",
+        "polar_representation/src/polrep/polar_encoder.py",
+        "polar_representation/scripts/run_shared_encoder_k1.py"
+      ],
+      "sha256": "1543e638ab4ec57fbc8c639aa91c68594c38452915d68ce6a0603060d861892a"
+    },
+    "set_frontend": {
+      "path": "images/opening_v3/set_frontend.png",
+      "kind": "已实现软件结构原创图",
+      "sources": [
+        "polar_representation/src/polrep/polar_set.py"
+      ],
+      "sha256": "95d6c8867a8d4cfc38eb8ff10fe6ff481eb2b07af84602bde256ade519f48256"
+    },
+    "fusion": {
+      "path": "images/opening_v3/fusion.png",
+      "kind": "已实现软件结构原创图",
+      "sources": [
+        "polar_representation/src/polrep/polar_encoder.py"
+      ],
+      "sha256": "20a69490449e0096afe1706b6849f5f389126cbe7245feda80da013b9de89c41"
+    },
+    "transfer": {
+      "path": "images/opening_v3/transfer.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "polar_representation/src/polrep/frozen_transfer.py",
+        "polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md"
+      ],
+      "sha256": "48ab996c099fa2f777eceaf4709559105715096333b0a0696400e64ae2827b01"
+    },
+    "measurement": {
+      "path": "images/opening_v3/measurement.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "polar_representation/src/polrep/polar_input.py",
+        "hardware/dual_mode_v6_design_plan.md"
+      ],
+      "sha256": "29302c3d8b75bd7c2ed4f47ee4519b858103d04945035d37c440617190f6ff34"
+    },
+    "geometry_chain": {
+      "path": "images/opening_v3/geometry_chain.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md",
+        "文献[38–42]"
+      ],
+      "sha256": "be1b90d028f6e1a5e6e9609b3930a10c823f07375385269ecab8863fac032f3b"
+    },
+    "platform": {
+      "path": "images/opening_v3/platform.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "hardware/dual_mode_v6_design_plan.md"
+      ],
+      "sha256": "35a1e58b2ff84af5ca91e93ac73b384a5ca69a1177f274309ffc6f4592d2c92a"
+    },
+    "lighting_attribution": {
+      "path": "images/opening_v3/lighting_attribution.png",
+      "kind": "原创研究方案示意",
+      "sources": [
+        "开题报告 v3 研究方案",
+        "hardware/dual_mode_v6_design_plan.md"
+      ],
+      "sha256": "5ea5693e7f35471c4ba272041de003f7332abc6dc7595f198073059861485b0b"
+    },
+    "k1_primary": {
+      "path": "images/opening_v3/k1_primary.png",
+      "kind": "本项目软件结果",
+      "sources": [
+        "polar_representation/evidence/shared_encoder_k1_summary_v1.json"
+      ],
+      "sha256": "46914c971d2e9b37dd8a175ab59654fcd99ee2fcf5a40a66ee2a6c9d1bc6e7b5"
+    },
+    "k1_secondary": {
+      "path": "images/opening_v3/k1_secondary.png",
+      "kind": "本项目软件结果",
+      "sources": [
+        "polar_representation/evidence/shared_encoder_k1_summary_v1.json"
+      ],
+      "sha256": "89e46b4670b14991e37c811221d49da5a207d974842cb742401112bb3a6debda"
+    },
+    "k1_cost": {
+      "path": "images/opening_v3/k1_cost.png",
+      "kind": "本项目软件结果",
+      "sources": [
+        "polar_representation/evidence/shared_encoder_k1_summary_v1.json"
+      ],
+      "sha256": "873858f2c0a1159ac99596e8a04e0163813f62035839670a46e5f3790bd20f81"
+    },
+    "repr_metrics": {
+      "path": "images/opening_v3/repr_metrics.png",
+      "kind": "本项目软件结果",
+      "sources": [
+        "polar_representation/evidence/sfpuel_geometry_representation_summary_v1.json"
+      ],
+      "sha256": "fcac0daed31296f1632eb5133e2b12ac8a5bda1717dfcb10a5f23d14465a7ee4"
+    },
+    "uncertainty": {
+      "path": "images/opening_v3/uncertainty.png",
+      "kind": "既有合成测量诊断",
+      "sources": [
+        "polar_representation/evidence/measurement_uncertainty_sweep_v1.csv"
+      ],
+      "sha256": "db778c9191a946eaebca9aef857e33c12b95ca4cf4790eccbc73218394e6ecff"
+    },
+    "sampling": {
+      "path": "images/opening_v3/sampling.png",
+      "kind": "既有合成 DoFP 采样诊断",
+      "sources": [
+        "polar_representation/evidence/color_dofp_sampling_sweep_v1.csv"
+      ],
+      "sha256": "d6d4be96b6bd6928600c23806539950635d248ff5e6410aeb2d812b6203e99df"
+    },
+    "robustness": {
+      "path": "images/opening_v3/robustness.png",
+      "kind": "既有冻结权重抗扰动诊断",
+      "sources": [
+        "polar_representation/evidence/sfpuel_corruption_robustness_summary_v1.json"
+      ],
+      "sha256": "cc8fbdab2f54d9624e67aac0f51c8db2b680b710fe83c5571b99076fe7b3de4e"
+    },
+    "risk_coverage": {
+      "path": "images/opening_v3/risk_coverage.png",
+      "kind": "既有冻结权重可信度诊断",
+      "sources": [
+        "polar_representation/evidence/sfpuel_corruption_robustness_summary_v1.json"
+      ],
+      "sha256": "bde0b942db8c6f358ccb3bf1ae2a35b2f11d0155fad198277d5bbdc0d588eb7c"
+    },
+    "physics_quality": {
+      "path": "images/opening_v3/physics_quality.png",
+      "kind": "本项目软件结果",
+      "sources": [
+        "polar_representation/evidence/simulation_physics_ablation_summary_v1.json"
+      ],
+      "sha256": "391532df72ecbf0f286bb85a3e68d4146585b816281c05e4b24a1e6d86fdcdad"
+    },
+    "physics_residual": {
+      "path": "images/opening_v3/physics_residual.png",
+      "kind": "本项目软件结果",
+      "sources": [
+        "polar_representation/evidence/simulation_physics_ablation_summary_v1.json"
+      ],
+      "sha256": "46ec3184dc02d882d3965ca1e4f4cb7cb9c38db5cb80bbf5da5f1fd9b59495d4"
+    },
+    "physics_training": {
+      "path": "images/opening_v3/physics_training.png",
+      "kind": "本项目软件结果",
+      "sources": [
+        "polar_representation/evidence/simulation_physics_ablation_summary_v1.json",
+        "各 run 的 SHA-256 验证后 result.json/history"
+      ],
+      "sha256": "949cb4c4c8b7455a48391cd625f775398549e407de9e5978055bb15e8aa0432b"
+    },
+    "integration": {
+      "path": "images/opening_v3/integration.png",
+      "kind": "既有合成积分诊断",
+      "sources": [
+        "polar_representation/evidence/normal_integration_supplement_v1.csv"
+      ],
+      "sha256": "2d209f03864f27bb5d09895f286dff70a03c4aa7b565a8d22fc979fe9c1779ca"
+    },
+    "k1_normals": {
+      "path": "images/opening_v3/k1_normals.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
+      ],
+      "sha256": "2fa5feb781fa4aa0b98b1a873df005f0c183e9c8d59d0af1a41d80a6d06092f4"
+    },
+    "k1_underwater": {
+      "path": "images/opening_v3/k1_underwater.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
+      ],
+      "sha256": "b2e420f3243969400253273712da09220e428a46291f5f5bfc5e0277a816af7c"
+    },
+    "k1_underwater_clean": {
+      "path": "images/opening_v3/k1_underwater_clean.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
+      ],
+      "sha256": "32800c8200f202e742e709a460a0e56b75e09efb80635502ebe43f71cd15907a"
+    },
+    "k1_dehaze": {
+      "path": "images/opening_v3/k1_dehaze.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
+      ],
+      "sha256": "c8de9fe77dced0cc6d309316beaad07c89a86dc51188ff2cab128ed3ef9d93a3"
+    },
+    "repr_qualitative": {
+      "path": "images/opening_v3/repr_qualitative.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "固定 K1 法向开发样本",
+        "sfpuel_corruption_robustness_summary_v1.json 的 checkpoint 哈希"
+      ],
+      "sha256": "07ad7f0fed8b24ee8ea54e0c328578a8bac438a0c664fa278c80b066a0f73d79"
+    },
+    "physics_normals_a": {
+      "path": "images/opening_v3/physics_normals_a.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "selection_before_simulation_inference.json",
+        "simulation_physics_ablation_summary_v1.json 的 checkpoint 哈希"
+      ],
+      "sha256": "0af6bf2b0b88e3f2f59da31ca9c15229b8cb4868a96fc90f9783050196d3931a"
+    },
+    "physics_normals_b": {
+      "path": "images/opening_v3/physics_normals_b.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "selection_before_simulation_inference.json",
+        "simulation_physics_ablation_summary_v1.json 的 checkpoint 哈希"
+      ],
+      "sha256": "d3c74f85bd301a6c95c2a1e1d43fc30cd2573640a0bcda1037d04ff234999264"
+    },
+    "physics_dehaze": {
+      "path": "images/opening_v3/physics_dehaze.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "selection_before_simulation_inference.json",
+        "simulation_physics_ablation_summary_v1.json 的 checkpoint 哈希"
+      ],
+      "sha256": "a03cbd3e527478452ea92ecbad4fa15dfc2029473fb333b51a6b0a1ca73f1e07"
+    },
+    "physics_formation": {
+      "path": "images/opening_v3/physics_formation.png",
+      "kind": "固定仿真样本的最终恢复形成残差",
+      "sources": [
+        "selection_before_simulation_inference.json",
+        "simulation_physics_ablation_summary_v1.json 的 checkpoint 哈希",
+        "loss-only clean_qu/transmission/backscatter；仅诊断使用"
+      ],
+      "sha256": "2ee315b0ed58886b08c709def5847d97e2ed20d08b55838731bcd8aae1afbe6b"
+    },
+    "hardware_cad": {
+      "path": "images/opening_v3/hardware_cad.png",
+      "kind": "既有 v6 CAD 机械概念装配图",
+      "sources": [
+        "hardware/drawings/polycamera_concept_v6_mode_a_assembly_isometric.png",
+        "hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png"
+      ],
+      "sha256": "c51c8d5696260e8eb3a0a7a0be9fbea087fc974449af26add9f6ddf24decc834"
+    },
+    "gantt": {
+      "path": "images/opening_v3/gantt.png",
+      "kind": "拟执行进度图",
+      "sources": [
+        "开题报告 v3 后续研究计划"
+      ],
+      "sha256": "b302e30acf23afbf2134ebe6a1de2662d75c9b01342a1145e8ba82f3d88430d4"
+    }
+  },
+  "verified_inference_implementation": {
+    "k1": {
+      "polar_representation/src/polrep/polar_encoder.py": "90b58979e84932fa84656240415d3d43d405f60037e7091140b771934796a774",
+      "polar_representation/src/polrep/polar_input.py": "99c0a7d65cef88111bdebcdc775962c2b1dbd0bbe3daadbd4cbb71805eb7bada",
+      "polar_representation/scripts/run_shared_encoder_k1.py": "4666a885d9c996463d4570e7d51c440cf6d206618a9fa27b3c58e551436e5f5d",
+      "polar_representation/scripts/summarize_shared_encoder_k1.py": "f84a274951351ab2d49cfd6860017223f3b6cbb76441ed180dde31df317b84ab",
+      "polar_representation/src/polrep/dehaze_synthetic.py": "e75ed34d82adcac5bb8679ba0b9fec65135bc263bcaced27fb96f4859436de2f"
+    },
+    "physics": {
+      "polar_representation/src/polrep/frozen_transfer.py": "7240c9b07a73e796b725497c2059ebb160abcd910e66eb0ac1e220a56652dfbf",
+      "polar_representation/scripts/run_shared_encoder_k1.py": "4666a885d9c996463d4570e7d51c440cf6d206618a9fa27b3c58e551436e5f5d",
+      "polar_representation/src/polrep/polar_constraints.py": "db0bab2a542cbc2b32de8df5f9ccfdbce3eb11ebff52cb86ee70871553e3f4c5",
+      "polar_representation/src/polrep/polar_encoder.py": "90b58979e84932fa84656240415d3d43d405f60037e7091140b771934796a774",
+      "polar_representation/src/polrep/polar_input.py": "99c0a7d65cef88111bdebcdc775962c2b1dbd0bbe3daadbd4cbb71805eb7bada",
+      "polar_representation/src/polrep/physics_regularization.py": "fc102059df7e8d831af8e537860accd83ae0350c976b07607ee0c9e49f0b46a8",
+      "polar_representation/scripts/run_sfpuel_attribution.py": "eaa5dad83762fd61cb4447539856b40b8e05ebcb66621fb7359bdd0f2e689337",
+      "polar_representation/src/polrep/pilot.py": "f2787934beca1ec3f77160918687de416c056e858f8a3f92c8cd4e0e1afd9d32",
+      "polar_representation/scripts/run_simulation_physics_ablation.py": "4d2df4cebaddcec3f18ab9c412eed085da46c4ffe87a16d9285cf4e7d1e8df63",
+      "polar_representation/src/polrep/polar_set.py": "bda3e44d9a88ad81370507397ddb161a061ebf370b425015260dfbe63ff49c03",
+      "polar_representation/src/polrep/calibrated_simulation.py": "01d5f709b20ed55663818bf9ed7a55ff35db390eb384b98b240fe15c05fde3c3",
+      "polar_representation/scripts/summarize_simulation_physics_ablation.py": "6fff3a55f2e3528bd03bb87471882444ca50b55cd961c34d3365b1b2bc3246e3"
+    }
+  },
+  "evidence_sha256": {
+    "polar_representation/evidence/shared_encoder_k1_summary_v1.json": "fa3329a6beb1dad69b65746f955b0632bf9722be95a466f95b312c35607c8757",
+    "polar_representation/evidence/simulation_physics_ablation_summary_v1.json": "50b051e8855a8f3848db5277dbc50219738fc0a87dd0c4fd41bf7d0bfe002943",
+    "polar_representation/evidence/sfpuel_geometry_representation_summary_v1.json": "8579b065cb5d9f05f5a8ba5e323f6f17ef7154d2d4a7d436fc44994413c54f5d",
+    "polar_representation/evidence/sfpuel_corruption_robustness_summary_v1.json": "be8d63c9811fb2a715e81bed937219946af26b6219e19b4bc6d89db34f6bcab6",
+    "polar_representation/evidence/measurement_uncertainty_sweep_v1.csv": "3bf42ae14f989c3db77c7e1b0fe554b17713bd112052ceee59aaf9f1c5353e3d",
+    "polar_representation/evidence/normal_integration_supplement_v1.csv": "a6c2138733518f58d2cbe21b3cc10ce84e0f9faf01c5fe24b8469aeac1939dfc",
+    "polar_representation/evidence/color_dofp_sampling_sweep_v1.csv": "d6f399c318f377ca6199746f99105f148add105abae1adea2249af25c9633adb"
+  },
+  "inference_environment": {
+    "torch": "2.11.0+cu128",
+    "device": "cpu",
+    "device_name": "CPU",
+    "precision": "FP32 inference and metrics",
+    "cuda_free_bytes_before_inference": null,
+    "training_performed": false
+  },
+  "first_chapter": {
+    "source": "开题报告_v3.docx",
+    "source_sha256": "e11cf2d5834c2c62e600f94ef2854cea57b1e8b50938fac17454862b3ae3409a",
+    "minor_text_corrections": {
+      "受到集合、材料": "受到几何、材料",
+      "单在低纹理": "但在低纹理",
+      "但真实测量不一致": "但与真实测量不一致",
+      "近似为若偏振分量": "近似为弱偏振分量",
+      "进行补充的结合": "进行补充",
+      "学习式形式与材质估计": "学习式形状与材质估计",
+      "低S0S0​": "低$S_0$",
+      "低S0S0": "低$S_0$",
+      "低信号和是失效区域": "低信号和失效区域",
+      "搭建了一套可控偏振照明与双测量形态切换的装置 本课题": "搭建可控偏振照明与双测量形态切换的装置。本课题"
+    },
+    "citation_policy": "Normalize citation delimiters and globally renumber by first appearance; preserve the user's argument and order"
+  },
+  "reference_mapping_old_to_new": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "7": 5,
+    "8": 6,
+    "19": 7,
+    "20": 8,
+    "21": 9,
+    "9": 10,
+    "10": 11,
+    "11": 12,
+    "22": 13,
+    "13": 14,
+    "14": 15,
+    "15": 16,
+    "12": 17,
+    "16": 18,
+    "17": 19,
+    "18": 20,
+    "23": 21,
+    "24": 22,
+    "32": 23,
+    "29": 24,
+    "33": 25,
+    "34": 26,
+    "35": 27,
+    "25": 28,
+    "44": 29,
+    "45": 30,
+    "46": 31,
+    "47": 32,
+    "48": 33,
+    "49": 34,
+    "50": 35,
+    "36": 36,
+    "37": 37,
+    "43": 38,
+    "30": 39,
+    "31": 40,
+    "38": 41,
+    "39": 42,
+    "40": 43,
+    "41": 44,
+    "42": 45,
+    "51": 46,
+    "52": 47,
+    "5": 48,
+    "6": 49,
+    "26": 50,
+    "27": 51,
+    "28": 52,
+    "53": 53
+  },
+  "figure_count": 36,
+  "table_count": 36,
+  "markdown_sha256": "72660ae6b086da7083a295cd8c6bb72f1e08ab9360d7161ad815fe422a55ce9d",
+  "figure_table_count": 72,
+  "generation_input_sha256": {
+    "make_opening_report_v3.py": "3ccff83ef162a5ab2532e84b71b35b83a38750f6642005377624f3859ed6a262",
+    "opening_report_v3_body.md": "886d6a85548e5e30437616254e1d7070567c172a830a2b790c60fbf2562d1906",
+    "紧凑偏振三维开题报告-v2.md": "78856e7e4d8a61b6f1cfd9c02df23e3c6427290b98bcc2c1c0e696f8de7b8ec7"
+  },
+  "supporting_artifact_sha256": {
+    "numeric_tables.json": "5740e1c7942fdbf00ee6ccb4693aa00ee3b0951a578231b171761290a867d7ac",
+    "qualitative_metrics.json": "bf2e19da45588ecfd709c5ec47d9637603ebafb8f2a012f774e61d421d27a9a6",
+    "selection_before_inference.json": "8ac79a722e67a1d5bddf23bec56217b0d72013d9f88d76ff068ff75bb3809b3c",
+    "selection_before_simulation_inference.json": "693fe5e0049b663829d7c02c13beb4e5091a88c3fc3da61197260e4b675610f0"
+  },
+  "figure_source_reference_numbering": "Original v2 bibliography in manifest; SOURCES.md translates citations to the complete v3 report"
+}

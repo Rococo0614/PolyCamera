@@ -45,6 +45,7 @@ M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
 WORKSPACE = Path(__file__).resolve().parents[2]
 TEMP_ROOT = Path("/tmp/bluecode")
+REPORT_BODY_HEADINGS = {"选题背景与研究意义", "选题背景、意义"}
 
 
 def table_widths(column_count: int, total: int = 8306) -> list[int]:
@@ -172,14 +173,21 @@ def preserve_cover_and_number_headings(docx: Path, cover: Path, title: str | Non
         body, source_body = document.find(W + "body"), source.find(W + "body")
 
         first_heading = next((index for index, item in enumerate(body)
-                              if item.tag == W + "p" and word_text(item) == "选题背景与研究意义"), None)
+                              if item.tag == W + "p" and word_text(item) in REPORT_BODY_HEADINGS), None)
         cover_end = next((index for index, item in enumerate(source_body)
                           if item.tag == W + "p" and word_text(item) in {"目录", "填写说明"}), None)
         if first_heading is None or cover_end is None:
             raise RuntimeError("Could not locate the report body or the end of the original cover")
         cover_blocks = [deepcopy(item) for item in list(source_body)[:cover_end]]
-        if any(attribute.endswith("}id") and attribute.startswith("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}")
-               for block in cover_blocks for item in block.iter() for attribute in item.attrib):
+        # The edited source may already end its cover with a section break. Its
+        # header/footer IDs belong to the source package; front-matter sections
+        # are rebuilt below using the generated package's own relationships.
+        for block in cover_blocks:
+            for properties in block.iter(W + "pPr"):
+                for original_section in properties.findall(W + "sectPr"):
+                    properties.remove(original_section)
+        if any(attribute.startswith("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}")
+                for block in cover_blocks for item in block.iter() for attribute in item.attrib):
             raise RuntimeError("This cover contains related objects; a relationship-aware copy is required")
 
         # Clone cover styles under distinct IDs so numeric reference-style IDs cannot collide.
@@ -326,7 +334,7 @@ def separate_front_matter(document: ET.Element) -> None:
     toc_index = next(index for index, block in enumerate(blocks)
                      if block.tag == W + "p" and word_text(block) == "目录")
     heading = next(block for block in blocks[toc_index + 1:]
-                   if block.tag == W + "p" and word_text(block) == "选题背景与研究意义")
+                   if block.tag == W + "p" and word_text(block) in REPORT_BODY_HEADINGS)
     if section is None or toc_index == 0 or blocks[toc_index - 1].tag != W + "p":
         raise RuntimeError("Could not locate the cover, TOC, and body section boundaries")
 

@@ -1,0 +1,785 @@
+{
+  "selection_rule": "SHA-256(v3-qualitative-v1:task:group:id), one degraded sample per group; fixed first configured seed",
+  "rows": [
+    {
+      "family": "k1",
+      "task": "sfpuel",
+      "mode": "legacy_polar",
+      "seed": 20261206,
+      "sample_id": "02278_1Sho_004",
+      "metrics": {
+        "mean": 13.233786582946777,
+        "median": 7.389792442321777,
+        "rmse": 19.942272186279297,
+        "acc_11_25": 0.6544952066651144,
+        "acc_22_50": 0.829130518409038,
+        "acc_30_00": 0.896146098012816,
+        "valid_pixels": 197566
+      }
+    },
+    {
+      "family": "k1",
+      "task": "sfpuel",
+      "mode": "legacy_polar",
+      "seed": 20261206,
+      "sample_id": "01882_1Tea_001",
+      "metrics": {
+        "mean": 19.904190063476562,
+        "median": 14.090314865112305,
+        "rmse": 26.941905975341797,
+        "acc_11_25": 0.35983470054894223,
+        "acc_22_50": 0.7461090894138449,
+        "acc_30_00": 0.8163921955632312,
+        "valid_pixels": 194556
+      }
+    },
+    {
+      "family": "k1",
+      "task": "sfpuel",
+      "mode": "legacy_polar",
+      "seed": 20261206,
+      "sample_id": "00877_1Sta_002",
+      "metrics": {
+        "mean": 20.31827163696289,
+        "median": 15.264668464660645,
+        "rmse": 26.88580322265625,
+        "acc_11_25": 0.3580326184666752,
+        "acc_22_50": 0.6885963785796841,
+        "acc_30_00": 0.8092461795299859,
+        "valid_pixels": 77870
+      }
+    },
+    {
+      "family": "k1",
+      "task": "sfpuel",
+      "mode": "shared_k1",
+      "seed": 20261206,
+      "sample_id": "02278_1Sho_004",
+      "metrics": {
+        "mean": 15.9052734375,
+        "median": 12.510921478271484,
+        "rmse": 22.130157470703125,
+        "acc_11_25": 0.4263233552331879,
+        "acc_22_50": 0.8229148740167843,
+        "acc_30_00": 0.9009444944980411,
+        "valid_pixels": 197566
+      }
+    },
+    {
+      "family": "k1",
+      "task": "sfpuel",
+      "mode": "shared_k1",
+      "seed": 20261206,
+      "sample_id": "01882_1Tea_001",
+      "metrics": {
+        "mean": 18.85105323791504,
+        "median": 13.778968811035156,
+        "rmse": 25.899255752563477,
+        "acc_11_25": 0.3667118978597422,
+        "acc_22_50": 0.7653837455539794,
+        "acc_30_00": 0.8370649067620634,
+        "valid_pixels": 194556
+      }
+    },
+    {
+      "family": "k1",
+      "task": "sfpuel",
+      "mode": "shared_k1",
+      "seed": 20261206,
+      "sample_id": "00877_1Sta_002",
+      "metrics": {
+        "mean": 20.784460067749023,
+        "median": 15.488561630249023,
+        "rmse": 27.103960037231445,
+        "acc_11_25": 0.34481828688840377,
+        "acc_22_50": 0.6758571978939257,
+        "acc_30_00": 0.7916142288429434,
+        "valid_pixels": 77870
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S08/S08_LPol_C03_NTU12p4_DoFPraw",
+      "metrics": {
+        "psnr": 25.599874517858446,
+        "ssim": 0.8236939311027527
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S19/S19_MPol_C03_NTU17p2_DoFPraw",
+      "metrics": {
+        "psnr": 27.241647542422832,
+        "ssim": 0.7189928889274597
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S14/S14_LPol_C08_NTU93p7_DoFPraw",
+      "metrics": {
+        "psnr": 11.745079149368944,
+        "ssim": 0.3742857277393341
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S17/S17_MPol_C07_NTU111_DoFPraw",
+      "metrics": {
+        "psnr": 15.147636221491549,
+        "ssim": 0.3635939657688141
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S08/clear",
+      "metrics": {
+        "psnr": 32.75086353150001,
+        "ssim": 0.9383049011230469
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S19/clear",
+      "metrics": {
+        "psnr": 39.43370167027115,
+        "ssim": 0.8437791466712952
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S14/clear",
+      "metrics": {
+        "psnr": 38.17272391061132,
+        "ssim": 0.9152753353118896
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "legacy_polar",
+      "seed": 20261202,
+      "sample_id": "S17/clear",
+      "metrics": {
+        "psnr": 37.556289803759114,
+        "ssim": 0.8438337445259094
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S08/S08_LPol_C03_NTU12p4_DoFPraw",
+      "metrics": {
+        "psnr": 24.956236348208932,
+        "ssim": 0.8557589650154114
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S19/S19_MPol_C03_NTU17p2_DoFPraw",
+      "metrics": {
+        "psnr": 29.102067708402714,
+        "ssim": 0.5061250329017639
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S14/S14_LPol_C08_NTU93p7_DoFPraw",
+      "metrics": {
+        "psnr": 11.682809228370118,
+        "ssim": 0.3358363211154938
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S17/S17_MPol_C07_NTU111_DoFPraw",
+      "metrics": {
+        "psnr": 14.922649672278483,
+        "ssim": 0.34718814492225647
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S08/clear",
+      "metrics": {
+        "psnr": 28.387248317003397,
+        "ssim": 0.5447328090667725
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S19/clear",
+      "metrics": {
+        "psnr": 35.37550885496351,
+        "ssim": 0.6579727530479431
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S14/clear",
+      "metrics": {
+        "psnr": 31.69097281401922,
+        "ssim": 0.6735458374023438
+      }
+    },
+    {
+      "family": "k1",
+      "task": "umpd",
+      "mode": "shared_k1",
+      "seed": 20261202,
+      "sample_id": "S17/clear",
+      "metrics": {
+        "psnr": 35.635872053977614,
+        "ssim": 0.720917284488678
+      }
+    },
+    {
+      "family": "k1",
+      "task": "cityscapes",
+      "mode": "legacy_polar",
+      "seed": 20261209,
+      "sample_id": "train/krefeld/krefeld_000000_018866",
+      "metrics": {
+        "psnr": 23.52912164098945,
+        "ssim": 0.8140668272972107
+      }
+    },
+    {
+      "family": "k1",
+      "task": "cityscapes",
+      "mode": "legacy_polar",
+      "seed": 20261209,
+      "sample_id": "train/cologne/cologne_000152_000019",
+      "metrics": {
+        "psnr": 21.197646159308835,
+        "ssim": 0.7650886178016663
+      }
+    },
+    {
+      "family": "k1",
+      "task": "cityscapes",
+      "mode": "legacy_polar",
+      "seed": 20261209,
+      "sample_id": "train/darmstadt/darmstadt_000033_000019",
+      "metrics": {
+        "psnr": 21.830789812637793,
+        "ssim": 0.784450352191925
+      }
+    },
+    {
+      "family": "k1",
+      "task": "cityscapes",
+      "mode": "shared_k1",
+      "seed": 20261209,
+      "sample_id": "train/krefeld/krefeld_000000_018866",
+      "metrics": {
+        "psnr": 24.068722358353952,
+        "ssim": 0.8154671788215637
+      }
+    },
+    {
+      "family": "k1",
+      "task": "cityscapes",
+      "mode": "shared_k1",
+      "seed": 20261209,
+      "sample_id": "train/cologne/cologne_000152_000019",
+      "metrics": {
+        "psnr": 21.11338331622322,
+        "ssim": 0.7642831206321716
+      }
+    },
+    {
+      "family": "k1",
+      "task": "cityscapes",
+      "mode": "shared_k1",
+      "seed": 20261209,
+      "sample_id": "train/darmstadt/darmstadt_000033_000019",
+      "metrics": {
+        "psnr": 22.38370243783086,
+        "ssim": 0.7856780886650085
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B0_s0",
+      "seed": 20261206,
+      "sample_id": "02278_1Sho_004",
+      "metrics": {
+        "mean": 18.71384048461914,
+        "median": 13.45859146118164,
+        "rmse": 24.99879264831543,
+        "acc_11_25": 0.35588107265420166,
+        "acc_22_50": 0.7532622009859996,
+        "acc_30_00": 0.8277132705020095,
+        "valid_pixels": 197566
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B0_s0",
+      "seed": 20261206,
+      "sample_id": "01882_1Tea_001",
+      "metrics": {
+        "mean": 28.248537063598633,
+        "median": 20.101184844970703,
+        "rmse": 34.771240234375,
+        "acc_11_25": 0.17051645798638954,
+        "acc_22_50": 0.5535064454450133,
+        "acc_30_00": 0.6506301527580748,
+        "valid_pixels": 194556
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B1_repeat",
+      "seed": 20261206,
+      "sample_id": "02278_1Sho_004",
+      "metrics": {
+        "mean": 18.17263412475586,
+        "median": 12.412817001342773,
+        "rmse": 24.677526473999023,
+        "acc_11_25": 0.4221323507081178,
+        "acc_22_50": 0.7510604051304374,
+        "acc_30_00": 0.8240689187410789,
+        "valid_pixels": 197566
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B1_repeat",
+      "seed": 20261206,
+      "sample_id": "01882_1Tea_001",
+      "metrics": {
+        "mean": 28.136911392211914,
+        "median": 19.335044860839844,
+        "rmse": 34.749820709228516,
+        "acc_11_25": 0.1670316001562532,
+        "acc_22_50": 0.5552797138099056,
+        "acc_30_00": 0.6442669462776784,
+        "valid_pixels": 194556
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B2_raw4",
+      "seed": 20261206,
+      "sample_id": "02278_1Sho_004",
+      "metrics": {
+        "mean": 17.724422454833984,
+        "median": 10.523183822631836,
+        "rmse": 24.80176544189453,
+        "acc_11_25": 0.5329358290394096,
+        "acc_22_50": 0.7335118390816233,
+        "acc_30_00": 0.8139001650081492,
+        "valid_pixels": 197566
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B2_raw4",
+      "seed": 20261206,
+      "sample_id": "01882_1Tea_001",
+      "metrics": {
+        "mean": 23.732860565185547,
+        "median": 15.878803253173828,
+        "rmse": 31.174680709838867,
+        "acc_11_25": 0.32987931495302125,
+        "acc_22_50": 0.6134326363617673,
+        "acc_30_00": 0.7135323505828656,
+        "valid_pixels": 194556
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B3_qu",
+      "seed": 20261206,
+      "sample_id": "02278_1Sho_004",
+      "metrics": {
+        "mean": 13.227946281433105,
+        "median": 7.382566452026367,
+        "rmse": 19.93817710876465,
+        "acc_11_25": 0.65455594586113,
+        "acc_22_50": 0.8291912576050535,
+        "acc_30_00": 0.8962017756091635,
+        "valid_pixels": 197566
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B3_qu",
+      "seed": 20261206,
+      "sample_id": "01882_1Tea_001",
+      "metrics": {
+        "mean": 19.896413803100586,
+        "median": 14.09935188293457,
+        "rmse": 26.9230899810791,
+        "acc_11_25": 0.3598758198153745,
+        "acc_22_50": 0.7462170274882296,
+        "acc_30_00": 0.8165258331791361,
+        "valid_pixels": 194556
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B4_qu_valid",
+      "seed": 20261206,
+      "sample_id": "02278_1Sho_004",
+      "metrics": {
+        "mean": 12.544412612915039,
+        "median": 6.88679313659668,
+        "rmse": 20.200021743774414,
+        "acc_11_25": 0.6764979804217325,
+        "acc_22_50": 0.840878491238371,
+        "acc_30_00": 0.9022301408137028,
+        "valid_pixels": 197566
+      }
+    },
+    {
+      "family": "representations",
+      "mode": "B4_qu_valid",
+      "seed": 20261206,
+      "sample_id": "01882_1Tea_001",
+      "metrics": {
+        "mean": 19.70694923400879,
+        "median": 14.641647338867188,
+        "rmse": 26.22222137451172,
+        "acc_11_25": 0.29706614034005635,
+        "acc_22_50": 0.7835636012253542,
+        "acc_30_00": 0.8373733012603055,
+        "valid_pixels": 194556
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "task_only",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000088",
+      "metrics": {
+        "mae": 8.03335952758789
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "task_only",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000105",
+      "metrics": {
+        "mae": 9.384871482849121
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "task_only",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000118",
+      "metrics": {
+        "mae": 14.910343170166016
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "task_only",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000031",
+      "metrics": {
+        "mae": 15.844558715820312
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000088",
+      "metrics": {
+        "mae": 18.668302536010742
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000105",
+      "metrics": {
+        "mae": 10.160686492919922
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000118",
+      "metrics": {
+        "mae": 31.267120361328125
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000031",
+      "metrics": {
+        "mae": 29.514888763427734
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000088",
+      "metrics": {
+        "mae": 18.676923751831055
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000105",
+      "metrics": {
+        "mae": 10.158639907836914
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000118",
+      "metrics": {
+        "mae": 31.257461547851562
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000031",
+      "metrics": {
+        "mae": 29.506946563720703
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000088",
+      "metrics": {
+        "mae": 18.667659759521484
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000105",
+      "metrics": {
+        "mae": 10.150951385498047
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000118",
+      "metrics": {
+        "mae": 31.29798126220703
+      }
+    },
+    {
+      "family": "physics",
+      "task": "geometry",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "sample_id": "geometry/development/000031",
+      "metrics": {
+        "mae": 29.521255493164062
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "task_only",
+      "seed": 20261221,
+      "sample_id": "train/cologne/cologne_000053_000019",
+      "metrics": {
+        "psnr": 17.693727924960246,
+        "ssim": 0.597690224647522
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "task_only",
+      "seed": 20261221,
+      "sample_id": "train/krefeld/krefeld_000000_030400",
+      "metrics": {
+        "psnr": 21.454921975654067,
+        "ssim": 0.38555970788002014
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "task_only",
+      "seed": 20261221,
+      "sample_id": "train/darmstadt/darmstadt_000030_000019",
+      "metrics": {
+        "psnr": 26.027558796403092,
+        "ssim": 0.4900342524051666
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement",
+      "seed": 20261221,
+      "sample_id": "train/cologne/cologne_000053_000019",
+      "metrics": {
+        "psnr": 17.576467569273476,
+        "ssim": 0.5780010223388672
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement",
+      "seed": 20261221,
+      "sample_id": "train/krefeld/krefeld_000000_030400",
+      "metrics": {
+        "psnr": 20.62740801635774,
+        "ssim": 0.25300589203834534
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement",
+      "seed": 20261221,
+      "sample_id": "train/darmstadt/darmstadt_000030_000019",
+      "metrics": {
+        "psnr": 25.82230605724019,
+        "ssim": 0.39988359808921814
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "sample_id": "train/cologne/cologne_000053_000019",
+      "metrics": {
+        "psnr": 17.630145601426598,
+        "ssim": 0.5760558247566223
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "sample_id": "train/krefeld/krefeld_000000_030400",
+      "metrics": {
+        "psnr": 20.582246113554984,
+        "ssim": 0.24418695271015167
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement_noise",
+      "seed": 20261221,
+      "sample_id": "train/darmstadt/darmstadt_000030_000019",
+      "metrics": {
+        "psnr": 25.879661320265445,
+        "ssim": 0.4028903543949127
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "sample_id": "train/cologne/cologne_000053_000019",
+      "metrics": {
+        "psnr": 17.659196417021295,
+        "ssim": 0.5786104202270508
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "sample_id": "train/krefeld/krefeld_000000_030400",
+      "metrics": {
+        "psnr": 20.693923052766003,
+        "ssim": 0.25753459334373474
+      }
+    },
+    {
+      "family": "physics",
+      "task": "dehaze",
+      "mode": "measurement_noise_task",
+      "seed": 20261221,
+      "sample_id": "train/darmstadt/darmstadt_000030_000019",
+      "metrics": {
+        "psnr": 25.967362303185,
+        "ssim": 0.41125646233558655
+      }
+    }
+  ]
+}

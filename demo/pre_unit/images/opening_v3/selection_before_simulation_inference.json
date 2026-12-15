@@ -1,0 +1,44 @@
+{
+  "rule": "SHA-256(v3-qualitative-v1:task:group:id), one degraded sample per group; fixed first configured seed",
+  "samples": {
+    "physics_geometry": [
+      {
+        "id": "geometry/development/000088",
+        "group": "plane",
+        "is_clean": false
+      },
+      {
+        "id": "geometry/development/000105",
+        "group": "quadratic",
+        "is_clean": false
+      },
+      {
+        "id": "geometry/development/000118",
+        "group": "waves",
+        "is_clean": false
+      },
+      {
+        "id": "geometry/development/000031",
+        "group": "bowl",
+        "is_clean": false
+      }
+    ],
+    "physics_dehaze": [
+      {
+        "id": "train/cologne/cologne_000053_000019",
+        "group": "cologne",
+        "is_clean": false
+      },
+      {
+        "id": "train/krefeld/krefeld_000000_030400",
+        "group": "krefeld",
+        "is_clean": false
+      },
+      {
+        "id": "train/darmstadt/darmstadt_000030_000019",
+        "group": "darmstadt",
+        "is_clean": false
+      }
+    ]
+  }
+}
