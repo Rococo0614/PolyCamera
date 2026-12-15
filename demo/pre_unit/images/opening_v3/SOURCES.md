@@ -15,7 +15,7 @@
 | `transfer.png` | 原创研究方案示意 | polar_representation/src/polrep/frozen_transfer.py；polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md |
 | `measurement.png` | 原创研究方案示意 | polar_representation/src/polrep/polar_input.py；hardware/dual_mode_v6_design_plan.md |
 | `geometry_chain.png` | 原创研究方案示意 | polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md；文献[41,42,43,44,45] |
-| `platform.png` | 原创研究方案示意 | hardware/dual_mode_v6_design_plan.md |
+| `platform.png` | 原创研究方案示意 | hardware/cad/polycamera_concept_v7_manifest.json；hardware/coordinate_convention.md；hardware/turntable/integration_and_acceptance.md；hardware/dual_mode_v6_design_plan.md |
 | `lighting_attribution.png` | 原创研究方案示意 | 开题报告 v3 研究方案；hardware/dual_mode_v6_design_plan.md |
 | `k1_primary.png` | 本项目软件结果 | polar_representation/evidence/shared_encoder_k1_summary_v1.json |
 | `k1_secondary.png` | 本项目软件结果 | polar_representation/evidence/shared_encoder_k1_summary_v1.json |
@@ -38,7 +38,7 @@
 | `physics_normals_b.png` | 固定开发样本的保存权重推理 | selection_before_simulation_inference.json；simulation_physics_ablation_summary_v1.json 的 checkpoint 哈希 |
 | `physics_dehaze.png` | 固定开发样本的保存权重推理 | selection_before_simulation_inference.json；simulation_physics_ablation_summary_v1.json 的 checkpoint 哈希 |
 | `physics_formation.png` | 固定仿真样本的最终恢复形成残差 | selection_before_simulation_inference.json；simulation_physics_ablation_summary_v1.json 的 checkpoint 哈希；loss-only clean_qu/transmission/backscatter；仅诊断使用 |
-| `hardware_cad.png` | 既有 v6 CAD 机械概念装配图 | hardware/drawings/polycamera_concept_v6_mode_a_assembly_isometric.png；hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png |
+| `hardware_cad.png` | v7 模式 A 与冻结 v6 模式 B 的机械概念装配图 | hardware/drawings/polycamera_concept_v7_mode_a_assembly_isometric.png；hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png |
 | `gantt.png` | 拟执行进度图 | 开题报告 v3 后续研究计划 |
 
 ## 原始 v3 第一章处理记录
@@ -58,4 +58,10 @@
 | 低信号和是失效区域 | 低信号和失效区域 |
 | 搭建了一套可控偏振照明与双测量形态切换的装置 本课题 | 搭建可控偏振照明与双测量形态切换的装置。本课题 |
 
-复现：在仓库根目录使用离线 polrep 环境执行生成脚本；`--device cpu` 重放本次 FP32 定性推理，`--assemble-only` 只重组已有图表与正文。实机精度、多帧质量、完整冻结迁移及 Speos 结果仍按报告中的阶段状态解释。
+## 历史结果与当前实现边界
+
+本次复用提交`ee664daf088ec3efd173bc2a40661e63f96d3aa5`对应的历史数值与CPU FP32定性图，未重新训练或重放推理。`verified_inference_implementation`和`historical_evidence_sha256`按该提交的Git blob核验；这些是原运行记录的哈希，不补称为完整源码闭包。`evidence_sha256`记录当前证据文件，其中两个汇总仅增加历史／当前状态说明及配置路径迁移，全部历史结果内容核对不变。`current_recorded_implementation_sha256`单列整合后对应源码哈希，`current_code_revalidated=false`表示未复验完整18／24-run。
+
+`--assemble-only --refresh-hardware`只重组正文，并更新v7 A／冻结v6 B装配图和采集拓扑；硬件源文件哈希见`hardware_source_sha256`。完整历史推理重放必须使用原提交的源码与冻结环境，当前源码的严格审计会拒绝直接把旧运行当作新实现复验。
+
+实机精度、多帧质量、完整冻结迁移及Speos结果仍按报告中的阶段状态解释。

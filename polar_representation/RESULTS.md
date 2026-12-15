@@ -106,7 +106,7 @@ UMPD/Cityscapes SSIM分别从0.58189/0.81046降至0.57690/0.80854。UMPD选中ch
 
 全部损失使几何probe标准化RMS `95.284→10.940`、curl_abs `1.396084→0.333826`，但MAE增加6.329645°；散射probe RMS `81.883→12.418`，最终恢复图的formation RMS却 `6.029432→6.455356`，PSNR下降0.428178 dB、SSIM下降0.032164。clear PSNR提高5.452563 dB，不能替代degraded质量。两任务主指标均0/3改善；局部噪声权重相对均匀控制只有0.010797 dB的散射增量，仍低于task-only。
 
-固定800步的全部损失−task-only为几何MAE +6.432940°、curl_abs −1.077354；散射PSNR −0.426369 dB、formation RMS +0.377185，质量仍均0/3改善。源提交中的24-run实际观测/完整初始化配对、容量、主干冻结、前端/probe更新、逐实例聚合与checkpoint文件哈希均通过审计；整合后完整套件105项中102项通过，3项因可选`transformers`未安装而跳过。
+固定800步的全部损失−task-only为几何MAE +6.432940°、curl_abs −1.077354；散射PSNR −0.426369 dB、formation RMS +0.377185，质量仍均0/3改善。源提交中的24-run实际观测/完整初始化配对、容量、主干冻结、前端/probe更新、逐实例聚合与checkpoint文件哈希均通过审计；2026-12-15整合后Linux CPU完整套件105项中104项通过，1项CUDA专用测试跳过。
 
 本轮为oracle-noise、已配准分析器的受控仿真，未模拟实际DoFP采样/去马赛克和完整近场LED。软件闭环通过，附加损失质量Gate未通过；新结果不能与旧processed-image raw3或UMPD实测指标直接相减。完整质量、残差、成本和复现命令见[`SIMULATION_PHYSICS_ABLATION_RESULTS.md`](SIMULATION_PHYSICS_ABLATION_RESULTS.md)，紧凑证据为`evidence/simulation_physics_ablation_summary_v1.json`。旧18run和冻结协议保持原证据口径。
 

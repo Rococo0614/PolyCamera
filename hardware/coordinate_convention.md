@@ -1,4 +1,4 @@
-# 坐标约定（v6设计契约，待实机标定冻结）
+# 坐标约定（v7模式A与冻结v6模式B设计契约，待实机标定冻结）
 
 ## 装置与球坐标
 
@@ -6,12 +6,12 @@
 - 球坐标：`theta=0`位于`+Z_W`；`phi=0`位于`+X_W`，从`+Z_W`向原点看时按右手方向由`+X_W`转向`+Y_W`为正；纬度`lambda=90 deg-theta`。所有“40 deg工位”必须注明使用极角还是纬度。
 - 模式A测量中心与`W`原点重合，样件台顶面名义为`z_W=-40 mm`。
 - 模式B另建场景坐标`S_B`，原点为远端目标中心；轴向由场景清单定义并保存`T_W_S_B`，不得把模式A样件中心默认成远距目标。
-- v6模式A机械工位冻结为`theta=45 deg, phi=45 deg`且光轴向内指向`W`原点；模式B机械工位冻结为球顶`theta=0 deg`且光轴朝外`+Z_W`。两态共用一台`PHX050S-QC`快换相机，A/B首轮参考镜头为Schneider 23 mm和Kowa 50 mm；真实镜头装配、焦点、目标距离及`C_k/E_k`仍待G0和实机标定冻结。
+- v7模式A相机工位冻结为`theta=45 deg, phi=45 deg`且光轴向内指向`W`原点；相机不随样件分度运动。转台坐标`T`的原点为发布后的旋转轴与负载板基准面的交点，`+Z_T`与`+Z_W`同向，正角遵循右手定则。样件依次使用`TT00`--`TT07`表示0/45/90/135/180/225/270/315 deg姿态。模式B机械工位仍为冻结v6球顶`theta=0 deg`且光轴朝外`+Z_W`。
 
 ## 机械、相机与光学基准
 
 - 每个运动学工位定义机械接口坐标`M_k`，原点位于定位接口的设计基准中心；CAD和装配检查定位`M_k`，不把外壳中心当作光学中心。
-- 相机坐标`C_k`的原点为标定得到的投影中心，`+X_C`向图像右、`+Y_C`向图像下、`+Z_C`沿成像视线向前。每个`camera_id/lens_id/focus_id/station_id`组合分别保存内参和`T_W_C_k`。
+- 相机坐标`C_k`的原点为标定得到的投影中心，`+X_C`向图像右、`+Y_C`向图像下、`+Z_C`沿成像视线向前。每个`camera_id/lens_id/focus_id/camera_station_id`组合分别保存内参和`T_W_C_k`；不得再用一个含混的`station_id`同时表示相机工位和样件姿态。
 - 长焦或近距镜头另记录镜头前端包络基准`L_k`和入瞳`E_k`。v5的`R=350 mm`仅表示名义镜头前端包络基准，不等于`M_k`、`C_k`或`E_k`半径；v6须由真实镜头CAD和标定保存`T_M_L`、`T_M_C`及可用时的`T_M_E`。
 - 灯坐标`D_j`原点为世界坐标中的LED光学中心，`+Z_D`为主发射方向；不得用机械外壳中心或支架转轴替代。若转轴不穿过光学中心，灯头每个姿态都要更新`T_W_D_j`。
 - 源偏振片透振轴和相机DoFP分析器方向分别在各自传播方向的正交平面中定义，并记录零度参考轴、观察方向和正旋转方向。
@@ -21,5 +21,5 @@
 - 统一记号`T_A_B`表示把B系列向量左乘变换到A系：`p_A=T_A_B p_B`；4×4矩阵最后一行为`[0,0,0,1]`。导出时同时保存`from_frame/to_frame`，不只保存无方向名称的矩阵。
 - 扫描仪、世界、机械工位、相机、灯和模式B场景均按上述记号保存齐次变换；逆变换必须显式标为`T_B_A`。
 - 标定/数据接口中的长度统一为米，CAD配置和工程图使用毫米；每次导入导出显式记录`length_unit`并转换，角度统一存度且字段名带`_deg`。
-- 每帧至少绑定`frame_id/mode_id/station_id/camera_id/lens_id/focus_id/light_state_id/medium_scene_id/calibration_id/acquisition_config_id`。`acquisition_config_id`指向不可变清单及其内容哈希，清单包含曝光、增益、光阑、每灯姿态/功率、源偏振片角度、介质和场景边界；`calibration_id`不能代替采集状态。
+- 每帧至少绑定`frame_id/mode_id/camera_station_id/turntable_station_id/specimen_pose_id/commanded_angle_deg/reported_angle_deg/approach_direction/index_sequence_id/homing_cycle_id/camera_id/lens_id/focus_id/light_state_id/medium_scene_id/calibration_id/acquisition_config_id`。转台角度还须关联外部计量结果、转台序列号、固件、配置和适用的验收/校准记录。`acquisition_config_id`指向不可变清单及其内容哈希，清单包含曝光、增益、光阑、每灯姿态/功率、源偏振片角度、介质和场景边界；`calibration_id`不能代替采集状态。
 - 法向朝向、深度是相机轴向坐标还是射线距离、mask定义和像素中心约定在首次标定后冻结。

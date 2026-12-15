@@ -16,6 +16,8 @@
 
 受控仿真的八种三步CUDA smoke与24个正式物理损失run也已完成。额外损失降低probe残差，全部损失相对task-only仍使法向MAE增加6.330°、去雾PSNR下降0.428 dB，均0/3 seed改善；clear保真提高，degraded SSIM与形成残差退化。整合后已修复无效像素多尺度不确定度池化并收紧源码/骨干审计，旧18/24-run摘要因此保留为`ee664da`历史快照，而非当前源码复验结果。细节见[`SIMULATION_PHYSICS_ABLATION_RESULTS.md`](SIMULATION_PHYSICS_ABLATION_RESULTS.md)。
 
+2026-12-15整合后Linux CPU完整套件共105项：104项通过，1项CUDA专用测试跳过。
+
 大数据、外部仓库、权重、checkpoint和逐样本完整输出位于：
 
 ```text

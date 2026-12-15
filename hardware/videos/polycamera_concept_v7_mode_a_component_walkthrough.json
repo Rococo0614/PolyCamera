@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-15T06:39:34.814075+00:00",
+  "source_assembly": "hardware/cad/polycamera_concept_v7_mode_a_assembly.SLDASM",
+  "source_assembly_sha256": "54b49456e91304e581395ba4f6503c6436289dcc6c3f379c3b134e5164276e7a",
+  "source_assembly_report": "hardware/cad/polycamera_concept_v7_mode_a_assembly_report.json",
+  "source_frame_manifest": "outputs/cad_video/polycamera_concept_v7_mode_a/solidworks_frame_manifest.json",
+  "source_frame_manifest_sha256": "adb7a31944518c27509535e0d620707a2f4b36da82b048c645c6496b20ddeef1",
+  "source_frame_set_sha256": "9e033fe9de41e4737ff9799825ade733414e0dd590fb17343be8095cd935152d",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frame_count": 1440,
+  "duration_seconds": 48.0,
+  "codec": "H.264 / yuv420p",
+  "audio": false,
+  "solidworks_motion_frame_count_per_component": 49,
+  "video": {
+    "path": "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.mp4",
+    "size_bytes": 8858451,
+    "sha256": "0b24d2f2f1a29e16fd93a8f76878f80fdc5b048c0247815ec3892b896a5ae066"
+  },
+  "poster": {
+    "path": "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.poster.png",
+    "size_bytes": 658855,
+    "sha256": "253fc8c6a5b59b0a9b9b406e869cfb8a30cc8abeae8d06e3e7e9397c2acdc804"
+  },
+  "segments": [
+    "title",
+    "assembled_overview_and_three_views",
+    "camera_separate_parameters_reinstall",
+    "ring_light_separate_parameters_reinstall",
+    "spotlight_separate_parameters_reinstall",
+    "turntable_parameters_and_exploded_module",
+    "design_status"
+  ],
+  "turntable_selection": "Zaber X-RST120AK-DE50 for maximum absolute station error <= 0.05 deg",
+  "engineering_boundary": "Official stage CAD; custom mechanics remain concept-only and are not a fabrication release.",
+  "view_mapping": "SolidWorks Top = device front; SolidWorks Front = device top/plan."
+}

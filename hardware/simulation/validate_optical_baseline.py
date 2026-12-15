@@ -43,6 +43,8 @@ MODE_B_CONSTRUCTION_SCRIPT_PATH = (
 )
 BOM_PATH = REPO_ROOT / "hardware" / "bom" / "polycamera_v6_draft_bom.csv"
 TEXT_HASH_SUFFIXES = {".csv", ".html", ".json", ".md", ".py", ".svg", ".txt"}
+ANALYTIC_REL_TOLERANCE = 1e-12
+ANALYTIC_ABS_TOLERANCE = 1e-15
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -55,6 +57,26 @@ def sha256(path: Path) -> str:
     if path.suffix.lower() in TEXT_HASH_SUFFIXES:
         data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
     return hashlib.sha256(data).hexdigest()
+
+
+def analytic_equivalent(actual: Any, expected: Any) -> bool:
+    """Allow float64 portability drift while preserving structure and decisions."""
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(
+            analytic_equivalent(actual[key], expected[key]) for key in actual
+        )
+    if isinstance(actual, list) and isinstance(expected, list):
+        return len(actual) == len(expected) and all(
+            analytic_equivalent(left, right) for left, right in zip(actual, expected)
+        )
+    if type(actual) is float or type(expected) is float:
+        return (
+            type(actual) is float and type(expected) is float
+            and math.isfinite(actual) and math.isfinite(expected)
+            and math.isclose(actual, expected, rel_tol=ANALYTIC_REL_TOLERANCE,
+                             abs_tol=ANALYTIC_ABS_TOLERANCE)
+        )
+    return type(actual) is type(expected) and actual == expected
 
 
 def close(actual: float, expected: float, tolerance: float, label: str, failures: list[str]) -> None:
@@ -100,6 +122,9 @@ def validate_target_fit(
 def validate_local_markdown_links(paths: list[Path], failures: list[str]) -> None:
     link_pattern = re.compile(r"(?<!!)\[[^]]+\]\(([^)]+)\)")
     for path in paths:
+        if not path.is_file():
+            failures.append(f"missing validation document: {path.relative_to(REPO_ROOT)}")
+            continue
         text = path.read_text(encoding="utf-8")
         for raw_target in link_pattern.findall(text):
             target = raw_target.strip().strip("<>")
@@ -367,7 +392,9 @@ def validate_sensitivity_evidence(
                 if row_index < len(regenerated_rows):
                     regenerated = regenerated_rows[row_index]
                     if any(
-                        row[column] != str(regenerated[column])
+                        not (analytic_equivalent(float(row[column]), regenerated[column])
+                             if type(regenerated[column]) is float
+                             else row[column] == str(regenerated[column]))
                         for column in (reader.fieldnames or [])
                     ):
                         evidence_mismatches += 1
@@ -395,7 +422,7 @@ def validate_sensitivity_evidence(
         failures.append("sensitivity CSV must contain 1/2/3/4-head states")
 
     summary = result["summary"]
-    if summary != regenerated_summary:
+    if not analytic_equivalent(summary, regenerated_summary):
         failures.append("sensitivity JSON summary differs from regenerated evidence")
     screen = summary["two_head_screen"]
     if csv_rows:
@@ -762,6 +789,7 @@ def validate_mode_b_construction_evidence(
 def main() -> int:
     failures: list[str] = []
     optional_local_sources_missing = 0
+    legacy_step_crlf_matches = 0
     manifest = load_json(MANIFEST_PATH)
     environment = load_json(ENVIRONMENT_PATH)
 
@@ -788,7 +816,18 @@ def main() -> int:
         if not path.is_file():
             failures.append(f"missing geometry asset: {path}")
         elif sha256(path) != asset["sha256"]:
-            failures.append(f"geometry hash mismatch: {path}")
+            # These two v6 exports were hashed on Windows before Git stored LF.
+            # Reconstruct only that byte convention; keep the archived hashes.
+            legacy_steps = {
+                "polycamera_concept_v6_mode_a_assembly.step",
+                "polycamera_concept_v6_mode_b_assembly.step",
+            }
+            data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            crlf_hash = hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest()
+            if path.name in legacy_steps and crlf_hash == asset["sha256"]:
+                legacy_step_crlf_matches += 1
+            else:
+                failures.append(f"geometry hash mismatch: {path}")
 
     for source in manifest["sources"].values():
         if "path" in source and not (REPO_ROOT / source["path"]).is_file():
@@ -911,7 +950,8 @@ def main() -> int:
             REPO_ROOT / "hardware" / "dual_mode_v6_design_plan.md",
             REPO_ROOT / "hardware" / "simulation" / "README.md",
             REPO_ROOT / "demo" / "pre_unit" / "可调光源_跨任务迁移与Speos仿真计划.md",
-            REPO_ROOT / "demo" / "pre_unit" / "开题报告写作路线与文献索引.md",
+            REPO_ROOT / "demo" / "pre_unit" / "开题报告_v3_完整版.md",
+            REPO_ROOT / "demo" / "pre_unit" / "OPENING_REPORT_BUILD.md",
             REPO_ROOT / "demo" / "pre_unit" / "references" / "相关工作证据审计.md",
         ],
         failures,
@@ -923,6 +963,9 @@ def main() -> int:
         return 1
 
     print("PASS: optical_baseline_v1.json is internally consistent")
+    if legacy_step_crlf_matches:
+        print(f"Legacy v6 STEP exports: {legacy_step_crlf_matches} archived Windows CRLF hashes verified from LF checkouts")
+    print(f"Analytic replay tolerance: relative={ANALYTIC_REL_TOLERANCE:g}, absolute={ANALYTIC_ABS_TOLERANCE:g}; discrete values and gates remain exact")
     print(f"Mode A field: {a_width:.3f} x {a_height:.3f} mm; 120 mm spans {raw_span_120:.1f} raw photosites")
     print(f"Mode B water field: {expected_water_width:.3f} x {expected_water_height:.3f} mm")
     print(f"Mode B fog field: {fog_width:.3f} x {fog_height:.3f} mm")

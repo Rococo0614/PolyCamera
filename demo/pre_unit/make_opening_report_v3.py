@@ -13,7 +13,7 @@ from collections import defaultdict
 import csv
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
@@ -40,6 +40,7 @@ ASSETS = REPORT / "images/opening_v3"
 EVIDENCE = ROOT / "polar_representation/evidence"
 SSD = Path("/mnt/ssd/polycamera_offline").resolve(strict=True)
 TEMP = Path("/tmp/bluecode")
+HISTORICAL_REVISION = "ee664daf088ec3efd173bc2a40661e63f96d3aa5"
 sys.path[:0] = [str(ROOT / "polar_representation/src"), str(ROOT / "polar_representation/scripts")]
 
 from run_shared_encoder_k1 import (  # noqa: E402
@@ -122,6 +123,76 @@ def audit_evidence(k1: dict, physics: dict) -> None:
     PROVENANCE["evidence_sha256"] = {
         str((EVIDENCE / name).relative_to(ROOT)): sha256(safe_child(EVIDENCE, name))
         for name in names
+    }
+
+
+def historical_blob(name: str, revision: str = HISTORICAL_REVISION) -> bytes:
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Historical evidence requires a full lowercase Git commit SHA")
+    relative = PurePosixPath(name)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ValueError(f"Invalid historical evidence path: {name}")
+    contained(ROOT.joinpath(*relative.parts), ROOT)
+    return subprocess.run(
+        ["git", "show", f"{revision}:{relative.as_posix()}"], cwd=ROOT,
+        check=True, capture_output=True, timeout=120,
+    ).stdout
+
+
+def audit_reused_evidence(previous: dict) -> None:
+    """Authenticate saved figures against historical code, without new inference."""
+    historical_hashes = previous.get("historical_evidence_sha256", previous["evidence_sha256"])
+    current_hashes = {}
+    integration = {}
+    summaries = {
+        "polar_representation/evidence/shared_encoder_k1_summary_v1.json": "shared_encoder_k1_development_v1.json",
+        "polar_representation/evidence/simulation_physics_ablation_summary_v1.json": "simulation_physics_ablation_v1.json",
+    }
+    for name, expected in historical_hashes.items():
+        archived = historical_blob(name)
+        if hashlib.sha256(archived).hexdigest() != expected:
+            raise ValueError(f"Historical evidence hash mismatch: {name}")
+        path = safe_child(ROOT, name)
+        current_hashes[name] = sha256(path)
+        if name in summaries:
+            original = json.loads(archived)
+            current = read_json(path)
+            provenance = current.pop("integration_provenance", None)
+            if (not isinstance(provenance, dict)
+                    or provenance.get("source_commit") != HISTORICAL_REVISION
+                    or provenance.get("current_code_revalidated") is not False):
+                raise ValueError(f"Missing historical/current implementation boundary: {name}")
+            config = "polar_representation/configs/" + summaries[name]
+            if original["config"] not in (config, "/home/jiangrui/PolyCamera/" + config):
+                raise ValueError(f"Unexpected archived configuration path: {name}")
+            original["config"] = config
+            if current != original:
+                raise ValueError(f"Historical result changed beyond provenance/path metadata: {name}")
+            integration[name] = provenance
+        elif current_hashes[name] != expected:
+            raise ValueError(f"Reused evidence changed: {name}")
+    current_implementation = {}
+    for family in previous["verified_inference_implementation"].values():
+        for name, expected in family.items():
+            if hashlib.sha256(historical_blob(name)).hexdigest() != expected:
+                raise ValueError(f"Historical inference implementation hash mismatch: {name}")
+            current_implementation[name] = sha256(safe_child(ROOT, name))
+    for field in ("supporting_artifact_sha256",):
+        for name, expected in previous[field].items():
+            if sha256(contained(ASSETS / name, ASSETS)) != expected:
+                raise ValueError(f"Reused supporting artifact hash mismatch: {name}")
+    PROVENANCE["historical_implementation_revision"] = HISTORICAL_REVISION
+    PROVENANCE["historical_evidence_sha256"] = dict(historical_hashes)
+    PROVENANCE["evidence_sha256"] = current_hashes
+    PROVENANCE["current_recorded_implementation_sha256"] = current_implementation
+    PROVENANCE["integration_provenance"] = integration
+    PROVENANCE["evidence_reuse"] = {
+        "historical_metrics_unchanged": True,
+        "training_performed": False,
+        "qualitative_inference_replayed": False,
+        "current_code_revalidated": False,
+        "implementation_scope": "Only the hashes recorded by the original runs; not a complete runtime source closure",
+        "allowed_summary_metadata_changes": ["integration_provenance", "config_path_relocation"],
     }
 
 
@@ -233,8 +304,42 @@ def planned_figures() -> None:
     chain("transfer", [["视觉预训练", "S₀ 几何源", "普通偏振源", "可信偏振源"], ["完整冻结 E：stem / 集合 / probe / 融合 / 归一化状态"], ["新目标头：1%、5%、10%、25%、100% 数据"], ["权重哈希不变 / 无编码器梯度 + 质量与资源取舍"]], "正式几何源冻结迁移质量尚待验证", ["polar_representation/src/polrep/frozen_transfer.py", "polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md"], height=2.3)
     chain("measurement", [["暗场 / 平场 / 旋转偏振片 / 重复采集"], ["黑电平 b、响应 A、噪声 Σᵢ、阵列相位与坏点"], ["WLS Stokes", "Jacobian 协方差", "有符号 q/u + 支持"], ["原线性观测留存 → 分析器重投影与失效诊断"]], "实机标定为拟执行；WLS 与不确定度传播软件已实现", ["polar_representation/src/polrep/polar_input.py", "hardware/dual_mode_v6_design_plan.md"], height=2.35)
     chain("geometry_chain", [["预测法向 + 真实射线 + 可信度 / 边界"], ["透视 log-depth 积分", "每连通区域真实尺度锚"], ["轴向深度 z → 相机可见点云 → 独立扫描参考"], ["法向 / 深度 / 点到面 / 断层 / 风险—覆盖"]], "单视角可见表面；无真实锚时报告相对结果或无效", ["polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md", "文献[38–42]"], height=2.35)
-    chain("platform", [["一台 DoFP 相机 + 带键卡匣 + 公共底架 / 灯架"], ["A：θ=45°、φ=45°，向内\n近距可见表面", "B：球顶朝外 +Z\n长焦去散射"], ["相机 / 镜头 / 灯 / 分析器参考统一标定"], ["每帧绑定工位、灯态、介质、标定与采集配置"]], "两工位互斥切换；图为概念拓扑，真实设备与光学指标待冻结", ["hardware/dual_mode_v6_design_plan.md"], height=2.45)
+    platform_figure()
     chain("lighting_attribution", [["灯关 × S₀", "灯关 × 偏振"], ["灯开 × S₀", "灯开 × 偏振"], ["G(L)=ErrS₀(L)−ErrPol(L)；ΔG=G(on)−G(off)"], ["固定曝光 / 功率 + 匹配线性计数 + 对象级配对统计"]], "同底座、同头、同预算；区分一般 SNR 收益与偏振相对收益", ["开题报告 v3 研究方案", "hardware/dual_mode_v6_design_plan.md"], height=2.3)
+
+
+def platform_figure() -> None:
+    sources = [
+        "hardware/cad/polycamera_concept_v7_manifest.json",
+        "hardware/coordinate_convention.md",
+        "hardware/turntable/integration_and_acceptance.md",
+        "hardware/dual_mode_v6_design_plan.md",
+    ]
+    chain("platform", [
+        ["一台 PHX050S-QC DoFP 相机 + 带键卡匣 + 公共底架 / 灯架"],
+        ["v7 A：相机 θ=45°、φ=45°固定\n样件8×45°分度，每姿态 K=1", "冻结 v6 B：球顶朝外 +Z\n50 mm远距，互斥快换"],
+        ["X-USBDC分度 / 稳定 → LUCID SDK曝光；标定独立验收"],
+        ["每帧绑定相机工位 / 样件姿态 / 灯态 / 介质 / 标定哈希"],
+    ], "概念拓扑；整机 max|e|+U≤0.05° 待验收，八姿态不证明360°融合。", sources, height=2.45)
+    PROVENANCE.setdefault("hardware_source_sha256", {}).update({
+        name: sha256(safe_child(ROOT, name)) for name in sources
+    })
+    evidence = [
+        "hardware/cad/polycamera_concept_v7_manifest.json",
+        "hardware/cad/polycamera_concept_v7_mode_a.json",
+        "hardware/cad/polycamera_concept_v7_mode_a_generation_report.json",
+        "hardware/cad/polycamera_concept_v7_mode_a_assembly_report.json",
+        "hardware/cad/polycamera_concept_v7_mode_a_step_verification.json",
+        "hardware/cad/polycamera_concept_v7_mode_a_assembly.SLDASM",
+        "hardware/cad/polycamera_concept_v7_mode_a_assembly.step",
+        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.json",
+        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.mp4",
+        "hardware/simulation/speos/optical_baseline_v1.json",
+        "hardware/simulation/speos/mode_b_descattering_construction_v1.json",
+    ]
+    PROVENANCE["hardware_source_sha256"].update({
+        name: sha256(safe_child(ROOT, name)) for name in evidence
+    })
 
 
 def markdown_table(headers: list[str], rows: list[list[object]]) -> str:
@@ -684,11 +789,11 @@ def inference_figures(k1, physics, reps, robust, *, device_preference="auto") ->
     TABLES["qualitative_protocol"] += "\n| 本次定性推理 | " + PROVENANCE["inference_environment"]["device_name"] + " | — | " + ("CUDA BF16，FP32指标" if device.type == "cuda" else "CPU FP32；定量统计沿用原CUDA BF16") + "；未重新训练 |"
 
 
-def hardware_and_timeline() -> None:
+def hardware_and_timeline(*, include_timeline: bool = True) -> None:
     images = []
     sources = []
-    for mode in ("a", "b"):
-        source = safe_child(ROOT, f"hardware/drawings/polycamera_concept_v6_mode_{mode}_assembly_isometric.png")
+    for version, mode in (("v7", "a"), ("v6", "b")):
+        source = safe_child(ROOT, f"hardware/drawings/polycamera_concept_{version}_mode_{mode}_assembly_isometric.png")
         with Image.open(source) as image:
             image = image.convert("RGB")
             difference = ImageChops.difference(image, Image.new("RGB", image.size, "white"))
@@ -697,9 +802,14 @@ def hardware_and_timeline() -> None:
             images.append(np.asarray(image))
         sources.append(str(source.relative_to(ROOT)))
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.0), layout="constrained")
-    for ax, image, title in zip(axes, images, ("A：固定斜向近距", "B：球顶朝外远距")):
+    for ax, image, title in zip(axes, images, ("v7 A：固定相机 + 八姿态转台", "冻结 v6 B：球顶朝外远距")):
         show(ax, image); ax.set_title(title)
-    save(fig, "hardware_cad", sources, "既有 v6 CAD 机械概念装配图")
+    save(fig, "hardware_cad", sources, "v7 模式 A 与冻结 v6 模式 B 的机械概念装配图")
+    PROVENANCE.setdefault("hardware_source_sha256", {}).update({
+        name: sha256(safe_child(ROOT, name)) for name in sources
+    })
+    if not include_timeline:
+        return
     fig, ax = plt.subplots(figsize=(6.4, 2.6), layout="constrained")
     labels = ("设备 / 标定 / 参考", "共享结构与输入归因", "可信尺度几何", "照明与双工位实测", "完整冻结与恢复", "整合 / 投稿 / 学位论文")
     spans = ((0, 3), (2, 4), (4, 7), (0, 10), (10, 4), (14, 4))
@@ -779,6 +889,8 @@ def renumber_references(text: str) -> str:
 
 
 def assemble() -> None:
+    # Text/figure changes invalidate the preceding binary-artifact acceptance.
+    PROVENANCE.pop("artifacts", None)
     template = safe_child(REPORT, "opening_report_v3_body.md").read_text(encoding="utf-8")
     def table(match):
         name = match.group(1)
@@ -805,7 +917,7 @@ def assemble() -> None:
     PROVENANCE["figure_table_count"] = PROVENANCE["figure_count"] + PROVENANCE["table_count"]
     PROVENANCE["generation_input_sha256"] = {
         str(source.relative_to(REPORT)): sha256(source)
-        for source in (Path(__file__).resolve(), REPORT / "opening_report_v3_body.md", REPORT / "紧凑偏振三维开题报告-v2.md")
+        for source in (Path(__file__).resolve(), REPORT / "build_opening_report.py", REPORT / "verify_opening_report_v3.py", REPORT / "opening_report_v3_body.md", REPORT / "紧凑偏振三维开题报告-v2.md")
     }
     PROVENANCE["supporting_artifact_sha256"] = {
         name: sha256(contained(ASSETS / name, ASSETS))
@@ -824,7 +936,20 @@ def assemble() -> None:
     sources += "\n## 原始 v3 第一章处理记录\n\n保留原封面及第一章论述与三个方向顺序；全文引用按首次出现重编号。仅作以下文字修正，原 DOCX 未覆盖：\n\n| 原文 | 完整版文字 |\n|---|---|\n"
     for original, corrected in PROVENANCE["first_chapter"]["minor_text_corrections"].items():
         sources += f"| {original} | {corrected} |\n"
-    sources += "\n复现：在仓库根目录使用离线 polrep 环境执行生成脚本；`--device cpu` 重放本次 FP32 定性推理，`--assemble-only` 只重组已有图表与正文。实机精度、多帧质量、完整冻结迁移及 Speos 结果仍按报告中的阶段状态解释。\n"
+    if "evidence_reuse" in PROVENANCE:
+        sources += ("\n## 历史结果与当前实现边界\n\n"
+                    f"本次复用提交`{HISTORICAL_REVISION}`对应的历史数值与CPU FP32定性图，未重新训练或重放推理。"
+                    "`verified_inference_implementation`和`historical_evidence_sha256`按该提交的Git blob核验；"
+                    "这些是原运行记录的哈希，不补称为完整源码闭包。`evidence_sha256`记录当前证据文件，"
+                    "其中两个汇总仅增加历史／当前状态说明及配置路径迁移，全部历史结果内容核对不变。"
+                    "`current_recorded_implementation_sha256`单列整合后对应源码哈希，"
+                    "`current_code_revalidated=false`表示未复验完整18／24-run。\n\n"
+                    "`--assemble-only --refresh-hardware`只重组正文，并更新v7 A／冻结v6 B装配图和采集拓扑；"
+                    "硬件源文件哈希见`hardware_source_sha256`。完整历史推理重放必须使用原提交的源码与冻结环境，"
+                    "当前源码的严格审计会拒绝直接把旧运行当作新实现复验。\n")
+    else:
+        sources += "\n复现：在仓库根目录使用离线 polrep 环境执行生成脚本；`--device cpu`在与记录源码一致的环境重放FP32定性推理，`--assemble-only`只重组已有图表与正文。\n"
+    sources += "\n实机精度、多帧质量、完整冻结迁移及Speos结果仍按报告中的阶段状态解释。\n"
     (ASSETS / "SOURCES.md").write_text(sources, encoding="utf-8")
     print(f"Assembled {path}: {PROVENANCE['figure_count']} figures + {PROVENANCE['table_count']} tables", flush=True)
 
@@ -832,8 +957,11 @@ def assemble() -> None:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assemble-only", action="store_true", help="Reuse generated figures and tables to rebuild the text")
+    parser.add_argument("--refresh-hardware", action="store_true", help="With --assemble-only, update the platform and CAD figures without inference")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto", help="Use CUDA only when at least 2 GiB is free in automatic mode")
     args = parser.parse_args()
+    if args.refresh_hardware and not args.assemble_only:
+        parser.error("--refresh-hardware requires --assemble-only")
     if not ASSETS.parent.is_dir(): raise ValueError("Report image parent is missing")
     ASSETS.mkdir(exist_ok=True)
     contained(ASSETS, REPORT)
@@ -841,6 +969,12 @@ def main():
         previous = read_json(ASSETS / "manifest.json")
         PROVENANCE.update(previous); FIGURES.update(previous["figures"]); PROVENANCE["figures"] = FIGURES
         TABLES.update(read_json(ASSETS / "numeric_tables.json")["tables"])
+        audit_reused_evidence(previous)
+        if args.refresh_hardware:
+            configure_font()
+            platform_figure()
+            hardware_and_timeline(include_timeline=False)
+            PROVENANCE["evidence_reuse"]["updated_figures"] = ["platform", "hardware_cad"]
     else:
         configure_font()
         k1 = read_json(EVIDENCE / "shared_encoder_k1_summary_v1.json")

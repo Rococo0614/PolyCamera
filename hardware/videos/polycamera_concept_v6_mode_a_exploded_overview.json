@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-15T06:40:45.552738+00:00",
+  "source_assembly": "hardware/cad/polycamera_concept_v6_mode_a_assembly.SLDASM",
+  "source_assembly_sha256": "1848323934af813b569eeba5dc89ae5305baf869b1c5702f697e6b1de463903a",
+  "source_frame_manifest": "outputs/cad_video/polycamera_concept_v6_mode_a/solidworks_frame_manifest.json",
+  "source_frame_manifest_sha256": "0b925a88f8c299e15e71c59c54d198c7e074ec59f4d0e3b5ac97449278dd769d",
+  "source_frame_set_sha256": "028ceeed601f746d99e11ea5c74501ddcfc3e41ad89e55c0e399e501551e14e5",
+  "state": "mode_a",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frame_count": 1050,
+  "duration_seconds": 35.0,
+  "codec": "H.264 / yuv420p",
+  "audio": false,
+  "solidworks_explosion_frame_count": 91,
+  "video": {
+    "path": "hardware/videos/polycamera_concept_v6_mode_a_exploded_overview.mp4",
+    "size_bytes": 12038523,
+    "sha256": "6c0721e4e080fe74bde7a093f205889aefd31fa2f3651b3993d1024c964a49bd"
+  },
+  "poster": {
+    "path": "hardware/videos/polycamera_concept_v6_mode_a_exploded_overview.poster.png",
+    "size_bytes": 745459,
+    "sha256": "237cfe79a9c906712ae1a7de8d0e4292a0b6e30d3f83262675022fd305617a33"
+  },
+  "segments": [
+    "title",
+    "assembled_overview",
+    "exploded_motion",
+    "component_identification",
+    "structural_core",
+    "reassembly",
+    "isometric_front_top_views",
+    "design_status"
+  ],
+  "engineering_boundary": "Concept design only; not a fabrication release.",
+  "view_mapping": "SolidWorks Top = device front; SolidWorks Front = device top/plan."
+}

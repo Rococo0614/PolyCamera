@@ -11,7 +11,7 @@
 在仓库根目录复用已生成图表并重建正文、DOCX/PDF：
 
 ```bash
-python demo/pre_unit/make_opening_report_v3.py --assemble-only
+python demo/pre_unit/make_opening_report_v3.py --assemble-only --refresh-hardware
 python demo/pre_unit/build_opening_report.py \
   --markdown demo/pre_unit/开题报告_v3_完整版.md \
   --reference "demo/pre_unit/硕士生选题报告样稿-202111修订(2025).docx" \
@@ -22,7 +22,22 @@ python demo/pre_unit/build_opening_report.py \
 
 v3生成器使用polrep/PyTorch环境。保存的定性图来自原提交代码和固定checkpoint的CPU FP32推理，
 定量结果沿用原CUDA BF16运行；整合后的源码修复不自动构成历史18/24-run的复验。
+`--refresh-hardware`只更新v7模式A／冻结v6模式B的装配与采集拓扑图。历史实现与证据哈希按
+`ee664daf088ec3efd173bc2a40661e63f96d3aa5`的Git blob验证，当前源码哈希和证据文件另列；
+两个汇总只允许历史／当前状态元数据与配置路径迁移，历史结果内容必须一致。
 修改正文或图表后必须重新核验实际PDF页数、72个图表标题、原生公式、目录目标页和来源哈希。
+
+在已存在的临时目录中运行独立验收并记录最终二进制哈希：
+
+```bash
+POLYCAMERA_REPORT_TEMP=/tmp/bluecode python demo/pre_unit/verify_opening_report_v3.py \
+  --artifacts --render --record
+```
+
+验收器从整合前提交`1aa6895e861a30096cfb92c9b04bd4a8c5171279`核对原v3、reference和v2
+工作文件的字节；同时检查历史／当前证据、checkpoint、引用、图表、目录实际目标页及Word／PDF
+内容。机器核验结果输出为临时目录中的`pre_unit_v3_checks.json`，联系图用于最终视觉检查。
+`--record`仅在全部检查通过后将实际页数、公式数、产物哈希和原始输入哈希写入manifest。
 
 ## 历史v2发布快照
 

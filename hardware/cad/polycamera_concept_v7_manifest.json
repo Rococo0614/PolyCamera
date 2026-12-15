@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "design_family": "polycamera_concept_v7",
+  "status": "mode_a_modular_concept",
+  "authoritative_state": "polycamera_concept_v7_mode_a",
+  "scope_change": {
+    "decision": "formal_motorized_turntable",
+    "angle_acceptance": "maximum_absolute_error_at_each_45_degree_station_lte_0_05_deg",
+    "selected_stage": "Zaber X-RST120AK-DE50",
+    "mode_b_status": "unchanged_v6_reference_only"
+  },
+  "v6_frozen_baseline": {
+    "git_commit": "1efa51ab63abfe9b622a7de85e848336c275b13d",
+    "files_sha256": {
+      "polycamera_concept_v6_mode_a.SLDPRT": "85eb8e3d7b95e1dedbf83b9ff7de19ec1dc4ecf71717c8370146e4d99be5912c",
+      "polycamera_concept_v6_mode_a_accessories.SLDPRT": "4493fe3b0cd7f818bcbb6cad489f3120a776ec832770f144f0cd7b9064766104",
+      "polycamera_concept_v6_mode_a_assembly.SLDASM": "1848323934af813b569eeba5dc89ae5305baf869b1c5702f697e6b1de463903a",
+      "polycamera_concept_v6_mode_a.json": "68faf9fe39198d3f61e0048043818d70f978f253a20b1084d161db07ecb8a513",
+      "polycamera_concept_v6_manifest.json": "b766d688d1ef9159c6d041000de6ae0835f0cd0a803d7e9b5941c6486dc0ca59"
+    }
+  },
+  "retained_oem_files_sha256": {
+    "vendor/LUCID_PHX24_C_RJ45_613-563-B.SLDPRT": "873d22fe8ada5db2963a4e1145f391146447e43702e0a70147ac9d8879496320",
+    "vendor/CCS_LDR2-90SW2.SLDPRT": "3a872776d5ac0420143da381fd66f9a3b5bb96a0e52303e1a0ef2b614ee92100",
+    "vendor/TPL_TSPOT4_head_bracket.SLDPRT": "4ab4a8d025fb3ec9753f5efcdde6bf998e85d29766ca32c884d28da54f1975c1",
+    "vendor/TPL_TSPOT4_controller.SLDPRT": "f9c2cefdcf837d1e4e8d0b5dc7e865ba22dbcf5070834f03ec5e2a02a134491a"
+  },
+  "vendor_stage": {
+    "manufacturer": "Zaber Technologies",
+    "part_number": "X-RST120AK-DE50",
+    "source_step": "vendor/Zaber/X-RST120AK-DE50.step",
+    "source_step_url": "https://www.zaber.com/fs/series/X-RST-DE/7/docs/X-RST120AK-DE50.step",
+    "source_step_sha256": "aeb82a43e9777dc8072dad6a0168c6bb356abb8adf9c324681a5f3acb7da809c",
+    "source_native_assembly_url": "https://www.zaber.com/fs/series/X-RST-DE/7/docs/X-RST120AK-DE50.sldasm",
+    "source_native_assembly_sha256": "272e039809b788a5d1fa29dda359824f41d60db47e98c115aafd487b082d68bd",
+    "source_drawing_url": "https://www.zaber.com/fs/series/X-RST-DE/7/docs/X-RST-DE.png",
+    "source_drawing_sha256": "57d258d967096e9f2d84249318e9c86647f078ed50c217343eb407db9c390878",
+    "cad_status": "official_step_converted_to_local_solidworks_part",
+    "local_rotation_axis": "+Y",
+    "local_table_top_center_mm": [0.0, 50.0, 0.0],
+    "world_table_top_center_mm": [0.0, 0.0, -52.0],
+    "assembly_transform": {
+      "local_x_world": [-1.0, 0.0, 0.0],
+      "local_y_world": [0.0, 0.0, 1.0],
+      "local_z_world": [0.0, 1.0, 0.0],
+      "translation_mm": [0.0, 0.0, -102.0]
+    }
+  },
+  "custom_component_ids": [
+    "FRAME_BASE_V7",
+    "FRAME_OPTICAL_DOME_V7",
+    "CAMERA_RECEIVERS_V7",
+    "LIGHT_GIMBALS_V7",
+    "CONTROLLER_PANELS_V7",
+    "STATE_ACCESSORIES_MODE_A_V7",
+    "TURNTABLE_BASE_ADAPTER_V7",
+    "TURNTABLE_LOAD_PLATE_V7",
+    "TURNTABLE_LOCATORS_V7",
+    "FASTENERS_TURNTABLE_BASE_M6_V7",
+    "FASTENERS_LOAD_PLATE_M6_V7",
+    "FASTENERS_ADAPTER_FRAME_M8_V7"
+  ],
+  "component_files": {
+    "FRAME_BASE_V7": "polycamera_v7_frame_base.SLDPRT",
+    "FRAME_OPTICAL_DOME_V7": "polycamera_v7_frame_optical_dome.SLDPRT",
+    "CAMERA_RECEIVERS_V7": "polycamera_v7_camera_receivers.SLDPRT",
+    "LIGHT_GIMBALS_V7": "polycamera_v7_light_gimbals.SLDPRT",
+    "CONTROLLER_PANELS_V7": "polycamera_v7_controller_panels.SLDPRT",
+    "STATE_ACCESSORIES_MODE_A_V7": "polycamera_v7_mode_a_accessories.SLDPRT",
+    "TURNTABLE_BASE_ADAPTER_V7": "polycamera_v7_turntable_base_adapter.SLDPRT",
+    "TURNTABLE_ZABER_XRST120AK_DE50": "vendor/Zaber/X-RST120AK-DE50.SLDPRT",
+    "TURNTABLE_LOAD_PLATE_V7": "polycamera_v7_turntable_load_plate.SLDPRT",
+    "TURNTABLE_LOCATORS_V7": "polycamera_v7_turntable_locators.SLDPRT",
+    "FASTENERS_TURNTABLE_BASE_M6_V7": "polycamera_v7_fasteners_turntable_base_m6.SLDPRT",
+    "FASTENERS_LOAD_PLATE_M6_V7": "polycamera_v7_fasteners_load_plate_m6.SLDPRT",
+    "FASTENERS_ADAPTER_FRAME_M8_V7": "polycamera_v7_fasteners_adapter_frame_m8.SLDPRT"
+  },
+  "assembly_rules": {
+    "top_level_component_count": 23,
+    "retained_v6_oem_component_count": 10,
+    "removed_v6_components": [
+      "polycamera_concept_v6_mode_a.SLDPRT",
+      "polycamera_concept_v6_mode_a_accessories.SLDPRT"
+    ],
+    "custom_parts_are_world_positioned": true,
+    "fastener_geometry_status": "nominal_visual_proxy_pending_released_holes_and_lengths"
+  },
+  "manufacturing_boundary": "The assembly hierarchy and official stage interface are traceable, but custom-part drawings, hole tolerances, screw engagement, material certificates and cable-service validation remain release gates."
+}

@@ -1,12 +1,12 @@
 # Turntable Integration And Acceptance
 
-Status: HOLD - retained for a future automated indexing extension
-Applies to: optional Oriental DC DGM and Zaber DE50 alternatives
+Status: ACTIVE V7 DESIGN INPUT - selected Zaber package; production release requires all acceptance gates
+Applies to: PolyCamera v7 Mode A with integrated `X-RST120AK-DE50`
 Related decision: [`README.md`](README.md)
 
-The current single-exposure apparatus uses a fixed specimen plate and repeatable fixture. Do not implement this controls design unless the project scope is formally expanded to automated indexing.
+PolyCamera v7 Mode A keeps the camera fixed and indexes the specimen through eight 45 deg poses. One stationary DoFP exposure is acquired after each accepted move and settling interval. Mode B remains the unchanged v6 reference.
 
-The baseline is `DGM130R-AZAK` plus `AZD-KD`, with a PC controlling stored positions over Modbus RTU. The neighboring `azd_kd_*_v1.csv` files match this architecture but remain unreleased parameter drafts; do not load them before review and bench validation.
+The baseline is `X-RST120AK-DE50` plus `X-USBDC`, with a PC controlling motion through the Zaber ASCII protocol or supported Motion Library and triggering through the LUCID SDK. The neighboring `azd_kd_*_v1.csv` files are frozen historical DGM drafts and must not be loaded into the selected system.
 
 ## Safety Boundary
 
@@ -17,11 +17,11 @@ Do not use a PC command, Modbus state, normal driver I/O, or standard PLC output
 ## Common Control Topology
 
 ```text
-PC -- USB / isolated RS-485 / Modbus RTU --> AZD-KD --> DGM130R-AZAK
- |                                               |
- | GigE/PoE and LUCID SDK                        +--> optional isolated DOUT trigger
- v                                               |                 |
-LUCID camera <-----------------------------------+-----------------+
+PC -- USB / X-USBDC / Zaber protocol ----------> X-RST120AK-DE50
+ |
+ | GigE/PoE and LUCID SDK software trigger
+ v
+LUCID camera
 ```
 
 The PC is the baseline motion and trigger arbiter. A PLC may replace the host-side sequencing for production use, but it is not required to select or bench the actuator. A camera trigger is permitted only when all of these are true:
@@ -32,7 +32,24 @@ The PC is the baseline motion and trigger arbiter. A PLC may replace the host-si
 - The validated settling interval has elapsed without motion becoming active again.
 - The camera is armed and the preceding frame has been accounted for.
 
-Record commanded angle, motion sequence ID, trigger sequence ID, frame ID, PLC timestamps, camera timestamp, and alarm state together. This binding is required to prevent an image from being assigned to the wrong orientation.
+Record commanded angle, controller-reported angle, turntable station ID, motion sequence ID, trigger sequence ID, frame ID, host timestamps, camera timestamp, homing cycle ID, approach direction, and warning/alarm state together. This binding is required to prevent an image from being assigned to the wrong specimen orientation.
+
+## Station Contract
+
+The release record must define the physical fixture zero before data collection. With world `+Z` as the rotation axis, positive rotation follows the right-hand rule used in `../coordinate_convention.md`.
+
+| Station ID | Commanded angle |
+| --- | ---: |
+| `TT00` | 0 deg |
+| `TT01` | 45 deg |
+| `TT02` | 90 deg |
+| `TT03` | 135 deg |
+| `TT04` | 180 deg |
+| `TT05` | 225 deg |
+| `TT06` | 270 deg |
+| `TT07` | 315 deg |
+
+Use monotonic positive indexing in production where practical, followed by a separately validated wrap move to `TT00`. Record commanded, controller-reported, and external-metrology angles as distinct values. Home after startup unless the exact purchased configuration is proven to retain an accepted absolute reference through power cycles.
 
 ## Optional PLC And Trigger Hardware
 
@@ -89,7 +106,7 @@ Use a 10 ms trigger pulse for commissioning. It is a system design value, not a 
 
 Optional exposure feedback uses camera pin 7, `OPTO OUT / Line1`, configured as `ExposureActive`. Design its pull-up and PLC input interface from the exact camera output manual; do not connect it directly based only on the public application-note example.
 
-## Oriental DGM Baseline
+## Historical Oriental DGM Alternative
 
 ### Functional architecture
 
@@ -146,9 +163,9 @@ Set identical baud, parity, stop-bit, and address parameters at both ends. The d
 
 Set the `IN-POS` range as tightly as stable for operation and record the value. It is a controller-state threshold, not an external accuracy measurement. `DELAY-BSY` can be logged for diagnostics, but one host timer must remain the single owner of imaging settle time.
 
-## Zaber Alternatives
+## Selected Zaber Baseline
 
-### Recommended PC-owned path
+### PC-owned path
 
 ```text
 PC -- X-USBDC / Zaber ASCII or Motion Library --> X-RST120AK stage
@@ -163,7 +180,7 @@ The integrated `X-RST120AK-DE50` has no discrete electrical I/O. If the trigger 
 
 ## Power Budget
 
-### Oriental 24 VDC rail
+### Historical Oriental 24 VDC rail
 
 The `AZD-KD` manual requires at least 3.55 A for the DG130 without a brake. `NDR-120-24` is a 24 V, 5 A, 120 W candidate and leaves 1.45 A nominal margin before derating or auxiliary loads. It is not released because the driver manual requires reinforced insulation between the supply primary and secondary, while the reviewed public power-supply data does not state that classification explicitly. Obtain written evidence or select a supply that explicitly declares it.
 
@@ -221,21 +238,21 @@ Instrumentation: calibrated autocollimator, polygon/encoder standard, or equival
 5. Repeat after three complete power cycles and re-home operations.
 6. Repeat with the 5 kg qualification load and worst approved CG offset.
 
-Repeatability pass criterion: peak-to-peak result at each station at most 0.05 deg, with no missed or false-complete move.
+Supporting repeatability criterion: peak-to-peak result at each station at most 0.05 deg, with no missed or false-complete move. Record the achieved value; passing repeatability alone does not satisfy v7.
 
-Absolute branch pass criterion: maximum absolute error from each commanded 45 deg station at most 0.05 deg, including both approach directions and power-cycle tests. Apply measurement uncertainty conservatively. The E03 is not eligible for this branch based on its 0.16 deg published accuracy.
+Governing v7 pass criterion: at every commanded 45 deg station, `max(abs(measured error)) + U <= 0.05 deg`, where `U` is the predeclared expanded measurement uncertainty for the accepted metrology method. Apply this guard band to production-direction, reverse-approach, loaded, and power-cycle tests. The E03 is not eligible because its published accuracy is 0.16 deg.
 
 ### E. Settling and trigger timing
 
-Use an oscilloscope or logic analyzer on the host/PLC trigger command, trigger-interface output, and camera `ExposureActive`. Use the actual exposure and lighting configuration.
+For the selected software-trigger baseline, capture host monotonic timestamps for move completion, settling release, SDK trigger request, frame receipt, and the camera timestamp/frame ID. Use the actual exposure and lighting configuration.
 
 - Determine the shortest settling time for which angular motion and image registration remain inside acceptance limits.
 - Add documented production margin and store the result as `T_SETTLE_VALIDATED`.
-- Verify the actual camera input voltage, current, polarity, and off-state level.
-- Verify the 10 ms commissioning pulse is accepted once and only once.
-- Reduce or change the pulse only after LUCID's exact limit is documented and scope-tested.
-- Confirm no trigger is produced during motion, alarm, safety-open, startup, shutdown, or communications timeout.
-- Measure trigger-to-ExposureActive latency and jitter on the purchased camera; do not substitute the public PHX050S-PC example.
+- Verify each accepted SDK request produces exactly one frame with the expected sequence ID and no stale buffered frame.
+- Confirm no SDK trigger request is issued during motion, warning/alarm, safety-open, startup, shutdown, or communications timeout.
+- Measure SDK-request-to-frame latency and jitter on the purchased camera and host configuration; do not substitute a public example from another order code.
+
+If a hardware-trigger branch is later approved, additionally use an oscilloscope or logic analyzer on the host/controller command, trigger-interface output, and camera `ExposureActive`. Verify actual Line0 voltage, current, polarity, off-state level, and pulse timing; use 10 ms only as an initial commissioning pulse, and require exactly one accepted frame per pulse. These electrical tests are not gates for the selected SDK-only baseline.
 
 ### F. Endurance and data binding
 
@@ -252,4 +269,4 @@ Pass criteria:
 
 ### G. Release record
 
-The release record must state which angle branch was accepted, identify the exact package and camera, list all non-default settings, include the approved electrical and machining drawings, and give the next calibration due date. Any change to plate, fixture, actuator/stage, driver parameters, camera firmware, trigger interface, or control timing requires impact review and potentially re-acceptance.
+The release record must identify the exact DE50 package and camera, state the external-metrology method and uncertainty guard band, list all non-default settings, include the approved electrical and machining drawings, and give the next calibration due date. Any change to plate, fixture, stage, controller parameters, camera firmware, trigger interface, station contract, or control timing requires impact review and potentially re-acceptance.

@@ -6,28 +6,36 @@
 
 | 检查项 | 最终结果 |
 |---|---|
-| PDF 实际总页数 | 43 页，A4 |
-| 正文起始与页码 | PDF 第 4 页开始，正文页码 1—40；目录使用罗马页码 |
+| PDF 实际总页数 | 45 页，A4 |
+| 正文起始与页码 | PDF 第 4 页开始，正文页码 1—42；目录使用罗马页码 |
 | 图表数量 | 36 图＋36 表＝72；复合图按一个图号计数 |
-| 图表数／PDF 总页数 | 72／43＝1.674419，满足 1.5—2 倍要求 |
+| 图表数／PDF 总页数 | 72／45＝1.6，满足 1.5—2 倍要求 |
 | 原封面 | 文字与表格内容核验通过 |
 | 第一章论述 | 保留；10 条已记录文字修正、8 组引用映射核验通过 |
 | 参考文献 | 53 条，首次引用顺序与编号核验通过 |
 | 自动目录 | 50 个条目及实际目标页核验通过 |
-| PDF 图表标题 | 72 个完整标题核验通过 |
-| Word 公式 | 63 个原生公式，转换前后数学内容逐式一致 |
+| PDF 图表标题 | 72 个完整标题核验通过；每个标题完整位于单页 |
+| Word 公式 | 71 个原生公式，其中 9 个独立显示公式；转换前后数学内容和结构逐式一致 |
 | Word 表格 | 36 表重复表头，所有行设置不跨页拆分 |
-| 视觉检查 | 全 43 页联系图及关键网络／公式页检查完成；第四章小结完整排在章末页 |
+| 视觉检查 | 全 45 页联系图及关键网络／公式／硬件页检查完成；第四章小结完整排在章末页 |
 
 ## 证据核验
 
-图像、生成输入、支持文件、实现代码及冻结证据的 SHA-256 与 `manifest.json` 一致；19 个定性推理 checkpoint 哈希和 13 个保存数值表核验通过。原 v3、reference 及既有 v2 输入的哈希与验收前快照一致。图表来源、第一章修正记录及复现说明见 `SOURCES.md`。
+图像、生成输入、支持文件、16 个硬件来源文件、当前记录源码与证据的 SHA-256 与 `manifest.json` 一致；历史实现和证据按提交 `ee664daf088ec3efd173bc2a40661e63f96d3aa5` 的 Git blob 独立核验，两个整合后汇总除状态元数据和配置路径迁移外，历史结果内容不变。19 个定性推理 checkpoint 哈希和 13 个保存数值表核验通过。原 v3、reference 及既有 v2 工作文件的字节与整合前提交 `1aa6895e861a30096cfb92c9b04bd4a8c5171279` 一致。图表来源、第一章修正记录及复现说明见 `SOURCES.md`。
 
 24-run 全部损失相对任务监督的差值分别核验：质量选择 checkpoint 的几何 MAE 为 +6.329645°、散射 PSNR 为 −0.428178 dB；固定最终预算的对应差值为 +6.432940°、−0.426369 dB。报告保留负结果，并分别标明软件结果、合成诊断、机械概念和拟执行实机／冻结迁移／Speos 验证的证据状态。
 
-本轮以 `make_opening_report_v3.py --assemble-only` 重组正文，使用 `build_opening_report.py` 重建 DOCX／PDF，再执行 `/tmp/bluecode/check_pre_unit_v3.py --artifacts --render`。详细机器核验结果保存于 `/tmp/bluecode/pre_unit_v3_checks.json`。
+本轮以 `make_opening_report_v3.py --assemble-only --refresh-hardware` 复用历史数值与定性图、更新 v7 模式 A／冻结 v6 模式 B 图并重组正文，使用 `build_opening_report.py` 重建 DOCX／PDF，再执行仓库内 `verify_opening_report_v3.py --artifacts --render --record`。PDF 标题检查使用可见数学字形；公式内容和结构另由严格的原生 Word 公式签名比较核验。本轮未训练或重放推理，`current_code_revalidated=false` 继续保留。
+
+构建使用 `/usr/bin/python3` 3.10.12、Pandoc 2.9.2.1、LibreOffice 7.3.7.2 和 Noto CJK 字体；生成与独立验收使用离线 polrep 环境 Python 3.10.22。机器核验结果保存于 `/tmp/bluecode/pre_unit_v3_checks.json`，最终二进制验收和保护输入哈希同时记录于 `manifest.json`。
+
+## 硬件与媒体完整性
+
+本轮核对 v7 总装／STEP 的实际 SHA-256、5 个冻结 v6 输入及 6 个生成依赖哈希，并核对装配清单：23 组件（10 个保留 OEM 实例＋13 个新增组件），源总装 350 实体，48 项重叠均归类为概念接口，意外干涉为 0。归档 SolidWorks STEP 回读报告为 354 实体、加载错误 0、最大包络差 `0.000009 mm`、`passed=true`；这是原有回读报告的完整性核验。
+
+v6／v7 视频及海报的实际大小、SHA-256 均与媒体 JSON 一致；`ffprobe` 核对两段视频均为 H.264、1920×1080、30 fps，分别为 35 秒／1050 帧和 48 秒／1440 帧。原始厂家 CAD 按许可管理；当前 Linux 克隆缺少这些被忽略的原件，原件哈希未再次本地核验。本轮硬件核验未运行 SolidWorks 或 Speos，机械和光学实机门槛仍按报告阶段状态保留。机器结果见 `/tmp/bluecode/hardware_integration_checks.json`。
 
 ## 最终产物 SHA-256
 
-- DOCX：`e7ad27883e11cf8b44c49c655293921948ef8f1081edc00c7d84590fe33da7c2`
-- PDF：`09c51d49733179ce2a8ce91b6fdb2936f2fa4c0debe484912d1f0d5380083715`
+- DOCX：`968b120f70ef3e72ced5ea8a1d9a07e2a38bf92e401389a0dbd1ffdc07b4438c`
+- PDF：`ce9e63d5282d4e74fa35c56c289b28bc0e730ac24d53123e94e4549bebe83ba9`

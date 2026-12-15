@@ -1,34 +1,34 @@
 # Turntable Procurement Recommendation
 
-Status: HOLD - optional automation study only; not a current purchase recommendation
-Source access date: 2026-12-06
-Application: PolyCamera concept v4, horizontal sample rotation in 45 deg increments
+Status: SELECTED FOR POLYCAMERA V7 MODE A - quotation, drawing release, safety review, and acceptance remain open
+Source access date: 2026-12-15
+Application: PolyCamera v7 Mode A, horizontal sample rotation through eight 45 deg absolute-angle stations
 
-## Scope Correction
+## Scope
 
-The frozen PolyCamera research scope is single-exposure reconstruction of the camera-visible surface. It explicitly excludes a turntable mainline and full 360 deg reconstruction. The experiment protocol requires two fixed specimen poses and repeatable fixturing, but does not require automated 45 deg indexing or 0.05 deg absolute station accuracy.
+PolyCamera v7 formally adds automated specimen indexing to Mode A. The camera remains fixed at `theta=45 deg, phi=45 deg`; one stationary DoFP exposure is acquired at each of eight specimen poses. The assembled-system acceptance requirement is a maximum absolute error of `0.05 deg` at every commanded 45 deg station.
 
-Do not issue the RFQ or purchase a motorized stage for the current apparatus. First build a fixed 150 mm specimen plate with a repeatable fixture on the common structural base. Retain the comparison below only for a later automated multi-pose extension.
+This scope change does not claim full-360 reconstruction or complete-object fusion. Mode B remains the unchanged v6 reference, and all v6 CAD and evidence remain frozen. The v7 authority is `../cad/polycamera_concept_v7_manifest.json`; the current custom mechanics are modular concept geometry, not fabrication drawings.
 
 ## Decision
 
-If automated indexing is added in a later scope revision, the current individual `DGM130R-AZAK` actuator component and `AZD-KD` driver remain the best of the reviewed industrial options, subject to the mechanical and acceptance gates below. They are not the current apparatus baseline.
+The selected package is the integrated Zaber `X-RST120AK-DE50`, controlled by a PC through `X-USBDC`. Its published unidirectional accuracy is `0.01 deg`, which provides catalog margin against the `0.05 deg` system requirement. Selection is not production acceptance: the complete loaded assembly must still pass the metrology plan in `integration_and_acceptance.md`.
 
-Do not order the similarly named AC parts by mistake. `DGM130R-AZAC` requires `AZD-CD` and motor cable `CC010VZF-M`; the selected DC pair requires `AZD-KD` and `CC010VZF2-M`. The old combined listing `DGM130R-AZAK / AZD-KD` is in Oriental Motor's legacy-products category, so the BOM uses current individual listings.
+Use `RST120AK-DE50T10A + X-MCC1` only if controller-local electrical trigger outputs become mandatory. That branch is not selected because the baseline has the PC wait for motion completion and settling, then trigger the camera through the LUCID SDK.
 
-Use Zaber `X-RST120AK-DE50` instead if maximum absolute error at each 45 deg station must be guaranteed below 0.05 deg, or if the DGM underslung motor cannot be accommodated. Use `RST120AK-DE50T10A + X-MCC1` rather than the integrated stage when controller-local electrical trigger outputs are mandatory.
+`DGM130R-AZAK + AZD-KD` is retained as historical comparison only. Its published `0.05 deg` angular transmission accuracy equals the system limit and leaves no allowance for fixture error, metrology uncertainty, temperature, or assembly effects.
 
-Do not select `X-RST120AK-E03` for an absolute-angle requirement. Its repeatability is better than 0.005 deg, but its published unidirectional accuracy is 0.16 deg. It is technically viable for repeatability-only use, but costs more than the selected DGM system and has no native discrete I/O.
+Do not select `X-RST120AK-E03` for v7. Its repeatability is better than `0.005 deg`, but its published unidirectional accuracy is `0.16 deg`.
 
 Ranked result:
 
 | Rank | Package | Use case | Decision |
 | --- | --- | --- | --- |
-| 1 | Fixed plate plus repeatable fixture | Current single-view research scope | Build this first |
-| 2 | `DGM130R-AZAK` + `AZD-KD` | Future automated 45 deg indexing | Reference only; procurement on hold |
-| 3 | `X-RST120AK-DE50` | Future absolute-angle branch | Reference only; procurement on hold |
-| 4 | `RST120AK-DE50T10A` + `X-MCC1` | Future absolute accuracy plus local I/O | Reference only; procurement on hold |
-| 5 | `X-RST120AK-E03` | Future repeatability-only automation | Valid but not cost-effective here |
+| 1 | `X-RST120AK-DE50` + `X-USBDC` + `PS12S-24V30` | v7 absolute-angle indexing with PC-owned triggering | Selected; obtain mainland quotation and close release gates |
+| 2 | `RST120AK-DE50T10A` + `X-MCC1` | Absolute accuracy plus controller-local I/O | Conditional alternative; not selected |
+| 3 | `DGM130R-AZAK` + `AZD-KD` | Historical 45 deg indexing study | Rejected for the v7 absolute-error branch |
+| 4 | `X-RST120AK-E03` | Repeatability-only automation | Rejected for the v7 absolute-error branch |
+| 5 | Fixed plate plus repeatable fixture | Frozen v6 Mode A reference | Historical reference only |
 
 The package BOMs are:
 
@@ -41,22 +41,22 @@ Wiring, sequencing, power, and acceptance details are in [`integration_and_accep
 
 ### Configuration control
 
-`bom_draft_v1.csv` is superseded by the normalized BOM under `hardware/bom/`. The neighboring `azd_kd_*_v1.csv`, `dgm130r_interfaces_v1.svg`, `dgm130r_mounting_coordinates_v1.csv`, and `load_check_v1.json` apply to the selected DC architecture, but remain unreleased engineering inputs. Do not load parameters or machine parts from them until the corresponding release gates are closed.
+`../bom/turntable_zaber_de50.csv` is the selected package BOM. `bom_draft_v1.csv`, the neighboring `azd_kd_*_v1.csv`, `dgm130r_interfaces_v1.svg`, `dgm130r_mounting_coordinates_v1.csv`, and `load_check_v1.json` are frozen historical DGM inputs. Do not load their parameters or machine parts from them.
 
 ## Requirements
 
 | Requirement | Design value | Interpretation |
 | --- | ---: | --- |
-| Usable sample table | About 150 mm | Use a custom 160 mm plate to provide fixture margin |
-| Sample envelope | 120 x 80 mm | Diagonal is 144.2 mm |
+| Usable sample table | 160 mm concept plate | Final usable area depends on the released fixture and swept envelope |
+| Sample envelope | 120 mm diameter x 80 mm high | Fixture and swept envelope still require release |
 | Sample mass | Less than 5 kg, provisional | Calculations use 5 kg |
 | Mounting | Horizontal table | Rotation axis is vertical |
 | Index increment | 45 deg | Eight stations per revolution |
-| Index repeatability | At most 0.05 deg | Explicit requirement in concept v4 |
+| Index repeatability | Record during acceptance | Published DE50 repeatability is less than 0.005 deg; absolute error is the governing system criterion |
 | Axial and radial runout | At most 0.05 mm | Verify on the assembled custom plate |
-| Absolute angle error | Not specified in concept v4 | Confirm before purchase; use DE50 if it must also be <=0.05 deg |
-| Control | PC and/or PLC | Baseline is PC over isolated USB/RS-485; PLC is an optional production branch |
-| Camera trigger | External hardware trigger | Camera identity and Line0 electrical limits remain release gates |
+| Absolute angle error | At most 0.05 deg | Maximum assembled-system error at every 45 deg station, including the declared uncertainty guard band |
+| Control | PC-owned | Baseline is PC through `X-USBDC`; external PLC and controller-local I/O are unselected alternatives |
+| Camera trigger | LUCID SDK software trigger | Baseline is PC-owned; Line0 electrical limits are gates only if an optional hardware-trigger branch is approved |
 
 Repeatability, lost motion, backlash, resolution, and absolute accuracy are different specifications. They must not be substituted for one another.
 
@@ -85,11 +85,13 @@ The values below are part-specific. Generic series headlines on vendor pages can
 | Native table/top diameter | 114 mm output ring | 120 mm | 120 mm |
 | Current public motion subtotal | USD 2977 before power/communications | USD 5264 | USD 6872 |
 
-The DGM's 0.05 deg angular transmission accuracy is exactly equal to a possible 0.05 deg absolute-angle limit. It has no published margin for fixture, calibration, test-method, or temperature differences. The selection therefore relies on the documented repeatability requirement. Require vendor confirmation and an incoming absolute-angle test, or change to DE50, if absolute accuracy becomes an acceptance criterion.
+The DGM's `0.05 deg` angular transmission accuracy is exactly equal to the v7 absolute-angle limit. It has no published margin for fixture, calibration, test-method, or temperature differences and is therefore not selected. The E03 is also ineligible because its published unidirectional accuracy is `0.16 deg`.
 
-## Load Model
+## Historical Load Model And V7 Release Gap
 
-The current sizing model follows `load_check_v1.json`: a 6061-class aluminum adapter 150 mm diameter by 12 mm thick with a 62 mm aperture, a separate conservative 1 kg fixture represented as a solid 150 mm disk, and a 5 kg sample. The model includes the published DGM table inertia and evaluates both centered and 60 mm-offset sample cases.
+`load_check_v1.json` is a historical DGM comparison: a 6061-class aluminum adapter 150 mm diameter by 12 mm thick with a 62 mm aperture, a separate conservative 1 kg fixture represented as a solid 150 mm disk, and a 5 kg sample. It does not release the selected DE50 stack.
+
+Before fabrication or production use, create a DE50-specific calculation using the v7 160 mm load plate, final fixture mass, 5 kg sample, 60 mm CG offset, stage inertia, commanded acceleration, cable load, and measured settling behavior. The capacity comparison below is screening evidence only.
 
 | Quantity | Calculation result |
 | --- | ---: |
@@ -110,9 +112,9 @@ The current sizing model follows `load_check_v1.json`: a 6061-class aluminum ada
 | Tilt moment | 54.4x | 6.8x |
 | Torque at 1800 deg/s2 | 8.3x | Recalculate with Zaber inertia/acceleration |
 
-These margins do not replace acceleration sizing. Freeze the acceleration profile after a loaded move-and-settle test. The DGM's 900 deg/s figure is a nameplate ceiling, not the recommended operating speed.
+These margins do not replace acceleration sizing. Freeze the DE50 acceleration profile after a loaded move-and-settle test. The historical DGM's 900 deg/s figure is not a v7 operating target.
 
-The draft DGM profile uses 180 deg/s and 720 deg/s2, giving a theoretical 0.5 s triangular 45 deg move before settling and control latency. The ideal constant-speed time for 45 deg is 1.875 s at the Zaber 24 deg/s maximum. Neither value is a cycle-time commitment; freeze acceleration and settling only after loaded testing.
+The historical DGM profile used 180 deg/s and 720 deg/s2. The ideal constant-speed time for 45 deg is 1.875 s at the Zaber 24 deg/s maximum. Neither value is a cycle-time commitment; freeze acceleration and settling only after loaded testing.
 
 Operate the index sequence in one direction where possible: 0, 45, 90, 135, 180, 225, 270, and 315 deg, followed by the validated wrap procedure. This reduces reversal sensitivity. Acceptance testing must still include both approach directions if bidirectional operation is required.
 
@@ -120,21 +122,20 @@ Operate the index sequence in one direction where possible: 0, 45, 90, 135, 180,
 
 ### Common top plate
 
-Preliminary, not-for-machining requirements:
+The v7 concept currently uses the following preliminary, not-for-machining geometry:
 
 - Material: 6061-T6 aluminum or locally available equivalent with material certificate.
-- Finished diameter: 150 mm baseline; evaluate 160 mm if fixture clearance is needed and the CAD envelope permits it.
-- Finished thickness: 12 mm baseline; re-size after final stiffness and fastener checks.
+- Finished diameter and thickness: 160 x 12 mm; re-size only through controlled design review.
 - Face flatness and mounting-face parallelism target: 0.02 mm or better.
 - Assembled axial and radial TIR acceptance: 0.05 mm maximum.
-- Retain the concept's three 6 mm locator pins on 66 mm radius only after the sample fixture is reviewed.
+- Retain the concept's three 6 mm locator pins on 68 mm radius only after the sample fixture is reviewed.
 - Mask precision locating faces if the plate is black anodized.
 - Maintain the top surface at the current world Z coordinate so the measurement center remains 40 mm above the stage.
 - Produce a package-specific native CAD drawing before machining. Do not machine from this report.
 
-A 150 mm plate leaves only `(150 - 144.2) / 2 = 2.9 mm` radial clearance around the sample diagonal. A 160 mm plate raises this to about 7.9 mm. Select between them from the actual fixture, not from the sample envelope alone.
+The 160 mm plate is the v7 concept baseline. Its fixture interface, swept sample clearance, flatness, material, locating strategy, and fastener engagement remain drawing-release gates.
 
-### DGM adapter and pedestal
+### Historical DGM adapter and pedestal
 
 The official DGM130 drawing shows:
 
@@ -163,11 +164,13 @@ The official X-RST120 drawing shows:
 - Four base mounting holes for M6 screws.
 - Overall envelope approximately 210.1 x 144.5 x 50 mm.
 
-Use four M6 holes on one documented top grid for the custom plate. Calculate screw length from the final counterbore/countersink and keep thread engagement within the 6 mm hole depth. The approximately 62 mm top-plate-plus-stage height fits within the current 104 mm vertical stack, but the 210.1 mm controller/motor plan envelope must be added to CAD and checked against the pedestal and cable route.
+The v7 concept uses four M6 table fasteners, a 160 x 12 mm load plate, and a 220 x 300 x 18 mm open-center base adapter. The official stage table top is at world `z=-52 mm`, the load-plate top remains at `z=-40 mm`, and the base-adapter top is at `z=-102 mm`. Calculate final screw lengths from released counterbores and keep engagement within the documented 6 mm table-hole depth. The official 210.1 x 144.5 x 50 mm stage envelope is present in the v7 assembly; connector access, cable bend radius, and strain relief still require physical validation.
 
 ## Control And Trigger Decision
 
-For the DGM baseline, use the PC as motion owner:
+For the selected integrated Zaber baseline, use the PC as motion and trigger-sequence owner. Connect through `X-USBDC`, wait for a successful move reply, `IDLE`, no warning, and the validated settling interval, then request exactly one frame through the LUCID SDK with the matching sequence ID.
+
+The following DGM sequence is retained only as historical reference:
 
 - Store the eight 45 deg positions in `AZD-KD` operation data.
 - Connect a Moxa `UPort 1130I` to CN6 or CN7 and use two-wire Modbus RTU.
@@ -179,9 +182,9 @@ The mini-B USB connector on `AZD-KD` is for MEXE02 setup and monitoring, not the
 
 `IN-POS` is only a state signal. Its range parameter cannot prove either 0.05 deg repeatability or 0.05 deg absolute accuracy. Those values require external metrology in the assembled system.
 
-For either integrated Zaber package, use `X-USBDC` and the PC as the primary motion path. Wait for a successful reply, `IDLE`, no warning, and the validated settling interval before triggering through the camera SDK. If an electrical output must be generated inside the motion controller, use `RST120AK-DE50T10A + X-MCC1`; the integrated `X-RST` products have no native discrete I/O.
+The integrated `X-RST120AK-DE50` has no native discrete I/O. If an electrical output must be generated inside the motion controller, reopen the architecture decision and evaluate `RST120AK-DE50T10A + X-MCC1`; do not silently substitute it into the selected BOM.
 
-Use a 10 ms hardware trigger pulse only as a commissioning value, not as a claimed LUCID minimum. The reviewed public LUCID note does not state the exact project's Line0 voltage/current thresholds or minimum pulse width. Do not release a direct or isolated interface until those values are confirmed for the purchased camera order code.
+If an optional hardware-trigger branch is approved, use a 10 ms pulse only as a commissioning value, not as a claimed LUCID minimum. The reviewed public LUCID note does not state the exact project's Line0 voltage/current thresholds or minimum pulse width. Do not release a direct or isolated interface until those values are confirmed for the purchased camera order code.
 
 The approximately 61 us trigger latency and typically less than 100 ns jitter published by LUCID apply to a measured `PHX050S-PC (IMX250MZR)` with `Trigger Latency = One Line`. They are not a guarantee for an unidentified PHX050S/PHX050S1 configuration.
 
@@ -214,21 +217,22 @@ Zaber lists 1-5 day North American lead time for both stages and warns of holida
 
 | Gate | Required closure |
 | --- | --- |
-| G1 - angle requirement | Confirm that concept v4's 0.05 deg value remains repeatability-only; select DE50 if absolute error must also be <=0.05 deg |
-| G2 - DGM fit | Update CAD for the 109 mm underslung motor and open pedestal; rerun interference review |
-| G3 - machining data | Obtain native CAD and written confirmation of the DGM 104 mm load-hole PCD and locating pins |
-| G4 - camera identity | Record exact camera order code, serial, sensor, firmware, and GPIO manual revision |
-| G5 - trigger electrical interface | LUCID confirms Line0 voltage, current, polarity, and minimum pulse; bench test the interface |
-| G6 - electrical safety | Qualified controls engineer approves PE, branch protection, power removal, E-stop, and enclosure design |
-| G7 - commercial | Receive dated mainland quote with VAT, stock, lead time, warranty, and Incoterm |
-| G8 - acceptance | Complete the loaded tests in `integration_and_acceptance.md` before production use |
+| G1 - scope and stage selection | Closed for concept design: v7 requires maximum absolute station error <=0.05 deg and selects `X-RST120AK-DE50` |
+| G2 - commercial | Receive a dated mainland quote for the exact stage, `X-USBDC`, supply, cord, VAT, stock, lead time, warranty, and Incoterm |
+| G3 - machining release | Release native drawings for the 160 mm load plate, 220 x 300 x 18 mm adapter, holes, tolerances, materials, torque, and screw engagement |
+| G4 - load and service | Complete DE50-specific inertia/acceleration sizing and validate fixture sweep, connectors, cable bend radius, strain relief, and loaded settling |
+| G5 - camera identity | Record exact camera order code, serial, sensor, firmware, and GPIO manual revision |
+| G6 - trigger interface | Baseline SDK triggering passes sequence tests; any Line0 branch requires LUCID electrical confirmation and bench validation |
+| G7 - electrical safety | Qualified controls engineer approves PE, branch protection, power removal, E-stop, guarding, and enclosure design |
+| G8 - acceptance | Complete loaded runout, guarded absolute-angle, trigger, power-cycle, and endurance tests in `integration_and_acceptance.md` |
 
 ## Mainland Procurement
 
 Request an official mainland quote rather than converting the web prices.
 
-- Oriental Motor China: <https://www.orientalmotor.com.cn/>
 - Zaber listed distributor: Onset Electro-Optics (Suzhou), Room 1702, No. 28 Laodong Road, Suzhou 215004, China; `+86-512-6866-7233`; `sales@onset-eo.com`; <https://www.onset-eo.com/contact/>
+
+Oriental Motor China remains listed in the historical comparison records only; do not request the DGM package unless the v7 stage decision is formally reopened.
 
 The RFQ must request exact suffixes, China stock, committed ship date, RMB price with VAT, freight, warranty, return restrictions, certificates, current manuals/CAD, and written technical confirmations. See [`rfq_zh-CN.md`](rfq_zh-CN.md).
 

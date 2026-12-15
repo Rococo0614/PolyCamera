@@ -375,9 +375,12 @@
       "path": "images/opening_v3/platform.png",
       "kind": "原创研究方案示意",
       "sources": [
+        "hardware/cad/polycamera_concept_v7_manifest.json",
+        "hardware/coordinate_convention.md",
+        "hardware/turntable/integration_and_acceptance.md",
         "hardware/dual_mode_v6_design_plan.md"
       ],
-      "sha256": "35a1e58b2ff84af5ca91e93ac73b384a5ca69a1177f274309ffc6f4592d2c92a"
+      "sha256": "ce1355ab939d6fd94ff93a12e19e9eaa485b8f3d871b6c4c9c6fae4e55cde800"
     },
     "lighting_attribution": {
       "path": "images/opening_v3/lighting_attribution.png",
@@ -569,12 +572,12 @@
     },
     "hardware_cad": {
       "path": "images/opening_v3/hardware_cad.png",
-      "kind": "既有 v6 CAD 机械概念装配图",
+      "kind": "v7 模式 A 与冻结 v6 模式 B 的机械概念装配图",
       "sources": [
-        "hardware/drawings/polycamera_concept_v6_mode_a_assembly_isometric.png",
+        "hardware/drawings/polycamera_concept_v7_mode_a_assembly_isometric.png",
         "hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png"
       ],
-      "sha256": "c51c8d5696260e8eb3a0a7a0be9fbea087fc974449af26add9f6ddf24decc834"
+      "sha256": "f6a2ce70ef1e05f32e9b89e424e2cb69460b9f57b11dd1ffc231d50bb4833632"
     },
     "gantt": {
       "path": "images/opening_v3/gantt.png",
@@ -609,8 +612,8 @@
     }
   },
   "evidence_sha256": {
-    "polar_representation/evidence/shared_encoder_k1_summary_v1.json": "fa3329a6beb1dad69b65746f955b0632bf9722be95a466f95b312c35607c8757",
-    "polar_representation/evidence/simulation_physics_ablation_summary_v1.json": "50b051e8855a8f3848db5277dbc50219738fc0a87dd0c4fd41bf7d0bfe002943",
+    "polar_representation/evidence/shared_encoder_k1_summary_v1.json": "f4c8ee56e91f60e4a050adb54b2b07b5a8398195605088c617246ef318cbca9a",
+    "polar_representation/evidence/simulation_physics_ablation_summary_v1.json": "8b55210630013f8dfb1f355567af8eccc99ab7b101239038b7883cfcca4183c7",
     "polar_representation/evidence/sfpuel_geometry_representation_summary_v1.json": "8579b065cb5d9f05f5a8ba5e323f6f17ef7154d2d4a7d436fc44994413c54f5d",
     "polar_representation/evidence/sfpuel_corruption_robustness_summary_v1.json": "be8d63c9811fb2a715e81bed937219946af26b6219e19b4bc6d89db34f6bcab6",
     "polar_representation/evidence/measurement_uncertainty_sweep_v1.csv": "3bf42ae14f989c3db77c7e1b0fe554b17713bd112052ceee59aaf9f1c5353e3d",
@@ -699,11 +702,13 @@
   },
   "figure_count": 36,
   "table_count": 36,
-  "markdown_sha256": "72660ae6b086da7083a295cd8c6bb72f1e08ab9360d7161ad815fe422a55ce9d",
+  "markdown_sha256": "5b8bec72696e7eba93396f3cea008da0c5186987f6bfe823bacc4cfdda93f556",
   "figure_table_count": 72,
   "generation_input_sha256": {
-    "make_opening_report_v3.py": "3ccff83ef162a5ab2532e84b71b35b83a38750f6642005377624f3859ed6a262",
-    "opening_report_v3_body.md": "886d6a85548e5e30437616254e1d7070567c172a830a2b790c60fbf2562d1906",
+    "make_opening_report_v3.py": "780def85217d1e80a756e19cca0ab1356571931a914c4312b6d1938c5deda96c",
+    "build_opening_report.py": "b1736fbc0667d2d0bfeb8afa6207e1f2a18005b79ffd79cd5e48b5de7bb0505c",
+    "verify_opening_report_v3.py": "40fbc409a8722f34e0bde3765043dc58a64b4911f57163e731c6e86cfb5c02c1",
+    "opening_report_v3_body.md": "51b568846a49bc9d2c66813b9da72615ea8a326624dc0c0499b35b3699d2099f",
     "紧凑偏振三维开题报告-v2.md": "78856e7e4d8a61b6f1cfd9c02df23e3c6427290b98bcc2c1c0e696f8de7b8ec7"
   },
   "supporting_artifact_sha256": {
@@ -712,5 +717,105 @@
     "selection_before_inference.json": "8ac79a722e67a1d5bddf23bec56217b0d72013d9f88d76ff068ff75bb3809b3c",
     "selection_before_simulation_inference.json": "693fe5e0049b663829d7c02c13beb4e5091a88c3fc3da61197260e4b675610f0"
   },
-  "figure_source_reference_numbering": "Original v2 bibliography in manifest; SOURCES.md translates citations to the complete v3 report"
+  "figure_source_reference_numbering": "Original v2 bibliography in manifest; SOURCES.md translates citations to the complete v3 report",
+  "historical_implementation_revision": "ee664daf088ec3efd173bc2a40661e63f96d3aa5",
+  "historical_evidence_sha256": {
+    "polar_representation/evidence/shared_encoder_k1_summary_v1.json": "fa3329a6beb1dad69b65746f955b0632bf9722be95a466f95b312c35607c8757",
+    "polar_representation/evidence/simulation_physics_ablation_summary_v1.json": "50b051e8855a8f3848db5277dbc50219738fc0a87dd0c4fd41bf7d0bfe002943",
+    "polar_representation/evidence/sfpuel_geometry_representation_summary_v1.json": "8579b065cb5d9f05f5a8ba5e323f6f17ef7154d2d4a7d436fc44994413c54f5d",
+    "polar_representation/evidence/sfpuel_corruption_robustness_summary_v1.json": "be8d63c9811fb2a715e81bed937219946af26b6219e19b4bc6d89db34f6bcab6",
+    "polar_representation/evidence/measurement_uncertainty_sweep_v1.csv": "3bf42ae14f989c3db77c7e1b0fe554b17713bd112052ceee59aaf9f1c5353e3d",
+    "polar_representation/evidence/normal_integration_supplement_v1.csv": "a6c2138733518f58d2cbe21b3cc10ce84e0f9faf01c5fe24b8469aeac1939dfc",
+    "polar_representation/evidence/color_dofp_sampling_sweep_v1.csv": "d6f399c318f377ca6199746f99105f148add105abae1adea2249af25c9633adb"
+  },
+  "current_recorded_implementation_sha256": {
+    "polar_representation/src/polrep/polar_encoder.py": "90b58979e84932fa84656240415d3d43d405f60037e7091140b771934796a774",
+    "polar_representation/src/polrep/polar_input.py": "9b9f57bd1abe40092286daa7fad22a40f742814b6666c0e34d8b960020e17cea",
+    "polar_representation/scripts/run_shared_encoder_k1.py": "91b6b6b9d8d0bbde07c776dcde0416f41147ce6c4d308097b47a9e9fb85089b5",
+    "polar_representation/scripts/summarize_shared_encoder_k1.py": "dd765bc06d225d09b22e914e90b5fda050b08bf436e2d7a4416c23250bb45bee",
+    "polar_representation/src/polrep/dehaze_synthetic.py": "e75ed34d82adcac5bb8679ba0b9fec65135bc263bcaced27fb96f4859436de2f",
+    "polar_representation/src/polrep/frozen_transfer.py": "7240c9b07a73e796b725497c2059ebb160abcd910e66eb0ac1e220a56652dfbf",
+    "polar_representation/src/polrep/polar_constraints.py": "de0baa89fdebebab6f1e22a8f9218044de93c7713e79e903272aa70857e3ae1a",
+    "polar_representation/src/polrep/physics_regularization.py": "fc102059df7e8d831af8e537860accd83ae0350c976b07607ee0c9e49f0b46a8",
+    "polar_representation/scripts/run_sfpuel_attribution.py": "eaa5dad83762fd61cb4447539856b40b8e05ebcb66621fb7359bdd0f2e689337",
+    "polar_representation/src/polrep/pilot.py": "f2787934beca1ec3f77160918687de416c056e858f8a3f92c8cd4e0e1afd9d32",
+    "polar_representation/scripts/run_simulation_physics_ablation.py": "7dfbb3349c880ce890ff4d6e8ad2e3fc6ffb397e6815e789b69bed38341b6619",
+    "polar_representation/src/polrep/polar_set.py": "bda3e44d9a88ad81370507397ddb161a061ebf370b425015260dfbe63ff49c03",
+    "polar_representation/src/polrep/calibrated_simulation.py": "01d5f709b20ed55663818bf9ed7a55ff35db390eb384b98b240fe15c05fde3c3",
+    "polar_representation/scripts/summarize_simulation_physics_ablation.py": "c6e66d4b2d1c07b074c20a345c512bfba7cda9822ebded95d30b9b96c54d41b9"
+  },
+  "integration_provenance": {
+    "polar_representation/evidence/shared_encoder_k1_summary_v1.json": {
+      "source_commit": "ee664daf088ec3efd173bc2a40661e63f96d3aa5",
+      "status": "historical_snapshot_not_revalidated_against_integrated_source",
+      "current_code_revalidated": false,
+      "reason": "Integration review found that the original K=1 source manifest omitted runtime dependencies and the pair summary did not compare the recorded visual-backbone hash. Current scripts reject the old manifest until the external runs are re-audited or rerun."
+    },
+    "polar_representation/evidence/simulation_physics_ablation_summary_v1.json": {
+      "source_commit": "ee664daf088ec3efd173bc2a40661e63f96d3aa5",
+      "status": "historical_snapshot_not_revalidated_against_integrated_source",
+      "current_code_revalidated": false,
+      "reason": "The integration fixes masked multi-scale uncertainty handling in shared input and consistency code. The recorded source hashes and metrics remain the original external-run snapshot; no replacement values were fabricated without those runs."
+    }
+  },
+  "evidence_reuse": {
+    "historical_metrics_unchanged": true,
+    "training_performed": false,
+    "qualitative_inference_replayed": false,
+    "current_code_revalidated": false,
+    "implementation_scope": "Only the hashes recorded by the original runs; not a complete runtime source closure",
+    "allowed_summary_metadata_changes": [
+      "integration_provenance",
+      "config_path_relocation"
+    ]
+  },
+  "hardware_source_sha256": {
+    "hardware/cad/polycamera_concept_v7_manifest.json": "20f3b09679ada4aa29b0758c80528c9510c6bb6accc23a85fd87010517b00475",
+    "hardware/coordinate_convention.md": "74598c769d975f12d2b33671ab6423068ff4c97a5d76da555f4da904b28f00b7",
+    "hardware/turntable/integration_and_acceptance.md": "7d71b3f03e88005e869c291190fe4ee93dee5792fd54bb8d85e0957c720c57c1",
+    "hardware/dual_mode_v6_design_plan.md": "7fea93d589218e322da9a49a07b6b100b7fe438bf61abbf59ce3480a5c7349da",
+    "hardware/drawings/polycamera_concept_v7_mode_a_assembly_isometric.png": "b5f899c09e1716ec2165cba24e0cf7393f55f1365268a9f67142f5e950f9278d",
+    "hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png": "de8da8b7acba1d131b08315ba76c60add68ad1312add23fb34450a85a5f0990c",
+    "hardware/cad/polycamera_concept_v7_mode_a.json": "4a441f7ea4478b3a266b7880e00b04cfdd09b428b980dd867e34aab25ea212f8",
+    "hardware/cad/polycamera_concept_v7_mode_a_generation_report.json": "bc731bd7e6a8f22b702d919c81a651282a7166509f7d3b62fccf28f03d10f67a",
+    "hardware/cad/polycamera_concept_v7_mode_a_assembly_report.json": "da0d1c0f43616b7810dd8f24d438d51e5e2665314b871d2c8f2742fcdab4e054",
+    "hardware/cad/polycamera_concept_v7_mode_a_step_verification.json": "d2b2bfd526ba564963a91b68b79625daf18c528765881984561d593b7797d58a",
+    "hardware/cad/polycamera_concept_v7_mode_a_assembly.SLDASM": "54b49456e91304e581395ba4f6503c6436289dcc6c3f379c3b134e5164276e7a",
+    "hardware/cad/polycamera_concept_v7_mode_a_assembly.step": "93eb46faf2bf4164137ba9861c61b3a61b7552fddf948407ef752b9f2fbcb979",
+    "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.json": "cd46dc52cb8f68444b1c705cfc667ca28cb41ed6e2bcd2b07f43ccb4a4d84314",
+    "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.mp4": "0b24d2f2f1a29e16fd93a8f76878f80fdc5b048c0247815ec3892b896a5ae066",
+    "hardware/simulation/speos/optical_baseline_v1.json": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "hardware/simulation/speos/mode_b_descattering_construction_v1.json": "744126d480e03194016d641d5e0b45d561784749245ecf518dd993910526c7ff"
+  },
+  "protected_input_revision": "1aa6895e861a30096cfb92c9b04bd4a8c5171279",
+  "protected_input_sha256": {
+    "开题报告_v3.docx": "e11cf2d5834c2c62e600f94ef2854cea57b1e8b50938fac17454862b3ae3409a",
+    "硕士生选题报告样稿-202111修订(2025).docx": "e11cf2d5834c2c62e600f94ef2854cea57b1e8b50938fac17454862b3ae3409a",
+    "紧凑偏振三维开题报告-v2.md": "78856e7e4d8a61b6f1cfd9c02df23e3c6427290b98bcc2c1c0e696f8de7b8ec7",
+    "紧凑偏振三维开题报告-v2.docx": "cc5fd557143170c984b21b4f48bd5d601fd0fc408e5e6ff9e09dd9aa6952fc9e",
+    "紧凑偏振三维开题报告-v2.pdf": "1efbe5163767f795a72f937cd1d6fa4869d0c0d34f5a1040b7468b01ae27a263"
+  },
+  "validator_sha256": "40fbc409a8722f34e0bde3765043dc58a64b4911f57163e731c6e86cfb5c02c1",
+  "artifacts": {
+    "pdf_total_pages": 45,
+    "body_starts_on_pdf_page": 4,
+    "body_page_count": 42,
+    "toc_entries_and_page_targets_verified": 50,
+    "complete_pdf_captions_verified": 72,
+    "cover_text_and_tables_preserved": true,
+    "page_formats": [
+      "decimal",
+      "upperRoman",
+      "decimal"
+    ],
+    "native_word_equations": 71,
+    "repeated_header_tables": 36,
+    "figure_table_count": 72,
+    "figure_table_per_total_pdf_page": 1.6,
+    "requested_ratio_met": true,
+    "docx_sha256": "968b120f70ef3e72ced5ea8a1d9a07e2a38bf92e401389a0dbd1ffdc07b4438c",
+    "pdf_sha256": "ce9e63d5282d4e74fa35c56c289b28bc0e730ac24d53123e94e4549bebe83ba9",
+    "docx_bytes": 6112645,
+    "pdf_bytes": 3500455
+  }
 }
