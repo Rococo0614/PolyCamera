@@ -7,7 +7,7 @@ import argparse
 from copy import deepcopy
 from io import BytesIO
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import socket
@@ -41,6 +41,8 @@ COMPACT_STYLE = """
 
 WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 W = f"{{{WORD_NS}}}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
 CORE_PROPERTIES_NS = "http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
@@ -347,6 +349,60 @@ def preserve_cover_and_number_headings(docx: Path, cover: Path, title: str | Non
     os.replace(temporary, docx)
 
 
+def repair_pandoc_image_relationships(docx: Path) -> None:
+    """Disambiguate old Pandoc image IDs colliding with template footers."""
+    with ZipFile(docx) as source:
+        document, document_ns = xml_root(source.read("word/document.xml"))
+        relationships, relationship_ns = xml_root(source.read("word/_rels/document.xml.rels"))
+        groups = {}
+        for item in relationships:
+            groups.setdefault(item.get("Id"), []).append(item)
+        next_id = max((int(value[3:]) for value in groups if re.fullmatch(r"rId\d+", value)), default=0) + 1
+        repaired = 0
+        for identifier, items in groups.items():
+            if len(items) == 1:
+                continue
+            images = [item for item in items if item.get("Type") == R[1:-1] + "/image"]
+            references = [item for item in items if item.get("Type") in {
+                R[1:-1] + "/header", R[1:-1] + "/footer",
+            }]
+            if len(items) != 2 or len(images) != 1 or len(references) != 1:
+                raise RuntimeError(f"Unexpected duplicate Pandoc relationship ID: {identifier}")
+            blips = [item for item in document.iter(A + "blip") if item.get(R + "embed") == identifier]
+            if not blips:
+                raise RuntimeError(f"The colliding image relationship has no picture: {identifier}")
+            replacement = f"rId{next_id}"
+            next_id += 1
+            images[0].set("Id", replacement)
+            for blip in blips:
+                blip.set(R + "embed", replacement)
+            repaired += 1
+        by_id = {item.get("Id"): item for item in relationships}
+        if len(by_id) != len(relationships):
+            raise RuntimeError("The document relationship IDs are still ambiguous")
+        for blip in document.iter(A + "blip"):
+            item = by_id.get(blip.get(R + "embed"))
+            if item is None or item.get("Type") != R[1:-1] + "/image" or item.get("TargetMode", "Internal") != "Internal":
+                raise RuntimeError("A report picture does not reference an embedded image")
+            target = PurePosixPath(item.get("Target", ""))
+            if target.is_absolute() or ".." in target.parts or target.parts[:1] != ("media",):
+                raise RuntimeError("A report image relationship has an invalid target")
+            if "word/" + target.as_posix() not in source.namelist():
+                raise RuntimeError("An embedded report image part is missing")
+        if not repaired:
+            return
+        replacements = {
+            "word/document.xml": xml_bytes(document, document_ns),
+            "word/_rels/document.xml.rels": xml_bytes(relationships, relationship_ns),
+        }
+        temporary = docx.with_suffix(".relationships.docx")
+        with ZipFile(temporary, "w", ZIP_DEFLATED) as target:
+            for item in source.infolist():
+                target.writestr(item, replacements.get(item.filename, source.read(item.filename)))
+    os.replace(temporary, docx)
+    print(f"Repaired {repaired} Pandoc image/template relationship ID collisions", flush=True)
+
+
 def prepare_docx(docx: Path) -> None:
     """Define table-cell style, widths and three-line borders before Office opens the DOCX."""
     temporary = docx.with_suffix(".styled.docx")
@@ -364,6 +420,98 @@ def prepare_docx(docx: Path) -> None:
                 data = size_tables(data)
             target.writestr(item, data)
     os.replace(temporary, docx)
+
+
+def report_cover_blocks(document: ET.Element) -> list[ET.Element]:
+    blocks = []
+    for block in document.find(W + "body"):
+        if block.tag == W + "p" and word_text(block) == "目录":
+            return blocks
+        blocks.append(block)
+    raise RuntimeError("Could not locate the report cover boundary")
+
+
+def restore_libreoffice_cover_paragraph(document: ET.Element, expected: list[ET.Element]) -> None:
+    """Restore only an empty trailing cover paragraph consumed by Writer."""
+    def signatures(blocks):
+        return [(block.tag, re.sub(r"\s+", "", word_text(block)),
+                 tuple(len(row.findall(W + "tc")) for row in block.findall(W + "tr")))
+                for block in blocks]
+
+    actual = report_cover_blocks(document)
+    wanted = signatures(expected)
+    if signatures(actual) == wanted:
+        return
+    if (signatures(actual) != wanted[:-1] or wanted[-1] != (W + "p", "", ())
+            or actual[-1].tag != W + "p" or word_text(actual[-1]).strip()):
+        raise RuntimeError("LibreOffice changed the preserved cover beyond an empty boundary paragraph")
+    paragraph = deepcopy(actual[-1])
+    properties = paragraph_properties(paragraph)
+    section = properties.find(W + "sectPr")
+    if section is None:
+        raise RuntimeError("The preserved cover has no section boundary")
+    properties.remove(section)
+    body = document.find(W + "body")
+    body.insert(len(actual) - 1, paragraph)
+    if signatures(report_cover_blocks(document)) != wanted:
+        raise RuntimeError("Could not restore the preserved cover paragraph")
+
+
+def canonicalize_libreoffice_table_borders(docx: Path, expected_cover: list[ET.Element] | None = None) -> None:
+    """Move Writer's equivalent cell borders back to direct three-line tables."""
+    with ZipFile(docx) as source:
+        document, namespaces = xml_root(source.read("word/document.xml"))
+        if expected_cover is not None:
+            restore_libreoffice_cover_paragraph(document, expected_cover)
+        body = document.find(W + "body")
+        first = next((index for index, block in enumerate(body)
+                      if block.tag == W + "p" and word_text(block) in REPORT_BODY_HEADINGS), None)
+        if first is None:
+            raise RuntimeError("Could not locate the report tables after LibreOffice export")
+        tables = [block for block in list(body)[first:] if block.tag == W + "tbl"]
+        for table in tables:
+            rows = table.findall(W + "tr")
+            properties = table.find(W + "tblPr")
+            if properties is None or len(rows) < 2 or properties.find(W + "tblBorders") is not None:
+                raise RuntimeError("Unexpected LibreOffice table border representation")
+            for index, row in enumerate(rows):
+                expected = {}
+                if index == 0:
+                    expected = {"top": ("single", "12"), "bottom": ("single", "6")}
+                elif index == len(rows) - 1:
+                    expected = {"bottom": ("single", "12")}
+                for cell in row.findall(W + "tc"):
+                    borders = cell.find(W + "tcPr/" + W + "tcBorders")
+                    actual = {} if borders is None else {
+                        border.tag.rsplit("}", 1)[-1]: (border.get(W + "val"), border.get(W + "sz"))
+                        for border in borders if border.get(W + "val") not in {"nil", "none"}
+                    }
+                    if actual != expected or (borders is not None and any(
+                        border.get(W + "color", "auto") not in {"auto", "000000"}
+                        for border in borders if border.get(W + "val") not in {"nil", "none"}
+                    )):
+                        raise RuntimeError("LibreOffice changed the visible three-line table borders")
+            borders = ET.Element(W + "tblBorders")
+            layout = properties.find(W + "tblLayout")
+            properties.insert(list(properties).index(layout) if layout is not None else len(properties), borders)
+            for name in ("top", "left", "bottom", "right", "insideH", "insideV"):
+                set_border(borders, name, "single" if name in {"top", "bottom"} else "nil",
+                           size="12" if name in {"top", "bottom"} else None)
+            for row in rows:
+                for cell in row.findall(W + "tc"):
+                    properties = cell.find(W + "tcPr")
+                    for borders in properties.findall(W + "tcBorders"):
+                        properties.remove(borders)
+                    if row is rows[0]:
+                        borders = ET.SubElement(properties, W + "tcBorders")
+                        set_border(borders, "bottom", "single", size="6")
+        temporary = docx.with_suffix(".tables.docx")
+        with ZipFile(temporary, "w", ZIP_DEFLATED) as target:
+            for item in source.infolist():
+                data = xml_bytes(document, namespaces) if item.filename == "word/document.xml" else source.read(item.filename)
+                target.writestr(item, data)
+    os.replace(temporary, docx)
+    print(f"Canonicalized {len(tables)} equivalent three-line table borders", flush=True)
 
 
 def sanitize_docx_metadata(docx: Path) -> None:
@@ -389,7 +537,7 @@ def sanitize_docx_metadata(docx: Path) -> None:
     os.replace(temporary, docx)
 
 
-def separate_front_matter(document: ET.Element) -> None:
+def separate_front_matter(document: ET.Element, *, libreoffice_boundary: bool = False) -> None:
     """Keep the cover unnumbered, number the TOC in Roman numerals, and start the body at 1."""
     body = document.find(W + "body")
     section = body.find(W + "sectPr")
@@ -418,7 +566,17 @@ def separate_front_matter(document: ET.Element) -> None:
         set_property(result, "pgNumType", fmt=page_format, start="1")
         return result
 
-    cover_properties = paragraph_properties(blocks[toc_index - 1])
+    cover_end = blocks[toc_index - 1]
+    if libreoffice_boundary:
+        # Writer consumes an empty paragraph carrying a section break on DOCX
+        # import/export. Give it a separate boundary so every original cover
+        # paragraph survives; Word retains the original boundary directly.
+        cover_end = ET.Element(W + "p")
+        properties = paragraph_properties(cover_end)
+        set_property(properties, "spacing", before="0", after="0", line="20", lineRule="exact")
+        set_property(properties, "snapToGrid", val="0")
+        body.insert(toc_index, cover_end)
+    cover_properties = paragraph_properties(cover_end)
     cover_properties.append(configured_section("decimal", False))
     toc_boundary = ET.Element(W + "p")
     boundary_properties = paragraph_properties(toc_boundary)
@@ -434,7 +592,9 @@ def separate_front_matter(document: ET.Element) -> None:
             properties.remove(page_break)
 
 
-def finalize_report_layout(docx: Path, *, number_front_matter: bool = False) -> None:
+def finalize_report_layout(
+    docx: Path, *, number_front_matter: bool = False, libreoffice_boundary: bool = False
+) -> None:
     """Use the template's 20 pt body spacing and add page fields to non-cover footers."""
     with ZipFile(docx) as source:
         document, document_ns = xml_root(source.read("word/document.xml"))
@@ -489,7 +649,7 @@ def finalize_report_layout(docx: Path, *, number_front_matter: bool = False) -> 
                 set_property(paragraph_properties(previous), "keepNext")
 
         if number_front_matter:
-            separate_front_matter(document)
+            separate_front_matter(document, libreoffice_boundary=libreoffice_boundary)
 
         relationships = ET.fromstring(source.read("word/_rels/document.xml.rels"))
         targets = {item.get("Id"): item.get("Target") for item in relationships}
@@ -626,7 +786,9 @@ def verify_equation_roundtrip(
     print(f"Verified all {len(actual)} native Word equations after conversion{suffix}", flush=True)
 
 
-def update_toc_and_export_libreoffice(docx: Path, pdf: Path, libreoffice: str) -> None:
+def update_toc_and_export_libreoffice(
+    docx: Path, pdf: Path, libreoffice: str, *, preserve_cover: bool = False
+) -> None:
     distro_packages = Path("/usr/lib/python3/dist-packages")
     if distro_packages.exists() and str(distro_packages) not in sys.path:
         sys.path.insert(0, str(distro_packages))
@@ -638,6 +800,15 @@ def update_toc_and_export_libreoffice(docx: Path, pdf: Path, libreoffice: str) -
         ) from error
 
     expected_equations = equation_signatures(docx)
+    expected_cover = None
+    if preserve_cover:
+        with ZipFile(docx) as source:
+            cover = report_cover_blocks(ET.fromstring(source.read("word/document.xml")))
+        # The final empty block is the transient Writer save boundary added
+        # by separate_front_matter, not part of the original cover.
+        if not cover or word_text(cover[-1]).strip() or cover[-1].find(W + "pPr/" + W + "sectPr") is None:
+            raise RuntimeError("The LibreOffice cover save boundary is missing")
+        expected_cover = cover[:-1]
     port = free_local_port()
     with tempfile.TemporaryDirectory(prefix="opening-report-lo-", dir=temporary_parent()) as profile:
         print("Starting LibreOffice...", flush=True)
@@ -673,28 +844,39 @@ def update_toc_and_export_libreoffice(docx: Path, pdf: Path, libreoffice: str) -
             desktop = context.ServiceManager.createInstanceWithContext(
                 "com.sun.star.frame.Desktop", context
             )
-            print("Loading the report...", flush=True)
-            document = desktop.loadComponentFromURL(
-                uno.systemPathToFileUrl(str(docx.resolve())),
-                "_blank",
-                0,
-                (uno_property("Hidden", True),),
-            )
-            if document is None:
-                raise RuntimeError(f"LibreOffice could not load {docx}")
-            indexes = document.getDocumentIndexes()
-            if indexes.getCount() != 1:
+            # Writer can repaginate after a DOCX save/reload. Converge the
+            # cached TOC against the actual canonical package before export.
+            for roundtrip in range(4):
+                print(f"Loading the report (layout pass {roundtrip + 1}/4)...", flush=True)
+                document = desktop.loadComponentFromURL(
+                    uno.systemPathToFileUrl(str(docx.resolve())),
+                    "_blank", 0, (uno_property("Hidden", True),),
+                )
+                if document is None:
+                    raise RuntimeError(f"LibreOffice could not load {docx}")
+                indexes = document.getDocumentIndexes()
+                if indexes.getCount() != 1:
+                    document.close(True)
+                    raise RuntimeError("The report must contain exactly one table of contents")
+                index = indexes.getByIndex(0)
+                cached_contents = index.getAnchor().getString()
+                for cycle in range(2):
+                    print(f"Updating the contents ({cycle + 1}/2)...", flush=True)
+                    document.refresh()
+                    document.getTextFields().refresh()
+                    index.update()
+                if roundtrip and index.getAnchor().getString() == cached_contents:
+                    print("Verified stable contents after DOCX reload", flush=True)
+                    break
+                print("Saving the editable Word report...", flush=True)
+                document.store()
                 document.close(True)
-                raise RuntimeError("The report must contain exactly one table of contents")
-            for cycle in range(2):
-                print(f"Updating the contents ({cycle + 1}/2)...", flush=True)
-                document.refresh()
-                document.getTextFields().refresh()
-                for index in range(indexes.getCount()):
-                    indexes.getByIndex(index).update()
-            print("Saving the editable Word report...", flush=True)
-            document.store()
-            verify_equation_roundtrip(docx, expected_equations)
+                canonicalize_libreoffice_table_borders(docx, expected_cover)
+                verify_equation_roundtrip(docx, expected_equations)
+            else:
+                raise RuntimeError("The table of contents did not converge after four DOCX reloads")
+            # This final load has the same TOC as the saved DOCX. Do not save
+            # through Writer again: it redistributes the equivalent borders.
             pdf.parent.mkdir(parents=True, exist_ok=True)
             print("Exporting the PDF...", flush=True)
             document.storeToURL(
@@ -1078,13 +1260,20 @@ def main() -> None:
             check=True,
         )
         print("Applying the cover and report layout...", flush=True)
+        repair_pandoc_image_relationships(staged_docx)
         prepare_docx(staged_docx)
         if args.preserve_cover:
             preserve_cover_and_number_headings(staged_docx, args.preserve_cover, args.cover_title)
-        finalize_report_layout(staged_docx, number_front_matter=args.preserve_cover is not None)
+        finalize_report_layout(
+            staged_docx,
+            number_front_matter=args.preserve_cover is not None,
+            libreoffice_boundary=backend == "libreoffice",
+        )
         sanitize_docx_metadata(staged_docx)
         if backend == "libreoffice":
-            update_toc_and_export_libreoffice(staged_docx, staged_pdf, libreoffice)
+            update_toc_and_export_libreoffice(
+                staged_docx, staged_pdf, libreoffice, preserve_cover=args.preserve_cover is not None
+            )
         else:
             update_toc_and_export_word(staged_docx, staged_pdf)
         sanitize_docx_metadata(staged_docx)

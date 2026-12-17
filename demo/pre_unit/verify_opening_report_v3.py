@@ -18,6 +18,8 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
+from opening_normal_evidence import NORMAL_SNAPSHOT_SHA256, load_normal_evidence
+
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = (ROOT / "demo/pre_unit").resolve(strict=True)
@@ -31,6 +33,8 @@ STEM = "开题报告_v3_完整版"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 WP = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 CHAPTERS = ["选题背景、意义", "国内外研究动态综述", "课题研究内容与方案", "已经完成的研究工作", "论文工作的总体安排"]
 INPUTS = ["开题报告_v3.docx", "硕士生选题报告样稿-202111修订(2025).docx", "紧凑偏振三维开题报告-v2.md", "紧凑偏振三维开题报告-v2.docx", "紧凑偏振三维开题报告-v2.pdf"]
 TEXT_HASH_SUFFIXES = {".csv", ".json", ".md", ".py", ".svg", ".txt", ".yaml", ".yml"}
@@ -222,6 +226,7 @@ def source_checks() -> tuple[dict, list[str], dict]:
         ("literature_source_sha256", ROOT),
         ("supplementary_evidence_sha256", ROOT),
         ("current_recorded_implementation_sha256", ROOT),
+        ("normal_evidence_sha256", ASSETS),
     ):
         for name, expected in manifest[field].items():
             assert digest(parent / name) == expected, (field, name)
@@ -267,6 +272,22 @@ def source_checks() -> tuple[dict, list[str], dict]:
     assert f"退化PSNR下降{abs(deltas['selected']['dehaze']):.3f} dB" in markdown
     assert f"法向MAE为+{deltas['final']['geometry']:.3f}°" in markdown
     assert f"散射PSNR为−{abs(deltas['final']['dehaze']):.3f} dB" in markdown
+    quality, timing, external = load_normal_evidence()
+    assert manifest["normal_evidence_sha256"] == NORMAL_SNAPSHOT_SHA256
+    normal = manifest["normal_report"]
+    current = quality["selected"]["qu_refine"]
+    assert normal["quality_mae_degrees"] == current["metrics"]["mean"]["mean"]
+    assert normal["normal_path_parameters"] == current["parameters"]["normal_path_parameters"]
+    assert normal["normal_and_confidence_parameters"] == current["parameters"]["normal_and_confidence_parameters"]
+    assert normal["normal_latency_ms"] == timing["modes"]["qu_refine"]["normal"]["mean"]
+    assert normal["report_build_training_performed"] is False
+    assert normal["external_unified_quality_or_latency_measured"] is False
+    assert all(normal["external_revisions"][name] == external[name]["revision"] for name in ("DeepSfP", "DSINE"))
+    assert all(text in markdown for text in (
+        "19.431524°", "5,089,819", "3.8713 ms", "0.086516° ± 0.004445°",
+        "0.084213° ± 0.004577°", "0.024993°", "L1／L2匹配", "约10° MAE是研究目标",
+        "不能跨数据、mask和聚合方式", "公开real1／sync已被历史查看",
+    )), "A frozen normal result or its interpretation boundary is missing"
     ast = json.loads(subprocess.run(
         [find_pandoc(), str(inside(REPORT / (STEM + ".md"))), "--from=markdown+raw_attribute-implicit_figures", "--to=json"],
         check=True, capture_output=True, text=True, encoding="utf-8",
@@ -290,6 +311,16 @@ def source_checks() -> tuple[dict, list[str], dict]:
     result["historical_result_content_unchanged"] = True
     result["current_code_revalidated"] = False
     result["hardware_source_hashes_verified"] = len(manifest["hardware_source_sha256"])
+    result["normal_evidence"] = {
+        "snapshot_hashes_verified": len(NORMAL_SNAPSHOT_SHA256),
+        "quality_runs_numerically_verified": quality["completed_runs"],
+        "paired_quality_seeds": quality["paired_seeds"],
+        "timing_blocks_numerically_verified": len(timing["rows"]),
+        "timing_quality_checkpoints_matched": True,
+        "deployment_path_matches_quality_capacity_and_timing": True,
+        "external_capacity_only_not_unified_quality_or_latency": True,
+        "report_build_training_performed": False,
+    }
     return result, all_headings, manifest
 
 
@@ -309,6 +340,9 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
             if name.endswith((".xml", ".rels")):
                 ET.fromstring(archive.read(name))
         document = ET.fromstring(archive.read("word/document.xml"))
+        relationships = ET.fromstring(archive.read("word/_rels/document.xml.rels"))
+        by_id = {item.get("Id"): item for item in relationships}
+        assert len(by_id) == len(relationships), "Duplicate Word relationship IDs"
         original_document = ET.fromstring(original.read("word/document.xml"))
         styles = ET.fromstring(archive.read("word/styles.xml"))
         names = {style.get(W + "styleId"): style.find(W + "name").get(W + "val") for style in styles.findall(W + "style") if style.find(W + "name") is not None}
@@ -361,7 +395,17 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
                        for row in rows[1:] for cell in row.findall(W + "tc"))
         native_math = len(document.findall(".//" + M + "oMath"))
         assert native_math == source["native_equations_expected"], (native_math, source["native_equations_expected"])
-        assert len(document.findall(".//" + WP + "inline")) == source["figure_count"]
+        inlines = document.findall(".//" + WP + "inline")
+        assert len(inlines) == source["figure_count"]
+        for inline in inlines:
+            blips = inline.findall(".//" + A + "blip")
+            assert len(blips) == 1, "An inline figure has no actual picture"
+            relationship = by_id[blips[0].get(R + "embed")]
+            assert relationship.get("Type") == R[1:-1] + "/image"
+            assert relationship.get("TargetMode", "Internal") == "Internal"
+            target = PurePosixPath(relationship.get("Target", ""))
+            assert not target.is_absolute() and ".." not in target.parts and target.parts[:1] == ("media",)
+            assert "word/" + target.as_posix() in archive.namelist(), "An embedded figure part is missing"
         paragraphs = "\n".join(word_text(block) for block in list(body)[first:] if block.tag == W + "p")
         assert len(captions(paragraphs, "图")) == source["figure_count"]
         assert len(captions(paragraphs, "表")) == source["table_count"]
@@ -400,6 +444,8 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
     for label, number in toc_entries:
         assert compact(label) in compact(pages[body_start + number - 1]), (label, number)
     pdf_body = "\n".join(pages[body_start:])
+    for value in ("19.431524", "5,089,819", "3.8713", "0.086516", "10,932,171", "72,564,759"):
+        assert value in compact(paragraphs) and value in compact(pdf_body), ("Normal result missing from an export", value)
     # PDF text extraction inserts spaces between CJK labels and Latin digits.
     # Match complete captions, including inline equation text, rather than
     # accidentally counting narrative references that start with a figure ID.
@@ -410,8 +456,8 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
     pdf_refs = [int(number) for number in re.findall(r"^\s*\[(\d+)\]\s", pdf_body, re.M)]
     assert pdf_refs == list(range(1, source["references"] + 1)), pdf_refs
     ratio = manifest["figure_table_count"] / len(pages)
-    assert ratio <= 1.75, ("Figure/table density is still too high", ratio)
-    result = {"pdf_total_pages": len(pages), "body_starts_on_pdf_page": body_start + 1, "body_page_count": len(pages) - body_start, "toc_entries_and_page_targets_verified": len(toc_entries), "complete_pdf_captions_verified": len(caption_texts), "cover_text_and_tables_preserved": True, "page_formats": formats, "native_word_equations": native_math, "repeated_header_tables": len(report_tables), "three_line_tables": len(report_tables), "figure_table_count": manifest["figure_table_count"], "figure_table_per_total_pdf_page": ratio, "visual_density_upper_bound_met": ratio <= 1.75, "docx_sha256": digest(docx), "pdf_sha256": digest(pdf), "docx_bytes": docx.stat().st_size, "pdf_bytes": pdf.stat().st_size}
+    assert 1.5 <= ratio <= 1.75, ("Figure/table density must be between 1.5 and 1.75", ratio)
+    result = {"pdf_total_pages": len(pages), "body_starts_on_pdf_page": body_start + 1, "body_page_count": len(pages) - body_start, "toc_entries_and_page_targets_verified": len(toc_entries), "complete_pdf_captions_verified": len(caption_texts), "cover_text_and_tables_preserved": True, "page_formats": formats, "native_word_equations": native_math, "embedded_figure_relationships_verified": len(inlines), "repeated_header_tables": len(report_tables), "three_line_tables": len(report_tables), "figure_table_count": manifest["figure_table_count"], "figure_table_per_total_pdf_page": ratio, "visual_density_upper_bound_met": ratio <= 1.75, "docx_sha256": digest(docx), "pdf_sha256": digest(pdf), "docx_bytes": docx.stat().st_size, "pdf_bytes": pdf.stat().st_size}
     if "artifacts" in manifest:
         assert result == manifest["artifacts"], "Published artifact acceptance is stale"
     if render:

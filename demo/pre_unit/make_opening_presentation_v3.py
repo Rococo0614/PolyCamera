@@ -13,6 +13,9 @@ from pptx.oxml.ns import qn
 from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
 
+from build_opening_report import temporary_parent
+from opening_normal_evidence import format_stat, load_normal_evidence
+
 
 ROOT = Path(__file__).resolve().parent
 IMAGE_DIR = ROOT / "images" / "opening_v3"
@@ -234,7 +237,7 @@ def add_status_card(
 ) -> None:
     add_box(slide, x, y, w, h, fill=fill, line=None)
     add_text(slide, x + 0.18, y + 0.1, w - 0.36, 0.3, label, size=18, bold=True, color=accent)
-    add_text(slide, x + 0.18, y + 0.4, w - 0.36, h - 0.48, text, size=18, color=INK, valign=MSO_ANCHOR.TOP)
+    add_text(slide, x + 0.18, y + 0.4, w - 0.36, h - 0.48, text, size=18, color=INK, valign=MSO_ANCHOR.TOP, margin=0.01)
 
 
 def add_progress_pair(
@@ -267,7 +270,7 @@ def add_progress_pair(
 
 class Crops:
     def __init__(self) -> None:
-        self._tmp = tempfile.TemporaryDirectory(prefix="opening-ppt-")
+        self._tmp = tempfile.TemporaryDirectory(prefix="opening-ppt-", dir=temporary_parent())
         self.root = Path(self._tmp.name)
         self._cache: dict[tuple[str, tuple[float, float, float, float]], Path] = {}
 
@@ -423,8 +426,9 @@ def slide_motivation(prs: Presentation, layout, crops: Crops) -> None:
     add_text(slide, 2.36, 2.56, 1.77, 0.4, "DoFP 2×2", size=20, bold=True, color=BLUE, align=PP_ALIGN.CENTER)
     add_box(slide, 2.43, 3.02, 1.63, 0.68, fill=BLUE_LIGHT, line=None)
     add_text(slide, 2.49, 3.12, 1.51, 0.46, "0°  45°\n90° 135°", size=18, bold=True, color=BLUE, align=PP_ALIGN.CENTER, margin=0)
-    add_text(slide, 2.4, 3.8, 1.7, 1.03, "q = S₁/(S₀+ε)\nu = S₂/(S₀+ε)\nDoLP = √(q²+u²)", size=18, color=INK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.TOP)
-    add_text(slide, 0.82, 4.94, 3.35, 0.52, "四方向同帧采样 → 方向与幅度", size=18, color=INK, align=PP_ALIGN.CENTER)
+    add_text(slide, 2.36, 3.83, 1.79, 0.7, "q = S₁/(S₀+ε)\nu = S₂/(S₀+ε)", size=18, color=INK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.TOP, margin=0)
+    add_text(slide, 0.82, 4.65, 3.35, 0.35, "DoLP = √(q²+u²)", size=18, color=INK, align=PP_ALIGN.CENTER, margin=0)
+    add_text(slide, 0.82, 5.12, 3.35, 0.36, "四方向同帧 → 方向/幅度", size=18, color=INK, align=PP_ALIGN.CENTER, margin=0)
     add_box(slide, 0.82, 5.76, 3.35, 0.62, fill=BLUE_LIGHT, line=None)
     add_text(slide, 0.95, 5.88, 3.09, 0.36, "同一曝光获得物理增量", size=19, bold=True, color=BLUE, align=PP_ALIGN.CENTER)
 
@@ -541,7 +545,7 @@ def slide_architecture(prs: Presentation, layout) -> None:
 
     stages = [
         (0.55, 2.5, "可控光源 + 转台", "灯态 / 姿态 / 工位", PURPLE_LIGHT, PURPLE),
-        (3.65, 2.28, "标定偏振观测", "RAW / 响应 / 协方差", BLUE_LIGHT, BLUE),
+        (3.65, 2.28, "标定偏振观测", "RAW / 响应 / Σ", BLUE_LIGHT, BLUE),
         (6.5, 2.28, "共享偏振编码器", "视觉流 + 偏振流", GREEN_LIGHT, GREEN),
         (9.35, 3.43, "任务头 + 独立评价", "法向 / 恢复 / GT / 成本", ORANGE_LIGHT, ORANGE),
     ]
@@ -568,15 +572,15 @@ def slide_architecture(prs: Presentation, layout) -> None:
     add_box(slide, 8.89, 3.02, 3.89, 3.62, fill=WHITE, line=LINE)
     add_panel_title(slide, 9.09, 3.14, 3.49, "③ 输出任务证据", color=GREEN)
     output_rows = [
-        ("几何主线", "法向 → 尺度深度 → 可见点云"),
+        ("几何主线", "法向→尺度深度→可见点云"),
         ("恢复扩展", "有限去雾 / 水下清晰图"),
-        ("共同判据", "任务质量 + 物理残差 + 成本"),
+        ("共同判据", "质量 / 物理残差 / 成本"),
     ]
     for index, (label, note) in enumerate(output_rows):
         y = 3.63 + index * 0.87
         add_box(slide, 9.18, y, 3.31, 0.7, fill=GREEN_LIGHT if index < 2 else ORANGE_LIGHT, line=None)
-        add_text(slide, 9.32, y + 0.07, 1.08, 0.28, label, size=18, bold=True, color=GREEN if index < 2 else ORANGE)
-        add_text(slide, 10.46, y + 0.07, 1.87, 0.47, note, size=18, color=INK, valign=MSO_ANCHOR.TOP)
+        add_text(slide, 9.32, y + 0.06, 3.02, 0.26, label, size=18, bold=True, color=GREEN if index < 2 else ORANGE, margin=0)
+        add_text(slide, 9.32, y + 0.37, 3.09, 0.27, note, size=18, color=INK, valign=MSO_ANCHOR.TOP, margin=0)
     add_box(slide, 9.18, 6.24, 3.31, 0.27, fill=PURPLE_LIGHT, line=None)
     add_text(slide, 9.29, 6.22, 3.09, 0.31, "装置是算法的受控前端", size=18, bold=True, color=PURPLE, align=PP_ALIGN.CENTER, margin=0)
     add_footer(slide, "设计原则：装置只负责控制和记录变量，算法结论仍由独立参考与同预算基线决定。")
@@ -605,7 +609,7 @@ def slide_device(prs: Presentation, layout, crops: Crops) -> None:
         add_picture_contain(slide, image, 0.72, y + 0.45, 1.08, 0.84)
         add_text(slide, 1.87, y + 0.49, 2.48, 0.62, note, size=18, bold=True, color=INK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.TOP)
         if index == 1:
-            add_text(slide, 1.87, y + 1.12, 2.48, 0.22, "偏振附件独立选配", size=18, color=GREEN, align=PP_ALIGN.CENTER, margin=0)
+            add_text(slide, 1.87, y + 1.12, 2.48, 0.22, "CAD示意 / 附件选配", size=18, color=GREEN, align=PP_ALIGN.CENTER, margin=0)
         elif index == 2:
             add_text(slide, 1.87, y + 1.12, 2.48, 0.22, "配光 / Stokes待测", size=18, color=ORANGE, align=PP_ALIGN.CENTER, margin=0)
 
@@ -616,7 +620,7 @@ def slide_device(prs: Presentation, layout, crops: Crops) -> None:
     add_movie_with_poster(slide, movie, poster, 5.08, 2.26, 7.44, 4.18)
     add_box(slide, 8.18, 4.02, 1.24, 0.56, fill=PURPLE_DARK, line=WHITE)
     add_text(slide, 8.24, 4.13, 1.12, 0.3, "▶ 48 s", size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER, margin=0)
-    add_footer(slide, "产品图来自厂商；TSPOT4-POL为候选配置。视频/CAD非实物，光源Stokes、热稳定与整机精度仍待验收。")
+    add_footer(slide, "相机/斜灯为厂商图；环灯/视频为CAD概念。Stokes、热稳定与整机精度待验收。")
 
 
 def slide_method(prs: Presentation, layout) -> None:
@@ -635,9 +639,9 @@ def slide_method(prs: Presentation, layout) -> None:
     add_status_card(slide, 8.88, 2.72, 3.9, 0.9, "集合前端", "4 query｜32维｜4 heads", accent=PURPLE, fill=PURPLE_LIGHT)
     add_status_card(slide, 8.88, 3.74, 3.9, 0.9, "四尺度", "32 / 64 / 160 / 256", accent=GREEN, fill=GREEN_LIGHT)
 
-    add_status_card(slide, 8.88, 4.76, 3.9, 0.96, "逐尺度交互", "Stokes / probe / gate修正视觉特征", accent=ORANGE, fill=ORANGE_LIGHT)
-    add_status_card(slide, 8.88, 5.84, 3.9, 1.01, "任务读取", "原64宽法向头 / 恢复头；后续再做冻结迁移", accent=PURPLE, fill=PURPLE_LIGHT)
-    add_footer(slide, "当前质量证据覆盖K=1、各任务独立训练；共享结构接入不等于联合共享或迁移成功。")
+    add_status_card(slide, 8.88, 4.76, 3.9, 0.96, "逐尺度交互", "Stokes / probe / gate交互", accent=ORANGE, fill=ORANGE_LIGHT)
+    add_status_card(slide, 8.88, 5.84, 3.9, 1.01, "任务读取｜迁移待做", "原64宽法向头 / 恢复头", accent=PURPLE, fill=PURPLE_LIGHT)
+    add_footer(slide, "本页为历史共享结构；最新19.432° / 5.09M法向路径在“最新法向”页单独展示。")
 
 
 def slide_physics_intro(prs: Presentation, layout) -> None:
@@ -674,19 +678,19 @@ def slide_physics_intro(prs: Presentation, layout) -> None:
         add_text(slide, x + 0.28, 2.93, 3.33, 0.34, title, size=21, bold=True, color=accent, align=PP_ALIGN.CENTER)
 
     measurement_steps = [
-        ("输入", "Iθ / 响应A / 黑电平b / 协方差Σ"),
-        ("投影", "Ŝ = WLS(I, A, b, Σ)"),
-        ("残差", "(Îθ − Iθ) / σθ  +  mask"),
+        ("输入", "Iθ / A / b / Σ"),
+        ("投影", "Ŝ = WLS(I,A,b,Σ)"),
+        ("残差", "(Îθ−Iθ)/σθ + mask"),
     ]
     geometry_steps = [
-        ("输出", "单位法向 n  与轴向深度 z"),
-        ("联系", "n ↔ ∇z；透视可积性 / curl"),
-        ("边界", "断层权重 + 每连通域真实尺度锚"),
+        ("输出", "单位法向n\n轴向深度z"),
+        ("联系", "n↔∇z / curl\n透视可积性"),
+        ("边界", "断层权重\n每连通域真实尺度锚"),
     ]
     scatter_steps = [
-        ("形成", "I = T + B；目标与背景分量"),
-        ("参考", "同场景清晰图 / 介质与灯态控制"),
-        ("评价", "形成残差 + PSNR / SSIM / 保真"),
+        ("形成", "I = T+B\n目标 / 背景分量"),
+        ("参考", "同场景清晰图\n介质 / 灯态控制"),
+        ("评价", "形成残差\nPSNR/SSIM/保真"),
     ]
     for x, steps, accent, fill in [
         (0.55, measurement_steps, BLUE, BLUE_LIGHT),
@@ -694,12 +698,12 @@ def slide_physics_intro(prs: Presentation, layout) -> None:
         (8.89, scatter_steps, ORANGE, ORANGE_LIGHT),
     ]:
         for index, (label, text) in enumerate(steps):
-            y = 3.62 + index * 0.83
-            add_box(slide, x + 0.3, y, 3.29, 0.65, fill=fill if index == 1 else PANEL, line=None)
-            add_text(slide, x + 0.45, y + 0.08, 0.68, 0.28, label, size=18, bold=True, color=accent)
-            add_text(slide, x + 1.12, y + 0.07, 2.29, 0.45, text, size=18, color=INK, valign=MSO_ANCHOR.TOP)
+            y = 3.5 + index * 0.93
+            add_box(slide, x + 0.3, y, 3.29, 0.74, fill=fill if index == 1 else PANEL, line=None)
+            add_text(slide, x + 0.45, y + 0.1, 0.68, 0.28, label, size=18, bold=True, color=accent, margin=0)
+            add_text(slide, x + 1.12, y + 0.07, 2.29, 0.61, text, size=18, color=INK, valign=MSO_ANCHOR.TOP, margin=0.01)
             if index < 2:
-                add_text(slide, x + 1.48, y + 0.63, 0.95, 0.2, "↓", size=18, bold=True, color=accent, align=PP_ALIGN.CENTER, margin=0)
+                add_text(slide, x + 1.48, y + 0.73, 0.95, 0.2, "↓", size=18, bold=True, color=accent, align=PP_ALIGN.CENTER, margin=0)
         add_box(slide, x + 0.3, 6.12, 3.29, 0.16, fill=accent, line=None)
 
     add_box(slide, 0.55, 6.52, 12.23, 0.35, fill=RED_LIGHT, line=None)
@@ -731,18 +735,152 @@ def slide_representation(prs: Presentation, layout, crops: Crops) -> None:
         3.95,
         2.16,
         "64组×7扰动｜样本边界",
-        "q/u相对raw4均3/3改善\n图为固定合成development样本\n非正式test / 非实机",
+        "q/u相对raw4均3/3改善\n固定合成开发样本\n非正式test / 非实机",
         accent=ORANGE,
         fill=ORANGE_LIGHT,
     )
     add_footer(slide, "固定SfPUEL development样本展示GT与各输入表示；3000步、3 seeds，均值±标准差仅作描述统计。")
 
 
+def slide_normal(prs: Presentation, layout, evidence: tuple[dict, dict, dict]) -> None:
+    quality, timing, _ = evidence
+    current = quality["selected"]["qu_refine"]
+    slide = new_slide(prs, layout)
+    add_header(
+        slide, 8, "最新法向", "局部Q/U细化：小幅增益与紧凑部署",
+        "18/18正式run完成；19.432°开发集MAE，整体与边界均3/3配对seed改善。",
+    )
+    add_box(slide, 0.55, 1.72, 8.0, 2.16, fill=WHITE, line=LINE)
+    add_panel_title(slide, 0.75, 1.85, 7.6, "本次部署：legacy Q/U＋不门控局部细化")
+    nodes = [
+        (0.76, 1.66, "四幅RGB\nappearance\n有符号Q/U", BLUE, BLUE_LIGHT),
+        (2.64, 1.73, "MiT-B0\n冻结主干\n12ch适配", PURPLE, PURPLE_LIGHT),
+        (4.56, 1.62, "原64宽头\nFP32单位\n粗法向", GREEN, GREEN_LIGHT),
+        (6.40, 1.94, "Q/U局部细化\n切向残差\n再归一化", ORANGE, ORANGE_LIGHT),
+    ]
+    for index, (x, w, text, accent, fill) in enumerate(nodes):
+        add_box(slide, x, 2.43, w, 1.03, fill=fill, line=None)
+        add_text(slide, x + 0.05, 2.47, w - 0.1, 0.95, text, size=18, bold=True, color=accent, align=PP_ALIGN.CENTER, margin=0)
+        if index < len(nodes) - 1:
+            add_text(slide, x + w + 0.01, 2.72, 0.2, 0.35, "→", size=18, bold=True, color=MUTED, align=PP_ALIGN.CENTER, margin=0)
+    add_text(slide, 0.76, 3.55, 7.57, 0.3, "四尺度32 / 64 / 160 / 256；教师和投影器仅训练", size=18, color=MUTED, margin=0)
+
+    add_box(slide, 0.55, 4.05, 8.0, 2.64, fill=WHITE, line=LINE)
+    add_panel_title(slide, 0.75, 4.18, 7.6, "同seed配对ΔMAE：负值更好")
+    pairs = [
+        ("qu_refine_minus_baseline", "Q/U − 基线"),
+        ("qu_minus_rgb_guidance", "Q/U − 同容量RGB"),
+        ("confidence_minus_ungated_qu", "门控 − 不门控Q/U"),
+    ]
+    add_rule(slide, 4.08, 4.73, 0.015, 1.55, LINE)
+    for index, (key, label) in enumerate(pairs):
+        y = 4.73 + index * 0.54
+        pair = quality["paired_selected"][key]
+        stat = pair["delta"]["mean"]
+        accent = GREEN if stat["mean"] < 0 else RED
+        width = abs(stat["mean"]) / 0.1 * 0.68
+        start = 4.08 - width if stat["mean"] < 0 else 4.095
+        add_text(slide, 0.77, y, 2.64, 0.42, label, size=18, color=INK, margin=0)
+        add_rule(slide, start, y + 0.17, width, 0.12, accent)
+        add_text(slide, 4.92, y, 2.4, 0.42, f"{stat['mean']:+.3f}° ± {stat['sample_sd']:.3f}°", size=18, bold=True, color=accent, margin=0)
+        add_text(slide, 7.52, y, 0.72, 0.42, f"{pair['overall_improved_seeds']}/3", size=18, bold=True, color=accent, align=PP_ALIGN.RIGHT, margin=0)
+    add_text(slide, 0.77, 6.38, 7.5, 0.3, "3个质量seed；±为配对差值sample SD，非显著性区间", size=18, color=MUTED, margin=0)
+
+    add_metric_card(slide, 8.83, 1.72, 3.95, 1.65, "整体 group-macro MAE ↓", f"{current['metrics']['mean']['mean']:.3f}°", "基线19.518° → 19.432°\n3/3配对seed改善", accent=GREEN, fill=GREEN_LIGHT, value_size=32)
+    add_metric_card(slide, 8.83, 3.54, 3.95, 1.65, "完整法向部署", "5.090M · 3.87 ms", "含冻结backbone；校准另计\n细化+1,972参数 / +0.2533 ms", accent=BLUE, fill=BLUE_LIGHT, value_size=25)
+    add_status_card(slide, 8.83, 5.36, 3.95, 1.33, "保留负结果", "门控相对Q/U +0.025°\n蒸馏仅2/3改善；增量有限", accent=RED, fill=RED_LIGHT)
+    add_footer(slide, "SfPUEL synthetic development；3000步×3 seeds，完整512²；已用于checkpoint选择。")
+    slide.notes_slide.notes_text_frame.text = (
+        "来源：images/opening_v3/normal_optimization_summary_v1.json 与 normal_interleaved_latency_v1.json。\n"
+        "实际模型：legacy C5_qu MiT-B0编码器、原64宽法向头、不门控局部Q/U细化；不是共享物理gate结构。\n"
+        f"质量：{format_stat(current['metrics']['mean'], 6)}°；完整法向参数5,089,819，带共同校准5,091,740。\n"
+        f"法向交错测速：{format_stat(timing['modes']['qu_refine']['normal'], 4)} ms；RTX5090 D v2，BF16/FP32单位法向，batch1、512²。\n"
+        "每模式9个block median（3质量seed×3轮），每block10 warmup＋50同步host-wall调用；不含IO、教师、投影器。\n"
+        "三seed描述重复性；development不是独立test；法向改善不等于实物三维精度提高。"
+    )
+
+
+def slide_external_normal(prs: Presentation, layout, evidence: tuple[dict, dict, dict]) -> None:
+    quality, _, external = evidence
+    parameters = quality["selected"]["qu_refine"]["parameters"]["normal_path_parameters"]
+    slide = new_slide(prs, layout)
+    add_header(
+        slide, 9, "外部参照", "参数优势已核验，质量与时延待统一验证",
+        "完整参数更少、本机推理快速；外部论文MAE是文献参照，统一质量与同硬件时延待补。",
+    )
+    add_box(slide, 0.55, 1.72, 8.0, 2.98, fill=WHITE, line=LINE)
+    add_panel_title(slide, 0.75, 1.85, 7.6, "完整参数：包含冻结backbone")
+    rows = [
+        ("当前Q/U", parameters, BLUE),
+        ("DeepSfP", external["DeepSfP"]["parameters"], PURPLE),
+        ("DSINE", external["DSINE"]["parameters"], ORANGE),
+    ]
+    maximum = max(count for _, count, _ in rows)
+    for index, (label, count, accent) in enumerate(rows):
+        y = 2.34 + index * 0.72
+        add_text(slide, 0.78, y, 1.6, 0.4, label, size=20, bold=True, color=accent, margin=0)
+        add_rule(slide, 2.55, y + 0.15, 3.46 * count / maximum, 0.17, accent)
+        add_text(slide, 6.28, y - 0.04, 2.0, 0.3, f"{count / 1e6:.3f}M", size=21, bold=True, color=accent, margin=0)
+        add_text(slide, 6.28, y + 0.28, 2.0, 0.3, f"{count / parameters:.2f}× 当前路径", size=18, color=MUTED, margin=0)
+    add_status_card(slide, 8.83, 1.72, 3.95, 2.98, "官方容量审计完成", "DeepSfP：结构 / 发布配置\n预训练权重未取得\n\nDSINE：v02官方checkpoint\n键 / 形状 / 容量已核验", accent=PURPLE, fill=PURPLE_LIGHT)
+
+    add_metric_card(slide, 0.55, 4.94, 3.9, 1.75, "本项目｜SfPUEL开发集", "19.432°", "synthetic development\n逐图→组内→组等权", accent=BLUE, fill=BLUE_LIGHT, value_size=30)
+    add_metric_card(slide, 4.72, 4.94, 3.9, 1.75, "DeepSfP｜论文参照", "18.52°", "Whole Set，原论文真实对象\n统一development质量待测", accent=PURPLE, fill=PURPLE_LIGHT, value_size=30)
+    add_metric_card(slide, 8.89, 4.94, 3.89, 1.75, "DSINE｜论文参照", "16.4 / 16.2 / 17.1°", "NYUv2 / ScanNet / iBims-1\npixel-pooled，各自论文协议", accent=ORANGE, fill=ORANGE_LIGHT, value_size=22)
+    add_footer(slide, "MAE来自不同数据与聚合口径，不是共同榜单；外部完整推理成本需包含先验、裁块与迭代。")
+    slide.notes_slide.notes_text_frame.text = (
+        "来源：images/opening_v3/external_normal_baselines_v1.json。参数含全部实例参数（冻结backbone在内），不计buffers。\n"
+        f"DeepSfP：官方SfPNet＋experiments/deepsfp.yaml，10,932,171参数，revision {external['DeepSfP']['revision']}。\n"
+        "官方4灰度＋9物理先验通道，32次错位裁块平均；完整计时包含先验、所有patch调用与重组。官方预训练权重尚未取得。\n"
+        "https://github.com/UCLA-VMG/DeepSfP\nhttps://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123690545.pdf\n"
+        f"DSINE：v02、EfficientNet-B5、decoder NF2048、5次测试迭代，72,564,759参数，revision {external['DSINE']['revision']}。\n"
+        "exp001_cvpr2024 checkpoint全部键与形状已核验。https://github.com/baegwangbin/DSINE\nhttps://arxiv.org/html/2403.00712v1\n"
+        "表中MAE属于各论文原数据／mask／聚合，不能跨协议宣称同等精度；同development外部质量和同硬件速度均尚未执行。"
+    )
+
+
+def slide_lighting_levels(prs: Presentation, layout, evidence: tuple[dict, dict, dict]) -> None:
+    quality, _, _ = evidence
+    current_mae = quality["selected"]["qu_refine"]["metrics"]["mean"]["mean"]
+    slide = new_slide(prs, layout)
+    add_header(
+        slide, 10, "照明方案", "用L0/L1/L2区分可控照明与入射偏振增量",
+        "紧凑软件提供起点；下一阶段通过可标定观测增加几何信息，并由新独立test验证。",
+    )
+    levels = [
+        (0.55, "L0｜被动环境光", "环境光", "被动条件基线", BLUE, BLUE_LIGHT),
+        (4.72, "L1｜受控非偏振", "非偏振\n入射", "L1−L0：照明可控性", PURPLE, PURPLE_LIGHT),
+        (8.89, "L2｜同源偏振入射", "偏振\n入射", "L2−L1：入射偏振增量", ORANGE, ORANGE_LIGHT),
+    ]
+    for x, label, source, purpose, accent, fill in levels:
+        add_box(slide, x, 1.72, 3.89, 2.45, fill=WHITE, line=LINE)
+        add_text(slide, x + 0.16, 1.89, 3.57, 0.38, label, size=21, bold=True, color=accent, align=PP_ALIGN.CENTER, margin=0)
+        for offset, w, text in ((0.18, 0.92, source), (1.47, 0.86, "同一\n对象"), (2.7, 0.98, "DoFP\n相机")):
+            add_box(slide, x + offset, 2.62, w, 0.85, fill=fill, line=None)
+            add_text(slide, x + offset + 0.02, 2.66, w - 0.04, 0.77, text, size=18, bold=True, color=accent, align=PP_ALIGN.CENTER, margin=0)
+        for offset in (1.13, 2.37):
+            add_text(slide, x + offset, 2.85, 0.27, 0.34, "→", size=18, bold=True, color=MUTED, align=PP_ALIGN.CENTER, margin=0)
+        add_text(slide, x + 0.16, 3.64, 3.57, 0.35, purpose, size=18, bold=True, color=accent, align=PP_ALIGN.CENTER, margin=0)
+
+    add_box(slide, 0.55, 4.43, 12.23, 0.63, fill=PURPLE_LIGHT, line=None)
+    add_text(slide, 0.78, 4.52, 11.77, 0.42, "核心配对：L2 − L1；同照明下再比较 S₀ 与偏振模型的相对收益", size=21, bold=True, color=PURPLE_DARK, align=PP_ALIGN.CENTER, margin=0)
+    add_status_card(slide, 0.55, 5.3, 8.0, 1.39, "L1/L2匹配条件与物理审计", "同光谱 / 光源几何 / 到物体辐射预算 / 曝光 / 观测次数\n标定入射Stokes；DeepSfP先验修改与多状态融合明确标为适配", accent=BLUE, fill=BLUE_LIGHT)
+    add_metric_card(slide, 8.83, 5.3, 3.95, 1.39, "10° MAE｜研究目标", f"仍需下降{100 * (current_mae - 10) / current_mae:.2f}%", "19.432° → 10°；尚未达到", accent=ORANGE, fill=ORANGE_LIGHT, value_size=25)
+    add_footer(slide, "K=1是一个照明状态的一次曝光；四分析器不是四照明状态，法向改善仍需独立尺度评价。")
+    slide.notes_slide.notes_text_frame.text = (
+        "拟执行设计，非已完成受控照明精度结果。L0环境光被动偏振；L1受控非偏振入射；L2同源几何受控偏振入射。\n"
+        "L1/L2固定光谱、光源位置/方向、到达物体辐射预算、曝光和观测次数；标定偏振片透过率及实际入射Stokes，记录环境光、有效强度、饱和与低信号。\n"
+        "K=1是一个照明状态的一次捕获；四分析器属于同帧观测。多状态扩展记录真实K、总采集和推理成本。\n"
+        "DeepSfP先验的非偏振入射与反射假设须在L2审计，修改先验/训练/多状态融合明确标为适配。\n"
+        f"10°是研究目标，当前仍差{current_mae - 10:.6f}°；在新对象身份分组、灯参数和checkpoint规则冻结后的独立test判断。实物三维精度需独立扫描与真实尺度验证。"
+    )
+
+
 def slide_shared(prs: Presentation, layout, crops: Crops) -> None:
     slide = new_slide(prs, layout)
     add_header(
         slide,
-        8,
+        11,
         "结果②",
         "同一结构能接入三任务，但不能据此宣称共享成功",
         "恢复PSNR有小幅上升，几何、清晰保真和执行成本却共同否定“整体更优”。",
@@ -768,7 +906,7 @@ def slide_physics(prs: Presentation, layout, crops: Crops) -> None:
     slide = new_slide(prs, layout)
     add_header(
         slide,
-        9,
+        12,
         "结果③",
         "物理残差显著下降，但最终任务质量反而下降",
         "物理规则可执行、可微和可审计；当前附加损失的最终质量Gate没有通过。",
@@ -779,7 +917,7 @@ def slide_physics(prs: Presentation, layout, crops: Crops) -> None:
     add_progress_pair(slide, 8.53, 1.72, 4.25, "几何probe RMS ↓", 95.284, 10.940, "95.3", "10.9", better=True)
     add_progress_pair(slide, 8.53, 3.24, 4.25, "最终形成RMS ↓", 6.029, 6.455, "6.03", "6.46", better=False)
 
-    qualitative = crops.crop(IMAGE_DIR / "physics_dehaze.png", (0.0, 0.0, 1.0, 0.5), "physics-dehaze-top")
+    qualitative = crops.crop(IMAGE_DIR / "physics_dehaze.png", (0.0, 0.0, 0.775, 0.475), "physics-dehaze-top")
     add_box(slide, 0.55, 4.92, 8.25, 1.73, fill=WHITE, line=LINE)
     add_picture_contain(slide, qualitative, 0.68, 5.02, 7.99, 1.53)
     add_metric_card(
@@ -867,25 +1005,25 @@ def slide_plan(prs: Presentation, layout) -> None:
     slide = new_slide(prs, layout)
     add_header(
         slide,
-        10,
+        13,
         "研究规划",
-        "先完成装置与标定，再闭合几何主线",
-        "有限恢复任务与冻结读取只在真实几何主线成立后展开，扩展不得阻塞主实验。",
+        "从紧凑软件起点走向受控采集与真实几何",
+        "先补统一外部基线，再完成装置、标定与L0/L1/L2；有限恢复扩展后置。",
     )
     add_box(slide, 0.55, 1.72, 8.35, 3.65, fill=WHITE, line=LINE)
     add_picture_contain(slide, IMAGE_DIR / "gantt.png", 0.72, 1.85, 8.0, 3.37)
 
     plan_rows = [
-        (1.72, "M0—4", "采购、装置验收、相机/光源标定、小规模采集", BLUE, BLUE_LIGHT),
-        (2.93, "M4—10", "强度/偏振基线、真实尺度几何与可信表面", PURPLE, PURPLE_LIGHT),
-        (4.14, "M10—14", "主线成立后：有限恢复任务与冻结读取", GREEN, GREEN_LIGHT),
-        (5.35, "M14—18", "投稿、学位论文与答辩准备", ORANGE, ORANGE_LIGHT),
+        (1.72, "M0—4", "统一外部对比；标定与L0/L1/L2 pilot", BLUE, BLUE_LIGHT),
+        (2.95, "M4—10", "独立test与照明归因；真实尺度几何", PURPLE, PURPLE_LIGHT),
+        (4.18, "M10—14", "主线成立后：有限恢复与冻结读取", GREEN, GREEN_LIGHT),
+        (5.41, "M14—18", "投稿、学位论文与答辩准备", ORANGE, ORANGE_LIGHT),
     ]
     for y, label, text, accent, fill in plan_rows:
-        add_status_card(slide, 9.17, y, 3.61, 1.06, label, text, accent=accent, fill=fill)
+        add_status_card(slide, 9.17, y, 3.61, 1.15, label, text, accent=accent, fill=fill)
 
     add_box(slide, 0.55, 5.63, 8.35, 1.1, fill=PURPLE_LIGHT, line=None)
-    add_text(slide, 0.82, 5.73, 1.12, 0.38, "阶段Gate", size=19, bold=True, color=PURPLE)
+    add_text(slide, 0.82, 5.8, 1.12, 0.7, "阶段\nGate", size=19, bold=True, color=PURPLE, margin=0)
     add_text(slide, 1.92, 5.72, 6.72, 0.76, "先通过装置/标定与真实几何质量门槛；负结果保留并用于收缩后续范围。", size=20, bold=True, color=PURPLE_DARK, valign=MSO_ANCHOR.TOP)
     add_footer(slide, "计划窗口：M0=2026.12，M18=2028.6；时间表是拟执行窗口，不是成果承诺。")
 
@@ -904,8 +1042,8 @@ def slide_thanks(prs: Presentation, layout) -> None:
 
 def validate_deck(prs: Presentation) -> list[str]:
     errors: list[str] = []
-    if len(prs.slides) != 12:
-        errors.append(f"expected 12 slides, found {len(prs.slides)}")
+    if len(prs.slides) != 15:
+        errors.append(f"expected 15 slides, found {len(prs.slides)}")
 
     for slide_index, slide in enumerate(prs.slides, start=1):
         for shape in slide.shapes:
@@ -925,6 +1063,17 @@ def validate_deck(prs: Presentation) -> list[str]:
 
 
 def build(template: Path, output: Path) -> None:
+    template, output = template.resolve(strict=True), output.resolve()
+    if not template.is_relative_to(ROOT) or template.suffix != ".pptx":
+        raise ValueError("The presentation template must be inside the report directory")
+    if output.parent != ROOT or output.suffix != ".pptx":
+        raise ValueError("The presentation output must be a .pptx in the report directory")
+    protected = {template, DEFAULT_TEMPLATE, ROOT / "单曝光偏振计算成像系统开题汇报.pptx",
+                 ROOT / "单曝光紧凑可控照明偏振成像与共享技术研究_开题汇报.pptx",
+                 ROOT / "单曝光紧凑可控照明偏振成像与共享技术研究_开题汇报_重构版.pptx"}
+    if output in protected:
+        raise ValueError("The output would overwrite a protected presentation input")
+    evidence = load_normal_evidence()
     if not template.exists():
         raise FileNotFoundError(f"Template not found: {template}")
     required = [
@@ -968,7 +1117,7 @@ def build(template: Path, output: Path) -> None:
     properties.subject = "硕士研究生选题报告及论文工作计划"
     properties.author = "姜睿"
     properties.keywords = "偏振成像, DoFP, 共享表征, 可控照明, 可见表面"
-    properties.comments = "基于最终v3开题报告制作；模板原件未修改。"
+    properties.comments = "基于v3开题报告及2026-12-17冻结法向证据；外部统一质量和受控照明为拟执行。"
 
     crops = Crops()
     try:
@@ -980,6 +1129,9 @@ def build(template: Path, output: Path) -> None:
         slide_method(prs, layout)
         slide_physics_intro(prs, layout)
         slide_representation(prs, layout, crops)
+        slide_normal(prs, layout, evidence)
+        slide_external_normal(prs, layout, evidence)
+        slide_lighting_levels(prs, layout, evidence)
         slide_shared(prs, layout, crops)
         slide_physics(prs, layout, crops)
         slide_plan(prs, layout)
@@ -1000,7 +1152,7 @@ def build(template: Path, output: Path) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build the 12-slide v3 opening-report presentation.")
+    parser = argparse.ArgumentParser(description="Build the 15-slide v3 opening-report presentation.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     return parser.parse_args()

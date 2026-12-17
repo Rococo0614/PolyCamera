@@ -279,7 +279,7 @@
         "文献[33] Fig. 4",
         "文献[48] Fig. 5"
       ],
-      "sha256": "dea2c425c4d7908717e5f87e04562c4aa48d3f2c68e29f7ae9dc8015ee5a7326"
+      "sha256": "9f2e1fb7dc318e07dd05b7f73c1a3297ebc49ff3a71ce9d97c9d8ad75cce4902"
     },
     "review_sharing": {
       "path": "images/opening_v3/review_sharing.png",
@@ -288,7 +288,7 @@
         "文献[29] Fig. 3",
         "文献[49] Figs. 2-3"
       ],
-      "sha256": "72333085c65286f489c2556328d28f20b1ae919dde4b66fcaadbe5fc2b325aac"
+      "sha256": "e700e2ca645c25e9782b850a94d6c2ef6264050c9057d7d837f44663b38702dc"
     },
     "review_physics": {
       "path": "images/opening_v3/review_physics.png",
@@ -297,7 +297,7 @@
         "文献[8] Figs. 9-10",
         "文献[9] Fig. 2"
       ],
-      "sha256": "bc398de65abaafad390f0ad476e739b7d13e69e71bec19e978f265f81acfcfcd"
+      "sha256": "8cee3f8aa8482c2677f681994225767b393b271344381591ee6baa42524ff409"
     },
     "review_lighting": {
       "path": "images/opening_v3/review_lighting.png",
@@ -307,7 +307,7 @@
         "文献[20] Fig. 11",
         "文献[22] Fig. 2"
       ],
-      "sha256": "c0a79cb5429eadbd346b3a4448bcc732d194d7c414f1905443ff13b7f906c5fa"
+      "sha256": "6a2354ab0df6a41283ac6c6b99e1e45de5014dab11d7cda74a1768e70774456b"
     },
     "route": {
       "path": "images/opening_v3/route.png",
@@ -382,7 +382,7 @@
         "hardware/turntable/integration_and_acceptance.md",
         "hardware/dual_mode_v6_design_plan.md"
       ],
-      "sha256": "115d0bfaf71e332203c14a87e64706584d9c82f2b3fc4e64d126806d152ecba4"
+      "sha256": "ce1355ab939d6fd94ff93a12e19e9eaa485b8f3d871b6c4c9c6fae4e55cde800"
     },
     "lighting_attribution": {
       "path": "images/opening_v3/lighting_attribution.png",
@@ -579,7 +579,7 @@
         "hardware/drawings/polycamera_concept_v7_mode_a_assembly_isometric.png",
         "hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png"
       ],
-      "sha256": "409fc1dee38fc51a0c45d9edadfb2840cce24b654e2f4109a91cabaf8c51f565"
+      "sha256": "f6a2ce70ef1e05f32e9b89e424e2cb69460b9f57b11dd1ffc231d50bb4833632"
     },
     "gantt": {
       "path": "images/opening_v3/gantt.png",
@@ -587,7 +587,7 @@
       "sources": [
         "开题报告 v3 后续研究计划"
       ],
-      "sha256": "5a65cdb26c1f0df4bcebdf10d1b7a0019894c099e3b8e766ed28fefa4d6dbe11"
+      "sha256": "5b8c6c475bed5f7b64622f5b1fb216e08e4de34c4fbf9c7c96749245b2b0c2cb"
     },
     "literature_2026": {
       "path": "images/opening_v3/literature_2026.png",
@@ -596,7 +596,7 @@
         "文献[33] Fig. 2",
         "文献[48] Fig. 3"
       ],
-      "sha256": "523c5ab473f0f5370a2bfeb534827a024b75a94e902f0b4a0ff82c3a6346e9a5"
+      "sha256": "9430ff25a0b23c4dc0e4eb611fc172a2f48930a157012c16c1988150cdccc7ee"
     },
     "hardware_selection": {
       "path": "images/opening_v3/hardware_selection.png",
@@ -607,7 +607,43 @@
         "hardware/bom/polycamera_v7_draft_bom.csv",
         "hardware/turntable/README.md"
       ],
-      "sha256": "29e30019a4c5bab8174e18a3f0110c68e99905ed0c1a3847cafb69cd35f02dfb"
+      "sha256": "f4fdf64eaac697a477447689778039055921429e96ab092b97c70974bda16971"
+    },
+    "normal_path": {
+      "path": "images/opening_v3/normal_path.png",
+      "kind": "最新正式实验的实际法向部署路径",
+      "sources": [
+        "images/opening_v3/normal_optimization_summary_v1.json",
+        "冻结 normal_optimization 源码哈希见汇总；非共享物理 gate 结构"
+      ],
+      "sha256": "ff33fde9905d8f243601ae97546728c2bacb64ddb69bf05c5ef31f1d955af9dd"
+    },
+    "normal_gains": {
+      "path": "images/opening_v3/normal_gains.png",
+      "kind": "最新 synthetic development 配对法向结果",
+      "sources": [
+        "images/opening_v3/normal_optimization_summary_v1.json"
+      ],
+      "sha256": "ef0e78e5a727c4bafedf2414da142e1222b5a611a64cd37acd8557c92a3122fa"
+    },
+    "normal_external_capacity": {
+      "path": "images/opening_v3/normal_external_capacity.png",
+      "kind": "官方结构／checkpoint 的 CPU 容量审计",
+      "sources": [
+        "images/opening_v3/normal_optimization_summary_v1.json",
+        "images/opening_v3/external_normal_baselines_v1.json",
+        "文献[2,9]"
+      ],
+      "sha256": "e7d21340da6fc20403ae06538c8b1bfcbd083ceeb528b76af65411344a96fe66"
+    },
+    "lighting_levels": {
+      "path": "images/opening_v3/lighting_levels.png",
+      "kind": "拟执行受控偏振照明研究方案",
+      "sources": [
+        "拟执行 L0/L1/L2 配对协议",
+        "文献[9,10,12,16–18]"
+      ],
+      "sha256": "03d5a1823dbc08ac94b1e073bc28edc505b8e79000886032a97a693628e71a7d"
     }
   },
   "verified_inference_implementation": {
@@ -652,10 +688,10 @@
   },
   "first_chapter": {
     "source": "opening_report_v3_chapter1.md",
-    "source_sha256": "37aef97ffb16a5287d6b2f7f18df4138acedb5f40ed4aaed3c45e8a319415e39",
+    "source_sha256": "76caaa3a09d2aa9a3c180b3c13a79e62665f67cb538a8821e2325c561474c6a4",
     "archived_input": "开题报告_v3.docx",
     "archived_input_sha256": "e11cf2d5834c2c62e600f94ef2854cea57b1e8b50938fac17454862b3ae3409a",
-    "revision_summary": "Condensed background and significance; added two 2026 overlapping methods and one source-attributed composite figure",
+    "revision_summary": "Condensed background and significance; two 2026 overlapping methods, one source-attributed figure, and the compact normal path as a controlled-acquisition starting point",
     "citation_policy": "Use the v2 bibliography numbers in editable sources, then globally renumber by first appearance"
   },
   "reference_mapping_old_to_new": {
@@ -713,20 +749,21 @@
     "28": 52,
     "53": 53
   },
-  "figure_count": 33,
-  "table_count": 34,
-  "markdown_sha256": "8cab0f15c1c1d2f7a58542c39044c87870d8bb9c324f30498d345592ab3ee9fe",
-  "figure_table_count": 67,
+  "figure_count": 37,
+  "table_count": 42,
+  "markdown_sha256": "b3e0d88e6b1d6526dadcf745d46b8fb5ef3e5bf6339b34f262557dafc6034e1c",
+  "figure_table_count": 79,
   "generation_input_sha256": {
-    "make_opening_report_v3.py": "613b68aa9e0f203a2f5c83a0ce9db5b2e3f3a896e367b0f8edf98fc5eb3f7c59",
-    "build_opening_report.py": "1302afc77c0175895ef61e68f42337495acd7ea32b47ad8b00190810a43776eb",
-    "verify_opening_report_v3.py": "23bd6d82de3000fe42e46604f2a93a55a88cc639b17eca70ef665e640b0b2e63",
-    "opening_report_v3_chapter1.md": "37aef97ffb16a5287d6b2f7f18df4138acedb5f40ed4aaed3c45e8a319415e39",
-    "opening_report_v3_body.md": "df2a9c6a636237d357e519405d3143d36bc532549677783ed1f866da951c34a0",
+    "make_opening_report_v3.py": "15ad4bd312fe651e6dd29f4a7bdbc8f769a0ad444827d1b52e758e94fc8aa47c",
+    "opening_normal_evidence.py": "847c01285ef5ba4a95e55f88050551e6ca25fedb4c49cd91247feab0061145af",
+    "build_opening_report.py": "af4454c7d6b63f2076b4099bfa15675e5c91737892053cf1453f38500f91e151",
+    "verify_opening_report_v3.py": "6763ed5d34ebc272eee2dd58a6c44da8d512226b87bb84867d1dce32fd7ad567",
+    "opening_report_v3_chapter1.md": "76caaa3a09d2aa9a3c180b3c13a79e62665f67cb538a8821e2325c561474c6a4",
+    "opening_report_v3_body.md": "4647c08577bf8ed39f72f14ec4ea7efabd7fd6b9d906cfa4f083cfbf4ccb19b5",
     "紧凑偏振三维开题报告-v2.md": "78856e7e4d8a61b6f1cfd9c02df23e3c6427290b98bcc2c1c0e696f8de7b8ec7"
   },
   "supporting_artifact_sha256": {
-    "numeric_tables.json": "5740e1c7942fdbf00ee6ccb4693aa00ee3b0951a578231b171761290a867d7ac",
+    "numeric_tables.json": "a3b204a48460a1ce06d31da00018646017b6e4fbc57b645dce992993dd0cfd1e",
     "qualitative_metrics.json": "bf2e19da45588ecfd709c5ec47d9637603ebafb8f2a012f774e61d421d27a9a6",
     "selection_before_inference.json": "8ac79a722e67a1d5bddf23bec56217b0d72013d9f88d76ff068ff75bb3809b3c",
     "selection_before_simulation_inference.json": "693fe5e0049b663829d7c02c13beb4e5091a88c3fc3da61197260e4b675610f0"
@@ -822,7 +859,7 @@
     "紧凑偏振三维开题报告-v2.docx": "cc5fd557143170c984b21b4f48bd5d601fd0fc408e5e6ff9e09dd9aa6952fc9e",
     "紧凑偏振三维开题报告-v2.pdf": "1efbe5163767f795a72f937cd1d6fa4869d0c0d34f5a1040b7468b01ae27a263"
   },
-  "validator_sha256": "23bd6d82de3000fe42e46604f2a93a55a88cc639b17eca70ef665e640b0b2e63",
+  "validator_sha256": "6763ed5d34ebc272eee2dd58a6c44da8d512226b87bb84867d1dce32fd7ad567",
   "literature_source_sha256": {
     "demo/pre_unit/images/03-dino-sfp-architecture.webp": "f24351ea52d003f9d3d448c64357db1f08de2af01d909f330e2e47236eb90fc9",
     "demo/pre_unit/images/03-general-restoration-priors.webp": "8cad5398122331d49fb790f89f7fc75c7c2bcfacfa3e5c3ca88f6a6038ddb116",
@@ -842,27 +879,61 @@
     "polar_representation/evidence/dinov3_sfp_release_audit_v1.json": "d7782f5931c9e2d766020a7a9bf8e70532e9e7af44f30383cad8fbd09fc37f0d",
     "polar_representation/P19_MULTITASK_SHARED_ENCODER.md": "5a7759d85ce511a8d81a73611dfc4c53cd18229449aa76ebcc905b5c03267205"
   },
+  "normal_evidence_sha256": {
+    "normal_optimization_summary_v1.json": "b3556172bfc220475fe75174271a7b3b09fd0917a814f5654ce53e6ce990b3c3",
+    "normal_interleaved_latency_v1.json": "a982b303db8fb5de700971671b696cc43282f97e120f8b3af2f93e98b4b76fe2",
+    "external_normal_baselines_v1.json": "fff5abe7bd70cbe50f2dfd527b53f7999951548b35c10b92029a833dfb5f7517"
+  },
+  "normal_report": {
+    "result_date": "2026-12-17",
+    "deployment_model": "legacy C5_qu MiT-B0 + original 64-wide normal head + ungated local Q/U refiner",
+    "quality_scope": "Complete synthetic development; per-image, within numeric-source group, group-equal aggregation; checkpoint-selected",
+    "quality_mae_degrees": 19.43152420669453,
+    "normal_path_parameters": 5089819,
+    "normal_and_confidence_parameters": 5091740,
+    "normal_latency_ms": 3.8713093349037484,
+    "latency_delta_ms": 0.2533243936745242,
+    "latency_delta_percent": 7.001808956906719,
+    "timing_scope": "Mean and sample SD of nine block medians per mode (three paired seeds times three timing rounds); timing repetitions are not additional quality seeds",
+    "report_build_training_performed": false,
+    "external_unified_quality_or_latency_measured": false,
+    "external_capacity_ratios": {
+      "DeepSfP": 2.147850640661289,
+      "DSINE": 14.256844693298524
+    },
+    "external_revisions": {
+      "DeepSfP": "a754aca4ae78f67964ee08013f5ea4736f8d0f12",
+      "DSINE": "ef0c2afa32b4dd19cb8ca4567c652802cd92591c"
+    },
+    "added_figures": [
+      "normal_path",
+      "normal_gains",
+      "normal_external_capacity",
+      "lighting_levels"
+    ]
+  },
   "artifacts": {
-    "pdf_total_pages": 44,
+    "pdf_total_pages": 51,
     "body_starts_on_pdf_page": 4,
-    "body_page_count": 41,
-    "toc_entries_and_page_targets_verified": 49,
-    "complete_pdf_captions_verified": 67,
+    "body_page_count": 48,
+    "toc_entries_and_page_targets_verified": 53,
+    "complete_pdf_captions_verified": 79,
     "cover_text_and_tables_preserved": true,
     "page_formats": [
       "decimal",
       "upperRoman",
       "decimal"
     ],
-    "native_word_equations": 63,
-    "repeated_header_tables": 34,
-    "three_line_tables": 34,
-    "figure_table_count": 67,
-    "figure_table_per_total_pdf_page": 1.5227272727272727,
+    "native_word_equations": 67,
+    "embedded_figure_relationships_verified": 37,
+    "repeated_header_tables": 42,
+    "three_line_tables": 42,
+    "figure_table_count": 79,
+    "figure_table_per_total_pdf_page": 1.5490196078431373,
     "visual_density_upper_bound_met": true,
-    "docx_sha256": "b0b933f6dd860afb6a9924bad418ecfcc2696f51b707d2cec067ab5f7d5ad84f",
-    "pdf_sha256": "ac8f791f002fe91077922500403093a530bf72546fbf93645016197d7816f949",
-    "docx_bytes": 11071468,
-    "pdf_bytes": 3700751
+    "docx_sha256": "53c4173a96285d5470bcc01250511197d5adf5d37afb5f997493e48049b11fa9",
+    "pdf_sha256": "b395dadc38873a598a3c8c5c799592b9d3aeedcbdbba170023958ec5362feda1",
+    "docx_bytes": 11467953,
+    "pdf_bytes": 5187294
   }
 }

@@ -1,0 +1,2066 @@
+{
+  "aggregation": "Mean and sample SD of nine block medians per mode (three paired seeds times three timing rounds); timing repetitions are not additional quality seeds",
+  "audit": {
+    "frozen_quality_evidence_verified": true,
+    "public_test_observations_or_metrics_accessed": false,
+    "same_frozen_development_observation_verified": true,
+    "selected_checkpoint_digests_and_contents_verified": true,
+    "training_or_quality_selection_performed": false
+  },
+  "block_orders": [
+    [
+      [
+        "qu_refine",
+        20261207
+      ],
+      [
+        "confidence_refine",
+        20261208
+      ],
+      [
+        "rgb_refine",
+        20261206
+      ],
+      [
+        "confidence_refine",
+        20261206
+      ],
+      [
+        "feature_distill",
+        20261208
+      ],
+      [
+        "rgb_refine",
+        20261207
+      ],
+      [
+        "distill_confidence",
+        20261207
+      ],
+      [
+        "confidence_refine",
+        20261207
+      ],
+      [
+        "distill_confidence",
+        20261206
+      ],
+      [
+        "rgb_refine",
+        20261208
+      ],
+      [
+        "distill_confidence",
+        20261208
+      ],
+      [
+        "baseline",
+        20261207
+      ],
+      [
+        "feature_distill",
+        20261206
+      ],
+      [
+        "baseline",
+        20261206
+      ],
+      [
+        "qu_refine",
+        20261208
+      ],
+      [
+        "baseline",
+        20261208
+      ],
+      [
+        "feature_distill",
+        20261207
+      ],
+      [
+        "qu_refine",
+        20261206
+      ]
+    ],
+    [
+      [
+        "qu_refine",
+        20261207
+      ],
+      [
+        "rgb_refine",
+        20261208
+      ],
+      [
+        "distill_confidence",
+        20261206
+      ],
+      [
+        "rgb_refine",
+        20261206
+      ],
+      [
+        "distill_confidence",
+        20261207
+      ],
+      [
+        "feature_distill",
+        20261207
+      ],
+      [
+        "qu_refine",
+        20261208
+      ],
+      [
+        "qu_refine",
+        20261206
+      ],
+      [
+        "confidence_refine",
+        20261207
+      ],
+      [
+        "confidence_refine",
+        20261208
+      ],
+      [
+        "feature_distill",
+        20261206
+      ],
+      [
+        "baseline",
+        20261206
+      ],
+      [
+        "distill_confidence",
+        20261208
+      ],
+      [
+        "baseline",
+        20261207
+      ],
+      [
+        "baseline",
+        20261208
+      ],
+      [
+        "confidence_refine",
+        20261206
+      ],
+      [
+        "rgb_refine",
+        20261207
+      ],
+      [
+        "feature_distill",
+        20261208
+      ]
+    ],
+    [
+      [
+        "baseline",
+        20261208
+      ],
+      [
+        "confidence_refine",
+        20261208
+      ],
+      [
+        "confidence_refine",
+        20261207
+      ],
+      [
+        "distill_confidence",
+        20261207
+      ],
+      [
+        "confidence_refine",
+        20261206
+      ],
+      [
+        "distill_confidence",
+        20261208
+      ],
+      [
+        "rgb_refine",
+        20261208
+      ],
+      [
+        "distill_confidence",
+        20261206
+      ],
+      [
+        "qu_refine",
+        20261207
+      ],
+      [
+        "rgb_refine",
+        20261206
+      ],
+      [
+        "feature_distill",
+        20261208
+      ],
+      [
+        "baseline",
+        20261206
+      ],
+      [
+        "baseline",
+        20261207
+      ],
+      [
+        "feature_distill",
+        20261206
+      ],
+      [
+        "feature_distill",
+        20261207
+      ],
+      [
+        "qu_refine",
+        20261206
+      ],
+      [
+        "rgb_refine",
+        20261207
+      ],
+      [
+        "qu_refine",
+        20261208
+      ]
+    ]
+  ],
+  "environment": {
+    "cpu_threads": 1,
+    "cuda": "12.8",
+    "cudnn_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "precision": "BF16 autocast / FP32 unit normals",
+    "torch": "2.11.0+cu128"
+  },
+  "experiment": "sfpuel-normal-optimization-interleaved-latency-v1",
+  "identity": {
+    "code_sha256": {
+      "analytic_sfp": "c58bfcf11564182262a0c3c14a4bcc6b14bfa8cfd7ccfd58cd81f998c8db2b8a",
+      "audit_helpers": "7240c9b07a73e796b725497c2059ebb160abcd910e66eb0ac1e220a56652dfbf",
+      "constraints": "de0baa89fdebebab6f1e22a8f9218044de93c7713e79e903272aa70857e3ae1a",
+      "encoder": "90b58979e84932fa84656240415d3d43d405f60037e7091140b771934796a774",
+      "geometry": "005ddb018342932b93a5a1b673cc248506d82900a7a09ad52e788fc825a08d04",
+      "input": "9b9f57bd1abe40092286daa7fad22a40f742814b6666c0e34d8b960020e17cea",
+      "measurement": "3947e54e9d24af90a0ffa0580a4318d8b0dc59b5b86b21ed5cc073be1911a996",
+      "normal_head": "eaa5dad83762fd61cb4447539856b40b8e05ebcb66621fb7359bdd0f2e689337",
+      "normal_metrics": "52ed51ff0870142387ddf8e80bd86da738e6257d167439f3a743ef2e5a5d2050",
+      "normal_optimization": "0ceb0e1080f4b8ea3d16ac60b3e90c1741fa0503632637c59e056d38fd458c7e",
+      "normal_optimization_protocol": "103e4f90b23d3b56de193fa9546dc28f611d115c0b207aebbc53a1caea30d330",
+      "normal_optimization_runner": "7805748db0d2f3669a5fae3eb268d45643cf86efcbc4b68c69e744216701bfb2",
+      "normal_optimization_summary": "389826db61a17d476486937614e7966013df969ad59c09efce81ac7ddb593fe1",
+      "normal_optimization_tests": "ad191ada655010a70c17922e6b0e256bfc9e57d76731b15c8ee85641362c6e77",
+      "normal_teacher": "bceec77828a15d6ecc67f2138654053ae427ff20f7ff3d3795e3b701bea2ff87",
+      "original_geometry_protocol": "2f24a4c553b73689a22f2ad2c868663ed0b691a94880d02325985e5f06ba0eee",
+      "original_k1_protocol": "56e68c7299410a2ef8b968e21c6b0b9602432c33da678836568915675570a027",
+      "package_init": "955219b1fcce00d36e98b43205a9bddd47753ab7f48d516c4a342c51df234bd9",
+      "physics": "db95c131853a6a1c1c73dfbfc6f1226d0d4753fcc6a6cbfc4c4619ae82dd5aae",
+      "restoration_head": "f2787934beca1ec3f77160918687de416c056e858f8a3f92c8cd4e0e1afd9d32",
+      "runner": "91b6b6b9d8d0bbde07c776dcde0416f41147ce6c4d308097b47a9e9fb85089b5",
+      "set_frontend": "bda3e44d9a88ad81370507397ddb161a061ebf370b425015260dfbe63ff49c03",
+      "synthetic_generator": "e75ed34d82adcac5bb8679ba0b9fec65135bc263bcaced27fb96f4859436de2f"
+    },
+    "order_seed": 20261217,
+    "quality_summary_sha256": "b3556172bfc220475fe75174271a7b3b09fd0917a814f5654ce53e6ce990b3c3",
+    "rounds": 3,
+    "teacher_source_sha256": {
+      "moge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "moge/model/__init__.py": "402d26d194a06b3708a720997c7596721d34fd4f039d893d22a49102ffb37f95",
+      "moge/model/modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "moge/model/modules/conv_stack.py": "871c8cacf44814a483948a8ffeb6d58ff7b606fcde043b6737a6a786ec4124c3",
+      "moge/model/modules/dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+      "moge/model/modules/dinov2/hub/__init__.py": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f",
+      "moge/model/modules/dinov2/hub/backbones.py": "11c3b7e3da2a843ba5953191e8fc2027b37490313dfb315c0d4ad1a0ea31d27d",
+      "moge/model/modules/dinov2/hub/utils.py": "c0533919016531b320bf9aef7cd7001249bc8ef8957cdb29246c15b67d5abdf8",
+      "moge/model/modules/dinov2/layers/__init__.py": "fd1e75383af9bf7d44c28f3ba3c58d48598fc16012665d463ff6178c4dcde188",
+      "moge/model/modules/dinov2/layers/attention.py": "69ac7cc7cbf37f3bc0a9a7808af1ec3d4919341e1d1705f0e962b9ac68a63159",
+      "moge/model/modules/dinov2/layers/block.py": "62acf7c26453641de811994c4ee03dc7608c3b21b6e22484f09ebd158c12862c",
+      "moge/model/modules/dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+      "moge/model/modules/dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+      "moge/model/modules/dinov2/layers/layer_scale.py": "abb7bbfae152a9de2e6d0961ab5e75c79428e849281bfe50dd07b66b54b485d1",
+      "moge/model/modules/dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+      "moge/model/modules/dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+      "moge/model/modules/dinov2/layers/swiglu_ffn.py": "4c75f68d902cf497cb51e770ab8720057fa9957dd4c93da83aaf4f8893d14538",
+      "moge/model/modules/dinov2/models/__init__.py": "87b360c71997314f41be1c497cc42326fc32617d3a2840f2f19d3795ca8b85ee",
+      "moge/model/modules/dinov2/models/vision_transformer.py": "3252299a8de0134f48aa18191ece68092ed62191a5f9589254262f4a6c98ada6",
+      "moge/model/modules/dinov2/utils/__init__.py": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f",
+      "moge/model/modules/dinov2/utils/cluster.py": "ea195476b1f5316520c07233eb73ff4b0e5fe3f7a2645aacec5b416e7bed157c",
+      "moge/model/modules/dinov2/utils/config.py": "588574a78951ccfe7ffaad9ef7cab53d37e837e3ae98cfc1b6a976189073d87c",
+      "moge/model/modules/dinov2/utils/dtype.py": "610251537bcf55de8961a17dd625560eae5cfa5082e9382bbd9ded86db92e1c6",
+      "moge/model/modules/dinov2/utils/param_groups.py": "ec1daae9eb7c50492091504f97087e3179d46a080d7b7f131967c07cb15cf6d4",
+      "moge/model/modules/dinov2/utils/utils.py": "10bfc824fdb00cf0c4afc0a875b5763ad4c5f33ec38c2515b12528307b789305",
+      "moge/model/modules/dinov2_encoder.py": "18db83e4198f6bb46eae483295ed4d58c75f752ba5ac2245672d7d2e180c018e",
+      "moge/model/modules/flex_sparse_blocks.py": "55f284ee207ad57f39c6d16a3d37dc7242da3332107fa4e69c64ef6bb2dc554e",
+      "moge/model/modules/mlp.py": "fa31829198b13f83a5cc89d8854bc9de1bc0c34655631f2a69af94d6fbf80eb3",
+      "moge/model/modules/sparse_unet.py": "556d52d3f3a4e64063fde540713bc36b8fec042bce8a178bd1a57d845c74aa83",
+      "moge/model/utils.py": "efa9338c20543d3b0a736c5d42b846bdcaf3bc5912ffbc594fda71431daf22dd",
+      "moge/model/v1.py": "0ecbbc0be149944297efd4d4f8fbd00921e778ace40d308bc4a4dc27397afeef",
+      "moge/model/v2.py": "d70c1be8c7c62770a98bbf9e7c84e7c6d536eb1cf31ac78fcc136d36a0eaab3f",
+      "moge/model/v3.py": "ef05f98715455e30d730416dd42bc2f8847fab05866df9c10498612f1274b63f",
+      "moge/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "moge/scripts/app.py": "6143a0e670b3f638640c9a95eb7e607dcbd6b6cbe9eab8d096c1b8d513faad69",
+      "moge/scripts/cli.py": "86419e34bbfd15d0646b1d3821fa68651cb21f316428be862ed1df0a126395d0",
+      "moge/scripts/eval_baseline.py": "8646def64d40c70228ea3ad94f068c1e7a3cfcf8ad487e08c4c410e3e9bfdca1",
+      "moge/scripts/infer.py": "c92743ad7e2fbe8828bd24ca3b5018ca1a8670538c9e386e4e0a41070f4f856b",
+      "moge/scripts/infer_baseline.py": "eb4da94744197ff59bb8f7f392b2b280e89e6dbee498817a2786a4934be79afb",
+      "moge/scripts/infer_panorama.py": "901aedfc06ea740de8fd3151db7b34c8eb1007c595206d5e846f77c4f666ff15",
+      "moge/scripts/vis_data.py": "80a47b1af86045e7f55f603d0c21dc0ed075e43b3d13e5381c64fa64901e492a",
+      "moge/test/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "moge/test/baseline.py": "8f62da7022ab16f3f00556ac38580f085c68477d9200722646c77a78720a0d75",
+      "moge/test/dataloader.py": "00d66b43a9e28ec1d60be31f9a01d991dfbbe862e61dfce5aa5541e4a2faa571",
+      "moge/test/metrics.py": "c698ab70b9765d1089213581f5395c21e0c9e6cf2968fb9345ffcd3588f25d80",
+      "moge/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "moge/train/checkpoint.py": "d362bcbf5784fb9abc24da0dc59081de4b191e0e02f612766b591f4feb366e24",
+      "moge/train/dataloader.py": "b671334622ef4e74a61af4cdbcf41529b1cc06ac60c9991067be38ef203de2f4",
+      "moge/train/debug.py": "c1b1590e622059c4de9275ed0459901a5f590f4cff7ca7f54c67a4e4e141016e",
+      "moge/train/experiment.py": "d40c6169a76b11c7f51e7ecea0a1323c78e5abf2276937b831af92354e642305",
+      "moge/train/losses.py": "2867fa9bfeeb71a5800d22e23229bd66db651bd39c6d7043cb9860718292f941",
+      "moge/train/train_moge12.py": "d0c7637d4dfe398ba9dd7fcf41bc47fe237719dd0b9c6c64eda74024c487a21d",
+      "moge/train/train_moge3.py": "09a553ab3f67a1ef15ee190c630f2d191115f602f41fb4e7e2e59549bf9ab6ef",
+      "moge/train/utils.py": "1893fe71c5b743e9eef4e235dc6352739c390d58c01144b979b80a7cef709eda",
+      "moge/train/visualization.py": "ebd851538e771054b2d5595ea68a7e728649c5ccef7707c6ce40a2b217d03080",
+      "moge/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "moge/utils/alignment.py": "fab0ade86ad23ca9787b3ac241d2ff0e86819df0517df94047ad98140c72d513",
+      "moge/utils/data_augmentation.py": "a6c177e586239d9b06ca9ff959c8f51607e26d6c8f8592250083474e6bfaf333",
+      "moge/utils/download.py": "929fde9df713247927b93807809ffa9b5a49572d6bd5bd1ae57235d2c8f4fc91",
+      "moge/utils/geometry_numpy.py": "1e648d22a4f45392d8fbb25ce8e8287e2f62fd0222df4cfa697eaad4509e935b",
+      "moge/utils/geometry_torch.py": "1fd013761c30a411dc48b08031925518b980ab53c323a85e9d86e8a95c98c43f",
+      "moge/utils/gradio_3d_viewer/__init__.py": "ee5e4d3209965af14349d93159b5dde1dfb2750d1529aff1d729265039e60850",
+      "moge/utils/gradio_3d_viewer/gradio_3d_viewer.py": "6c7af43a32a4c4afc8f8c72391b73d4d236d080d58247499564cd90afae55cdf",
+      "moge/utils/io.py": "36dcbc1fc933dcd19d2c97d3a7a3d556ce3f3a191055bb4cc6f93168c4ef32ba",
+      "moge/utils/panorama.py": "f0bf1b07c3b6c80ea9759595b2bdd41f05a8f38878b43599bdfb48da4c9b5f24",
+      "moge/utils/tools.py": "06db2d34227318edb6e5319ad677b84cf6a8b3c6a34e698d6620f3fcfb6899ee",
+      "moge/utils/vis.py": "4a3fb22a1dc14171d793961b1ca669b6c906574daf9ca353df41397845b3b47f",
+      "moge/utils/webfile.py": "3ffcd69e343b9c867cf52c80ec1923f76478a6e8bda712cc677bfefb077b0777",
+      "moge/utils/webzipfile.py": "5e68057dad8f05ecbd08883f2b960211512c28bdb0243d32700ec5102b735668",
+      "utils3d_moge/__init__.py": "fd78bfc0aef28e2b745aa687bc4c37f307e1873f41967cf80e14f3bbc8d784da",
+      "utils3d_moge/helpers.py": "dab38bd7b5b0c3f160abf2a336ac1345b8d3169e048263245afa6160481bdb11",
+      "utils3d_moge/interface/__init__.py": "dcffd0e61008a36f1598d0d5001e5f9777bf1f078592b7fe130a0be67ce7a041",
+      "utils3d_moge/numpy/__init__.py": "f90eaef80061cd51e2c4013da38d57c93ead24846f66072b2ee1e18d7fc07403",
+      "utils3d_moge/numpy/_io.__all__.py": "69b0256a4048b6b615dec5a97a8f8927fc93f7ce9aba6720e99952cae6365f0d",
+      "utils3d_moge/numpy/_maps.__all__.py": "6e727d21992de2714d39b4ff04d86e254a1ac345507f071bdd7ca5134320c54a",
+      "utils3d_moge/numpy/_mesh.__all__.py": "e80a2524bfe8630403627714be46f307b178b320374e60fa17594fd0002670ab",
+      "utils3d_moge/numpy/_pose.__all__.py": "e944b62aa0dea3cd6e882336f880643ab1047d9daa0cbedca2039037d0619c23",
+      "utils3d_moge/numpy/_rasterization.__all__.py": "44aa9683437a28841e62ebdc49390a83d840f00618ac1c14e1d473579b7714c7",
+      "utils3d_moge/numpy/_segment_ops.__all__.py": "fff75e6d8332665585f1d7a2a3ee96947c95a2cc19ee9300b6215fd07dbf950a",
+      "utils3d_moge/numpy/_transforms.__all__.py": "2a0fc651e4d99728eb5c24a681169b51776d0d79b9185e0c11502a6548b12fdd",
+      "utils3d_moge/numpy/_utils.__all__.py": "204c58b4590b64a3ef294b0d70db83a897a133e3e075f3cd111e343522f6b707",
+      "utils3d_moge/numpy/helpers.py": "c6a2af30b3d0bf0361f17aa26ef4162803ebf708e05e9399bf62f6ac483a47d6",
+      "utils3d_moge/numpy/io/__init__.py": "c09021aee684d7f8d80d24e0cb250d17c1fd92033386cb4f8a0b1613cabead95",
+      "utils3d_moge/numpy/io/_colmap.__all__.py": "e7bade0d96d14ea957d04b3671d02f0d29a60b1c30a76d543458d1eb1cd064d3",
+      "utils3d_moge/numpy/io/_obj.__all__.py": "b35753ce1ae228d2ce57692ed756332428eff643da6759f344c87625ee4cf64f",
+      "utils3d_moge/numpy/io/_ply.__all__.py": "b89fec87901b8e41594d0e42eb5f2f7c09f93870186e1783d1ce6a78494829ca",
+      "utils3d_moge/numpy/io/colmap.py": "9ada83ae20f4ca06290ee529b17d770229df286ac5a4ca8ff0f579c0b08cbfb3",
+      "utils3d_moge/numpy/io/obj.py": "d86101fc1b922e688e7523d22328012793fe5bc95f1796caf4007f17d0a97aef",
+      "utils3d_moge/numpy/io/ply.py": "39e36039ad739e72da8cfe24e0bf6a4c1a67a11a5f06ab9f9f0a4b780cd748a4",
+      "utils3d_moge/numpy/maps.py": "cabfdf5bc3dd227c7b1ed356be51657baffc4f94ebd6accf4352295149bf39c7",
+      "utils3d_moge/numpy/mesh.py": "da10a1d0e3c7c2be6579d188455a90ff028790010c9e5d73724f74e4dfa93f06",
+      "utils3d_moge/numpy/pose.py": "4087e69d51aed700875305346be54e87d7eb859cd2f64c5a98a2101ec4279275",
+      "utils3d_moge/numpy/rasterization.py": "6274aaf85663c853e5d2e6e968c379754a9d9c1903060e0cfd708e284aea6f19",
+      "utils3d_moge/numpy/segment_ops.py": "987def69ddb84d74daa4252bf0f20f158f21edbb2d359d4cc8a96e3549ade276",
+      "utils3d_moge/numpy/spline.py": "910d1197736abc8041050bd4f6bccd945e907f223a57dbd7bb0eed6adf6a9410",
+      "utils3d_moge/numpy/transforms.py": "4bff0e6b753fd75703df0e09b76112226bcedc0910cd2bc8761d20a4de32acf0",
+      "utils3d_moge/numpy/utils.py": "cc0e66289f057a18ceb526c9d7cb8dddff05a65fd1a767f5d3f928a2125adf6a",
+      "utils3d_moge/torch/__init__.py": "f4622acd5dc6f939f5de06f89399255b3ba3358ad949dcfc5759f4b44c3e23cd",
+      "utils3d_moge/torch/_maps.__all__.py": "bf881fdb66c73d338d815308fea145942b0dbbb45fe73278762fa665addc127c",
+      "utils3d_moge/torch/_mesh.__all__.py": "7fa9ca568a09eeb7b827df8d74597b10176cdfaaab68cf77401721896cb5573c",
+      "utils3d_moge/torch/_pose.__all__.py": "c71b9e87981228a4e222b9ce3d1316766174b514e11af8e028c7a09dbdd13d0d",
+      "utils3d_moge/torch/_rasterization.__all__.py": "2ec86f1377ed8a295ed1dc88a8e678a83985f4717bcf155600077eb865643204",
+      "utils3d_moge/torch/_segment_ops.__all__.py": "ecd717661ad1ef71d2ba602c46cbd2981f1a45e9a9c20a2b1ded18ddd66efe29",
+      "utils3d_moge/torch/_transforms.__all__.py": "0755e6bebedf9dba6ad5016d02d643436f90a2f2992130b3a025b7b36a3f9035",
+      "utils3d_moge/torch/_triton/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utils3d_moge/torch/_triton/hashmap.py": "43b09345796d2273507af02a1d3c047c8be9d9eb19b885dca4457713ca3b98e7",
+      "utils3d_moge/torch/_triton/searchsorted.py": "993d38a455ad0d10daab2abe2f27f97fb115c50cb672eff3b2111acd4dff8462",
+      "utils3d_moge/torch/_utils.__all__.py": "176b4a67b64e4c3bd740abca6903237b1c8ffd5bbc3ef293d7aa3ad4db48c69d",
+      "utils3d_moge/torch/helpers.py": "6b491bcd43b0fc26b60d4ffbb7d6a87e511f07e15e374509cd62722fec9bff48",
+      "utils3d_moge/torch/maps.py": "260c0f1369416fd7774a842703f17bd5f2c5bdffa13a2f3aea169b5bd387bf6a",
+      "utils3d_moge/torch/mesh.py": "4e04f364e22ace5ae4da04426566ca838ed4cc7a4c46218d1befcb1072a1f715",
+      "utils3d_moge/torch/pose.py": "ee67872dd076d2eedff2de6dceb35ac0fe559896c4fcec7c010566e701cd811e",
+      "utils3d_moge/torch/rasterization.py": "cddea4aeeec8ef85024e0f7c85ca27e0823dd54a3cd0e03ce5f35d7089ec4588",
+      "utils3d_moge/torch/segment_ops.py": "19f7aaddc038c3f8b2920ae6e25376149108f1d5f4f5586c6780184f194f7206",
+      "utils3d_moge/torch/transforms.py": "2dcfbf16e037d9afe93656b821eb8b08f90312db6f39125cd4e3c72850f62f77",
+      "utils3d_moge/torch/utils.py": "c33b6b3073749bc37202e111713df054ad699a0564d8965d5e8075fef56b1b02"
+    },
+    "timing_script_sha256": "b2b62f366784f5948f7ec2a60520f0d428c2dc508985a101d5076b53e61d8d55"
+  },
+  "input": {
+    "batch_size": 1,
+    "observation_sha256": "0682f44ee253fcf7bc8325d27690ff550157e9a89cefb45ef481f0b0dc8ecf04",
+    "sample_id": "00003_1Pas_001",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "measurement": "Reuse the frozen benchmark: 10 warmup + 50 timed synchronized host-wall calls for each scope in each block; all 18 selected students resident on the same GPU; randomized block order in three rounds; no image IO, teacher or projector in the timed path",
+  "modes": {
+    "baseline": {
+      "normal": {
+        "maximum": 3.658180998172611,
+        "mean": 3.617984941229224,
+        "median": 3.6140359879937023,
+        "minimum": 3.5838219919241965,
+        "n": 9,
+        "sample_sd": 0.022731112857287662
+      },
+      "normal_and_confidence": {
+        "maximum": 3.8714455149602145,
+        "mean": 3.7931191198165632,
+        "median": 3.78778696176596,
+        "minimum": 3.7345950258895755,
+        "n": 9,
+        "sample_sd": 0.04101112266620419
+      }
+    },
+    "confidence_refine": {
+      "normal": {
+        "maximum": 3.9923230069689453,
+        "mean": 3.9047548877230533,
+        "median": 3.890230000251904,
+        "minimum": 3.864481463097036,
+        "n": 9,
+        "sample_sd": 0.0437928909816388
+      },
+      "normal_and_confidence": {
+        "maximum": 4.12368553224951,
+        "mean": 4.037260834593326,
+        "median": 4.025124479085207,
+        "minimum": 3.9874360081739724,
+        "n": 9,
+        "sample_sd": 0.042015911841077176
+      }
+    },
+    "distill_confidence": {
+      "normal": {
+        "maximum": 4.048179514938965,
+        "mean": 3.935689552842329,
+        "median": 3.9257405151147395,
+        "minimum": 3.8627770263701677,
+        "n": 9,
+        "sample_sd": 0.05369442012064847
+      },
+      "normal_and_confidence": {
+        "maximum": 4.283427493646741,
+        "mean": 4.064712395322406,
+        "median": 4.0318749961443245,
+        "minimum": 3.9965520263649523,
+        "n": 9,
+        "sample_sd": 0.08801523750080253
+      }
+    },
+    "feature_distill": {
+      "normal": {
+        "maximum": 4.139646014664322,
+        "mean": 3.695622118862553,
+        "median": 3.628692007623613,
+        "minimum": 3.5522750404197723,
+        "n": 9,
+        "sample_sd": 0.1823735433293455
+      },
+      "normal_and_confidence": {
+        "maximum": 3.8416064926423132,
+        "mean": 3.763706167875272,
+        "median": 3.769168979488313,
+        "minimum": 3.705456998432055,
+        "n": 9,
+        "sample_sd": 0.040299013180862125
+      }
+    },
+    "qu_refine": {
+      "normal": {
+        "maximum": 3.9411665056832135,
+        "mean": 3.8713093349037484,
+        "median": 3.871588996844366,
+        "minimum": 3.8311214884743094,
+        "n": 9,
+        "sample_sd": 0.03221159345103186
+      },
+      "normal_and_confidence": {
+        "maximum": 4.047307011205703,
+        "mean": 4.006260333375798,
+        "median": 4.017778992420062,
+        "minimum": 3.918621485354379,
+        "n": 9,
+        "sample_sd": 0.037303737414353236
+      }
+    },
+    "rgb_refine": {
+      "normal": {
+        "maximum": 3.942036477383226,
+        "mean": 3.904883002784724,
+        "median": 3.9043360156938434,
+        "minimum": 3.8704895123373717,
+        "n": 9,
+        "sample_sd": 0.02104731052566296
+      },
+      "normal_and_confidence": {
+        "maximum": 4.137833486311138,
+        "mean": 4.060180120480557,
+        "median": 4.072648007422686,
+        "minimum": 3.999487031251192,
+        "n": 9,
+        "sample_sd": 0.04707064533548337
+      }
+    }
+  },
+  "paired": {
+    "confidence_refine_minus_baseline": {
+      "normal": {
+        "maximum": 0.3791670023929328,
+        "mean": 0.2867699464938293,
+        "median": 0.2725125232245773,
+        "minimum": 0.21738902432844043,
+        "n": 9,
+        "sample_sd": 0.05763814700228978
+      },
+      "normal_and_confidence": {
+        "maximum": 0.3890905063599348,
+        "mean": 0.24414171477676266,
+        "median": 0.22145704133436084,
+        "minimum": 0.1743899774737656,
+        "n": 9,
+        "sample_sd": 0.06722577166730961
+      }
+    },
+    "distill_confidence_minus_baseline": {
+      "normal": {
+        "maximum": 0.43502351036295295,
+        "mean": 0.31770461161310476,
+        "median": 0.3106769872829318,
+        "minimum": 0.25611851015128195,
+        "n": 9,
+        "sample_sd": 0.05207097471151039
+      },
+      "normal_and_confidence": {
+        "maximum": 0.49564053188078105,
+        "mean": 0.27159327550584245,
+        "median": 0.24943897733464837,
+        "minimum": 0.16042948118411005,
+        "n": 9,
+        "sample_sd": 0.09772237291598461
+      }
+    },
+    "feature_distill_minus_baseline": {
+      "normal": {
+        "maximum": 0.48146501649171114,
+        "mean": 0.07763717763332857,
+        "median": 0.018132035620510578,
+        "minimum": -0.060880964156240225,
+        "n": 9,
+        "sample_sd": 0.1663574863295552
+      },
+      "normal_and_confidence": {
+        "maximum": 0.0342944695148617,
+        "mean": -0.029412951941291492,
+        "median": -0.011246418580412865,
+        "minimum": -0.16598851652815938,
+        "n": 9,
+        "sample_sd": 0.0636435269666241
+      }
+    },
+    "qu_refine_minus_baseline": {
+      "normal": {
+        "maximum": 0.30673251603730023,
+        "mean": 0.2533243936745243,
+        "median": 0.25711400667205453,
+        "minimum": 0.17294049030169845,
+        "n": 9,
+        "sample_sd": 0.03755013479049935
+      },
+      "normal_and_confidence": {
+        "maximum": 0.294228462735191,
+        "mean": 0.21314121355923513,
+        "median": 0.23616605903953314,
+        "minimum": 0.08828900172375143,
+        "n": 9,
+        "sample_sd": 0.066605411349881
+      }
+    },
+    "rgb_refine_minus_baseline": {
+      "normal": {
+        "maximum": 0.33288649865426123,
+        "mean": 0.28689806155549985,
+        "median": 0.2811059821397066,
+        "minimum": 0.24105850025080144,
+        "n": 9,
+        "sample_sd": 0.03271836436182507
+      },
+      "normal_and_confidence": {
+        "maximum": 0.4032384604215622,
+        "mean": 0.2670610006639941,
+        "median": 0.24595903232693672,
+        "minimum": 0.2127400366589427,
+        "n": 9,
+        "sample_sd": 0.059996107605140674
+      }
+    }
+  },
+  "rows": [
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261207/best.pt",
+        "sha256": "d7691375e60b24ae789a1c0fe0da982aa2775fb8cf9199e1b15f78a457afe909",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.874653542879969,
+          "p95_ms": 4.123783190152608
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.047307011205703,
+          "p95_ms": 4.374849388841539
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 1,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261208/best.pt",
+        "sha256": "c695fee3ddb94f15da2aac49b04200580d6e18d38d83a531659c74a246fd169a",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.890230000251904,
+          "p95_ms": 4.616313579026609
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0006924828048795,
+          "p95_ms": 4.317211237503216
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 1,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261206/best.pt",
+        "sha256": "38ed4d238f452b2b47c497e61ba8461533ff60f26a0b2ac2cb5e1a0f8b6bbe69",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9043360156938434,
+          "p95_ms": 4.196122218854725
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.137833486311138,
+          "p95_ms": 4.352593587827869
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 1,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261206/best.pt",
+        "sha256": "457fecb69a89ba473269add3a4e30f6ea07e496be880254e5b4e14c89558478e",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.926080506062135,
+          "p95_ms": 4.213157165213488
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.12368553224951,
+          "p95_ms": 4.7213060723152
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 1,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261208/best.pt",
+        "sha256": "49372bca16336b354acd08ce41b2d88dfae0cca2a5c52973d3b734b40b5d6841",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8242510054260492,
+          "p95_ms": 4.264368306030519
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.79583501489833,
+          "p95_ms": 4.252461635041982
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 1,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261207/best.pt",
+        "sha256": "fdf6edece2157290f895e020eb29b427ccd9d23fc7f544e4dd480d5af13801a1",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8704895123373717,
+          "p95_ms": 4.403418849688022
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0193540044128895,
+          "p95_ms": 4.225329143810086
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 1,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261207/best.pt",
+        "sha256": "6699c2fab43ad87067c4d8132a575f3e1b952eb00d318cdabff0ac66f7b13d0d",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.905127989128232,
+          "p95_ms": 4.450239072320982
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.9965520263649523,
+          "p95_ms": 4.284761939197779
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 1,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261207/best.pt",
+        "sha256": "ccf100f7d1a0a0063b1fa87acb3db311aab9307da924bcd11e6057716c475813",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.877990529872477,
+          "p95_ms": 4.312709072837605
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.9874360081739724,
+          "p95_ms": 4.216531908605248
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 1,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261206/best.pt",
+        "sha256": "49277a0531719a8510c5745b518e260169f2742528bf53d87c84a133f6b42647",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8627770263701677,
+          "p95_ms": 4.125709441723302
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0141650242730975,
+          "p95_ms": 4.343955009244382
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 1,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261208/best.pt",
+        "sha256": "572a63a748b84ed529b2fb26175d40f3f9fd8e27649716a8b09f811f2013a022",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8971074973233044,
+          "p95_ms": 4.154412087518722
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.046329035190865,
+          "p95_ms": 4.265694649075158
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 1,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261208/best.pt",
+        "sha256": "6f4a8badb4bafa9bdc9c2ac57b160518ea32a0e8052f7ca72c75555417e8f040",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.940276481444016,
+          "p95_ms": 4.823385679628699
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.048055998282507,
+          "p95_ms": 4.294185776961967
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 1,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261207/best.pt",
+        "sha256": "ea5351597f473be063046248e0b8ded6c4cfc87156e6cf4ec28b90f55f7927d3",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6294310120865703,
+          "p95_ms": 3.8525310723343864
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.7855800183024257,
+          "p95_ms": 4.304248743574134
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 1,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261206/best.pt",
+        "sha256": "aab5d0c0f28889c1201a4d3e0010626f0c1b606008dc04c1c27904f35e35214f",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6099724820815027,
+          "p95_ms": 3.934078954625874
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.749456984223798,
+          "p95_ms": 4.223755301791243
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 1,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261206/best.pt",
+        "sha256": "40c92c5f98c7eef3f50f8e4266b5db1159d9bbd29ed2b96527e447216a691004",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.606658516218886,
+          "p95_ms": 3.899342380464077
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.7345950258895755,
+          "p95_ms": 4.138426051940769
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 1,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261208/best.pt",
+        "sha256": "0ecf0c0aacf7a33e8f5bc65b20e2ee969fa997ce92a28d19cee9fe9a713ba256",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.879562485963106,
+          "p95_ms": 4.19393737684004
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0262105176225305,
+          "p95_ms": 4.262393922545016
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 1,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261208/best.pt",
+        "sha256": "d674f2e01d9165a7838c05c3306b39e5b3da5d973120b540ce7cb3e57597fa95",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6295994941610843,
+          "p95_ms": 3.935891363653354
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.8003700028639287,
+          "p95_ms": 4.0023913315963
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 1,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261207/best.pt",
+        "sha256": "c73ed93ff299d12b822974bbbb2fbecaf3ba214d945a20dfcb2779b7fc4e6b72",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6387309955898672,
+          "p95_ms": 3.915587329538539
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.769168979488313,
+          "p95_ms": 4.10237179021351
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 1,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261206/best.pt",
+        "sha256": "7155a0c898f24a1eea6e9d876ff3f5c4b7064e0d4deaec41f4c69edc9f9ad494",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.891036001732573,
+          "p95_ms": 4.309257827117108
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0288234886247665,
+          "p95_ms": 4.351226289873011
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 1,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261207/best.pt",
+        "sha256": "d7691375e60b24ae789a1c0fe0da982aa2775fb8cf9199e1b15f78a457afe909",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8311214884743094,
+          "p95_ms": 4.549146420322359
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.9864559948910028,
+          "p95_ms": 4.309337309678085
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 2,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261208/best.pt",
+        "sha256": "572a63a748b84ed529b2fb26175d40f3f9fd8e27649716a8b09f811f2013a022",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.91553997178562,
+          "p95_ms": 4.5821063773473725
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.000526998424903,
+          "p95_ms": 4.278410831466317
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 2,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261206/best.pt",
+        "sha256": "49277a0531719a8510c5745b518e260169f2742528bf53d87c84a133f6b42647",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.897351474734023,
+          "p95_ms": 4.04260340728797
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0318749961443245,
+          "p95_ms": 4.23100094194524
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 2,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261206/best.pt",
+        "sha256": "38ed4d238f452b2b47c497e61ba8461533ff60f26a0b2ac2cb5e1a0f8b6bbe69",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9167084905784577,
+          "p95_ms": 4.202127872849815
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.092905990546569,
+          "p95_ms": 4.448779081576504
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 2,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261207/best.pt",
+        "sha256": "6699c2fab43ad87067c4d8132a575f3e1b952eb00d318cdabff0ac66f7b13d0d",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.945034521166235,
+          "p95_ms": 4.3890950590139255
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.095033014891669,
+          "p95_ms": 4.6304775518365195
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 2,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261207/best.pt",
+        "sha256": "c73ed93ff299d12b822974bbbb2fbecaf3ba214d945a20dfcb2779b7fc4e6b72",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 4.139646014664322,
+          "p95_ms": 6.41995758342091
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.8416064926423132,
+          "p95_ms": 4.982871099491604
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 2,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261208/best.pt",
+        "sha256": "0ecf0c0aacf7a33e8f5bc65b20e2ee969fa997ce92a28d19cee9fe9a713ba256",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9411665056832135,
+          "p95_ms": 4.495286953169852
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.023953020805493,
+          "p95_ms": 4.295936337439343
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 2,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261206/best.pt",
+        "sha256": "7155a0c898f24a1eea6e9d876ff3f5c4b7064e0d4deaec41f4c69edc9f9ad494",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8579539977945387,
+          "p95_ms": 4.252256624749862
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.005587485153228,
+          "p95_ms": 4.200074390973896
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 2,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261207/best.pt",
+        "sha256": "ccf100f7d1a0a0063b1fa87acb3db311aab9307da924bcd11e6057716c475813",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8755700225010514,
+          "p95_ms": 4.107923933770508
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.020836029667407,
+          "p95_ms": 4.2947777576046064
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 2,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261208/best.pt",
+        "sha256": "c695fee3ddb94f15da2aac49b04200580d6e18d38d83a531659c74a246fd169a",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.864481463097036,
+          "p95_ms": 4.318691612570547
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.025124479085207,
+          "p95_ms": 4.373026482062414
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 2,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261206/best.pt",
+        "sha256": "aab5d0c0f28889c1201a4d3e0010626f0c1b606008dc04c1c27904f35e35214f",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.601954027544707,
+          "p95_ms": 3.893904126016423
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.705456998432055,
+          "p95_ms": 3.988216104335151
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 2,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261206/best.pt",
+        "sha256": "40c92c5f98c7eef3f50f8e4266b5db1159d9bbd29ed2b96527e447216a691004",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.5838219919241965,
+          "p95_ms": 4.005502982181497
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.8714455149602145,
+          "p95_ms": 4.1511629009619355
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 2,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261208/best.pt",
+        "sha256": "6f4a8badb4bafa9bdc9c2ac57b160518ea32a0e8052f7ca72c75555417e8f040",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9812399772927165,
+          "p95_ms": 4.261082175071351
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.283427493646741,
+          "p95_ms": 4.639449069509283
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 2,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261207/best.pt",
+        "sha256": "ea5351597f473be063046248e0b8ded6c4cfc87156e6cf4ec28b90f55f7927d3",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.658180998172611,
+          "p95_ms": 4.137160233221948
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.8073120231274515,
+          "p95_ms": 4.249990900279954
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 2,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261208/best.pt",
+        "sha256": "d674f2e01d9165a7838c05c3306b39e5b3da5d973120b540ce7cb3e57597fa95",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6344339896459132,
+          "p95_ms": 3.7813902541529387
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.78778696176596,
+          "p95_ms": 3.9824696606956422
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 2,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261206/best.pt",
+        "sha256": "457fecb69a89ba473269add3a4e30f6ea07e496be880254e5b4e14c89558478e",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.951793973101303,
+          "p95_ms": 4.205963102867827
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.04583549243398,
+          "p95_ms": 4.698208227637223
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 2,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261207/best.pt",
+        "sha256": "fdf6edece2157290f895e020eb29b427ccd9d23fc7f544e4dd480d5af13801a1",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.913082036888227,
+          "p95_ms": 4.2995407537091515
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.088103509275243,
+          "p95_ms": 4.481954491348006
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 2,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261208/best.pt",
+        "sha256": "49372bca16336b354acd08ce41b2d88dfae0cca2a5c52973d3b734b40b5d6841",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.628692007623613,
+          "p95_ms": 3.9418796804966405
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.776540543185547,
+          "p95_ms": 3.999568274593912
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 2,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261208/best.pt",
+        "sha256": "d674f2e01d9165a7838c05c3306b39e5b3da5d973120b540ce7cb3e57597fa95",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6131560045760125,
+          "p95_ms": 3.9005102997180074
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.8303324836306274,
+          "p95_ms": 4.160308354767039
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 3,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261208/best.pt",
+        "sha256": "c695fee3ddb94f15da2aac49b04200580d6e18d38d83a531659c74a246fd169a",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9923230069689453,
+          "p95_ms": 4.444419051287695
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.051789524964988,
+          "p95_ms": 4.412636981578544
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 3,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261207/best.pt",
+        "sha256": "ccf100f7d1a0a0063b1fa87acb3db311aab9307da924bcd11e6057716c475813",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8992654881440103,
+          "p95_ms": 4.4700295373331755
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.007436975371093,
+          "p95_ms": 4.2135593394050375
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 3,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261207/best.pt",
+        "sha256": "6699c2fab43ad87067c4d8132a575f3e1b952eb00d318cdabff0ac66f7b13d0d",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9154784753918648,
+          "p95_ms": 4.245773531147278
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0129404806066304,
+          "p95_ms": 4.325832123868167
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 3,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/confidence_refine/seed_20261206/best.pt",
+        "sha256": "457fecb69a89ba473269add3a4e30f6ea07e496be880254e5b4e14c89558478e",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8650589995086193,
+          "p95_ms": 4.330947686685247
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.072510986588895,
+          "p95_ms": 4.44359368411824
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "confidence_refine",
+      "round": 3,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261208/best.pt",
+        "sha256": "6f4a8badb4bafa9bdc9c2ac57b160518ea32a0e8052f7ca72c75555417e8f040",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 4.048179514938965,
+          "p95_ms": 4.3845336738741025
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.02226549340412,
+          "p95_ms": 4.2557471606414765
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 3,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261208/best.pt",
+        "sha256": "572a63a748b84ed529b2fb26175d40f3f9fd8e27649716a8b09f811f2013a022",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.942036477383226,
+          "p95_ms": 4.133560840273276
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.084433021489531,
+          "p95_ms": 4.574281413806602
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 3,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/distill_confidence/seed_20261206/best.pt",
+        "sha256": "49277a0531719a8510c5745b518e260169f2742528bf53d87c84a133f6b42647",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9257405151147395,
+          "p95_ms": 4.195504781091586
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.0780970302876085,
+          "p95_ms": 4.361593368230388
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "distill_confidence",
+      "round": 3,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261207/best.pt",
+        "sha256": "d7691375e60b24ae789a1c0fe0da982aa2775fb8cf9199e1b15f78a457afe909",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.871588996844366,
+          "p95_ms": 4.1538720251992345
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.00160500430502,
+          "p95_ms": 4.3196924816584215
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 3,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261206/best.pt",
+        "sha256": "38ed4d238f452b2b47c497e61ba8461533ff60f26a0b2ac2cb5e1a0f8b6bbe69",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.9042345306370407,
+          "p95_ms": 4.141542385332286
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.072648007422686,
+          "p95_ms": 4.38783170247916
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 3,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261208/best.pt",
+        "sha256": "49372bca16336b354acd08ce41b2d88dfae0cca2a5c52973d3b734b40b5d6841",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.5522750404197723,
+          "p95_ms": 3.887025543372147
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.7325599987525493,
+          "p95_ms": 4.286467091878875
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 3,
+      "seed": 20261208
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261206/best.pt",
+        "sha256": "40c92c5f98c7eef3f50f8e4266b5db1159d9bbd29ed2b96527e447216a691004",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.592546476284042,
+          "p95_ms": 3.966074445634149
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.7571485445369035,
+          "p95_ms": 4.033735621487722
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 3,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/baseline/seed_20261207/best.pt",
+        "sha256": "ea5351597f473be063046248e0b8ded6c4cfc87156e6cf4ec28b90f55f7927d3",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6140359879937023,
+          "p95_ms": 3.9461243228288363
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.763501503271982,
+          "p95_ms": 3.9986745454370975
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "baseline",
+      "round": 3,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261206/best.pt",
+        "sha256": "aab5d0c0f28889c1201a4d3e0010626f0c1b606008dc04c1c27904f35e35214f",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.6277929903008044,
+          "p95_ms": 3.9013251574942838
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.771689021959901,
+          "p95_ms": 4.04767403670121
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 3,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/feature_distill/seed_20261207/best.pt",
+        "sha256": "c73ed93ff299d12b822974bbbb2fbecaf3ba214d945a20dfcb2779b7fc4e6b72",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.637284506112337,
+          "p95_ms": 3.901275363750756
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.7310414772946388,
+          "p95_ms": 4.042034249869175
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "feature_distill",
+      "round": 3,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261206/best.pt",
+        "sha256": "7155a0c898f24a1eea6e9d876ff3f5c4b7064e0d4deaec41f4c69edc9f9ad494",
+        "step": 2400
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8496604829560965,
+          "p95_ms": 4.21042472589761
+        },
+        "normal_and_confidence": {
+          "median_ms": 4.017778992420062,
+          "p95_ms": 4.350989637896419
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 3,
+      "seed": 20261206
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/rgb_refine/seed_20261207/best.pt",
+        "sha256": "fdf6edece2157290f895e020eb29b427ccd9d23fc7f544e4dd480d5af13801a1",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.8804124924354255,
+          "p95_ms": 4.186462334473617
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.999487031251192,
+          "p95_ms": 4.363480920437723
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "rgb_refine",
+      "round": 3,
+      "seed": 20261207
+    },
+    {
+      "checkpoint": {
+        "path": "/mnt/ssd/polycamera_offline/runs/normal_optimization_v1/qu_refine/seed_20261208/best.pt",
+        "sha256": "0ecf0c0aacf7a33e8f5bc65b20e2ee969fa997ce92a28d19cee9fe9a713ba256",
+        "step": 3000
+      },
+      "latency": {
+        "batch_size": 1,
+        "input_size": [
+          512,
+          512
+        ],
+        "normal": {
+          "median_ms": 3.845040511805564,
+          "p95_ms": 4.432128163171001
+        },
+        "normal_and_confidence": {
+          "median_ms": 3.918621485354379,
+          "p95_ms": 4.239495305228047
+        },
+        "precision": "BF16 autocast / FP32 unit normals",
+        "scope": "Q/U adaptation + legacy encoder/head + enabled local correction; separate common confidence sidecar timing; excludes image IO, teacher and training-only projections"
+      },
+      "mode": "qu_refine",
+      "round": 3,
+      "seed": 20261208
+    }
+  ]
+}

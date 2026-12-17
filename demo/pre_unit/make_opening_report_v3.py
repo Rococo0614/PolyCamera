@@ -34,6 +34,11 @@ from fontTools.ttLib import TTFont
 import torch
 from torch.utils.data import DataLoader
 
+from opening_normal_evidence import (
+    NORMAL_LABELS, NORMAL_MODES, NORMAL_SNAPSHOT_SHA256,
+    format_stat as normal_stat, load_normal_evidence,
+)
+
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = Path(__file__).resolve().parent
@@ -977,12 +982,136 @@ def hardware_and_timeline(*, include_timeline: bool = True) -> None:
     if not include_timeline:
         return
     fig, ax = plt.subplots(figsize=(6.4, 2.6), layout="constrained")
-    labels = ("装置、标定与小规模采集", "几何主线实验与可信表面", "有限恢复任务与冻结读取", "投稿、学位论文与答辩")
+    labels = ("统一外部验证、标定与受控采集", "独立test、照明归因与真实表面", "有限恢复任务与冻结读取", "投稿、学位论文与答辩")
     spans = ((0, 4), (4, 6), (10, 4), (14, 4))
     for i, (start, duration) in enumerate(spans): ax.barh(i, duration, left=start, color=COLORS[i % len(COLORS)], height=0.55)
     ax.set(yticks=np.arange(4), yticklabels=labels, xticks=np.arange(0, 19, 3), xlim=(0, 18), xlabel="月序：M0=2026.12，M18=2028.6")
     ax.invert_yaxis(); ax.grid(axis="x", alpha=0.2)
     save(fig, "gantt", ["开题报告 v3 后续研究计划"], "拟执行进度图")
+
+
+def normal_report_updates() -> None:
+    """Add completed normal results and the next controlled-lighting protocol."""
+    quality, timing, external = load_normal_evidence()
+    selected = quality["selected"]
+    current = selected["qu_refine"]
+    parameters = current["parameters"]["normal_path_parameters"]
+    baseline_ms = timing["modes"]["baseline"]["normal"]["mean"]
+    current_ms = timing["modes"]["qu_refine"]["normal"]["mean"]
+    PROVENANCE["normal_evidence_sha256"] = dict(NORMAL_SNAPSHOT_SHA256)
+    PROVENANCE["normal_report"] = {
+        "result_date": "2026-12-17",
+        "deployment_model": "legacy C5_qu MiT-B0 + original 64-wide normal head + ungated local Q/U refiner",
+        "quality_scope": "Complete synthetic development; per-image, within numeric-source group, group-equal aggregation; checkpoint-selected",
+        "quality_mae_degrees": current["metrics"]["mean"]["mean"],
+        "normal_path_parameters": parameters,
+        "normal_and_confidence_parameters": current["parameters"]["normal_and_confidence_parameters"],
+        "normal_latency_ms": current_ms,
+        "latency_delta_ms": current_ms - baseline_ms,
+        "latency_delta_percent": 100 * (current_ms / baseline_ms - 1),
+        "timing_scope": timing["aggregation"],
+        "report_build_training_performed": False,
+        "external_unified_quality_or_latency_measured": False,
+        "external_capacity_ratios": {name: external[name]["parameters"] / parameters for name in ("DeepSfP", "DSINE")},
+        "external_revisions": {name: external[name]["revision"] for name in ("DeepSfP", "DSINE")},
+        "added_figures": ["normal_path", "normal_gains", "normal_external_capacity", "lighting_levels"],
+    }
+    source = "images/opening_v3/normal_optimization_summary_v1.json"
+    clock_source = "images/opening_v3/normal_interleaved_latency_v1.json"
+    external_source = "images/opening_v3/external_normal_baselines_v1.json"
+    chain(
+        "normal_path",
+        [["四幅 RGB 分析器 PNG → appearance + 有符号 Q/U"],
+         ["冻结 MiT-B0 视觉流", "12 通道 Q/U adapter → scalar addition"],
+         ["32 / 64 / 160 / 256 四尺度 → 原 64 宽法向头"],
+         ["FP32 粗单位法向 + 六通道 Q/U → 小型切向残差细化"],
+         ["不门控 + 再归一化 → 最终单位法向；校准 sidecar 另计"]],
+        "本图对应 19.432°、5.090M 与 3.8713 ms；教师和投影器仅用于蒸馏组训练",
+        [source, "冻结 normal_optimization 源码哈希见汇总；非共享物理 gate 结构"],
+        height=3.1, kind="最新正式实验的实际法向部署路径",
+    )
+    comparisons = (
+        ("qu_refine_minus_baseline", "Q/U − 基线"),
+        ("qu_minus_rgb_guidance", "Q/U − 同容量 RGB"),
+        ("confidence_minus_ungated_qu", "门控 − 不门控 Q/U"),
+        ("feature_distill_minus_baseline", "特征蒸馏 − 基线"),
+        ("distill_confidence_minus_baseline", "组合 − 基线"),
+    )
+    fig, ax = plt.subplots(figsize=(6.4, 2.85), layout="constrained")
+    for index, (key, label) in enumerate(comparisons):
+        comparison = quality["paired_selected"][key]
+        delta = comparison["delta"]["mean"]
+        color = "#2878b5" if delta["mean"] < 0 else "#bc526b"
+        points = [row["delta"]["mean"] for row in comparison["rows"]]
+        ax.scatter(points, index + np.array([-0.12, 0, 0.12]), s=18, color=color, alpha=0.55)
+        ax.errorbar(delta["mean"], index, xerr=delta["sample_sd"], fmt="D", color=color, capsize=3, markersize=4)
+        ax.text(0.068, index, f"{delta['mean']:+.3f}°；{comparison['overall_improved_seeds']}/3 改善", fontsize=8, va="center")
+    ax.axvline(0, color="#64748b", linewidth=0.9)
+    ax.set(yticks=np.arange(len(comparisons)), yticklabels=[label for _, label in comparisons],
+           xlim=(-0.115, 0.14), xlabel="配对 Δ group-macro MAE / °（负值更好）")
+    ax.invert_yaxis(); ax.grid(axis="x", alpha=0.2)
+    ax.set_title("3 个配对 seed 散点；菱形与误差线为均值 ± sample SD")
+    save(fig, "normal_gains", [source], "最新 synthetic development 配对法向结果")
+
+    names = ("当前 Q/U 细化", "DeepSfP 官方结构", "DSINE 官方 v02")
+    counts = (parameters, external["DeepSfP"]["parameters"], external["DSINE"]["parameters"])
+    fig, ax = plt.subplots(figsize=(6.4, 2.65), layout="constrained")
+    ax.barh(np.arange(3), np.array(counts) / 1e6, color=("#2878b5", "#64748b", "#bc526b"), height=0.5)
+    for index, count in enumerate(counts):
+        ax.text(count / 1e6 + 1.1, index, f"{count / 1e6:.3f}M  /  {count / parameters:.2f}×", va="center", fontsize=9)
+    ax.set(yticks=np.arange(3), yticklabels=names, xlim=(0, 94), xlabel="完整实例参数 / M（包含冻结 backbone，不计 buffer）")
+    ax.invert_yaxis(); ax.grid(axis="x", alpha=0.2)
+    ax.set_title("外部容量已核验；同协议外部质量与同硬件时延尚待测量")
+    save(fig, "normal_external_capacity", [source, external_source, "文献[2,9]"], "官方结构／checkpoint 的 CPU 容量审计")
+
+    chain(
+        "lighting_levels",
+        [["L0：环境光\n被动偏振观测", "L1：受控光源\n非偏振入射", "L2：同源几何\n受控偏振入射"],
+         ["相同对象 / 视角 / GT / 共同 mask；L1/L2 匹配光谱与到物体辐射预算"],
+         ["同曝光 / 同观测次数 → S₀ 与偏振模型配对 → 最终法向与完整成本"],
+         ["L1−L0：可控照明变化", "L2−L1：入射偏振的增量与适用域"]],
+        "K=1 是一个照明状态的一次曝光；四分析器不是四照明状态。L2 先审计物理先验",
+        ["拟执行 L0/L1/L2 配对协议", "文献[9,10,12,16–18]"],
+        height=2.85, kind="拟执行受控偏振照明研究方案",
+    )
+    TABLES["normal_protocol"] = markdown_table(
+        ["项目", "冻结设置", "评价／解释"],
+        [["数据与分组", "fit 17,970／development 2,007；组 3,372／368", "numeric-source 组互斥；发布 PNG 单位"],
+         ["配对预算", "6 模式 × 3 seed；每 run 3,000 步", "18/18 完成；同 seed 初始化与观测配对"],
+         ["训练／评价", "batch 8、256²裁剪；完整512²开发评价", "600／1200／1800／2400／3000步"],
+         ["选择与聚合", "最低 group-macro MAE；RMSE破同分", "逐图 → 组内平均 → 组等权；另列末步"]],
+    )
+    TABLES["normal_quality"] = markdown_table(
+        ["模式", "整体MAE°", "边界MAE°", "RMSE°", "<22.5° %", "末步MAE°"],
+        [[label] + [normal_stat(selected[mode]["metrics"][metric]) for metric in ("mean", "boundary_mean", "rmse")]
+         + [normal_stat(selected[mode]["metrics"]["acc_22_50"], scale=100), normal_stat(quality["fixed_endpoint"][mode]["metrics"]["mean"])]
+         for mode, label in zip(NORMAL_MODES, NORMAL_LABELS)],
+    )
+    TABLES["normal_paired"] = markdown_table(
+        ["配对比较（前−后）", "整体ΔMAE°", "边界ΔMAE°", "整体／边界改善seed"],
+        [[label, normal_stat(quality["paired_selected"][key]["delta"]["mean"], 6),
+          normal_stat(quality["paired_selected"][key]["delta"]["boundary_mean"], 6),
+          f"{quality['paired_selected'][key]['overall_improved_seeds']}/3；{quality['paired_selected'][key]['boundary_improved_seeds']}/3"]
+         for key, label in comparisons],
+    )
+    TABLES["normal_cost"] = markdown_table(
+        ["模式", "法向参数", "法向＋校准参数", "法向ms", "法向＋校准ms"],
+        [[label, f"{selected[mode]['parameters']['normal_path_parameters']:,}",
+          f"{selected[mode]['parameters']['normal_and_confidence_parameters']:,}",
+          normal_stat(timing["modes"][mode]["normal"], 4), normal_stat(timing["modes"][mode]["normal_and_confidence"], 4)]
+         for mode, label in zip(NORMAL_MODES, NORMAL_LABELS)],
+    )
+    TABLES["normal_external_capacity"] = markdown_table(
+        ["模型", "完整法向参数", "相对当前路径", "实现／权重核验"],
+        [["当前 Q/U 细化", f"{parameters:,}", "1.00×", "3个Q/U选中权重；6模式共18个"],
+         ["DeepSfP", f"{external['DeepSfP']['parameters']:,}", f"{external['DeepSfP']['parameters'] / parameters:.2f}×", "官方 SfPNet＋发布配置；官方预训练权重未取得"],
+         ["DSINE", f"{external['DSINE']['parameters']:,}", f"{external['DSINE']['parameters'] / parameters:.2f}×", "官方 v02／B5／NF2048／5迭代；checkpoint键与形状核验"]],
+    )
+    literature_rows = [["本项目", "SfPUEL synthetic development；组等权", f"{current['metrics']['mean']['mean']:.6f}"]]
+    for name in ("DeepSfP", "DSINE"):
+        for item in external[name]["paper_mae"]:
+            literature_rows.append([name, item["dataset"] + ("；原论文协议" if name == "DeepSfP" else "；pixel-pooled"), f"{item['mae_degrees']:.2f}"])
+    TABLES["normal_literature_mae"] = markdown_table(["结果来源", "数据／聚合口径", "MAE°（各自协议）"], literature_rows)
 
 
 def source_chapter() -> str:
@@ -997,7 +1126,7 @@ def source_chapter() -> str:
         "source_sha256": sha256(path),
         "archived_input": "开题报告_v3.docx",
         "archived_input_sha256": sha256(REPORT / "开题报告_v3.docx"),
-        "revision_summary": "Condensed background and significance; added two 2026 overlapping methods and one source-attributed composite figure",
+        "revision_summary": "Condensed background and significance; two 2026 overlapping methods, one source-attributed figure, and the compact normal path as a controlled-acquisition starting point",
         "citation_policy": "Use the v2 bibliography numbers in editable sources, then globally renumber by first appearance",
     }
     return chapter + "\n\n"
@@ -1070,7 +1199,7 @@ def assemble() -> None:
     PROVENANCE["figure_table_count"] = PROVENANCE["figure_count"] + PROVENANCE["table_count"]
     PROVENANCE["generation_input_sha256"] = {
         str(source.relative_to(REPORT)): sha256(source)
-        for source in (Path(__file__).resolve(), REPORT / "build_opening_report.py", REPORT / "verify_opening_report_v3.py", REPORT / "opening_report_v3_chapter1.md", REPORT / "opening_report_v3_body.md", REPORT / "紧凑偏振三维开题报告-v2.md")
+        for source in (Path(__file__).resolve(), REPORT / "opening_normal_evidence.py", REPORT / "build_opening_report.py", REPORT / "verify_opening_report_v3.py", REPORT / "opening_report_v3_chapter1.md", REPORT / "opening_report_v3_body.md", REPORT / "紧凑偏振三维开题报告-v2.md")
     }
     PROVENANCE["supplementary_evidence_sha256"] = {
         name: sha256(safe_child(ROOT, name)) for name in (
@@ -1093,7 +1222,19 @@ def assemble() -> None:
     for name, data in FIGURES.items():
         provenance = re.sub(r"文献\[([\d,–-]+)\]", translate_source, "；".join(data["sources"]))
         sources += f"| `{name}.png` | {data['kind']} | {provenance} |\n"
+    sources += (
+        "| `phoenix_polarized_product.jpg` | 厂商产品图（非本项目实物照片） | LUCID Vision Labs，https://thinklucid.com/wp-content/uploads/2018/01/phoenix-camera-c-mount-model-polarized.jpg |\n"
+        "| `tspot4_product.jpg` | 厂商TSPOT4系列产品图（候选配置，非本项目实物照片） | TPL Vision，https://www.tpl-vision.com/wp-content/uploads/2026/03/TPL_TSPOT4.jpg；项目候选订货号为`TSPOT4-WHI-9-POL`，实际到货标签待核验 |\n"
+    )
     first = PROVENANCE["first_chapter"]
+    sources += ("\n## 最新法向与外部参照证据\n\n"
+                "三份报告专用 JSON 的固定 SHA-256 见 `normal_evidence_sha256`；"
+                "`opening_normal_evidence.py`独立复算六模式、三seed及全部配对差值，并核对54个交错测速block与质量checkpoint绑定。"
+                "19.431524°、5,089,819参数与3.8713 ms均对应legacy Q/U＋不门控局部细化，"
+                "不是历史共享物理gate结构。参数含冻结主干；共同校准sidecar另计。"
+                "DeepSfP官方结构和DSINE官方checkpoint容量已在CPU核验，具体revision、源码及权重哈希见`external_normal_baselines_v1.json`。"
+                "外部论文MAE仅作各自数据／聚合口径的文献参照；本轮报告构建未执行外部统一质量、GPU测速或训练。"
+                "L0/L1/L2及10°目标是下一阶段研究方案。\n")
     sources += ("\n## 第一章编辑记录\n\n"
                 f"第一章由`{first['source']}`维护，已精简背景与意义并加入两篇2026年相近工作；"
                 "原`开题报告_v3.docx`继续作为受保护的封面与历史输入，不被覆盖。"
@@ -1163,6 +1304,8 @@ def main():
         inference_figures(k1, physics, reps, robust, device_preference=args.device)
         hardware_and_timeline()
         write_json(ASSETS / "numeric_tables.json", {"tables": TABLES})
+    normal_report_updates()
+    write_json(ASSETS / "numeric_tables.json", {"tables": TABLES})
     assemble()
 
 

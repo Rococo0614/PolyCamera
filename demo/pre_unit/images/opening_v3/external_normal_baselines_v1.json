@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-17",
+  "capacity_scope": "All instantiated model parameters including frozen backbones; buffers excluded",
+  "forward_run": false,
+  "training_performed": false,
+  "device": "cpu",
+  "DeepSfP": {
+    "parameters": 10932171,
+    "buffers": 3051,
+    "state_numel": 10935222,
+    "modules": {
+      "enc1": 13472,
+      "enc2": 57536,
+      "enc3": 229760,
+      "enc4": 918272,
+      "enc5": 3671552,
+      "dec1": 3681792,
+      "dec2": 1370496,
+      "dec3": 571200,
+      "dec4": 260640,
+      "dec5": 151544,
+      "head": 5907
+    },
+    "official_repository": "https://github.com/UCLA-VMG/DeepSfP",
+    "revision": "a754aca4ae78f67964ee08013f5ea4736f8d0f12",
+    "source_sha256": {
+      "experiments/deepsfp.yaml": "163d2255fa24ee42fe2f71dc12df61b369bfaff07a8d2cec2a4c4e5a169a834f",
+      "deepsfp/models/models.py": "96d21d2a42aa7cfc3e0d2f7e65f14084df1b45ea38c338c2b0b1904925e6dede",
+      "deepsfp/models/blocks.py": "b7b1b47ea3be9e54157c48812900c8a0193aa369a4156811c2cb0c53ca223bdf",
+      "deepsfp/models/factory.py": "c73575fd2ad5929a5beae19b2a0d4e986b192381fb957002a4d5b76d5ae89d2e"
+    },
+    "configuration": "Official SfPNet + experiments/deepsfp.yaml; 4 gray polarization channels + 9 physical-normal prior channels",
+    "test_policy": "32 shifted patch averages; include prior generation, all patch calls and reassembly in complete timing",
+    "checkpoint_verified": false,
+    "weight_status": "No verifiable official pretrained checkpoint obtained",
+    "same_development_quality_measured": false,
+    "same_hardware_latency_measured": false,
+    "original_bibliography_number": 9,
+    "paper_url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123690545.pdf",
+    "paper_mae": [
+      {
+        "dataset": "DeepSfP Whole Set",
+        "mae_degrees": 18.52,
+        "scope": "ECCV 2020 paper's original real-object test protocol"
+      }
+    ]
+  },
+  "DSINE": {
+    "parameters": 72564759,
+    "buffers": 172852,
+    "state_numel": 72737611,
+    "modules": {
+      "encoder": 28340784,
+      "decoder": 43386883,
+      "ray_relu": 0,
+      "gru": 624192,
+      "prob_head": 43865,
+      "xy_head": 45490,
+      "angle_head": 43865,
+      "up_prob_head": 79680
+    },
+    "official_repository": "https://github.com/baegwangbin/DSINE",
+    "revision": "ef0c2afa32b4dd19cb8ca4567c652802cd92591c",
+    "source_sha256": {
+      "models/dsine/v02.py": "14e99e2769c63b209ddf9a25096f2481a08a81c0196f2a8a8bac80454e125ffb",
+      "models/dsine/submodules.py": "44eafd61b1488125730d2e228188f5022038b3d5c55cdff7d5bb226c1c57240d",
+      "models/conv_encoder_decoder/submodules.py": "1d174f519d805026a28f2e36331fd674bab63d6b1a18e639f1e3249693ba6c7d",
+      "projects/dsine/config.py": "f3da09571b45be53b58e6e8e15914330c5bcc7ca9eadad3afa42954317e5b926"
+    },
+    "configuration": "v02; EfficientNet-B5; decoder NF=2048; BN=false; test iterations=5",
+    "checkpoint": "projects/dsine/checkpoints/exp001_cvpr2024/dsine.pt",
+    "checkpoint_sha256": "629472c66ea9ec83bab6ba7c957ad7d983bb9c91063a54ad74ff5b8229cbf22f",
+    "checkpoint_verified": true,
+    "all_checkpoint_keys_and_shapes_verified": true,
+    "same_development_quality_measured": false,
+    "same_hardware_latency_measured": false,
+    "original_bibliography_number": 2,
+    "paper_url": "https://arxiv.org/html/2403.00712v1",
+    "paper_mae": [
+      {
+        "dataset": "NYUv2",
+        "mae_degrees": 16.4,
+        "scope": "Paper pixel-pooled valid-normal evaluation"
+      },
+      {
+        "dataset": "ScanNet",
+        "mae_degrees": 16.2,
+        "scope": "Paper pixel-pooled valid-normal evaluation"
+      },
+      {
+        "dataset": "iBims-1",
+        "mae_degrees": 17.1,
+        "scope": "Paper pixel-pooled valid-normal evaluation"
+      }
+    ]
+  }
+}

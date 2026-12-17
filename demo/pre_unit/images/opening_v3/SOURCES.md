@@ -42,8 +42,16 @@
 | `gantt.png` | 拟执行进度图 | 开题报告 v3 后续研究计划 |
 | `literature_2026.png` | 论文原图复合（非本项目结果） | 文献[16] Fig. 2；文献[17] Fig. 3 |
 | `hardware_selection.png` | 选型对应的CAD与组件渲染（非实物照片） | hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.mp4；hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.json；hardware/bom/polycamera_v7_draft_bom.csv；hardware/turntable/README.md |
+| `normal_path.png` | 最新正式实验的实际法向部署路径 | images/opening_v3/normal_optimization_summary_v1.json；冻结 normal_optimization 源码哈希见汇总；非共享物理 gate 结构 |
+| `normal_gains.png` | 最新 synthetic development 配对法向结果 | images/opening_v3/normal_optimization_summary_v1.json |
+| `normal_external_capacity.png` | 官方结构／checkpoint 的 CPU 容量审计 | images/opening_v3/normal_optimization_summary_v1.json；images/opening_v3/external_normal_baselines_v1.json；文献[2,7] |
+| `lighting_levels.png` | 拟执行受控偏振照明研究方案 | 拟执行 L0/L1/L2 配对协议；文献[7,8,10,43,44,45] |
 | `phoenix_polarized_product.jpg` | 厂商产品图（非本项目实物照片） | LUCID Vision Labs，https://thinklucid.com/wp-content/uploads/2018/01/phoenix-camera-c-mount-model-polarized.jpg |
 | `tspot4_product.jpg` | 厂商TSPOT4系列产品图（候选配置，非本项目实物照片） | TPL Vision，https://www.tpl-vision.com/wp-content/uploads/2026/03/TPL_TSPOT4.jpg；项目候选订货号为`TSPOT4-WHI-9-POL`，实际到货标签待核验 |
+
+## 最新法向与外部参照证据
+
+三份报告专用 JSON 的固定 SHA-256 见 `normal_evidence_sha256`；`opening_normal_evidence.py`独立复算六模式、三seed及全部配对差值，并核对54个交错测速block与质量checkpoint绑定。19.431524°、5,089,819参数与3.8713 ms均对应legacy Q/U＋不门控局部细化，不是历史共享物理gate结构。参数含冻结主干；共同校准sidecar另计。DeepSfP官方结构和DSINE官方checkpoint容量已在CPU核验，具体revision、源码及权重哈希见`external_normal_baselines_v1.json`。外部论文MAE仅作各自数据／聚合口径的文献参照；本轮报告构建未执行外部统一质量、GPU测速或训练。L0/L1/L2及10°目标是下一阶段研究方案。
 
 ## 第一章编辑记录
 
