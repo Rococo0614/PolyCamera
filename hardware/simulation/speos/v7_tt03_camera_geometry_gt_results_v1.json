@@ -1,0 +1,238 @@
+{
+  "acceptance": {
+    "expected_analytic_projection_bounds_px": [
+      128.9899767,
+      78.8829818,
+      482.0100233,
+      432.7479639
+    ],
+    "expected_context_triangle_count": 412722,
+    "expected_fixed_context_triangle_count": 399394,
+    "expected_render_height_px": 512,
+    "expected_render_width_px": 612,
+    "expected_rotating_context_triangle_count": 13328,
+    "expected_target_triangle_count": 2208,
+    "expected_target_vertex_count": 1106,
+    "maximum_analytic_projection_bounds_error_px": 0.0001,
+    "maximum_analytic_sphere_normal_error_deg": 1.0,
+    "maximum_analytic_sphere_surface_residual_mm": 0.2,
+    "maximum_context_occluded_target_pixel_count": 0,
+    "maximum_independent_depth_error_m": 2e-06,
+    "maximum_independent_mask_difference_pixel_count": 16,
+    "maximum_independent_shading_normal_component_error": 2e-06,
+    "maximum_interior_normal_ray_dot": -0.0001,
+    "maximum_normal_unit_length_error": 2e-05,
+    "maximum_position_backprojection_error_m": 2e-06,
+    "maximum_valid_depth_m": 0.36,
+    "maximum_visible_target_pixel_count": 99000,
+    "minimum_boundary_pixel_count": 800,
+    "minimum_valid_depth_m": 0.3,
+    "minimum_visible_target_pixel_count": 97000
+  },
+  "artifacts": [
+    {
+      "file_size": 2110355,
+      "path": "hardware/simulation/speos/results/v7_tt03_camera_geometry_gt_v1/tt03_near_sphere_80_camera_geometry_gt_float32.npz",
+      "role": "tt03_camera_geometry_gt_npz",
+      "sha256": "3f0b5da1b4d93cd95d9b081132cffedaef7d1cef1a92cbcda8a4dd8e92165023"
+    },
+    {
+      "file_size": 4108,
+      "path": "hardware/simulation/speos/results/v7_tt03_camera_geometry_gt_v1/tt03_near_sphere_80_camera_geometry_gt_metadata.json",
+      "role": "tt03_camera_geometry_gt_metadata",
+      "sha256": "b246b67a59c69c32fd12ac57e9ae5e858acbcffd8d61103e11b9010e05ddbb30"
+    }
+  ],
+  "audit_id": "polycamera-v7-tt03-camera-geometry-gt-results-v1",
+  "camera": {
+    "acquisition_integration_s": 0.01,
+    "active_raster_mm": [
+      8.4456,
+      7.0656
+    ],
+    "axis_x_world": [
+      0.7071067811865476,
+      -0.7071067811865476,
+      0.0
+    ],
+    "axis_y_world": [
+      -0.5,
+      -0.5,
+      0.7071067811865476
+    ],
+    "axis_z_world": [
+      -0.5,
+      -0.5,
+      -0.7071067811865476
+    ],
+    "calibration_id": "PROVISIONAL_FIELD_MODEL_NOT_CALIBRATED",
+    "camera_id": "CAMERA_DOFPCAM_01",
+    "camera_model": "field_matched_central_pinhole_proxy",
+    "distortion_model": "ideal central projection r_over_f=tan(theta), sampled to 0.4 rad",
+    "f_number": 1.4,
+    "field_at_working_distance_mm": [
+      139.28,
+      116.52183
+    ],
+    "field_matched_focal_length_mm": 21.22314762,
+    "gamma": 1.0,
+    "intrinsics_render_px": [
+      [
+        1537.909248,
+        0.0,
+        305.5
+      ],
+      [
+        0.0,
+        1537.909248,
+        255.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens_id": "LENS_A_CITRINE_23_1001917",
+    "native_resolution_px": [
+      2448,
+      2048
+    ],
+    "origin_world_mm": [
+      175.0,
+      175.0,
+      247.487373
+    ],
+    "pixel_center_convention": "integer_coordinates",
+    "png_bits": 16,
+    "projection_center_datum": "nominal_lens_front_proxy",
+    "render_resolution_px": [
+      612,
+      512
+    ],
+    "working_distance_mm": 350.0
+  },
+  "claim_boundary": [
+    "This package supplies deterministic camera-aligned geometry labels for the frozen TT03 near_sphere_80 polarized-glass bridge scene without modifying any frozen L0 or camera evidence.",
+    "The labels describe the nearest un-refracted external target interface visible from the provisional central-pinhole camera after opaque frozen-context occlusion; they are not optical path length or geometry inferred from radiometry.",
+    "Depth is camera-axis Z in metres, normals are outward Speos shading normals in the project camera frame, and positions are single-view visible surface points in metres. Normal-facing checks exclude the declared geometry boundary because smooth shading normals can cross a faceted silhouette without changing their outward orientation.",
+    "The target mask excludes the opaque context and does not represent a complete object reconstruction. The boundary mask marks target silhouettes and configured adjacent depth or normal discontinuities.",
+    "The camera remains a field-matched nominal-lens-front proxy without calibrated intrinsics, distortion, entrance pupil, physical lens, real PHX050S-QC sampling, or scanner registration.",
+    "This synthetic package can support controlled surface-recovery and polarization-input ablations, but it does not establish an algorithmic gain, a parameter-efficiency claim, or parity with Poppy."
+  ],
+  "config_path": "hardware/simulation/speos/v7_tt03_camera_geometry_gt_config_v1.json",
+  "context": {
+    "bounds_mm": [
+      -358.2499921321869,
+      -358.2499921321869,
+      -187.99999356269836,
+      358.2499921321869,
+      358.2499921321869,
+      377.9999911785126
+    ],
+    "file_size": 34669612,
+    "mesh_count": 1,
+    "node_count": 1,
+    "primitive_count": 1,
+    "sha256": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0",
+    "triangle_count": 412722
+  },
+  "date": "2026-12-17",
+  "engineering_status": "PROVISIONAL TT03 PINHOLE VISIBLE-SURFACE GEOMETRY GROUND TRUTH - NOT CALIBRATED HARDWARE EVIDENCE",
+  "execution_status": "passed",
+  "geometry_contract": {
+    "array_layout": "row_y_column_x",
+    "boundary_depth_jump_m": 0.005,
+    "boundary_normal_jump_deg": 15.0,
+    "depth_definition": "camera_axis_z",
+    "length_unit": "m",
+    "mask_definition": "nearest_target_external_interface_visible_before_opaque_frozen_context",
+    "normal_frame": "camera",
+    "normal_orientation": "outward_from_target",
+    "normal_sampling": "perspective_correct_barycentric_interpolation_of_speos_vertex_shading_normals",
+    "outside_mask_fill_value": 0.0,
+    "pixel_center_convention": "integer_coordinates",
+    "position_definition": "camera_frame_point_reconstructed_from_integer_pixel_ray_and_axis_depth",
+    "transform_from_frame": "world",
+    "transform_name": "T_camera_world_m",
+    "transform_to_frame": "camera",
+    "transform_vector_convention": "column_vector_left_multiply"
+  },
+  "input_sha256": {
+    "camera_smoke_config": "44db5389683542bb9949b03474a88f77585e97ea8fc167552c374305cb334084",
+    "config": "d235b552b62f9329f48453705212e71e436792eaba2d65b7704cb2d897b3b28d",
+    "coordinate_convention": "74598c769d975f12d2b33671ab6423068ff4c97a5d76da555f4da904b28f00b7",
+    "fixed_context_stl": "37f0f64be1c27a5e8c9f7dd4901755d99c3feb7bd2f20d7ec66e711f5f6f942b",
+    "generator": "ef2c01d5d7cff5d0a41a3dee1eb6f66f86a749d6b498fc64f595540b3b34e52b",
+    "glass_bridge_audit": "a6c33c5426d68ad1f49cbd7be941e1042783eab3df545e7db71c0950e2f52107",
+    "glass_bridge_config": "45e49ce255b6a9f14de9bfb3d824b71e31bb86e9760bdfa90b17a2b80296acf0",
+    "glass_bridge_validation": "8fbf1d1981774044ee3b5fce9b2805c14b3b508877219cead0c54e6f1e5baccb",
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "rotating_context_stl": "8bc42acf23e45e433e0baa4a6bbe962e0e191f5d26c999d1eaf9be9410813e96",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0"
+  },
+  "last_completed_stage": "tt03_camera_geometry_ground_truth_generated",
+  "metrics": {
+    "analytic_projection_bounds_px": [
+      128.98997670848686,
+      78.88298180269442,
+      482.01002329151316,
+      432.74796393896224
+    ],
+    "boundary_non_front_facing_shading_normal_pixel_count": 47,
+    "context_occluded_target_pixel_count": 0,
+    "geometry_boundary_pixel_count": 1008,
+    "maximum_analytic_sphere_normal_error_deg": 0.7638767354407088,
+    "maximum_analytic_sphere_surface_residual_mm": 0.17073541022012506,
+    "maximum_depth_camera_z_m": 0.34660860896110535,
+    "maximum_interior_normal_ray_dot_m": -0.02145528201652347,
+    "maximum_normal_unit_length_error": 4.7793524471373416e-08,
+    "maximum_position_backprojection_error_m": 3.4383643571223033e-09,
+    "minimum_depth_camera_z_m": 0.30993562936782837,
+    "pre_context_target_pixel_count": 98016,
+    "visible_raster_bounds_px": [
+      129,
+      79,
+      482,
+      432
+    ],
+    "visible_target_fraction_of_raster": 0.3128063725490196,
+    "visible_target_pixel_count": 98016
+  },
+  "runtime": {
+    "elapsed_seconds": 89.79333119999501,
+    "numpy_version": "2.5.0rc1",
+    "python_version": "3.13.13"
+  },
+  "scene": {
+    "commanded_angle_deg": 135.0,
+    "opaque_context_policy": "target_hit_is_valid_only_when_no_context_segment_hit_precedes_it",
+    "source_bridge_case_id": "TT03_S0_A135_S1_A045",
+    "target_geometry_id": "near_sphere_80",
+    "target_interface_policy": "nearest_external_interface_before_refraction",
+    "target_material_id": "MAT_GLASS_NBK7_SMOOTH",
+    "turntable_station_id": "TT03"
+  },
+  "schema_version": 1,
+  "target": {
+    "closed_mesh_topology": {
+      "boundary_edge_count": 0,
+      "edge_count": 3312,
+      "nonmanifold_edge_count": 0,
+      "orientation_error_count": 0,
+      "vertex_count": 1106
+    },
+    "speos_vertex_count": 1106,
+    "triangle_count": 2208,
+    "world_bounds_mm": [
+      -40.0,
+      -40.0,
+      -39.900001525878906,
+      40.0,
+      40.0,
+      40.099998474121094
+    ]
+  }
+}

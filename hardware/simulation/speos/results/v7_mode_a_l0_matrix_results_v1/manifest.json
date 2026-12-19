@@ -1,0 +1,803 @@
+{
+  "L1_status": "blocked",
+  "L2_status": "blocked",
+  "aggregate_status": {
+    "acceptance": "blocked_missing_fixture_cable_and_released_thresholds",
+    "case_coverage": "complete",
+    "execution": "completed",
+    "field_margin_screening": "failed",
+    "numerical_quality": "passed",
+    "occlusion_screening": "not_evaluated_no_released_threshold",
+    "relative_lighting_screening": "not_evaluated_no_released_thresholds",
+    "relative_material_pairing": "passed"
+  },
+  "artifacts": [
+    {
+      "file_size": 110,
+      "path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/materials/context_black_absorber.simplescattering",
+      "role": "context_material",
+      "sha256": "fd2c66f96097cfd91a98f24acf6ac7c66da41eb4167c0e8b263702f48ecced7c"
+    },
+    {
+      "file_size": 123,
+      "path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/materials/matte_plastic_20.simplescattering",
+      "role": "plastic_material",
+      "sha256": "201816664bdcd41532b4b57a91de3a04b2d5f508fa85f902adda9825fe0b7ae1"
+    },
+    {
+      "file_size": 34261,
+      "path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/case_results.csv",
+      "role": "case_summary_csv",
+      "sha256": "f9c389cf2553ba90b239860431849bf14182cedf991bbdd01c492aa328fb5208"
+    }
+  ],
+  "attempted_case_count": 80,
+  "case_result_index": [
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/001_fov_TT00_sphere_plastic_ring/audit.json",
+      "audit_sha256": "8e38d1e24577eced170819de31f49f8b8e2ce31a96a3c290085a239aa5335b7f",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT00__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 1,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/002_fov_TT00_stair_plastic_ring/audit.json",
+      "audit_sha256": "a797d0eae2b20a64cd09af6202c465889f9b5bda766ebd57d8af134dd3482020",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT00__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 2,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "failed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/003_fov_TT01_sphere_plastic_ring/audit.json",
+      "audit_sha256": "24dc987c6e42eb03d96ac1680dd1f4f207ca5092ef01eab821a07b850be71089",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT01__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 3,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/004_fov_TT01_stair_plastic_ring/audit.json",
+      "audit_sha256": "813ea87a211ae66ac208fbf2ee6dd358a14bb4822325090eef24539a4bfb6ca5",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT01__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 4,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "failed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/005_fov_TT02_sphere_plastic_ring/audit.json",
+      "audit_sha256": "510446ab6ac4bbdf478a53d446b275fa1a633cfb2660ad1d8ed04287409e99f9",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT02__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 5,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/006_fov_TT02_stair_plastic_ring/audit.json",
+      "audit_sha256": "7648dddc32c5e8dba4ad3681532c51e670007df03f5f4e0b17dffbfc01541be2",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT02__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 6,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "failed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/007_fov_TT03_sphere_plastic_ring/audit.json",
+      "audit_sha256": "608a9a01d21d64dd363cfade991f3a009d6ec6e8ae0d0f6a335e395bb065bef0",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT03__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 7,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/008_fov_TT03_stair_plastic_ring/audit.json",
+      "audit_sha256": "a7cc2a55cc84a7f618936c3366d3874146470fe16a7a164e02a55552170b1eb0",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT03__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 8,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/009_fov_TT04_sphere_plastic_ring/audit.json",
+      "audit_sha256": "f211021fdbaa76abf8fa1e468cbf14b5861e8d6ae7a4803e7de6bbe40dcb3411",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT04__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 9,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/010_fov_TT04_stair_plastic_ring/audit.json",
+      "audit_sha256": "acab733d8e6227beac52911e77370ded3373e7be87200390c4138871e66cd909",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT04__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 10,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "failed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/011_fov_TT05_sphere_plastic_ring/audit.json",
+      "audit_sha256": "92fa82c56fb469656c59f498c6e45a60cdb6aa527fad70ce2cbbbacdf56453f4",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT05__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 11,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/012_fov_TT05_stair_plastic_ring/audit.json",
+      "audit_sha256": "b0d1e09e6c9a452bd3db8b3fbde7a9996150b2c97af5a96cff8debe8a5e0999e",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT05__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 12,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "failed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/013_fov_TT06_sphere_plastic_ring/audit.json",
+      "audit_sha256": "84357384ca95799b60576755b9d0b97a286edd54d82acc4de0b292d6c454f282",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT06__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 13,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/014_fov_TT06_stair_plastic_ring/audit.json",
+      "audit_sha256": "86db528cdcd8769335b936df0e89e48a939eaed29f3648eca515d51a71f4680e",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT06__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 14,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "failed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/015_fov_TT07_sphere_plastic_ring/audit.json",
+      "audit_sha256": "87429f21968956583cf427d4871b5924b15e34dfbc754bc4e2fa6a0c885cbea8",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT07__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 15,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/016_fov_TT07_stair_plastic_ring/audit.json",
+      "audit_sha256": "58ab794355dd3243ba93cd6ec20c2016e90a78a39bdcaa44e97827944b775510",
+      "case_id": "V7_L0_FOV_OCCLUSION__TT07__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 16,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "passed"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/017_light_TT00_sphere_plastic_ring/audit.json",
+      "audit_sha256": "7d6d797bc92dfec04016a9d410a67c9ba5ea2fded76096703338de05ecb36e92",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 17,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/018_light_TT00_sphere_plastic_spots/audit.json",
+      "audit_sha256": "76f840b027814ad47391c071d408f33f1dd21ccdf674f052ebdb4a53e8ee45f6",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 18,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/019_light_TT00_sphere_glass_ring/audit.json",
+      "audit_sha256": "005d0e9d7ba33d9250497416336794fd90c41143009177a7d370eeb847387aee",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 19,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/020_light_TT00_sphere_glass_spots/audit.json",
+      "audit_sha256": "4b651a8e3257d9d52f57a3215ee5a30206df2e4ce89259c9a51bdd45e1fa14f1",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 20,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/021_light_TT00_stair_plastic_ring/audit.json",
+      "audit_sha256": "9ac21ad8ddfbf60a4eeed005b2dd9aee111d4c026fa9dff01974e5df2c5ba1ce",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 21,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/022_light_TT00_stair_plastic_spots/audit.json",
+      "audit_sha256": "89eb8436c816b55ab23ea6664b06040cb733f26843618e8a74a05fb0d8f475f6",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 22,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/023_light_TT00_stair_glass_ring/audit.json",
+      "audit_sha256": "4d07ae84060309848c9188e4ff4ebc8c0e529f1f0f8aab1f6b3cb9bc17fd9faa",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 23,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/024_light_TT00_stair_glass_spots/audit.json",
+      "audit_sha256": "3f57632636c448f98016bcbe8279c57c1fa6fe6d970888e3b9449873c5ea467f",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT00__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 24,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/025_light_TT01_sphere_plastic_ring/audit.json",
+      "audit_sha256": "a970285a0550d8ee12b4fc9e2cb79a5f3ef5cd62d1eeb53219d1bf883bfd99b3",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 25,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/026_light_TT01_sphere_plastic_spots/audit.json",
+      "audit_sha256": "a02301fb0f780c2e4252fe5cb5fbfaec65ab9805f0366e00e7d6bbf0f61108ed",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 26,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/027_light_TT01_sphere_glass_ring/audit.json",
+      "audit_sha256": "3e27444ca6987c0df99d8cd1dac09dd6fb041c637558248f50241c5c8ea90d83",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 27,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/028_light_TT01_sphere_glass_spots/audit.json",
+      "audit_sha256": "9a73d0b61a83df29db2e8ca86d14b38e5c58d4bda0595f7b4a7c8ccaf8cc8fa3",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 28,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/029_light_TT01_stair_plastic_ring/audit.json",
+      "audit_sha256": "349c6b775ae0ae29befbfe676cd9a5ac696977b48a1c863c468ad6fd9a545fcb",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 29,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/030_light_TT01_stair_plastic_spots/audit.json",
+      "audit_sha256": "6ea55f122cf4fb0cc371756986dea39dd77433430629f69883dc4279540106d8",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 30,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/031_light_TT01_stair_glass_ring/audit.json",
+      "audit_sha256": "4b45261fee1a000e3bc2f4d4af92989bf7b73afd3149c2d881f87ca503ab7d9b",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 31,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/032_light_TT01_stair_glass_spots/audit.json",
+      "audit_sha256": "33ceaa7421cafa68184cc7c41545c49b2ea75fe7d51ca29367390a5b960bf482",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT01__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 32,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/033_light_TT02_sphere_plastic_ring/audit.json",
+      "audit_sha256": "8d806330f3563eac4b2b7b5fb0a6935611883c80e579800e2b788f5634f37bac",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 33,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/034_light_TT02_sphere_plastic_spots/audit.json",
+      "audit_sha256": "52c82c6abdc8fce939a4b9876533196c50fd91b4e306320eae887f4c61bff1b8",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 34,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/035_light_TT02_sphere_glass_ring/audit.json",
+      "audit_sha256": "6dcd5f5fb9fd4d5b1c9605f20201edd325fca64c138e06364dbb2fde2141a244",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 35,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/036_light_TT02_sphere_glass_spots/audit.json",
+      "audit_sha256": "57d81a2c0b275ae711ec17f45dd14d47817dfcfbcfd9b2064c379dd85f207528",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 36,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/037_light_TT02_stair_plastic_ring/audit.json",
+      "audit_sha256": "a4624943f0c5bc0442bf0c28a797aa0af5f0312ff3d3b06665ebc04a0bfbe544",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 37,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/038_light_TT02_stair_plastic_spots/audit.json",
+      "audit_sha256": "c28417dcb6a9b4bd38b1150b721e3ab141bcd85f4587d68771e5759d486ff76c",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 38,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/039_light_TT02_stair_glass_ring/audit.json",
+      "audit_sha256": "761e00a9b9a768b1b7cc5e649b76e8a8dacb4c01ebdc3c6cb072c5ea1bbf9b45",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 39,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/040_light_TT02_stair_glass_spots/audit.json",
+      "audit_sha256": "9dda8d0332dfe53f21233db3b04ee360f747e940a129b26a2889b47aa3a0ec25",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT02__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 40,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/041_light_TT03_sphere_plastic_ring/audit.json",
+      "audit_sha256": "f8ec29acdee3f8e741f9fec33a06294efa977e92c12b8e0372a92c16ef663077",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 41,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/042_light_TT03_sphere_plastic_spots/audit.json",
+      "audit_sha256": "26834f02392c27085b43d8eb29cee5a6eaf5cd58b947522af4143100c7e7760b",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 42,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/043_light_TT03_sphere_glass_ring/audit.json",
+      "audit_sha256": "1f4c546cefb51c74451df7f5aae0513744d28e44ca8fdb8068e29e981b43bb48",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 43,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/044_light_TT03_sphere_glass_spots/audit.json",
+      "audit_sha256": "a84754b77143173906bac8aabea2960a479dea2bad0ca87cac4c24b8295784eb",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 44,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/045_light_TT03_stair_plastic_ring/audit.json",
+      "audit_sha256": "0d0b0e698e5085eaddcc827fc2b2df4180c063cfe9d51e51e7528cdb978fd365",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 45,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/046_light_TT03_stair_plastic_spots/audit.json",
+      "audit_sha256": "65af65f4c741ea8d7f75d34b1309eb5308732bfc1c17cdac44ec9173c6810186",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 46,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/047_light_TT03_stair_glass_ring/audit.json",
+      "audit_sha256": "91cb4b8a21f232f75c91462f613a9bd530034fed5f7772f2447488dd9e2bfbc5",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 47,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/048_light_TT03_stair_glass_spots/audit.json",
+      "audit_sha256": "eda9e42398ca482e8fb43018a57d41ea8160206130abd17ca03dec05f133db09",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 48,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/049_light_TT04_sphere_plastic_ring/audit.json",
+      "audit_sha256": "94dc12cb677a1e2c8e24ac1f827a9437281779b0d1dbcaa6f49c1337ad21aeb2",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 49,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/050_light_TT04_sphere_plastic_spots/audit.json",
+      "audit_sha256": "d51d090fbec20031900122c313ed4e2c33762ab2f3bb092cecac7d4317675b11",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 50,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/051_light_TT04_sphere_glass_ring/audit.json",
+      "audit_sha256": "addf4895e3286d2526c0e26871e03230f37a0e387e5034037c36c1a0a8d1c4a4",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 51,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/052_light_TT04_sphere_glass_spots/audit.json",
+      "audit_sha256": "7b7ce6fb4ba4db2e59ec40548cfbe070f7243bc87652f7fdf7a8d7ccdcb88f4f",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 52,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/053_light_TT04_stair_plastic_ring/audit.json",
+      "audit_sha256": "d8d6d62fb42eb220da600f9d99c04479703a9c6a203384d632f549a1611165f3",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 53,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/054_light_TT04_stair_plastic_spots/audit.json",
+      "audit_sha256": "abd1fa533011b30bd1e9591a56f9c915bc9b70def47587555d0704ce6c59be27",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 54,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/055_light_TT04_stair_glass_ring/audit.json",
+      "audit_sha256": "4e97c53a6b973a1b37d2e6d1f5a3f62ccb4816eed277d5c247ce05340870e205",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 55,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/056_light_TT04_stair_glass_spots/audit.json",
+      "audit_sha256": "56ee5bc8eecdc5afae1894c67ce03843ee68df687e617d48adcd86ad731ed8d1",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT04__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 56,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/057_light_TT05_sphere_plastic_ring/audit.json",
+      "audit_sha256": "d91f6241ed44b5e165049774412f3fb8e9fc882bf4372d14af55f872c59696cc",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 57,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/058_light_TT05_sphere_plastic_spots/audit.json",
+      "audit_sha256": "eb8694e3197bd49501913e28a859544586cda9afc188c71aee694b0ba1878b66",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 58,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/059_light_TT05_sphere_glass_ring/audit.json",
+      "audit_sha256": "614771a7ead74742887e0fb8cdf278f29199b0e8e4a1ad7936df65814dff915b",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 59,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/060_light_TT05_sphere_glass_spots/audit.json",
+      "audit_sha256": "56fe4da883241ca4ef610e63eaec6568c3cf121300bcb7135800e785578e725c",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 60,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/061_light_TT05_stair_plastic_ring/audit.json",
+      "audit_sha256": "6dbb289e15f2076e5c782e3c2f5940a8dc6915ff87d491c16096d6d58817c814",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 61,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/062_light_TT05_stair_plastic_spots/audit.json",
+      "audit_sha256": "ba4bf059d525420b75fe92694d62917a314f9a7166dc6a7ea7a1e3b637ecf63c",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 62,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/063_light_TT05_stair_glass_ring/audit.json",
+      "audit_sha256": "5484bf2a6102018af6a9363d31ec97de75020b32da952cd1040ae23204cb7822",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 63,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/064_light_TT05_stair_glass_spots/audit.json",
+      "audit_sha256": "f3c0be979ebaf7f59dbf4066b709d1af1f17f5d3ca3b17b6e829d9228a34e43e",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT05__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 64,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/065_light_TT06_sphere_plastic_ring/audit.json",
+      "audit_sha256": "028416f317b42b2e60d5946811b0112f12881d3035e7a4bb03c6ace1a4daa069",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 65,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/066_light_TT06_sphere_plastic_spots/audit.json",
+      "audit_sha256": "936fdfed95d13a63e5a644632b4bb434c7471f9b12f55d0276df1210c6b4a040",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 66,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/067_light_TT06_sphere_glass_ring/audit.json",
+      "audit_sha256": "cf3224f778654e7426a32040cc39d3303cc0787a8a0196101453bbe29104071e",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 67,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/068_light_TT06_sphere_glass_spots/audit.json",
+      "audit_sha256": "9d4831f15b06154ac26ae1a8e19cf25fc0cd8cd32751322a7e605e9777544b2b",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 68,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/069_light_TT06_stair_plastic_ring/audit.json",
+      "audit_sha256": "f4f5c586b8f3b49c3f3b79ee2969c7ce46c57521a0cecb98d8541ee6956f6b8f",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 69,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/070_light_TT06_stair_plastic_spots/audit.json",
+      "audit_sha256": "c4125b0d6f8f5a3a08768b047e168e1a8de924f5a248cce90e8effbb63f3444f",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 70,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/071_light_TT06_stair_glass_ring/audit.json",
+      "audit_sha256": "6b84ecae162e8d80003521f22cfc1a7ecb4e955ac08f083047d12ae9fbae696c",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 71,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/072_light_TT06_stair_glass_spots/audit.json",
+      "audit_sha256": "f102db93b5760392fbc8aa350f0aa7765017a6d8514bc2a5545d43deecba1122",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT06__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 72,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/073_light_TT07_sphere_plastic_ring/audit.json",
+      "audit_sha256": "2b1986ee0def59fb5a74bf6abe60e525cdf318a979a33fc1058b5de26686982c",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_sphere_80__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 73,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/074_light_TT07_sphere_plastic_spots/audit.json",
+      "audit_sha256": "9489816d89c55f08b0ed78c32a22f55759e8d16449d57d4a76fea485174fd68d",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_sphere_80__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 74,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/075_light_TT07_sphere_glass_ring/audit.json",
+      "audit_sha256": "ae0629b019d287564508c8bf8501b0be6caad757c49f58a8dd7e263962d6e38f",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 75,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/076_light_TT07_sphere_glass_spots/audit.json",
+      "audit_sha256": "8dd31bb429cc86d1b52ab9a1fdf2b9dec51d225adb8e64baef8d01c6a6d48eed",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 76,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/077_light_TT07_stair_plastic_ring/audit.json",
+      "audit_sha256": "37203fcaeac8a83f35f0f28d2877f07c18bc34105ae15817c0f4037746befdfa",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 77,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/078_light_TT07_stair_plastic_spots/audit.json",
+      "audit_sha256": "28d7103abfe302eee0531aaa53c10d6e7dd21450877bfaf6c273fdb2a60c70c5",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 78,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/079_light_TT07_stair_glass_ring/audit.json",
+      "audit_sha256": "dc043e93a16bb63a6851c9ed1ce837dcd7d12a48e5dcd53e979fed06f402d67a",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__RING_BASELINE__CAMERA_BASELINE",
+      "case_index": 79,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/080_light_TT07_stair_glass_spots/audit.json",
+      "audit_sha256": "f2e7310be4bf2687be915f5dae61b56c8f5a51e87304f73ca84c7905a3384a00",
+      "case_id": "V7_L0_RELATIVE_LIGHTING__TT07__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+      "case_index": 80,
+      "execution_status": "completed",
+      "numerical_quality_status": "passed",
+      "screening_gate_status": "not_evaluated"
+    }
+  ],
+  "claim_boundary": [
+    "The 80 cases use procedural targets without released specimen-fixture or cable geometry.",
+    "The fixed-versus-rotating context is a triangle-verified partition of the authoritative v7 STEP tessellation; it is suitable for provisional pose-dependent screening, not manufacturing release.",
+    "Camera-like metrics use the nominal lens-front datum as a pinhole proxy and the registered Mode A field plane. They are not calibrated camera-image predictions.",
+    "Every light state is normalized to 1 W at 555 nm. Ring-versus-spot results are relative geometry screens, not hardware radiometry.",
+    "The material-response metric is total target reflected power relative to the paired matte-plastic case, not camera return.",
+    "Procedural targets are lifted 0.1 mm from the load-plate contact plane to avoid a coplanar numerical interface; this is not a physical fixture gap.",
+    "Procedural targets must pass a zero-boundary, consistently oriented 2-manifold check. Speos volume-dielectric ray-crossing errors remain numerical-only and are capped separately with an error-power gate.",
+    "Fixture/cable occlusion acceptance, absolute irradiance, exposure, CNR, MTF, polarization, and deployment light-count claims remain blocked."
+  ],
+  "completed_case_count": 80,
+  "config_path": "hardware/simulation/speos/v7_l0_matrix_run_config_v1.json",
+  "date": "2026-12-16",
+  "evidence_class": "unfixtured_procedural_target_L0_screening",
+  "expected_case_count": 80,
+  "input_sha256": {
+    "acquisition_contract": "319b114fb321ebb5fface584ed1f4e7c4929c2413f9b1980024468dbdfc867fa",
+    "component_step_exporter": "f105c78a535f17fa10e5d5c2e4d12d9c709a50d996a5a9c9d04ab3bf7dd32beb",
+    "config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "full_context_exporter": "a5b6a426a0d6a17b08056b99d72f72e2c6e8d5bca27e8344ebc19040e8f73af8",
+    "load_fasteners_step": "9c1a80f8f24a433102ed1c2091641e1a062dad30d2404e5b0127e4c6e3453bbc",
+    "load_plate_step": "3eee8db705288b0054fc1998bb43005dbf9144e455667d2a3c9cc966abfd49cd",
+    "locators_step": "b8a92328c088f55bac8c15b211ccec7142c3200e3a58bc32f86afe43c6cfbc86",
+    "matrix_v1": "9c0073bd086ecbf7eb0a708ef1700642086dc0dd5de772596441a9d9dd2bc6c9",
+    "matrix_v2": "7a61ce724debe14a4044711ba80dc6c555d37c86fcb70334c40033c1ee210b63",
+    "optical_baseline_v1": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "optical_baseline_v2": "58bc01bc8b1c44f073152822cae387a120ff6c0d1840c24be8d150d3ab96074f",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "partition_script": "5eed5bc11d1524fa8c50c32c88792afa4cdcc02613a894bd4821d36fc0a76b7a",
+    "runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "v7_assembly_report": "da0d1c0f43616b7810dd8f24d438d51e5e2665314b871d2c8f2742fcdab4e054",
+    "v7_authoritative_step": "93eb46faf2bf4164137ba9861c61b3a61b7552fddf948407ef752b9f2fbcb979",
+    "v7_manifest": "20f3b09679ada4aa29b0758c80528c9510c6bb6accc23a85fd87010517b00475",
+    "v7_step_verification": "d2b2bfd526ba564963a91b68b79625daf18c528765881984561d593b7797d58a",
+    "xm3_text_exporter": "afbd0169ada604d328e7301c84d5a11dc7bad06102b66ab65e1ef114891960d7",
+    "zaber_source_part": "e153e555f6fe7f3c7d8b4ab6a3a02bb59f73c05c8b8a6477b0cbb592eda3cb5a",
+    "zaber_top_exporter": "c902c8878bc30a1882c16780ab691d8be6eee3ffe0faa99f65e2ac2877d853e2"
+  },
+  "numerical_pass_case_count": 80,
+  "result_id": "polycamera-v7-mode-a-l0-matrix-results-v1",
+  "schema_version": 1,
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "python": "3.13.13"
+  }
+}

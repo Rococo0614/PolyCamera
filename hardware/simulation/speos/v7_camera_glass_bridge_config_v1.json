@@ -1,0 +1,124 @@
+{
+  "manifest_id": "polycamera-v7-camera-glass-bridge-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "engineering_status": "PROVISIONAL POLARIZED N-BK7 SENSORCAMERA BRIDGE - NOT PRODUCTION DATASET EVIDENCE",
+  "claim_boundary": [
+    "This bridge combines the frozen TT03 context, procedural polished N-BK7 sphere, validated dual polarized spot state, provisional inverse SensorCamera, and calibrated physical detector-analyzer mapping for the first time.",
+    "Only TT03_S0_A135_S1_A045 is evaluated, with one no-analyzer baseline and raw detector states DA000, DA045, DA090 and DA135.",
+    "Canonical I0/I45/I90/I135 are assigned only through the passed independent inverse-camera Malus calibration; raw detector-state maps remain archived.",
+    "The camera remains a field-matched pinhole proxy without a physical lens prescription, real PHX050S-QC response, noise, MTF, exposure calibration or measured source Stokes.",
+    "A pass establishes a viable polarized-glass camera signal and analyzer complementarity for this bridge state. It does not establish Monte Carlo convergence or authorize the full 16-state production run."
+  ],
+  "ansys_release": "261",
+  "dependencies": {
+    "l0_config": "hardware/simulation/speos/v7_l0_matrix_run_config_v1.json",
+    "l0_runner": "hardware/simulation/run_pyspeos_v7_l0_matrix.py",
+    "partition_manifest": "cache/v7_l0_matrix/partition_manifest.json",
+    "tt03_context_glb": "cache/v7_l0_matrix/pose_context_TT03.glb",
+    "camera_smoke_config": "hardware/simulation/speos/v7_camera_imaging_smoke_config_v1.json",
+    "camera_smoke_audit": "hardware/simulation/speos/v7_camera_imaging_smoke_results_v1.json",
+    "polarization_config_v1": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v1.json",
+    "polarization_config_v2": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v2.json",
+    "polarization_runner": "hardware/simulation/run_pyspeos_v7_tt03_dual_spot_polarization.py",
+    "polarization_audit": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_results_v2.json",
+    "polarization_manifest": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/manifest.json",
+    "polarization_validator": "hardware/simulation/validate_v7_tt03_dual_spot_polarization_results.py",
+    "polarization_validation": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_validation_v1.json",
+    "analyzer_calibration_config": "hardware/simulation/speos/v7_camera_analyzer_malus_config_v1.json",
+    "analyzer_calibration_runner": "hardware/simulation/run_pyspeos_v7_camera_analyzer_malus.py",
+    "analyzer_calibration_audit": "hardware/simulation/speos/v7_camera_analyzer_malus_results_v1.json",
+    "analyzer_calibration_validator": "hardware/simulation/validate_v7_camera_analyzer_malus_results.py",
+    "analyzer_calibration_validation": "hardware/simulation/speos/v7_camera_analyzer_malus_validation_v1.json",
+    "camera_distortion": "hardware/simulation/speos/ideal_pinhole_0p4rad_v1.OPTDistortion",
+    "camera_sensitivity": "hardware/simulation/speos/camera_sensitivity_500nm_v1.spectrum",
+    "source_spectrum": "hardware/simulation/speos/source_spectrum_500nm_v1.spectrum",
+    "camera_irradiance_extractor": "hardware/simulation/extract_speos_camera_irradiance.py"
+  },
+  "frozen_sha256": {
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0"
+  },
+  "installed_assets": {
+    "plugin_sop": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/lumerical-sub-wavelength-2024R1-GPU.sop",
+    "parameter_files": {
+      "linear_x_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_x_polarizer.json",
+      "linear_45_degree_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_45_degree_polarizer.json",
+      "linear_y_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_y_polarizer.json"
+    },
+    "viewer_python": "C:/Program Files/ANSYS Inc/v261/commonfiles/CPython/3_10/winx64/Release/python/python.exe",
+    "viewer_directory": "C:/Program Files/ANSYS Inc/v261/Optical Products/Viewers"
+  },
+  "bridge_case": {
+    "parent_case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+    "polarization_case_id": "TT03_S0_A135_S1_A045",
+    "turntable_station_id": "TT03",
+    "commanded_angle_deg": 135.0,
+    "target_geometry_id": "near_sphere_80",
+    "material_id": "MAT_GLASS_NBK7_SMOOTH",
+    "spot_0_angle_deg": 135,
+    "spot_1_angle_deg": 45,
+    "wavelength_nm": 500.0
+  },
+  "detector_states": [
+    {"state_id": "NONE", "parameter_file_key": null, "mapping_rotation_deg": null},
+    {"state_id": "DA000", "parameter_file_key": "linear_x_polarizer", "mapping_rotation_deg": 0.0},
+    {"state_id": "DA045", "parameter_file_key": "linear_45_degree_polarizer", "mapping_rotation_deg": 0.0},
+    {"state_id": "DA090", "parameter_file_key": "linear_y_polarizer", "mapping_rotation_deg": 0.0},
+    {"state_id": "DA135", "parameter_file_key": "linear_45_degree_polarizer", "mapping_rotation_deg": 90.0}
+  ],
+  "expected_detector_state_to_camera_angle_deg": {
+    "DA000": 90,
+    "DA045": 45,
+    "DA090": 0,
+    "DA135": 135
+  },
+  "camera_frame_dofp_tile_deg": [
+    [90, 45],
+    [135, 0]
+  ],
+  "detector_analyzer": {
+    "plane_center_offset_scene_side_mm": 0.1,
+    "plane_size_mm": [26.0, 26.0]
+  },
+  "solver": {
+    "simulation_type": "inverse",
+    "stop_condition_passes": 3,
+    "number_of_gathering_rays_per_source": 1,
+    "threads": 1,
+    "max_impacts": 20
+  },
+  "acceptance": {
+    "minimum_baseline_integrated_flux_w": 1e-12,
+    "minimum_baseline_nonzero_pixel_count": 100,
+    "minimum_analyzer_integrated_flux_w": 1e-14,
+    "maximum_signal_outside_projected_target_fraction": 0.05,
+    "projected_target_margin_px": 12,
+    "maximum_complementary_pair_to_baseline_integrated_relative_error": 0.25,
+    "maximum_complementary_pair_relative_disagreement": 0.25,
+    "maximum_integrated_linear_dop": 1.1,
+    "maximum_pixel_linear_physicality_violation_fraction": 0.25,
+    "pixel_linear_physicality_relative_tolerance": 0.1,
+    "expected_context_body_count": 1,
+    "expected_context_face_count": 1,
+    "expected_context_triangle_count": 412722,
+    "expected_baseline_scene_body_count": 6,
+    "expected_baseline_scene_face_count": 6,
+    "expected_baseline_scene_triangle_count": 414938,
+    "expected_analyzer_scene_body_count": 7,
+    "expected_analyzer_scene_face_count": 7,
+    "expected_analyzer_scene_triangle_count": 414940,
+    "maximum_solver_errors": 2000,
+    "maximum_monochromatic_hdr_channel_delta": 1e-12
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_glass_bridge_results_v1.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_glass_bridge_v1",
+    "context_material": "materials/context_black_absorber.simplescattering",
+    "irradiance_extractor_npz": "camera_glass_bridge_irradiance_maps_float32.npz",
+    "irradiance_extractor_summary": "camera_glass_bridge_irradiance_summary.json",
+    "bridge_npz": "camera_glass_bridge_float32.npz"
+  }
+}

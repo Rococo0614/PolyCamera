@@ -1,0 +1,147 @@
+{
+  "manifest_id": "polycamera-v7-l0-matrix-run-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "engineering_status": "UNFIXTURED PROCEDURAL-TARGET L0 SCREENING RUN CONFIGURATION",
+  "dependencies": {
+    "matrix_v2": "hardware/simulation/speos/v7_mode_a_scene_matrix_v2.json",
+    "matrix_v1": "hardware/simulation/speos/v7_mode_a_scene_matrix_v1.json",
+    "optical_baseline_v2": "hardware/simulation/speos/optical_baseline_v2.json",
+    "optical_baseline_v1": "hardware/simulation/speos/optical_baseline_v1.json",
+    "acquisition_contract": "hardware/control/acquisition_contract_v1.json",
+    "v7_authoritative_step": "hardware/cad/polycamera_concept_v7_mode_a_assembly.step",
+    "v7_step_verification": "hardware/cad/polycamera_concept_v7_mode_a_step_verification.json",
+    "v7_assembly_report": "hardware/cad/polycamera_concept_v7_mode_a_assembly_report.json",
+    "v7_manifest": "hardware/cad/polycamera_concept_v7_manifest.json",
+    "full_context_exporter": "hardware/cad/export_polycamera_v7_speos_context.ps1",
+    "component_step_exporter": "hardware/cad/export_step_speos_mesh.ps1",
+    "zaber_top_exporter": "hardware/cad/export_zaber_v7_rotating_top.ps1",
+    "xm3_text_exporter": "hardware/simulation/export_xm3_text.py",
+    "load_plate_step": "hardware/cad/polycamera_v7_turntable_load_plate.step",
+    "locators_step": "hardware/cad/polycamera_v7_turntable_locators.step",
+    "load_fasteners_step": "hardware/cad/polycamera_v7_fasteners_load_plate_m6.step",
+    "zaber_source_part": "hardware/cad/vendor/Zaber/X-RST120AK-DE50.SLDPRT"
+  },
+  "geometry_partition": {
+    "cache_directory": "cache/v7_l0_matrix",
+    "authoritative_full_stl": "cache/v7_l0_matrix/authoritative_full_context.stl",
+    "authoritative_triangle_count": 412722,
+    "authoritative_bounds_mm": [-358.25, -358.25, -188.0, 358.25, 358.25, 378.0],
+    "custom_rotating_components": [
+      {
+        "component_id": "TURNTABLE_LOAD_PLATE_V7",
+        "source_step": "hardware/cad/polycamera_v7_turntable_load_plate.step",
+        "solid_body_count": 1,
+        "stl_cache_name": "load_plate.stl"
+      },
+      {
+        "component_id": "TURNTABLE_LOCATORS_V7",
+        "source_step": "hardware/cad/polycamera_v7_turntable_locators.step",
+        "solid_body_count": 3,
+        "stl_cache_name": "locators.stl"
+      },
+      {
+        "component_id": "FASTENERS_LOAD_PLATE_M6_V7",
+        "source_step": "hardware/cad/polycamera_v7_fasteners_load_plate_m6.step",
+        "solid_body_count": 8,
+        "stl_cache_name": "load_fasteners.stl"
+      }
+    ],
+    "vendor_rotating_top": {
+      "source_part": "hardware/cad/vendor/Zaber/X-RST120AK-DE50.SLDPRT",
+      "source_solid_body_count": 45,
+      "rotating_solid_body_count": 19,
+      "stl_cache_name": "zaber_rotating_top_local.stl",
+      "local_to_world": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 1.0, 0.0, -102.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "expected_world_bounds_mm": [-60.0, -59.923, -62.0, 60.0, 59.923, -52.0],
+      "derived_part_reopen_warning": 128
+    },
+    "triangle_match_quantization_mm": 0.0001,
+    "vendor_surface_area_relative_tolerance": 0.002,
+    "vendor_volume_relative_tolerance": 0.002,
+    "vendor_bounds_tolerance_mm": 0.05,
+    "partition_manifest": "cache/v7_l0_matrix/partition_manifest.json",
+    "fixed_stl": "cache/v7_l0_matrix/fixed_context_tt00.stl",
+    "rotating_stl": "cache/v7_l0_matrix/rotating_context_tt00.stl",
+    "pose_glb_pattern": "pose_context_{station_id}.glb"
+  },
+  "target_mesh": {
+    "sphere_longitude_segments": 48,
+    "sphere_latitude_segments": 24,
+    "numerical_contact_offset_mm": 0.1,
+    "stair_ascent_direction_at_tt00": [1.0, 0.0, 0.0]
+  },
+  "sources": {
+    "wavelength_nm": 555.0,
+    "ring": {
+      "center_world_mm": [168.0, 168.0, 237.587878],
+      "emission_axis_world": [-0.5, -0.5, -0.707106781],
+      "outer_diameter_mm": 90.0,
+      "inner_diameter_mm": 50.0,
+      "angular_segments": 64,
+      "numerical_launch_offset_mm": 0.1,
+      "radiant_flux_w": 1.0,
+      "cosine_exponent": 1.0,
+      "total_angle_deg": 180.0
+    },
+    "spot_pair": {
+      "centers_world_mm": [[214.492, 0.0, 179.981], [0.0, 214.492, 179.981]],
+      "emission_axes_world": [[-0.766044443, 0.0, -0.64278761], [0.0, -0.766044443, -0.64278761]],
+      "emitting_face_mm": [32.6, 26.6],
+      "numerical_launch_offset_mm": 0.1,
+      "radiant_flux_each_w": 0.5,
+      "half_power_half_angle_deg": 9.0,
+      "total_angle_deg": 180.0
+    }
+  },
+  "materials": {
+    "MAT_PLASTIC_MATTE_20": {
+      "surface_model": "simple_scattering_reflection",
+      "absorption_percent": 80.0,
+      "lambertian_percent": 20.0,
+      "gaussian_percent": 0.0
+    },
+    "MAT_GLASS_NBK7_SMOOTH": {
+      "surface_model": "polished_dielectric",
+      "refractive_index_550nm": 1.518522,
+      "bulk_absorption_per_mm": 0.0
+    }
+  },
+  "camera_proxy": {
+    "origin_world_mm": [175.0, 175.0, 247.487373],
+    "measurement_center_world_mm": [0.0, 0.0, 0.0],
+    "view_axis_world": [-0.5, -0.5, -0.707106781],
+    "image_x_axis_world": [0.707106781, -0.707106781, 0.0],
+    "image_y_axis_world": [-0.5, -0.5, 0.707106781],
+    "field_size_mm": [139.28, 116.52183],
+    "status": "nominal_lens_front_pinhole_proxy_not_calibrated_camera"
+  },
+  "solver": {
+    "simulation_type": "direct",
+    "stop_condition_rays": 100000,
+    "max_impacts": 20,
+    "maximum_stopped_by_max_impacts": 1000,
+    "maximum_stopped_power_w": 0.01,
+    "maximum_total_errors": 100,
+    "maximum_error_fraction": 0.001,
+    "maximum_error_power_w": 0.001,
+    "allowed_propagation_error_classes": ["2D tangency", "Volume body not closed"],
+    "maximum_volume_body_not_closed_errors": 25,
+    "generated_power_w": 1.0,
+    "power_balance_absolute_tolerance_w": 0.0001,
+    "threads": 1,
+    "random_seed_policy": "speos_generated_recorded_per_case_gate_based_acceptance"
+  },
+  "outputs": {
+    "artifact_directory": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1",
+    "aggregate_manifest_name": "manifest.json",
+    "summary_csv_name": "case_results.csv",
+    "cases_directory_name": "cases",
+    "model_cache_directory": "cache/v7_l0_matrix/models"
+  }
+}

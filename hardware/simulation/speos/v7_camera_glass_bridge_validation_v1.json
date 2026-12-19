@@ -1,0 +1,77 @@
+{
+  "failures": [],
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "independent_helper": {
+    "path": "hardware/simulation/validate_v7_camera_analyzer_smoke_results.py",
+    "sha256": "a80b9c79eae4617a79f8419ac484bfd51759e8a7c74b1a9b808f1424e7731f5f"
+  },
+  "inputs": {
+    "audit": {
+      "path": "hardware/simulation/speos/v7_camera_glass_bridge_results_v8.json",
+      "sha256": "a6c33c5426d68ad1f49cbd7be941e1042783eab3df545e7db71c0950e2f52107"
+    },
+    "config": {
+      "path": "hardware/simulation/speos/v7_camera_glass_bridge_config_v8.json",
+      "sha256": "45e49ce255b6a9f14de9bfb3d824b71e31bb86e9760bdfa90b17a2b80296acf0"
+    },
+    "runner": {
+      "path": "hardware/simulation/run_pyspeos_v7_camera_glass_bridge.py",
+      "sha256": "06cfe87b7582eb97441370cfa4918f8842024c261bb1d60106a90960c7ebf263"
+    }
+  },
+  "package": {
+    "artifact_count": 29,
+    "case_count": 5,
+    "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v8"
+  },
+  "quantitative_validation": {
+    "canonical_integrated_flux_w": [
+      3.28711929246871e-07,
+      1.117341365204127e-05,
+      2.211560121843196e-05,
+      1.118106090779015e-05
+    ],
+    "integrated_linear_dop": 0.9726553672873698,
+    "integrated_stokes_w": [
+      2.2399393833362878e-05,
+      -2.178688929389926e-05,
+      -7.647259460471934e-09
+    ],
+    "linear_physicality_violation_fraction": 0.19609856262833675,
+    "raw_integrated_flux_w": [
+      2.2370467626508003e-05,
+      2.211560121843196e-05,
+      1.117341365204127e-05,
+      3.28711929246871e-07,
+      1.118106090779015e-05
+    ],
+    "repeat_integrated_flux_relative_difference": [
+      0.0011383037530454272,
+      0.0034564279980520184,
+      0.006877912337193311,
+      0.02867173228717711,
+      0.0028166858841055867
+    ],
+    "repeat_map_symmetric_normalized_l1_difference": [
+      0.1029269605375479,
+      0.10345964542605207,
+      0.14413394863209936,
+      0.6748412933457075,
+      0.1440030187889375
+    ],
+    "repeat_map_union_pearson_correlation": [
+      0.9619298369711439,
+      0.9604347099375455,
+      0.9321445264871088,
+      0.5802383631759194,
+      0.9327483351026209
+    ]
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "validation_id": "polycamera-v7-camera-glass-bridge-validation-v1",
+  "validator": {
+    "path": "hardware/simulation/validate_v7_camera_glass_bridge_results.py",
+    "sha256": "a07b4dfa1332fef6d42a99137d5bc23a65afa2806de94e88e595a3c90643cbda"
+  }
+}

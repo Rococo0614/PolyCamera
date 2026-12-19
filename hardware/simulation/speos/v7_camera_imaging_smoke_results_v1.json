@@ -1,0 +1,323 @@
+{
+  "analytic_target_bounds_px": [
+    97.2063090737056,
+    59.74542569852005,
+    501.2929380914256,
+    329.7515865537555
+  ],
+  "artifacts": [
+    {
+      "file_size": 117,
+      "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/materials/context_black_absorber.simplescattering",
+      "role": "context_black_material",
+      "sha256": "8a158b64b8ac80d0589dca97876db811ec4d7a0e7737bc9126ace676b84d759b"
+    },
+    {
+      "file_size": 3706635,
+      "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.Irradiance.xmp",
+      "role": "camera_smoke_xmp",
+      "sha256": "f0abf0cb695470232be4b419e9fadcb4b6a97e9f5f5497996432ed0fde8d5ec0"
+    },
+    {
+      "file_size": 359775,
+      "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.hdr",
+      "role": "camera_smoke_hdr",
+      "sha256": "9b770bf1604e31d1339d628ef59ead5577e612857add7a1365aeafbb5e5b11e1"
+    },
+    {
+      "file_size": 482561,
+      "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.xmp",
+      "role": "camera_smoke_xmp",
+      "sha256": "c8af070426ce71d921aba9eaf74c0d652f1a7d7bd8d8c6001ab20b385f24c203"
+    },
+    {
+      "file_size": 195632,
+      "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.png",
+      "role": "camera_smoke_png",
+      "sha256": "36abb945a5ae9155792e32a3f81094f8ddfc5e47ce955af246eb28a056099671"
+    },
+    {
+      "file_size": 507420,
+      "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/V7_TT03_CAMERA_IMAGE_FORMATION_SMOKE.html",
+      "role": "camera_smoke_html",
+      "sha256": "b9454f4ccd85b1cf787d3b1c631ae70e5312766f65f98cad06e834e9db05d553"
+    }
+  ],
+  "audit_id": "polycamera-v7-camera-imaging-smoke-results-v1",
+  "camera": {
+    "acquisition_integration_s": 0.01,
+    "active_raster_mm": [
+      8.4456,
+      7.0656
+    ],
+    "axis_x_world": [
+      0.7071067811865476,
+      -0.7071067811865476,
+      0.0
+    ],
+    "axis_y_world": [
+      -0.5,
+      -0.5,
+      0.7071067811865476
+    ],
+    "axis_z_world": [
+      -0.5,
+      -0.5,
+      -0.7071067811865476
+    ],
+    "calibration_id": "PROVISIONAL_FIELD_MODEL_NOT_CALIBRATED",
+    "camera_id": "CAMERA_DOFPCAM_01",
+    "camera_model": "field_matched_central_pinhole_proxy",
+    "distortion_model": "ideal central projection r_over_f=tan(theta), sampled to 0.4 rad",
+    "f_number": 1.4,
+    "field_at_working_distance_mm": [
+      139.28,
+      116.52183
+    ],
+    "field_matched_focal_length_mm": 21.22314762,
+    "gamma": 1.0,
+    "intrinsics_render_px": [
+      [
+        1537.909248,
+        0.0,
+        305.5
+      ],
+      [
+        0.0,
+        1537.909248,
+        255.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens_id": "LENS_A_CITRINE_23_1001917",
+    "native_resolution_px": [
+      2448,
+      2048
+    ],
+    "origin_world_mm": [
+      175.0,
+      175.0,
+      247.487373
+    ],
+    "pixel_center_convention": "integer_coordinates",
+    "png_bits": 16,
+    "projection_center_datum": "nominal_lens_front_proxy",
+    "render_resolution_px": [
+      612,
+      512
+    ],
+    "working_distance_mm": 350.0
+  },
+  "camera_hdr": {
+    "channel_max": [
+      2.78125,
+      2.78125,
+      2.78125
+    ],
+    "channel_min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "encoding": "Radiance 32-bit RLE RGBE decoded to float32 RGB; camera-processed preview, not a cross-run radiometric quantity",
+    "maximum_channel_delta": 0.0,
+    "nonzero_pixel_count": 89232,
+    "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.hdr",
+    "shape_y_x_channels": [
+      512,
+      612,
+      3
+    ]
+  },
+  "camera_png": {
+    "bit_depth": 16,
+    "color_type": 2,
+    "compression_method": 0,
+    "filter_method": 0,
+    "height_px": 512,
+    "interlace_method": 0,
+    "path": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.png",
+    "width_px": 612
+  },
+  "camera_png_signal": {
+    "best_orientation_match": "identity",
+    "channel_max": [
+      65535,
+      65535,
+      65535
+    ],
+    "channel_min": [
+      0,
+      0,
+      0
+    ],
+    "maximum_channel_delta": 0,
+    "nonzero_bounds_px": [
+      96,
+      58,
+      503,
+      330
+    ],
+    "nonzero_pixel_count": 89232,
+    "nonzero_pixel_fraction": 0.2847732843137255,
+    "orientation_candidate_edge_errors_px": {
+      "both_flips": [
+        13.0,
+        123.0,
+        11.0,
+        122.0
+      ],
+      "horizontal_flip": [
+        13.0,
+        1.0,
+        11.0,
+        0.0
+      ],
+      "identity": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "vertical_flip": [
+        1.0,
+        123.0,
+        1.0,
+        122.0
+      ]
+    },
+    "saturated_pixel_count": 31335
+  },
+  "claim_boundary": [
+    "This smoke test reuses the frozen v7 TT03 context and nominal lens-front camera datum without modifying the L0 or TT03 polarization evidence packages.",
+    "The projection center is provisionally placed at the nominal lens-front datum. It is not a calibrated camera center or entrance pupil.",
+    "The focal length is a field-matched pinhole equivalent derived from the frozen 350 mm manufacturer field model. It is not the catalog focal length or a physical lens prescription.",
+    "The project camera contract uses +Z forward and +Y image-down; Speos SensorCamera observes along its local -Z, so the runner applies an explicit right-handed axis conversion.",
+    "The asymmetric procedural stair is used as a self-emissive sampled 500 nm target only to establish SensorCamera image formation, orientation, raster size and output encoding.",
+    "No detector analyzer, Stokes reconstruction, DoFP mosaic, exposure calibration, lens distortion, noise, MTF or task-performance claim is made by this smoke test."
+  ],
+  "committed_camera": {
+    "acquisition_integration_s": 0.01,
+    "active_raster_mm": [
+      8.4456,
+      7.0656
+    ],
+    "axis_system": [
+      175.0,
+      175.0,
+      247.487373,
+      0.7071067811865476,
+      -0.7071067811865476,
+      0.0,
+      0.5,
+      0.5,
+      -0.7071067811865476,
+      0.5,
+      0.5,
+      0.7071067811865476
+    ],
+    "distortion_file": "hardware/simulation/speos/ideal_pinhole_0p4rad_v1.OPTDistortion",
+    "f_number": 1.4,
+    "focal_length_mm": 21.22314762,
+    "gamma": 1.0,
+    "imager_distance_mm": 21.22314762,
+    "resolution_px": [
+      612,
+      512
+    ]
+  },
+  "committed_simulation": {
+    "max_impacts": 20,
+    "number_of_gathering_rays_per_source": 1,
+    "stop_condition_passes": 3,
+    "type": "SimulationInverse"
+  },
+  "committed_source": {
+    "radiant_flux_w": 1.0,
+    "spectrum_file": "hardware/simulation/speos/source_spectrum_500nm_v1.spectrum"
+  },
+  "config_path": "hardware/simulation/speos/v7_camera_imaging_smoke_config_v1.json",
+  "context_import": {
+    "body_count": 1,
+    "bounds_mm": [
+      -358.25,
+      -358.25,
+      -188.0,
+      358.25,
+      358.25,
+      378.0
+    ],
+    "face_count": 1,
+    "triangle_count": 412722
+  },
+  "date": "2026-12-17",
+  "duration_seconds": 9.743,
+  "engineering_status": "PROVISIONAL PINHOLE CAMERA IMAGE-FORMATION SMOKE - NOT POLARIMETRIC DATASET EVIDENCE",
+  "execution_status": "passed",
+  "input_sha256": {
+    "camera_distortion": "806741a36ada9ac4b916ba426454017ac34f01c8d706c49b0ca61b9bb5fecb75",
+    "camera_sensitivity": "42c2bed9c9a89acf136332c2f1126740eca427c53bc128acc776ae1ce0befeb2",
+    "config": "44db5389683542bb9949b03474a88f77585e97ea8fc167552c374305cb334084",
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "optical_baseline_v1": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "runner": "9c1e1ab5db5219d14b5b3da8f64b03129e56352042da305a110eefe1f3b70ca2",
+    "source_spectrum": "eaa034dc30588ef66e250949556f6855999d66d2348896328a77d6df4486a6b2",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0"
+  },
+  "last_completed_stage": "camera_content_orientation_and_report_validated",
+  "scene": {
+    "commanded_angle_deg": 135.0,
+    "source_radiant_flux_w": 1.0,
+    "target_geometry_id": "near_stair_90x50x40",
+    "target_role": "self_emissive_asymmetric_orientation_target",
+    "turntable_station_id": "TT03",
+    "wavelength_nm": 500.0
+  },
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "python": "3.13.13"
+  },
+  "solver": {
+    "max_impacts": 20,
+    "number_of_gathering_rays_per_source": 1,
+    "simulation_type": "inverse",
+    "stop_condition_passes": 3,
+    "threads": 1
+  },
+  "solver_job_state": "FINISHED",
+  "solver_report": {
+    "gathering_rays_per_source": 1,
+    "geometry_body_count": 2,
+    "geometry_face_count": 13,
+    "geometry_triangle_count": 412794,
+    "main_seed_hex": "0x662d078a7e70e",
+    "passes": 3,
+    "pixels_per_body": {
+      "TARGET_STAIR_CAMERA_SMOKE": 88913.0,
+      "V7_FIXED_PLUS_ROTATING_CONTEXT_TT03": 144631.0
+    },
+    "simulation_threads": 1,
+    "source_count": 1,
+    "total_duration_seconds": 3,
+    "total_errors": 0
+  },
+  "target_geometry": {
+    "closed_mesh_topology": {
+      "boundary_edge_count": 0,
+      "edge_count": 108,
+      "nonmanifold_edge_count": 0,
+      "orientation_error_count": 0,
+      "vertex_count": 38
+    },
+    "face_count": 12,
+    "triangle_count": 72,
+    "vertex_count": 90
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "array_layout": "maps_w_m2[layer_record, pixel_y, pixel_x]",
+  "contract_errors": [],
+  "expected_source_names_canonical_order": [
+    "SOURCE_SPOT_0",
+    "SOURCE_SPOT_90"
+  ],
+  "files": [
+    {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "file_index": 0,
+      "file_size": 742692,
+      "is_irradiance": true,
+      "is_radiometric": false,
+      "layer_count": 1,
+      "layers": [
+        {
+          "file_index": 0,
+          "integrated_flux_w": 2.0729855954339333e-05,
+          "integration_native_difference_w": -3.8624702394796095e-19,
+          "layer_index": 0,
+          "maximum_w_m2": 1424.2509765625,
+          "minimum_w_m2": 0.0,
+          "name": "All Sources",
+          "native_radiometric_flux_w": 2.072985595433972e-05,
+          "nonzero_pixel_count": 272
+        }
+      ],
+      "measure_type": 0,
+      "mode_id": "ALL_SOURCES",
+      "native_flux_accessor": "GetRadiometricFlux",
+      "observed_layer_names_in_native_order": [
+        "All Sources"
+      ],
+      "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_probe_v1\\cases\\ALL_SOURCES\\camera.Irradiance.xmp",
+      "pixel_area_m2": 1.9044000000000002e-10,
+      "pixel_dimensions_x_y": [
+        612,
+        512
+      ],
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "sensor_type": 3,
+      "separation_mode": "_None",
+      "separation_mode_code": 0,
+      "sha256": "f89ee6d4f6b49e9bdfaaba82ebb3fe2f10dad895ab1b8fbca8396382551afa87"
+    },
+    {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "file_index": 1,
+      "file_size": 780147,
+      "is_irradiance": true,
+      "is_radiometric": false,
+      "layer_count": 2,
+      "layers": [
+        {
+          "file_index": 1,
+          "integrated_flux_w": 1.1954795004123931e-05,
+          "integration_native_difference_w": -1.9989977555201488e-19,
+          "layer_index": 0,
+          "maximum_w_m2": 1137.7806396484375,
+          "minimum_w_m2": 0.0,
+          "name": "SOURCE_SPOT_0",
+          "native_radiometric_flux_w": 1.1954795004124131e-05,
+          "nonzero_pixel_count": 150
+        },
+        {
+          "file_index": 1,
+          "integrated_flux_w": 1.1126183347021008e-05,
+          "integration_native_difference_w": -1.6093625997831706e-19,
+          "layer_index": 1,
+          "maximum_w_m2": 1196.9918212890625,
+          "minimum_w_m2": 0.0,
+          "name": "SOURCE_SPOT_90",
+          "native_radiometric_flux_w": 1.112618334702117e-05,
+          "nonzero_pixel_count": 146
+        }
+      ],
+      "measure_type": 0,
+      "mode_id": "BY_SOURCE",
+      "native_flux_accessor": "GetRadiometricFlux",
+      "observed_layer_names_in_native_order": [
+        "SOURCE_SPOT_0",
+        "SOURCE_SPOT_90"
+      ],
+      "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_probe_v1\\cases\\BY_SOURCE\\camera.Irradiance.xmp",
+      "pixel_area_m2": 1.9044000000000002e-10,
+      "pixel_dimensions_x_y": [
+        612,
+        512
+      ],
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "sensor_type": 3,
+      "separation_mode": "Source",
+      "separation_mode_code": 1,
+      "sha256": "e6b81517e20002b601d8f820d9092e90be0770c034a86c63f0da216317375ce2"
+    }
+  ],
+  "native_xmp_to_camera_raster_transform": "horizontal_flip",
+  "npz": {
+    "field_names": [
+      "file_indices",
+      "layer_indices",
+      "file_mode_ids",
+      "source_paths",
+      "raw_layer_names",
+      "separation_mode_codes",
+      "separation_modes",
+      "maps_w_m2",
+      "bounds_mm",
+      "pixel_size_mm",
+      "integrated_flux_w",
+      "native_radiometric_flux_w"
+    ],
+    "layer_record_count": 3,
+    "maps_dtype": "float32",
+    "maps_shape_layer_y_x": [
+      3,
+      512,
+      612
+    ],
+    "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_probe_v1\\source_layer_records_float32.npz",
+    "sha256": "f19df6d586cf772400d9595c29fdb578eb2e189ca825ead4280bb7b3146870d8"
+  },
+  "quantity": "camera sensor-plane irradiance",
+  "schema_version": 1,
+  "software": {
+    "architecture_bits": 64,
+    "python": "3.10.19",
+    "python_executable": "C:\\Program Files\\ANSYS Inc\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\python.exe",
+    "python_implementation": "CPython",
+    "viewer_directory": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\Viewers"
+  },
+  "status": "passed",
+  "units": "W/m^2"
+}

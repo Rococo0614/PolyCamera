@@ -1,0 +1,28 @@
+{
+  "base_config": "hardware/simulation/speos/v7_camera_glass_bridge_config_v5.json",
+  "manifest_id": "polycamera-v7-camera-glass-bridge-config-v6",
+  "schema_version": 6,
+  "audit_id": "polycamera-v7-camera-glass-bridge-results-v6",
+  "engineering_status": "PROVISIONAL POLARIZED N-BK7 SENSORCAMERA GPU EQUIVALENCE EXPERIMENT - NOT PRODUCTION DATASET EVIDENCE",
+  "claim_boundary": [
+    "This bridge combines the frozen TT03 context, procedural polished N-BK7 sphere, validated dual polarized spot state, provisional inverse SensorCamera, and calibrated physical detector-analyzer mapping for the first time.",
+    "Only TT03_S0_A135_S1_A045 is evaluated, with one no-analyzer baseline and raw detector states DA000, DA045, DA090 and DA135.",
+    "Canonical I0/I45/I90/I135 are assigned only through the passed independent inverse-camera Malus calibration; raw detector-state maps remain archived.",
+    "Version 5 used 256 passes on 16 CPU threads and improved the pixel linear-physicality violation fraction to 0.4912 without passing the unchanged 0.25 gate.",
+    "Version 6 keeps the complete version-5 optical scene, 256-pass budget and acceptance gates, changing only the PySpeos compute backend from CPU to GPU.",
+    "This run tests GPU viability and statistical equivalence before any larger sampling budget is preregistered; GPU output is not presumed equivalent in advance.",
+    "The camera remains a field-matched pinhole proxy without a physical lens prescription, real PHX050S-QC response, noise, MTF, exposure calibration or measured source Stokes.",
+    "A pass establishes a viable polarized-glass camera signal and analyzer complementarity for this bridge state. It does not establish final Monte Carlo convergence or authorize the full 16-state production run."
+  ],
+  "dependencies": {
+    "preflight_config_v5": "hardware/simulation/speos/v7_camera_glass_bridge_config_v5.json",
+    "preflight_audit_v5": "hardware/simulation/speos/v7_camera_glass_bridge_results_v5.json"
+  },
+  "solver": {
+    "compute_backend": "gpu"
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_glass_bridge_results_v6.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_glass_bridge_v6"
+  }
+}

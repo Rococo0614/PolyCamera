@@ -1,0 +1,53 @@
+{
+  "base_config": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v1.json",
+  "manifest_id": "polycamera-v7-tt03-dual-spot-polarization-config-v2",
+  "schema_version": 2,
+  "result_id": "polycamera-v7-tt03-dual-spot-polarization-v2",
+  "audit_id": "polycamera-v7-tt03-dual-spot-polarization-results-v2",
+  "engineering_status": "QUALITATIVE TT03 POLARIZATION SENSITIVITY EXPERIMENT - NON-IMAGING LENS-FRONT COLLECTION PROXY",
+  "claim_boundary": [
+    "This independent experiment reuses the frozen v7 TT03 context and case-044 source, target and camera datums without modifying the L0 evidence package.",
+    "The installed ideal-polarizer plugin is exercised at 500 nm. Its supplied data do not establish quantitative behavior for the divergent off-normal rays in this scene.",
+    "The receiver is a 26 x 26 mm virtual collection plane located 0.1 mm scene-side of the nominal lens-front datum. Its size is tied to the legacy lens-envelope diameter, but it is a square numerical collector rather than a physical circular aperture.",
+    "No lens, entrance pupil, image formation, active sensor plane, detector response or serial-camera calibration is modeled. Spatial samples on the collection plane are not camera pixels or an image.",
+    "The 2x2 analyzer mosaic is an ideal receiver-frame post-process over the collection plane. Its axes are not a calibrated mapping to the physical PHX050S-QC analyzer tile.",
+    "A passing run supports only qualitative normalized sensitivity of the procedural polished-NBK7 sphere to independently selected source-local polarizer states. It does not validate installed source polarization, quantitative DoLP or AoLP, exposure, imaging, reconstruction or task benefit.",
+    "Version 2 follows a documented version-1 preflight in which an active-raster-sized no-lens plane received only zero to five rays per case at 500000 emitted rays. Version 2 preregisters the larger collection proxy and 4000000-ray budget before rerunning the matrix."
+  ],
+  "dependencies": {
+    "preflight_v1_config": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v1.json",
+    "preflight_v1_result": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_results_v1.json"
+  },
+  "experiment": {
+    "camera_proxy": {
+      "datum": "26 mm legacy lens-envelope front bounding square relocated 0.1 mm scene-side of nominal lens front",
+      "reference_active_raster_mm": [
+        8.4456,
+        7.0656
+      ],
+      "reference_lens_envelope_diameter_mm": 26.0,
+      "size_mm": [
+        26.0,
+        26.0
+      ],
+      "samples": [
+        144,
+        144
+      ]
+    }
+  },
+  "solver": {
+    "stop_condition_rays": 4000000,
+    "maximum_total_errors": 4000,
+    "maximum_volume_body_not_closed_errors": 1000,
+    "maximum_stopped_by_max_impacts": 40000
+  },
+  "acceptance": {
+    "minimum_camera_s0_flux_w": 1e-12,
+    "minimum_camera_positive_s0_sample_count": 10
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_results_v2.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2"
+  }
+}

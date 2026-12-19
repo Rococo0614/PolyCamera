@@ -1,0 +1,183 @@
+{
+  "manifest_id": "polycamera-v7-camera-source-layer-probe-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "engineering_status": "PROVISIONAL SENSORCAMERA SOURCE-LAYER CONTRACT SMOKE - NOT PRODUCTION DATASET OR CONVERGENCE EVIDENCE",
+  "claim_boundary": [
+    "This probe evaluates only TT03_S0_A135_S1_A045, the near_sphere_80 polished N-BK7 target, and detector state NONE.",
+    "The two inverse simulations use three CPU passes and independent native solver seeds. They are a source-layer API and aggregate-linearity contract smoke, not a convergence experiment.",
+    "ALL_SOURCES uses set_layer_type_none and BY_SOURCE uses set_layer_type_source; native layer order is recorded, while canonical source mapping is performed only by exact source feature name.",
+    "The integrated aggregate-to-source-sum relative-difference gate is deliberately loose at 50 percent for this low-cost smoke. Map symmetric normalized L1 and union correlation are diagnostics only.",
+    "A pass freezes the installed v261 SensorCamera layer names, counts, order observation, separation modes, map orientation, and native flux integration behavior for this one scene.",
+    "The camera remains the provisional field-matched pinhole proxy, and the installed example source polarizers remain constrained by their existing 500 nm claim boundaries.",
+    "No physical lens, calibrated detector response, noise, MTF, production matrix result, or Monte Carlo convergence claim is made. This probe does not authorize or launch the planned 20-solve production matrix."
+  ],
+  "ansys_release": "261",
+  "dependencies": {
+    "l0_config": "hardware/simulation/speos/v7_l0_matrix_run_config_v1.json",
+    "l0_runner": "hardware/simulation/run_pyspeos_v7_l0_matrix.py",
+    "partition_manifest": "cache/v7_l0_matrix/partition_manifest.json",
+    "tt03_context_glb": "cache/v7_l0_matrix/pose_context_TT03.glb",
+    "camera_smoke_config": "hardware/simulation/speos/v7_camera_imaging_smoke_config_v1.json",
+    "camera_smoke_runner": "hardware/simulation/run_pyspeos_v7_camera_imaging_smoke.py",
+    "camera_smoke_audit": "hardware/simulation/speos/v7_camera_imaging_smoke_results_v1.json",
+    "glass_bridge_config_v8": "hardware/simulation/speos/v7_camera_glass_bridge_config_v8.json",
+    "glass_bridge_runner": "hardware/simulation/run_pyspeos_v7_camera_glass_bridge.py",
+    "glass_bridge_audit_v8": "hardware/simulation/speos/v7_camera_glass_bridge_results_v8.json",
+    "glass_bridge_validator": "hardware/simulation/validate_v7_camera_glass_bridge_results.py",
+    "glass_bridge_validation_v1": "hardware/simulation/speos/v7_camera_glass_bridge_validation_v1.json",
+    "polarization_config_v1": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v1.json",
+    "polarization_config_v2": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v2.json",
+    "polarization_runner": "hardware/simulation/run_pyspeos_v7_tt03_dual_spot_polarization.py",
+    "polarization_audit_v2": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_results_v2.json",
+    "polarization_manifest_v2": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/manifest.json",
+    "polarization_validator": "hardware/simulation/validate_v7_tt03_dual_spot_polarization_results.py",
+    "polarization_validation_v1": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_validation_v1.json",
+    "analyzer_config_v1": "hardware/simulation/speos/v7_camera_analyzer_malus_config_v1.json",
+    "analyzer_runner": "hardware/simulation/run_pyspeos_v7_camera_analyzer_malus.py",
+    "analyzer_audit_v1": "hardware/simulation/speos/v7_camera_analyzer_malus_results_v1.json",
+    "analyzer_validator": "hardware/simulation/validate_v7_camera_analyzer_malus_results.py",
+    "analyzer_validation_v1": "hardware/simulation/speos/v7_camera_analyzer_malus_validation_v1.json",
+    "camera_distortion": "hardware/simulation/speos/ideal_pinhole_0p4rad_v1.OPTDistortion",
+    "camera_sensitivity": "hardware/simulation/speos/camera_sensitivity_500nm_v1.spectrum",
+    "source_spectrum": "hardware/simulation/speos/source_spectrum_500nm_v1.spectrum"
+  },
+  "frozen_sha256": {
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0",
+    "camera_smoke_config": "44db5389683542bb9949b03474a88f77585e97ea8fc167552c374305cb334084",
+    "camera_smoke_runner": "9c1e1ab5db5219d14b5b3da8f64b03129e56352042da305a110eefe1f3b70ca2",
+    "camera_smoke_audit": "60a54e2962c219f8db3138801316827b1b1bcbff472d473733ba59500a9a9722",
+    "glass_bridge_config_v8": "45e49ce255b6a9f14de9bfb3d824b71e31bb86e9760bdfa90b17a2b80296acf0",
+    "glass_bridge_runner": "06cfe87b7582eb97441370cfa4918f8842024c261bb1d60106a90960c7ebf263",
+    "glass_bridge_audit_v8": "a6c33c5426d68ad1f49cbd7be941e1042783eab3df545e7db71c0950e2f52107",
+    "glass_bridge_validator": "a07b4dfa1332fef6d42a99137d5bc23a65afa2806de94e88e595a3c90643cbda",
+    "glass_bridge_validation_v1": "8fbf1d1981774044ee3b5fce9b2805c14b3b508877219cead0c54e6f1e5baccb",
+    "polarization_config_v1": "33f6d8d7ba1f7f7211b16efaf3b11af9bba90bf12bfa669764a58714a21b2267",
+    "polarization_config_v2": "099c4aee09751d6de3945b5ee0712fb41c5e02cab55ed1bdfa5f163e5416cb70",
+    "polarization_runner": "f0e10eb20f42d68ea106750ae956bf8550be004f5ff09013bac631bfb95e969f",
+    "polarization_audit_v2": "3bd97569de8bc184edb7500982af50d26061ce6c49b286a1b1d61c67cce7035a",
+    "polarization_manifest_v2": "2aa61127d9e54a89d8aed1a3985f2db8de993b2adb0c6fa02b7d418163e5a9da",
+    "polarization_validator": "1ce540cd2b0815e21bf2a36d43a99eb9fdfaaccc6402735ea2c647f9fcfad167",
+    "polarization_validation_v1": "4bc448a3c3c6a11e3124c1a22f61dd883d06dfd01c2647e02c8dc6d332a88717",
+    "analyzer_config_v1": "bc1e0763a8941a7a0e0963ded537777f9b3b5e5aea6ebf5d6356692c900aa7a8",
+    "analyzer_runner": "8fa599e8fd85ef490d6373e8578be886ef1e4df2f8814846d3f6b269bdee233e",
+    "analyzer_audit_v1": "26079f814547be187e090d60f53b6235055e8153753f610d7e51b26493f159af",
+    "analyzer_validator": "7f006fae94beda365d23b058d415e66e6eb0b5379a8dab173ad4401b237ac145",
+    "analyzer_validation_v1": "356499c7f62901fcf4229316f033a80039d9bd4e68c97cadcb2c0d78073b23ba",
+    "camera_distortion": "806741a36ada9ac4b916ba426454017ac34f01c8d706c49b0ca61b9bb5fecb75",
+    "camera_sensitivity": "42c2bed9c9a89acf136332c2f1126740eca427c53bc128acc776ae1ce0befeb2",
+    "source_spectrum": "eaa034dc30588ef66e250949556f6855999d66d2348896328a77d6df4486a6b2"
+  },
+  "installed_assets": {
+    "plugin_sop": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/lumerical-sub-wavelength-2024R1-GPU.sop",
+    "parameter_files": {
+      "linear_x_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_x_polarizer.json",
+      "linear_45_degree_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_45_degree_polarizer.json",
+      "linear_y_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_y_polarizer.json"
+    },
+    "viewer_python": "C:/Program Files/ANSYS Inc/v261/commonfiles/CPython/3_10/winx64/Release/python/python.exe",
+    "viewer_directory": "C:/Program Files/ANSYS Inc/v261/Optical Products/Viewers"
+  },
+  "installed_sha256": {
+    "plugin_sop": "c8478985cd3b57c8e669982bd1e1e5ba3dd422cffa4c67af5cfa700e14932815",
+    "parameter_linear_x_polarizer": "32daa242a96227d113ee60b3fc70fe379124b1b6f2cd51fad566845b10ee4d61",
+    "parameter_linear_45_degree_polarizer": "a465f35b2f5d718b689b21057164f6c465bb67aa51cb3b51dcfd2b6bc2ed99f4",
+    "parameter_linear_y_polarizer": "b6c23570e06d877ad441fb60864f264fa6efd9416a268aeab95f88a820973c6b",
+    "viewer_python": "d2c3d6c6e5fefc86a1db5af95b01fbdf3793c5e44f8813d176e344fe9158d298"
+  },
+  "implementation_files": {
+    "extractor": "hardware/simulation/extract_speos_camera_source_layers.py",
+    "validator": "hardware/simulation/validate_v7_camera_source_layer_probe_results.py"
+  },
+  "scene": {
+    "polarization_case_id": "TT03_S0_A135_S1_A045",
+    "turntable_station_id": "TT03",
+    "commanded_angle_deg": 135.0,
+    "target_geometry_id": "near_sphere_80",
+    "material_id": "MAT_GLASS_NBK7_SMOOTH",
+    "detector_state_id": "NONE",
+    "wavelength_nm": 500.0,
+    "source_feature_names": [
+      "SOURCE_SPOT_0",
+      "SOURCE_SPOT_90"
+    ],
+    "source_polarizer_angles_deg": [
+      135,
+      45
+    ]
+  },
+  "layer_modes": [
+    {
+      "mode_id": "ALL_SOURCES",
+      "sensor_api_method": "set_layer_type_none",
+      "expected_xmp_separation_mode": "_None",
+      "expected_layer_names": [
+        "All Sources"
+      ]
+    },
+    {
+      "mode_id": "BY_SOURCE",
+      "sensor_api_method": "set_layer_type_source",
+      "expected_xmp_separation_mode": "Source",
+      "expected_layer_name_set": [
+        "SOURCE_SPOT_0",
+        "SOURCE_SPOT_90"
+      ]
+    }
+  ],
+  "solver": {
+    "simulation_type": "inverse",
+    "compute_backend": "cpu",
+    "stop_condition_passes": 3,
+    "number_of_gathering_rays_per_source": 16,
+    "threads": 16,
+    "splitting": false,
+    "max_impacts": 20,
+    "expected_ray_tracer_precision": "Double"
+  },
+  "acceptance": {
+    "expected_width_px": 612,
+    "expected_height_px": 512,
+    "expected_context_body_count": 1,
+    "expected_context_face_count": 1,
+    "expected_context_triangle_count": 412722,
+    "expected_scene_body_count": 6,
+    "expected_scene_face_count": 6,
+    "expected_scene_triangle_count": 414938,
+    "maximum_solver_errors": 2000,
+    "maximum_solver_error_fraction": 0.0001,
+    "expected_xmp_is_irradiance": true,
+    "expected_xmp_is_radiometric_flag": false,
+    "map_native_flux_relative_tolerance": 1e-06,
+    "map_native_flux_absolute_tolerance_w": 1e-15,
+    "maximum_all_sources_to_source_sum_integrated_relative_difference": 0.5
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_source_layer_probe_results_v1.json",
+    "validation": "hardware/simulation/speos/v7_camera_source_layer_probe_validation_v1.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_source_layer_probe_v1",
+    "context_material": "materials/context_black_absorber.simplescattering",
+    "extractor_npz": "source_layer_records_float32.npz",
+    "extractor_summary": "source_layer_extraction_summary.json",
+    "final_npz": "camera_source_layer_probe_float32.npz",
+    "package_inventory": [
+      {"path": "materials/context_black_absorber.simplescattering", "role": "context_black_material"},
+      {"path": "cases/ALL_SOURCES/camera.Irradiance.xmp", "role": "all_sources_irradiance_xmp"},
+      {"path": "cases/ALL_SOURCES/camera.hdr", "role": "all_sources_hdr"},
+      {"path": "cases/ALL_SOURCES/camera.xmp", "role": "all_sources_camera_xmp"},
+      {"path": "cases/ALL_SOURCES/camera.png", "role": "all_sources_png"},
+      {"path": "cases/ALL_SOURCES/solver_report.html", "role": "all_sources_solver_html"},
+      {"path": "cases/BY_SOURCE/camera.Irradiance.xmp", "role": "by_source_irradiance_xmp"},
+      {"path": "cases/BY_SOURCE/camera.hdr", "role": "by_source_hdr"},
+      {"path": "cases/BY_SOURCE/camera.xmp", "role": "by_source_camera_xmp"},
+      {"path": "cases/BY_SOURCE/camera.png", "role": "by_source_png"},
+      {"path": "cases/BY_SOURCE/solver_report.html", "role": "by_source_solver_html"},
+      {"path": "source_layer_records_float32.npz", "role": "source_layer_extractor_npz"},
+      {"path": "source_layer_extraction_summary.json", "role": "source_layer_extractor_summary"},
+      {"path": "camera_source_layer_probe_float32.npz", "role": "camera_source_layer_probe_npz"}
+    ]
+  }
+}

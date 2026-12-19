@@ -1,0 +1,229 @@
+{
+  "artifacts": [
+    {
+      "file_size": 43350,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/MONITOR_SOURCE_SPOT_0.xmp",
+      "role": "TT03_S0_A135_S1_A000_monitor_source_spot_0_xmp",
+      "sha256": "305482680db1377d46279893f3d0abdd98a7dbed740a6b0f2b27e3ac0842e8e2"
+    },
+    {
+      "file_size": 43501,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/MONITOR_SOURCE_SPOT_90.xmp",
+      "role": "TT03_S0_A135_S1_A000_monitor_source_spot_90_xmp",
+      "sha256": "ca7f74b92cf91b6a4eb776be16896ea986c8f71860be1928ab11e463ff4c5c04"
+    },
+    {
+      "file_size": 16374,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/CAMERA_PROXY_STOKES.xmp",
+      "role": "TT03_S0_A135_S1_A000_camera_proxy_stokes_xmp",
+      "sha256": "b1e68d48630c2204c23e1b24c40af6e356c2ddc8caa82aeaa0c56f9994cd20ea"
+    },
+    {
+      "file_size": 43215,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/solver_report.html",
+      "role": "TT03_S0_A135_S1_A000_solver_html",
+      "sha256": "8ab8918b78d979f774fc993891de64cb5c6325e41b3532f9fe68353e934dca89"
+    }
+  ],
+  "camera_metrics": {
+    "degree_of_linear_polarization": 0.9363741401329279,
+    "degree_of_polarization": 0.9363741401331229,
+    "ideal_analyzer_integrated_flux_w": {
+      "I0": 2.920813507917854e-06,
+      "I135": 4.456437036028279e-05,
+      "I45": 3.318563095561851e-05,
+      "I90": 7.482918780798344e-05
+    },
+    "integrated_stokes_w": {
+      "S0": 7.775000131590129e-05,
+      "S1": -7.190837430006558e-05,
+      "S2": -1.1378739404664276e-05,
+      "S3": 4.699537801142937e-11
+    },
+    "negative_analyzer_sample_counts": {
+      "I0": 0,
+      "I135": 0,
+      "I45": 0,
+      "I90": 0
+    },
+    "negative_s0_sample_count": 0,
+    "physicality_violation_fraction": 0.0,
+    "physicality_violation_sample_count": 0,
+    "positive_s0_sample_count": 309,
+    "q": -0.9248665348300001,
+    "u": -0.14635034356375137,
+    "v": 6.04442150688658e-07
+  },
+  "camera_s0_per_post_polarizer_monitor_w": 0.00017200709769326088,
+  "case_id": "TT03_S0_A135_S1_A000",
+  "context_import": {
+    "body_count": 1,
+    "bounds_mm": [
+      -358.25,
+      -358.25,
+      -188.0,
+      358.25,
+      358.25,
+      378.0
+    ],
+    "face_count": 1,
+    "triangle_count": 412722
+  },
+  "duration_seconds": 22.325,
+  "execution_status": "passed",
+  "monitor_metrics": {
+    "SOURCE_SPOT_0": {
+      "degree_of_linear_polarization": 0.9998576038774277,
+      "degree_of_polarization": 0.9998576038774292,
+      "expected_normalized_stokes": {
+        "S1": 0.0,
+        "S2": 1.0,
+        "S3": 0.0
+      },
+      "integrated_stokes_w": {
+        "S0": 0.22610249436756932,
+        "S1": -2.8345012627628564e-06,
+        "S2": 0.2260702982312978,
+        "S3": 1.2128398655308556e-08
+      },
+      "normalized_stokes_absolute_error": {
+        "S1": 1.2536355561628066e-05,
+        "S2": 0.00014239620116351936,
+        "S3": 5.3641153713199256e-08
+      },
+      "q": -1.2536355561628066e-05,
+      "u": 0.9998576037988365,
+      "v": 5.3641153713199256e-08
+    },
+    "SOURCE_SPOT_90": {
+      "degree_of_linear_polarization": 0.999857934591253,
+      "degree_of_polarization": 0.9998579345912589,
+      "expected_normalized_stokes": {
+        "S1": -1.0,
+        "S2": 0.0,
+        "S3": 0.0
+      },
+      "integrated_stokes_w": {
+        "S0": 0.22591374425621324,
+        "S1": -0.22588164972718006,
+        "S2": -5.266150804317249e-07,
+        "S3": -2.4601304957228705e-08
+      },
+      "normalized_stokes_absolute_error": {
+        "S1": 0.00014206541146422058,
+        "S2": 2.3310448957655286e-06,
+        "S3": 1.0889689353883613e-07
+      },
+      "q": -0.9998579345885358,
+      "u": -2.3310448957655286e-06,
+      "v": -1.0889689353883613e-07
+    }
+  },
+  "numerical_gates": [
+    {
+      "comparator": "eq",
+      "gate": "emitted_rays",
+      "observed": 4000000,
+      "status": "passed",
+      "threshold": 4000000
+    },
+    {
+      "comparator": "lte",
+      "gate": "total_errors",
+      "observed": 149,
+      "status": "passed",
+      "threshold": 4000
+    },
+    {
+      "comparator": "lte",
+      "gate": "error_fraction",
+      "observed": 3.725e-05,
+      "status": "passed",
+      "threshold": 0.001
+    },
+    {
+      "comparator": "lte",
+      "gate": "error_power_w",
+      "observed": 3.725e-05,
+      "status": "passed",
+      "threshold": 0.001
+    },
+    {
+      "comparator": "lte",
+      "gate": "volume_body_not_closed_errors",
+      "observed": 149,
+      "status": "passed",
+      "threshold": 1000
+    },
+    {
+      "comparator": "lte",
+      "gate": "stopped_by_max_impacts",
+      "observed": 106,
+      "status": "passed",
+      "threshold": 40000
+    },
+    {
+      "comparator": "lte",
+      "gate": "stopped_power_w",
+      "observed": 7.5e-07,
+      "status": "passed",
+      "threshold": 0.01
+    },
+    {
+      "comparator": "close",
+      "gate": "generated_power_w",
+      "observed": 1.0,
+      "status": "passed",
+      "threshold": 1.0
+    },
+    {
+      "comparator": "close",
+      "gate": "source_emitted_power_w",
+      "observed": 1.0,
+      "status": "passed",
+      "threshold": 1.0
+    },
+    {
+      "comparator": "lte",
+      "gate": "power_balance_absolute_error_w",
+      "observed": 2.9999999999837633e-07,
+      "status": "passed",
+      "threshold": 0.0001
+    },
+    {
+      "comparator": "eq",
+      "gate": "all_errors_are_predeclared_classes",
+      "observed": true,
+      "status": "passed",
+      "threshold": true
+    }
+  ],
+  "numerical_quality_status": "passed",
+  "solver_job_state": "FINISHED",
+  "solver_report": {
+    "absorbed_power_w": 0.933608,
+    "emitted_rays": 4000000,
+    "error_power_w": 3.725e-05,
+    "generated_power_w": 1.0,
+    "geometry_body_count": 6,
+    "geometry_face_count": 6,
+    "geometry_triangle_count": 414938,
+    "main_seed_hex": "0x662ce79f12472",
+    "radiated_power_w": 0.0663543,
+    "source_count": 2,
+    "source_emitted_power_w": 1.0,
+    "stopped_by_max_impacts": 106,
+    "stopped_power_w": 7.5e-07,
+    "total_errors": 149,
+    "two_d_tangency_errors": 0,
+    "volume_body_not_closed_errors": 149
+  },
+  "spot_0_angle_deg": 135,
+  "spot_1_angle_deg": 0,
+  "total_post_polarizer_monitor_s0_w": 0.4520162386237826,
+  "xmp_paths": {
+    "SOURCE_SPOT_0": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/MONITOR_SOURCE_SPOT_0.xmp",
+    "SOURCE_SPOT_90": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/MONITOR_SOURCE_SPOT_90.xmp",
+    "camera_proxy": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/CAMERA_PROXY_STOKES.xmp"
+  }
+}

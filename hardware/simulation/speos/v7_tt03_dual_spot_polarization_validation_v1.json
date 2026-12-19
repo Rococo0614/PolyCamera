@@ -1,0 +1,62 @@
+{
+  "checked": {
+    "audit": {
+      "path": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_results_v2.json",
+      "sha256": "3bd97569de8bc184edb7500982af50d26061ce6c49b286a1b1d61c67cce7035a"
+    },
+    "base_config": {
+      "path": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v1.json",
+      "sha256": "33f6d8d7ba1f7f7211b16efaf3b11af9bba90bf12bfa669764a58714a21b2267"
+    },
+    "config": {
+      "path": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v2.json",
+      "sha256": "099c4aee09751d6de3945b5ee0712fb41c5e02cab55ed1bdfa5f163e5416cb70"
+    },
+    "manifest": {
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/manifest.json",
+      "sha256": "2aa61127d9e54a89d8aed1a3985f2db8de993b2adb0c6fa02b7d418163e5a9da"
+    },
+    "package": {
+      "file_count": 86,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2",
+      "tree_hash_convention": "SHA-256 over sorted UTF-8 records relative_path NUL file_size NUL repository-normalized-file-sha256 LF",
+      "tree_sha256": "f5f22b23b7412ddede80e41515efc3464bafe330c77a4b9375d742c5bbeb4055"
+    }
+  },
+  "failures": [],
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "preflight_v1": {
+    "execution_status": "failed",
+    "failure": "TT03_S0_A045_S1_A135 camera proxy power is too low",
+    "maximum_positive_s0_sample_count": 5,
+    "minimum_positive_s0_sample_count": 0,
+    "result_sha256": "3039c16604b7ee041cec76babb6ea24a3882cfba34e8164f0f1a6a69d9e4b3f3"
+  },
+  "recomputed_metrics": {
+    "camera_s0_modulation_depth": 0.661904761904762,
+    "maximum_camera_pairwise_linear_stokes_distance": 1.0025572554432145,
+    "maximum_single_source_angle_power_relative_span": 0.001238421149680532,
+    "maximum_single_source_cross_talk_power_relative_span": 0.003668947035510469,
+    "single_source_angle_power_relative_spans": {
+      "SOURCE_SPOT_0": 0.001238421149680532,
+      "SOURCE_SPOT_90": 0.0008626710934310343
+    },
+    "total_post_polarizer_power_relative_span": 0.0020477332722268664
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "validated_counts": {
+    "camera_dofp_records": 16,
+    "camera_pixel_records": 16,
+    "case_artifacts": 64,
+    "cases": 16,
+    "csv_records": 16,
+    "integrated_xmp_records": 48,
+    "merged_dependencies": 19
+  },
+  "validation_id": "polycamera-v7-tt03-dual-spot-polarization-validation-v1",
+  "validator": {
+    "path": "hardware/simulation/validate_v7_tt03_dual_spot_polarization_results.py",
+    "sha256": "1ce540cd2b0815e21bf2a36d43a99eb9fdfaaccc6402735ea2c647f9fcfad167"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "failures": [],
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "inputs": {
+    "audit": {
+      "path": "hardware/simulation/speos/v7_camera_analyzer_smoke_results_v1.json",
+      "sha256": "7672af80c23ab384b0c3ed8de98cf5f951dac03242f9f188dd0a5539f4dd76a5"
+    },
+    "config": {
+      "path": "hardware/simulation/speos/v7_camera_analyzer_smoke_config_v1.json",
+      "sha256": "9608b483c6ed264be8a77cde986076d09b838cec8745f398f06e9dfaa7a8a6f4"
+    },
+    "runner": {
+      "path": "hardware/simulation/run_pyspeos_v7_camera_analyzer_smoke.py",
+      "sha256": "ef1866a50952df95b4f7ef88a099079529f1c9b430d4c92d2d00a3165ca9fe33"
+    }
+  },
+  "package": {
+    "artifact_count": 24,
+    "case_count": 4,
+    "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1"
+  },
+  "quantitative_validation": {
+    "analyzer_angles_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "analyzer_integrated_flux_relative_span": 0.004572181125495345,
+    "analyzer_integrated_fluxes_w": [
+      6.020028928148475e-05,
+      5.9925685748930174e-05,
+      6.0016399746917035e-05,
+      6.009616785024435e-05
+    ],
+    "analyzer_to_baseline_integrated_flux_ratios": [
+      0.5016304546803444,
+      0.49934226808628845,
+      0.5000981598701841,
+      0.5007628428878018
+    ],
+    "baseline_integrated_flux_w": 0.00012000923931113071,
+    "camera_frame_angle_use": "none until inverse-camera Malus calibration",
+    "map_shape_case_y_x": [
+      5,
+      512,
+      612
+    ],
+    "native_xmp_to_camera_raster_transform": "horizontal_flip",
+    "nominal_plugin_label_tile_deg": [
+      [
+        90,
+        45
+      ],
+      [
+        135,
+        0
+      ]
+    ],
+    "units": "W/m^2"
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "validation_id": "polycamera-v7-camera-analyzer-smoke-validation-v1",
+  "validator": {
+    "path": "hardware/simulation/validate_v7_camera_analyzer_smoke_results.py",
+    "sha256": "a80b9c79eae4617a79f8419ac484bfd51759e8a7c74b1a9b808f1424e7731f5f"
+  }
+}

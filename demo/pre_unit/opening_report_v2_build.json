@@ -1,29 +1,33 @@
 {
   "schema_version": 1,
   "status": "rebuilt_locally_with_word_backend",
-  "build_date": "2026-12-14",
+  "build_date": "2026-12-18",
   "source_provenance": {
     "main_base_commit": "20fe183cca77a8297c834012df276df2adc47cc0",
     "imported_v2_commit": "ee664daf088ec3efd173bc2a40661e63f96d3aa5",
-    "note": "The report source was updated in the integration working tree before this release build."
+    "note": "The report source was updated in the integration working tree for v7 Mode A, the frozen v6 Mode B boundary, and independently validated TT03 polarization-matrix evidence before this release build."
   },
   "artifacts": {
     "markdown": {
       "path": "demo/pre_unit/紧凑偏振三维开题报告-v2.md",
       "hash_mode": "canonical_lf",
-      "sha256": "6dcd98ff65863928ee15022371f16b48921775c45994a055fd69cadf3a9b918c"
+      "sha256": "0120717cdff2fb669e1644aa6574eccff532f56bb06671ae7986f8d97e11c379"
     },
     "docx": {
       "path": "demo/pre_unit/紧凑偏振三维开题报告-v2.docx",
-      "sha256": "7922a14e2c3e6df601732da7735d433fb4713a1c86fe9415fb19d2683f0097e4"
+      "sha256": "a0f3e23a7462d1e0b19dd088431293764f47ff31105a68890208b6dc275ab207"
     },
     "pdf": {
       "path": "demo/pre_unit/紧凑偏振三维开题报告-v2.pdf",
-      "sha256": "0fe005893965ec8ed147deffb6e68099e129686405ec905aa00dcfde26d60639"
+      "sha256": "19b9206d66bee9d9850d1440be919e28703080b39cd92e9fcaefe0445088cad1"
     },
     "route_figure": {
       "path": "demo/pre_unit/images/opening_report_v2_route.png",
-      "sha256": "631ee9c39f3d3976dce12f750c04f9edf303e877dc2fa3f9dfaa52916ae352d3"
+      "sha256": "87e97366dc3223e77c1c6c4327ae7369e2cb96e5fb60deb0042ebc458860d1ea"
+    },
+    "matrix_figure": {
+      "path": "demo/pre_unit/images/speos_polarization_matrix_evidence.png",
+      "sha256": "b5baa783e6493be6f5287ec41098f7db5930e53093a4d39d0a9ede160ee915eb"
     },
     "reference_template": {
       "path": "demo/pre_unit/opening_report_reference_v2.docx",
@@ -36,10 +40,10 @@
     "pandoc": "3.14",
     "office_backend": "Microsoft Word COM",
     "microsoft_word": "16.0",
-    "winword_file_version": "16.0.17932.21140",
-    "page_count": 35,
-    "native_word_equation_count": 109,
-    "equation_roundtrip": "passed; 12 equations contained Microsoft Word glyph normalization limited to Unicode minus, script ell and prime",
+    "winword_file_version": "16.0.17932.21222",
+    "page_count": 37,
+    "native_word_equation_count": 119,
+    "equation_roundtrip": "passed; 16 equations contained Microsoft Word glyph normalization limited to Unicode minus, script ell and prime",
     "document_fonts": {
       "simsun_ttc": "5.24",
       "simhei_ttf": "5.05",
@@ -48,8 +52,10 @@
       "times_ttf": "7.13",
       "cambria_ttc": "6.99"
     },
-    "route_figure_note": "The route PNG was retained byte-for-byte from the imported snapshot and was not regenerated in this build.",
+    "route_figure_font": "Microsoft YaHei 6.31 (msyh.ttc)",
+    "route_figure_note": "The route PNG was regenerated for v7 Mode A, frozen v6 Mode B, the shared polarization encoder, and independent task heads.",
+    "matrix_figure_note": "The TT03 matrix PNG was regenerated deterministically from the frozen raw/final NPZ files and passed independent validation JSON.",
     "metadata_note": "The report and reference DOCX use PolyCamera as creator/last modifier and contain no custom WPS properties."
   },
-  "integration_boundary": "The Markdown was updated for the selected hardware and current evidence boundaries, then DOCX/PDF were rebuilt together. Text uses canonical-LF SHA-256; binary artifacts use raw-byte SHA-256. Microsoft Word output can contain nondeterministic package/PDF metadata, so this manifest verifies the published snapshot rather than promising byte-identical future rebuilds."
+  "integration_boundary": "The Markdown was updated for the selected v7 hardware, frozen v6 reference, current evidence boundaries, and independently validated TT03 equivalent-DoFP matrix, then DOCX/PDF were rebuilt together. Text uses canonical-LF SHA-256; binary artifacts use raw-byte SHA-256. Microsoft Word output can contain nondeterministic package/PDF metadata, so this manifest verifies the published snapshot rather than promising byte-identical future rebuilds."
 }

@@ -1,0 +1,2911 @@
+{
+  "acceptance": {
+    "expected_direct_body_count": 2,
+    "expected_direct_face_count": 2,
+    "expected_direct_triangle_count": 4,
+    "expected_inverse_analyzer_body_count": 3,
+    "expected_inverse_analyzer_face_count": 3,
+    "expected_inverse_analyzer_triangle_count": 6,
+    "expected_inverse_baseline_body_count": 2,
+    "expected_inverse_baseline_face_count": 2,
+    "expected_inverse_baseline_triangle_count": 4,
+    "maximum_analyzer_ratio": 1.1,
+    "maximum_canonical_axis_error_deg": 15.0,
+    "maximum_fitted_analyzer_intercept": 0.65,
+    "maximum_fitted_analyzer_linear_dop": 1.25,
+    "maximum_malus_fit_absolute_residual": 0.1,
+    "maximum_solver_errors": 0,
+    "maximum_source_design_condition_number": 2.0,
+    "maximum_source_monitor_abs_normalized_s3": 0.05,
+    "maximum_xmp_integration_difference_w": 1e-09,
+    "minimum_analyzer_ratio": 0.0,
+    "minimum_camera_baseline_integrated_flux_w": 1e-08,
+    "minimum_camera_baseline_nonzero_pixel_count": 10000,
+    "minimum_fitted_analyzer_intercept": 0.35,
+    "minimum_fitted_analyzer_linear_dop": 0.75,
+    "minimum_source_monitor_dolp": 0.9,
+    "minimum_source_monitor_s0_flux_w": 0.01
+  },
+  "artifacts": [
+    {
+      "file_size": 56962,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP000/SOURCE_STOKES_SP000.xmp",
+      "role": "direct_sp000_camera_xmp",
+      "sha256": "ca6be05c93169745a8f1dbf02e00ec3f3af5b7ce6ecb36c2166a67425e7061da"
+    },
+    {
+      "file_size": 33055,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP000/DIRECT_SOURCE_STOKES_SP000.html",
+      "role": "direct_sp000_html",
+      "sha256": "d8eb6e00fa57f1681398b14b162ac85d97c098bebd84a4b31eee7ff9f3eeef28"
+    },
+    {
+      "file_size": 57249,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP045/SOURCE_STOKES_SP045.xmp",
+      "role": "direct_sp045_camera_xmp",
+      "sha256": "3e317995d4de52633d459a52ed40acbf3e14c0631137bd5e259541c901789b35"
+    },
+    {
+      "file_size": 33435,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP045/DIRECT_SOURCE_STOKES_SP045.html",
+      "role": "direct_sp045_html",
+      "sha256": "6e459409855d63451d9f24c32519fb27b087304be63b11f0815e5b116ce9afc3"
+    },
+    {
+      "file_size": 56139,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP090/SOURCE_STOKES_SP090.xmp",
+      "role": "direct_sp090_camera_xmp",
+      "sha256": "44093995bb31a48bd694a6642746855fa7a8783309e8ac62801cf4056d3dafef"
+    },
+    {
+      "file_size": 32891,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP090/DIRECT_SOURCE_STOKES_SP090.html",
+      "role": "direct_sp090_html",
+      "sha256": "286023a91a5e124b99f94057d7b51529e6991db575c58bb60c2657e4921ea21f"
+    },
+    {
+      "file_size": 56409,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP135/SOURCE_STOKES_SP135.xmp",
+      "role": "direct_sp135_camera_xmp",
+      "sha256": "bbb7abfb460b8175d3bf51f6bf1ee91da4aa2e4256eb78c49fd30c60fb0e42f5"
+    },
+    {
+      "file_size": 33068,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP135/DIRECT_SOURCE_STOKES_SP135.html",
+      "role": "direct_sp135_html",
+      "sha256": "5cf5c23e8a0cd0525a9df7960118ef1b6da09af3c76c319f2121b7e9757f0ce0"
+    },
+    {
+      "file_size": 7419880,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.Irradiance.xmp",
+      "role": "inverse_sp000_none_irradiance_xmp",
+      "sha256": "1c747957a34741cb9d194897f31949ffa499c2b8a700b57063d7dede13d61962"
+    },
+    {
+      "file_size": 967415,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.hdr",
+      "role": "inverse_sp000_none_hdr",
+      "sha256": "992427c9ced9544d7a67a13d6c03a00a4b9aa12f1c9ba0f849c17e763a410f94"
+    },
+    {
+      "file_size": 1223422,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.xmp",
+      "role": "inverse_sp000_none_camera_xmp",
+      "sha256": "08634b72ab322a9a577e74daca5e9d6c572196269562d2e5bede92eadd0ac049"
+    },
+    {
+      "file_size": 558151,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.png",
+      "role": "inverse_sp000_none_png",
+      "sha256": "6d3db64b84bffcdc682e62b49788597d3c9a2c69b7366adb159f144e0c02bbed"
+    },
+    {
+      "file_size": 1502164,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/INVERSE_CAMERA_MALUS_SP000_NONE.html",
+      "role": "inverse_sp000_none_html",
+      "sha256": "acb4eb423633c0bef732558bf9234ada4e5551f8719667e6b76dea5e5a09fda1"
+    },
+    {
+      "file_size": 7424673,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.Irradiance.xmp",
+      "role": "inverse_sp000_da000_irradiance_xmp",
+      "sha256": "196227164b5c467b88b7e6b10ef60c5174076ea09350e329e3df5f972feb5baa"
+    },
+    {
+      "file_size": 967069,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.hdr",
+      "role": "inverse_sp000_da000_hdr",
+      "sha256": "5524c7754f9fd83f12ae7647d732e58449f41e80b695ff431faeb7914f0468ce"
+    },
+    {
+      "file_size": 1219175,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.xmp",
+      "role": "inverse_sp000_da000_camera_xmp",
+      "sha256": "54d15a9c2e64b883008ece04606cc0c1d4a96eadc755918f059a273498cf54fd"
+    },
+    {
+      "file_size": 557843,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.png",
+      "role": "inverse_sp000_da000_png",
+      "sha256": "ac67f49eb5f1880106c03cffb0c9f74eedfabe29ba835b491611d79325a103b4"
+    },
+    {
+      "file_size": 1503563,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/INVERSE_CAMERA_MALUS_SP000_DA000.html",
+      "role": "inverse_sp000_da000_html",
+      "sha256": "0595cc3cf86030e9df3e24fe1a0c988686a7f03a2170dc7a587ef21d9adf6caf"
+    },
+    {
+      "file_size": 5445646,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.Irradiance.xmp",
+      "role": "inverse_sp000_da045_irradiance_xmp",
+      "sha256": "52af06991ce44dff7b9daea396c50c8bbb47e894eb80441cc1559db6eaf439dd"
+    },
+    {
+      "file_size": 931629,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.hdr",
+      "role": "inverse_sp000_da045_hdr",
+      "sha256": "1ced3f47a3b206a9ce8cea1ce793c62ef5c61f033db9d6b1a91c05d026cbf4d0"
+    },
+    {
+      "file_size": 915373,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.xmp",
+      "role": "inverse_sp000_da045_camera_xmp",
+      "sha256": "ccf59b185fa15536638c1ef32a049917d9522f1b6e53929552fa97bcdef496c5"
+    },
+    {
+      "file_size": 419317,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.png",
+      "role": "inverse_sp000_da045_png",
+      "sha256": "01dc8a638d8123e6c1c0a6be428c2a9895d1d6cc3c5841b01f8d53a854abf9d9"
+    },
+    {
+      "file_size": 1015210,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/INVERSE_CAMERA_MALUS_SP000_DA045.html",
+      "role": "inverse_sp000_da045_html",
+      "sha256": "053a072da2ad711c2d8b5af195a5f95e6e8c7a4327933350874333c0a26fb2af"
+    },
+    {
+      "file_size": 839835,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.Irradiance.xmp",
+      "role": "inverse_sp000_da090_irradiance_xmp",
+      "sha256": "64f57c340a0b31b39f83faf18da629e87225b80b2430813d5823186afc3706bb"
+    },
+    {
+      "file_size": 22602,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.hdr",
+      "role": "inverse_sp000_da090_hdr",
+      "sha256": "1e59bae82e9d2081b66fc6c82344660d3397a0cd2e78ec042734f2a7893f86c3"
+    },
+    {
+      "file_size": 18719,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.xmp",
+      "role": "inverse_sp000_da090_camera_xmp",
+      "sha256": "48ba4aaf0980c762dff2304741e84afdcc0aae910279d3485811d74f4063f8e0"
+    },
+    {
+      "file_size": 8314,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.png",
+      "role": "inverse_sp000_da090_png",
+      "sha256": "59ee7b108825ac47c455fa4e33d4ac43fa08f3aa64251c7963f280a144c5528d"
+    },
+    {
+      "file_size": 31382,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/INVERSE_CAMERA_MALUS_SP000_DA090.html",
+      "role": "inverse_sp000_da090_html",
+      "sha256": "f743b68bd42c46c3b1ff1e9edb45eeb52bbfbc647bbe16e60a2abcba349cc3e2"
+    },
+    {
+      "file_size": 5436151,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.Irradiance.xmp",
+      "role": "inverse_sp000_da135_irradiance_xmp",
+      "sha256": "2966f0ae7b0de1722222e1f930486cd05052ee1c69b8e96889fdf7a6e91e74e5"
+    },
+    {
+      "file_size": 930430,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.hdr",
+      "role": "inverse_sp000_da135_hdr",
+      "sha256": "4fe78c94c441a69219641206703d985cdb92fe880815704e5a36853b98095dc1"
+    },
+    {
+      "file_size": 915342,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.xmp",
+      "role": "inverse_sp000_da135_camera_xmp",
+      "sha256": "7eb10e780c51d5ef38aa930580a515dbf36bdbe576a8eb587ecbd9597a42e23f"
+    },
+    {
+      "file_size": 418984,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.png",
+      "role": "inverse_sp000_da135_png",
+      "sha256": "4267b402a5256aacdb11dc017f74eb5ad3fdaca001125984505c2502ac37d5e9"
+    },
+    {
+      "file_size": 1012530,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/INVERSE_CAMERA_MALUS_SP000_DA135.html",
+      "role": "inverse_sp000_da135_html",
+      "sha256": "b67cd3059d206003badc9e1329e41c1f6ce27dedc5be79eb40595da48015ab80"
+    },
+    {
+      "file_size": 7414298,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.Irradiance.xmp",
+      "role": "inverse_sp045_none_irradiance_xmp",
+      "sha256": "65961f0ab0b5daa1d7eb1a25e9d01141ec49b0071760850ffaa4c509b1b77502"
+    },
+    {
+      "file_size": 966961,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.hdr",
+      "role": "inverse_sp045_none_hdr",
+      "sha256": "f8d1c188a25ebe58c56f8057dda2e58614494ddbc6ef69d45a25843ebcb042d9"
+    },
+    {
+      "file_size": 1220184,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.xmp",
+      "role": "inverse_sp045_none_camera_xmp",
+      "sha256": "f7e020d37387652883512f1022b965d574e58f8e90ff5024ce70af82df7e0bad"
+    },
+    {
+      "file_size": 557399,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.png",
+      "role": "inverse_sp045_none_png",
+      "sha256": "4f9f5a888541f0fa898534ce34d6a475da13cc7e728e4deec59b9d59cda888d9"
+    },
+    {
+      "file_size": 1501640,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/INVERSE_CAMERA_MALUS_SP045_NONE.html",
+      "role": "inverse_sp045_none_html",
+      "sha256": "ce43bde9ba70009684b59b1e6b77be20a16398f97c0f72b95f183a0b4b6822d8"
+    },
+    {
+      "file_size": 5451295,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.Irradiance.xmp",
+      "role": "inverse_sp045_da000_irradiance_xmp",
+      "sha256": "0f2df6a7d4525e7bd6f2fadbb762efabe42fcceaad21d44332b8b3456c62ddda"
+    },
+    {
+      "file_size": 932406,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.hdr",
+      "role": "inverse_sp045_da000_hdr",
+      "sha256": "02fa8701aa7dc9bbfbcd37148d195b896ee8ce0e428b791a93d7b7631ec7c412"
+    },
+    {
+      "file_size": 919174,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.xmp",
+      "role": "inverse_sp045_da000_camera_xmp",
+      "sha256": "0f2e902c03cc0b362b5a861840d4305f9159bef145f6929c856c67ef98fd7b03"
+    },
+    {
+      "file_size": 419532,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.png",
+      "role": "inverse_sp045_da000_png",
+      "sha256": "6e15eb12ad251f1417af0bf88e50e9986be097ac2f34a2f01f0f17c3f5c3ef1f"
+    },
+    {
+      "file_size": 1016394,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/INVERSE_CAMERA_MALUS_SP045_DA000.html",
+      "role": "inverse_sp045_da000_html",
+      "sha256": "aeb753a97125aa43d668a3c37e0aafa53543922ffb621a0681a08b41c60c2831"
+    },
+    {
+      "file_size": 839835,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.Irradiance.xmp",
+      "role": "inverse_sp045_da045_irradiance_xmp",
+      "sha256": "10e6b213f778b74ffe54562adc0aebade1111ec1c88603299c70d0825413392b"
+    },
+    {
+      "file_size": 22602,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.hdr",
+      "role": "inverse_sp045_da045_hdr",
+      "sha256": "1e59bae82e9d2081b66fc6c82344660d3397a0cd2e78ec042734f2a7893f86c3"
+    },
+    {
+      "file_size": 18718,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.xmp",
+      "role": "inverse_sp045_da045_camera_xmp",
+      "sha256": "f7cb7d19d8744ef465835c661fbd1c8f13d91ce5af619cc6cb397446d925c3ee"
+    },
+    {
+      "file_size": 8314,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.png",
+      "role": "inverse_sp045_da045_png",
+      "sha256": "59ee7b108825ac47c455fa4e33d4ac43fa08f3aa64251c7963f280a144c5528d"
+    },
+    {
+      "file_size": 31414,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/INVERSE_CAMERA_MALUS_SP045_DA045.html",
+      "role": "inverse_sp045_da045_html",
+      "sha256": "15d74c32a98ba4013a8c1f69411f7a8fd2be84586f164278c9d4796ebbf64cec"
+    },
+    {
+      "file_size": 5434118,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.Irradiance.xmp",
+      "role": "inverse_sp045_da090_irradiance_xmp",
+      "sha256": "bb78dcfb55d698d00bfc677d90587a02369776a7ba29c8ded1d3eae163f16c8b"
+    },
+    {
+      "file_size": 930375,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.hdr",
+      "role": "inverse_sp045_da090_hdr",
+      "sha256": "f2cb76aca9d670a162a3e9cb71c6195aaef858bb73152169f1f15131a08755fa"
+    },
+    {
+      "file_size": 914001,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.xmp",
+      "role": "inverse_sp045_da090_camera_xmp",
+      "sha256": "b5736020a816bdd009257167b8f95092b5bcf08993ec639518c3dd06cd0749fb"
+    },
+    {
+      "file_size": 418390,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.png",
+      "role": "inverse_sp045_da090_png",
+      "sha256": "997433637616228fe3e5ccd5c267dcea4dcf716dad10af2b681ac6c03ed0808b"
+    },
+    {
+      "file_size": 1011950,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/INVERSE_CAMERA_MALUS_SP045_DA090.html",
+      "role": "inverse_sp045_da090_html",
+      "sha256": "8b9c8aa6dced448aa0f9f9a0583794ea332e013f2e43e282c2402aff47c27f11"
+    },
+    {
+      "file_size": 7431157,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.Irradiance.xmp",
+      "role": "inverse_sp045_da135_irradiance_xmp",
+      "sha256": "73bd0f9ef9fe08be8ddc9f2a2c0473a50be4bd116405b66440a3e572a8b0b9c2"
+    },
+    {
+      "file_size": 967223,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.hdr",
+      "role": "inverse_sp045_da135_hdr",
+      "sha256": "84ca5c30ab0927a41686a00fe12b18da3a539f91d585129a9a75b9b87c53bf39"
+    },
+    {
+      "file_size": 1226261,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.xmp",
+      "role": "inverse_sp045_da135_camera_xmp",
+      "sha256": "a97a865a51c719469999f909a1b9d106e70956baf34fc75b9832b4daaba5697e"
+    },
+    {
+      "file_size": 558118,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.png",
+      "role": "inverse_sp045_da135_png",
+      "sha256": "3a0d5dbcb0721783987cf314fd8300c72850ebfc56c77607a1049abfd1298269"
+    },
+    {
+      "file_size": 1504606,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/INVERSE_CAMERA_MALUS_SP045_DA135.html",
+      "role": "inverse_sp045_da135_html",
+      "sha256": "77a6214fed7126191eb8174c93d4c9e8547ff6d86bb35cc89e33e26eee909dbb"
+    },
+    {
+      "file_size": 7404988,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.Irradiance.xmp",
+      "role": "inverse_sp090_none_irradiance_xmp",
+      "sha256": "567aad5a30c034f6c45b3026d18fd2029d4815c8443af301245834bded8cbb43"
+    },
+    {
+      "file_size": 967070,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.hdr",
+      "role": "inverse_sp090_none_hdr",
+      "sha256": "344daf198205d2845b715265f47633437cde0da061a606e5333926721355a1e0"
+    },
+    {
+      "file_size": 1218641,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.xmp",
+      "role": "inverse_sp090_none_camera_xmp",
+      "sha256": "18b09d77a2fb59d28d9fc4a9a792289a63e4ca93981f42d1066fcd3a4c2ade96"
+    },
+    {
+      "file_size": 557260,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.png",
+      "role": "inverse_sp090_none_png",
+      "sha256": "3fcb33ace379d4e82b13053b10797bf7df7943511581da62f89bcdf3a6893eb0"
+    },
+    {
+      "file_size": 1499500,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/INVERSE_CAMERA_MALUS_SP090_NONE.html",
+      "role": "inverse_sp090_none_html",
+      "sha256": "13116024fdc9c7c409fded549360ff51527af7aca8280ef727d30db32df5b278"
+    },
+    {
+      "file_size": 839835,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.Irradiance.xmp",
+      "role": "inverse_sp090_da000_irradiance_xmp",
+      "sha256": "7f922564fa584c5a352934e32c777228f99482af638dd097c0140d0e6b2294dd"
+    },
+    {
+      "file_size": 22602,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.hdr",
+      "role": "inverse_sp090_da000_hdr",
+      "sha256": "1e59bae82e9d2081b66fc6c82344660d3397a0cd2e78ec042734f2a7893f86c3"
+    },
+    {
+      "file_size": 18719,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.xmp",
+      "role": "inverse_sp090_da000_camera_xmp",
+      "sha256": "7ce2acc2d2360f1c338909a3b14f81cf2694698951b9174ff967968b977ea92e"
+    },
+    {
+      "file_size": 8314,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.png",
+      "role": "inverse_sp090_da000_png",
+      "sha256": "59ee7b108825ac47c455fa4e33d4ac43fa08f3aa64251c7963f280a144c5528d"
+    },
+    {
+      "file_size": 31382,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/INVERSE_CAMERA_MALUS_SP090_DA000.html",
+      "role": "inverse_sp090_da000_html",
+      "sha256": "12a9954675ac925fd3eb66ef8b40376692bd393559646689a8daafb7adece00d"
+    },
+    {
+      "file_size": 5446432,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.Irradiance.xmp",
+      "role": "inverse_sp090_da045_irradiance_xmp",
+      "sha256": "d4a2e4b6f4630b94b682f7660e6c489d883674e907d2ba8cd7eb6c97d3edbed9"
+    },
+    {
+      "file_size": 931886,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.hdr",
+      "role": "inverse_sp090_da045_hdr",
+      "sha256": "5e39cb0ba419c8993d656a32417bae28de1cebe18b0c5139dc84ffd21bbcad2a"
+    },
+    {
+      "file_size": 917266,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.xmp",
+      "role": "inverse_sp090_da045_camera_xmp",
+      "sha256": "f1888a3601b3e94743594b6577c6bb292af67be6b5c60948ba10779ee584ff28"
+    },
+    {
+      "file_size": 419631,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.png",
+      "role": "inverse_sp090_da045_png",
+      "sha256": "3cbeb4c19533c6f8688ed8352beca836531b39e703c0059b15de7488430b6e8f"
+    },
+    {
+      "file_size": 1014242,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/INVERSE_CAMERA_MALUS_SP090_DA045.html",
+      "role": "inverse_sp090_da045_html",
+      "sha256": "16056731c01dc47e7a6a62d1288855d939879a01954d266909f3b0af2c751577"
+    },
+    {
+      "file_size": 7425274,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.Irradiance.xmp",
+      "role": "inverse_sp090_da090_irradiance_xmp",
+      "sha256": "364d237a111e9d0ff6f8e6cb8d55cb3e0db4bf552de182026f66398d1b501bce"
+    },
+    {
+      "file_size": 967312,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.hdr",
+      "role": "inverse_sp090_da090_hdr",
+      "sha256": "c2518eea79eed9a0313c4718d4e2e94a4b0c72caa658d4c86fd0a790d5adaeef"
+    },
+    {
+      "file_size": 1222629,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.xmp",
+      "role": "inverse_sp090_da090_camera_xmp",
+      "sha256": "8753f10309c6829c66914f223a38a44d5915872b8a67fc53b68b695b0832e67f"
+    },
+    {
+      "file_size": 558125,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.png",
+      "role": "inverse_sp090_da090_png",
+      "sha256": "98f4756dfaed6b058889a0e6f4fab7caec5686ac42a1911672d84b2e2123824f"
+    },
+    {
+      "file_size": 1503162,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/INVERSE_CAMERA_MALUS_SP090_DA090.html",
+      "role": "inverse_sp090_da090_html",
+      "sha256": "a809cb6fdeed0f0ad049eed7cb3677d9ad0c2dad9d55e0cd596eba6312ef951c"
+    },
+    {
+      "file_size": 5428984,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.Irradiance.xmp",
+      "role": "inverse_sp090_da135_irradiance_xmp",
+      "sha256": "d909bf9d054dee7b08df327929f3c241460b74adb72f7ee729c2e2eddd7f9f08"
+    },
+    {
+      "file_size": 930545,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.hdr",
+      "role": "inverse_sp090_da135_hdr",
+      "sha256": "22d893e4181bc4c0d67de7976372e254299758deb42738f47b5a1a8b8c3e5d98"
+    },
+    {
+      "file_size": 913998,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.xmp",
+      "role": "inverse_sp090_da135_camera_xmp",
+      "sha256": "3daf345d37eace5c9d9190105cd65cdc52506248db4fa9c823174815e2808e2b"
+    },
+    {
+      "file_size": 417915,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.png",
+      "role": "inverse_sp090_da135_png",
+      "sha256": "c4b5a963a9958416612ed31f2a040418c8d36cf8a0301a40de095476ab31d9fd"
+    },
+    {
+      "file_size": 1009866,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/INVERSE_CAMERA_MALUS_SP090_DA135.html",
+      "role": "inverse_sp090_da135_html",
+      "sha256": "6369d30f5f7e27948e888770f371e05c662744c3545c021423096dc0652f2c5b"
+    },
+    {
+      "file_size": 7416870,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.Irradiance.xmp",
+      "role": "inverse_sp135_none_irradiance_xmp",
+      "sha256": "65e6777ff9638b71e0b721bb7db73ae8a8e8f8da8580ba6b21fde5938a635b36"
+    },
+    {
+      "file_size": 967205,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.hdr",
+      "role": "inverse_sp135_none_hdr",
+      "sha256": "b7c95948ae3dc4446f42376b49c54c3f40709a0644892762521ce4102ab1d6ee"
+    },
+    {
+      "file_size": 1223826,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.xmp",
+      "role": "inverse_sp135_none_camera_xmp",
+      "sha256": "24e745fbf0bd7088c78207d2a1445764c387b2b1c47e1e1234f6cb2ca27e7a46"
+    },
+    {
+      "file_size": 557452,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.png",
+      "role": "inverse_sp135_none_png",
+      "sha256": "78344b85e45f10978588429428207fe3e4b9f552f4573f4651b89b68f326a35b"
+    },
+    {
+      "file_size": 1502112,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/INVERSE_CAMERA_MALUS_SP135_NONE.html",
+      "role": "inverse_sp135_none_html",
+      "sha256": "6f854f321ba7c388bd67ed3d3896d24a700c488136d191e7c973ed222fd3784c"
+    },
+    {
+      "file_size": 5451588,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.Irradiance.xmp",
+      "role": "inverse_sp135_da000_irradiance_xmp",
+      "sha256": "4b5cb1c886722e7fa600e34a7ab86c5be92ee76ff869bad54662dbabffe3f260"
+    },
+    {
+      "file_size": 931950,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.hdr",
+      "role": "inverse_sp135_da000_hdr",
+      "sha256": "6cc76846288b4b7bfc4412df4bc2e8a63920ac71665cd585a0e0b1911eaa8856"
+    },
+    {
+      "file_size": 917524,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.xmp",
+      "role": "inverse_sp135_da000_camera_xmp",
+      "sha256": "ddd877fbaecf91727572527168bef3cf54b2a84f532881cea879812f268fafe9"
+    },
+    {
+      "file_size": 420089,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.png",
+      "role": "inverse_sp135_da000_png",
+      "sha256": "7b618eb335c2673c571f4b2a4fdf824fa0fc5223d1f680da94497d4cc3ab18ac"
+    },
+    {
+      "file_size": 1017042,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/INVERSE_CAMERA_MALUS_SP135_DA000.html",
+      "role": "inverse_sp135_da000_html",
+      "sha256": "d05bdeef3b8cd54a4b6265b51ddd429bfc1efe1dd06cb6b07d5950041a8a1f50"
+    },
+    {
+      "file_size": 7426802,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.Irradiance.xmp",
+      "role": "inverse_sp135_da045_irradiance_xmp",
+      "sha256": "dcd363261de2143e90d30cc5a3393cb73f20bb49c05a2a533b77fe34189ec8dc"
+    },
+    {
+      "file_size": 967135,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.hdr",
+      "role": "inverse_sp135_da045_hdr",
+      "sha256": "99c4b76216844e1f1019b14379b7b8378006f151764c09957e02436caafd31fe"
+    },
+    {
+      "file_size": 1219764,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.xmp",
+      "role": "inverse_sp135_da045_camera_xmp",
+      "sha256": "95879e813b6fa02360811c5e96609d15501bd75536c776ebb09ccf54c9c28878"
+    },
+    {
+      "file_size": 557810,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.png",
+      "role": "inverse_sp135_da045_png",
+      "sha256": "e03f5a562e0c96bf93be58cf61e27fcd023639217b50c28bb3f101651da5a2a8"
+    },
+    {
+      "file_size": 1503555,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/INVERSE_CAMERA_MALUS_SP135_DA045.html",
+      "role": "inverse_sp135_da045_html",
+      "sha256": "72619ef846d88e1c52114f6a3c8f71a5b27539b9234194c00abfcea0217e7db7"
+    },
+    {
+      "file_size": 5443227,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.Irradiance.xmp",
+      "role": "inverse_sp135_da090_irradiance_xmp",
+      "sha256": "652593e5599867a02396b379ed150f1c92433983daf186d0bf465ae0e3c1c668"
+    },
+    {
+      "file_size": 930831,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.hdr",
+      "role": "inverse_sp135_da090_hdr",
+      "sha256": "5290ed9ed99319ba343d7f551d54b8a11ccc44380486a9c95ccdcd15a9aef396"
+    },
+    {
+      "file_size": 918889,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.xmp",
+      "role": "inverse_sp135_da090_camera_xmp",
+      "sha256": "75d7541c48575120103665559bdb12e071fc19e533dd5660f54f90991d519d76"
+    },
+    {
+      "file_size": 419198,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.png",
+      "role": "inverse_sp135_da090_png",
+      "sha256": "6284378202a2e5737c3a2d7c7edefeed3d16cdef8d56dc7233427b4b1c094854"
+    },
+    {
+      "file_size": 1013775,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/INVERSE_CAMERA_MALUS_SP135_DA090.html",
+      "role": "inverse_sp135_da090_html",
+      "sha256": "3abb5ebd2e67acbe01d60a04c1593f3a51ef5896ab1d1d03796cf1af56151dab"
+    },
+    {
+      "file_size": 840570,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.Irradiance.xmp",
+      "role": "inverse_sp135_da135_irradiance_xmp",
+      "sha256": "0741157d1503a84203859eb4052423bbf855289290d25f453c40c543b18f5c13"
+    },
+    {
+      "file_size": 22610,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.hdr",
+      "role": "inverse_sp135_da135_hdr",
+      "sha256": "1b3838789c9cef7dfb498a279fb60a3bd69af932d48aebab92ea31f8ff0ea7a8"
+    },
+    {
+      "file_size": 18890,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.xmp",
+      "role": "inverse_sp135_da135_camera_xmp",
+      "sha256": "a34599435d475db010f898e7f6a63ac28024312fa6c58c7f55f7293fc1548712"
+    },
+    {
+      "file_size": 8321,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.png",
+      "role": "inverse_sp135_da135_png",
+      "sha256": "cf4e7a78b81b6a3255f71f77b0fc3f6a03ec9374f10fedefcb591727340c473b"
+    },
+    {
+      "file_size": 31426,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/INVERSE_CAMERA_MALUS_SP135_DA135.html",
+      "role": "inverse_sp135_da135_html",
+      "sha256": "493f0879cdf9e15ca68338333d24ed33ab8abbe0ae351bc3221bceac3e87a17a"
+    },
+    {
+      "file_size": 9007,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/source_stokes_metrics.json",
+      "role": "source_stokes_metrics",
+      "sha256": "304dcaeea6597cdd19d6eb98f0ecc254c4a4e0a20d12924671c6e2770d27a5be"
+    },
+    {
+      "file_size": 10965883,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/camera_irradiance_maps_float32.npz",
+      "role": "camera_irradiance_extractor_npz",
+      "sha256": "bd32a4579e894b3fcc921b34e0908576b62af759d7f345c2b3e3c3eee99b4601"
+    },
+    {
+      "file_size": 18890,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/camera_irradiance_summary.json",
+      "role": "camera_irradiance_extractor_summary",
+      "sha256": "f7e1268a6d98db98d8f42ed7137cb4618d7949dc84c06045c8ce37d1cf2ee0bc"
+    },
+    {
+      "file_size": 10967751,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/camera_analyzer_malus_calibration_float32.npz",
+      "role": "camera_analyzer_malus_calibration_npz",
+      "sha256": "2fbcef99d9aaf14ce7f42abede0cd4e80ffa49da6caf9a63689f141dd1efbf3e"
+    }
+  ],
+  "audit_id": "polycamera-v7-camera-analyzer-malus-results-v1",
+  "calibration": {
+    "analyzer_fits": [
+      {
+        "acceptance_status": "passed",
+        "canonical_axis_error_deg": 0.02435323012171864,
+        "detector_state_id": "DA000",
+        "inferred_camera_axis_angle_deg": 90.02435323012172,
+        "inferred_linear_dop": 0.999518559353438,
+        "inferred_normalized_analyzer_stokes_q_u": [
+          -0.9995181982025289,
+          -0.00084967872893959
+        ],
+        "intercept": 0.5014179676002879,
+        "maximum_absolute_fit_residual": 0.0002656099420421665,
+        "nearest_canonical_camera_axis_angle_deg": 90,
+        "observed_ratios_by_source_state": {
+          "SP000": 1.002304571765872,
+          "SP045": 0.5021170052031056,
+          "SP090": 0.0,
+          "SP135": 0.5012846494025971
+        },
+        "predicted_ratios_by_source_state": {
+          "SP000": 1.0025701817079142,
+          "SP045": 0.5018514014644316,
+          "SP090": 0.0002655915574518118,
+          "SP135": 0.5010190516417775
+        },
+        "q_coefficient": -0.5011763835222137,
+        "u_coefficient": -0.0004260441813780851
+      },
+      {
+        "acceptance_status": "passed",
+        "canonical_axis_error_deg": 0.0062628422669135375,
+        "detector_state_id": "DA045",
+        "inferred_camera_axis_angle_deg": 44.99373715773309,
+        "inferred_linear_dop": 0.999210493652232,
+        "inferred_normalized_analyzer_stokes_q_u": [
+          0.00021844183695639372,
+          0.9992104697749624
+        ],
+        "intercept": 0.5009704162361323,
+        "maximum_absolute_fit_residual": 0.0004196437058551217,
+        "nearest_canonical_camera_axis_angle_deg": 45,
+        "observed_ratios_by_source_state": {
+          "SP000": 0.5012755423449189,
+          "SP045": 0.0,
+          "SP090": 0.5014933344777832,
+          "SP135": 1.001101618408966
+        },
+        "predicted_ratios_by_source_state": {
+          "SP000": 0.5008558986390638,
+          "SP045": 0.0004196339050009875,
+          "SP090": 0.5010737198181963,
+          "SP135": 1.0015212428694076
+        },
+        "q_coefficient": 0.0001094328979834299,
+        "u_coefficient": 0.5005748849506642
+      },
+      {
+        "acceptance_status": "passed",
+        "canonical_axis_error_deg": 0.004983791435535068,
+        "detector_state_id": "DA090",
+        "inferred_camera_axis_angle_deg": 179.99501620856446,
+        "inferred_linear_dop": 1.0016307609197475,
+        "inferred_normalized_analyzer_stokes_q_u": [
+          1.0016307457627875,
+          -0.00017425083749874034
+        ],
+        "intercept": 0.49946928223704823,
+        "maximum_absolute_fit_residual": 0.0007903758373414011,
+        "nearest_canonical_camera_axis_angle_deg": 0,
+        "observed_ratios_by_source_state": {
+          "SP000": 0.0,
+          "SP045": 0.49875855660833046,
+          "SP090": 1.000519434565668,
+          "SP135": 0.49856485441574494
+        },
+        "predicted_ratios_by_source_state": {
+          "SP000": -0.0007903758373414011,
+          "SP045": 0.49954891398630225,
+          "SP090": 0.9997291134353747,
+          "SP135": 0.4993551940054081
+        },
+        "q_coefficient": 0.5002837896526988,
+        "u_coefficient": -8.703294073470036e-05
+      },
+      {
+        "acceptance_status": "passed",
+        "canonical_axis_error_deg": 0.1120101916120575,
+        "detector_state_id": "DA135",
+        "inferred_camera_axis_angle_deg": 134.88798980838794,
+        "inferred_linear_dop": 1.0019605143546622,
+        "inferred_normalized_analyzer_stokes_q_u": [
+          -0.003917548699285642,
+          -1.0019528557462412
+        ],
+        "intercept": 0.49983922273350145,
+        "maximum_absolute_fit_residual": 0.0009542515996115997,
+        "nearest_canonical_camera_axis_angle_deg": 135,
+        "observed_ratios_by_source_state": {
+          "SP000": 0.5008481136040487,
+          "SP045": 1.0015847018145063,
+          "SP090": 0.4969331134828277,
+          "SP135": 2.2638026149583168e-06
+        },
+        "predicted_ratios_by_source_state": {
+          "SP000": 0.5018023652036603,
+          "SP045": 1.0006304725016126,
+          "SP090": 0.49788729903248463,
+          "SP135": -0.0009519440337595785
+        },
+        "q_coefficient": -0.001958144496871575,
+        "u_coefficient": -0.5008153366318133
+      }
+    ],
+    "analyzer_to_baseline_integrated_flux_ratio_source_by_analyzer": [
+      [
+        1.002304571765872,
+        0.5012755423449189,
+        0.0,
+        0.5008481136040487
+      ],
+      [
+        0.5021170052031056,
+        0.0,
+        0.49875855660833046,
+        1.0015847018145063
+      ],
+      [
+        0.0,
+        0.5014933344777832,
+        1.000519434565668,
+        0.4969331134828277
+      ],
+      [
+        0.5012846494025971,
+        1.001101618408966,
+        0.49856485441574494,
+        2.2638026149583168e-06
+      ]
+    ],
+    "calibration_npz": {
+      "dtype": "float32",
+      "maps_shape_source_detector_y_x": [
+        4,
+        5,
+        512,
+        612
+      ],
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/camera_analyzer_malus_calibration_float32.npz",
+      "units": "W/m^2"
+    },
+    "camera_case_order": [
+      {
+        "detector_state_id": "NONE",
+        "source_state_id": "SP000"
+      },
+      {
+        "detector_state_id": "DA000",
+        "source_state_id": "SP000"
+      },
+      {
+        "detector_state_id": "DA045",
+        "source_state_id": "SP000"
+      },
+      {
+        "detector_state_id": "DA090",
+        "source_state_id": "SP000"
+      },
+      {
+        "detector_state_id": "DA135",
+        "source_state_id": "SP000"
+      },
+      {
+        "detector_state_id": "NONE",
+        "source_state_id": "SP045"
+      },
+      {
+        "detector_state_id": "DA000",
+        "source_state_id": "SP045"
+      },
+      {
+        "detector_state_id": "DA045",
+        "source_state_id": "SP045"
+      },
+      {
+        "detector_state_id": "DA090",
+        "source_state_id": "SP045"
+      },
+      {
+        "detector_state_id": "DA135",
+        "source_state_id": "SP045"
+      },
+      {
+        "detector_state_id": "NONE",
+        "source_state_id": "SP090"
+      },
+      {
+        "detector_state_id": "DA000",
+        "source_state_id": "SP090"
+      },
+      {
+        "detector_state_id": "DA045",
+        "source_state_id": "SP090"
+      },
+      {
+        "detector_state_id": "DA090",
+        "source_state_id": "SP090"
+      },
+      {
+        "detector_state_id": "DA135",
+        "source_state_id": "SP090"
+      },
+      {
+        "detector_state_id": "NONE",
+        "source_state_id": "SP135"
+      },
+      {
+        "detector_state_id": "DA000",
+        "source_state_id": "SP135"
+      },
+      {
+        "detector_state_id": "DA045",
+        "source_state_id": "SP135"
+      },
+      {
+        "detector_state_id": "DA090",
+        "source_state_id": "SP135"
+      },
+      {
+        "detector_state_id": "DA135",
+        "source_state_id": "SP135"
+      }
+    ],
+    "canonical_camera_axis_angle_to_detector_state": {
+      "0": "DA090",
+      "135": "DA135",
+      "45": "DA045",
+      "90": "DA000"
+    },
+    "detector_state_to_canonical_camera_axis_angle_deg": {
+      "DA000": 90,
+      "DA045": 45,
+      "DA090": 0,
+      "DA135": 135
+    },
+    "integrated_flux_matrix_w_source_by_detector": [
+      [
+        0.005367403293753551,
+        0.005379772859840384,
+        0.0026905479970602154,
+        0.0,
+        0.0026882538146286235
+      ],
+      [
+        0.005373821119529288,
+        0.002698286967035247,
+        0.0,
+        0.00268023926504779,
+        0.005382337023608239
+      ],
+      [
+        0.005379764026479572,
+        0.0,
+        0.002697915800342866,
+        0.005382558461870063,
+        0.0026733828874814076
+      ],
+      [
+        0.005374379199838,
+        0.002694093792947402,
+        0.0053802997149013055,
+        0.00267947658334224,
+        1.216653368637085e-08
+      ]
+    ],
+    "source_design_condition_number": 1.4142961922527184,
+    "source_state_metrics": [
+      {
+        "degree_of_linear_polarization": 0.9999517660416547,
+        "degree_of_polarization": 0.9999517660417023,
+        "integrated_stokes_w": {
+          "S0": 0.4982200056684669,
+          "S1": -0.4981959745197091,
+          "S2": -5.06603243875503e-06,
+          "S3": -1.5372832532913604e-07
+        },
+        "q": -0.9999517659899554,
+        "state_id": "SP000",
+        "u": -1.0168263781294535e-05,
+        "v": -3.085551033280511e-07
+      },
+      {
+        "degree_of_linear_polarization": 0.9999518469991792,
+        "degree_of_polarization": 0.9999518469992337,
+        "integrated_stokes_w": {
+          "S0": 0.49892000534217806,
+          "S1": -7.37683619213847e-06,
+          "S2": -0.4988959807922132,
+          "S3": -1.646904407181099e-07
+        },
+        "q": -1.4785609142049052e-05,
+        "state_id": "SP045",
+        "u": -0.9999518468898668,
+        "v": -3.3009388069167324e-07
+      },
+      {
+        "degree_of_linear_polarization": 0.9999521082189852,
+        "degree_of_polarization": 0.9999521082189889,
+        "integrated_stokes_w": {
+          "S0": 0.49895000550141555,
+          "S1": 0.4989261098596733,
+          "S2": -6.104196063858857e-06,
+          "S3": -4.3842172482150276e-08
+        },
+        "q": 0.9999521081441451,
+        "state_id": "SP090",
+        "u": -1.2234083568602223e-05,
+        "v": -8.786886862159959e-08
+      },
+      {
+        "degree_of_linear_polarization": 0.9999519519120561,
+        "degree_of_polarization": 0.9999519519121368,
+        "integrated_stokes_w": {
+          "S0": 0.4997100051409099,
+          "S1": -2.702843780119224e-05,
+          "S2": 0.4996859942996409,
+          "S3": 2.0081337787617586e-07
+        },
+        "q": -5.408824622907174e-05,
+        "state_id": "SP135",
+        "u": 0.9999519504492166,
+        "v": 4.018598303220882e-07
+      }
+    ]
+  },
+  "camera": {
+    "acquisition_integration_s": 0.01,
+    "active_raster_mm": [
+      8.4456,
+      7.0656
+    ],
+    "axis_x_world": [
+      0.7071067811865476,
+      -0.7071067811865476,
+      0.0
+    ],
+    "axis_y_world": [
+      -0.5,
+      -0.5,
+      0.7071067811865476
+    ],
+    "axis_z_world": [
+      -0.5,
+      -0.5,
+      -0.7071067811865476
+    ],
+    "calibration_id": "PROVISIONAL_FIELD_MODEL_NOT_CALIBRATED",
+    "camera_id": "CAMERA_DOFPCAM_01",
+    "camera_model": "field_matched_central_pinhole_proxy",
+    "distortion_model": "ideal central projection r_over_f=tan(theta), sampled to 0.4 rad",
+    "f_number": 1.4,
+    "field_at_working_distance_mm": [
+      139.28,
+      116.52183
+    ],
+    "field_matched_focal_length_mm": 21.22314762,
+    "gamma": 1.0,
+    "intrinsics_render_px": [
+      [
+        1537.909248,
+        0.0,
+        305.5
+      ],
+      [
+        0.0,
+        1537.909248,
+        255.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens_id": "LENS_A_CITRINE_23_1001917",
+    "native_resolution_px": [
+      2448,
+      2048
+    ],
+    "origin_world_mm": [
+      175.0,
+      175.0,
+      247.487373
+    ],
+    "pixel_center_convention": "integer_coordinates",
+    "png_bits": 16,
+    "projection_center_datum": "nominal_lens_front_proxy",
+    "render_resolution_px": [
+      612,
+      512
+    ],
+    "working_distance_mm": 350.0
+  },
+  "camera_irradiance_extraction": {
+    "return_code": 0,
+    "stderr": "",
+    "stdout": "{\"case_count\": 20, \"npz\": \"C:\\\\Users\\\\Jru06\\\\Desktop\\\\PolyCamera\\\\hardware\\\\simulation\\\\speos\\\\results\\\\v7_camera_analyzer_malus_v1\\\\camera_irradiance_maps_float32.npz\", \"shape\": [20, 512, 612], \"status\": \"passed\", \"summary\": \"C:\\\\Users\\\\Jru06\\\\Desktop\\\\PolyCamera\\\\hardware\\\\simulation\\\\speos\\\\results\\\\v7_camera_analyzer_malus_v1\\\\camera_irradiance_summary.json\"}"
+  },
+  "claim_boundary": [
+    "This bridge calibrates the camera-frame Stokes signs of the four physical detector-analyzer states used by the passed inverse SensorCamera control.",
+    "Four source-polarizer plugin states are measured independently with a planar Stokes sensor, then imaged with no detector analyzer and with each of DA000, DA045, DA090 and DA135.",
+    "Detector axes are inferred from the measured source Q/U values and camera Irradiance XMP ratios; no detector-angle sign is assumed from plugin filenames.",
+    "The source is a synthetic planar sampled-500-nm emitter and the camera is the provisional field-matched pinhole proxy. No glass target, calibrated lens, real DoFP response, noise, MTF or task result is represented.",
+    "The installed Lumerical example polarizers are validated only at 500 nm; this bridge establishes the sign convention for this synthetic geometry, not a general off-normal material calibration."
+  ],
+  "config_path": "hardware/simulation/speos/v7_camera_analyzer_malus_config_v1.json",
+  "date": "2026-12-17",
+  "detector_states": [
+    {
+      "mapping_rotation_deg": null,
+      "parameter_file_key": null,
+      "plugin_label_deg": null,
+      "state_id": "NONE"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_x_polarizer",
+      "plugin_label_deg": 0,
+      "state_id": "DA000"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "plugin_label_deg": 45,
+      "state_id": "DA045"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_y_polarizer",
+      "plugin_label_deg": 90,
+      "state_id": "DA090"
+    },
+    {
+      "mapping_rotation_deg": 90.0,
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "plugin_label_deg": 135,
+      "state_id": "DA135"
+    }
+  ],
+  "direct_results": [
+    {
+      "artifacts": [
+        {
+          "file_size": 56962,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP000/SOURCE_STOKES_SP000.xmp",
+          "role": "direct_sp000_camera_xmp",
+          "sha256": "ca6be05c93169745a8f1dbf02e00ec3f3af5b7ce6ecb36c2166a67425e7061da"
+        },
+        {
+          "file_size": 33055,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP000/DIRECT_SOURCE_STOKES_SP000.html",
+          "role": "direct_sp000_html",
+          "sha256": "d8eb6e00fa57f1681398b14b162ac85d97c098bebd84a4b31eee7ff9f3eeef28"
+        }
+      ],
+      "duration_seconds": 5.224,
+      "execution_status": "completed",
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "absorbed_power_w": 0.50178,
+        "emitted_rays": 200000,
+        "error_power_w": 0.0,
+        "generated_power_w": 1.0,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d12cd5130f",
+        "radiated_power_w": 0.49822,
+        "source_count": 1,
+        "source_emitted_power_w": 1.0,
+        "stopped_by_max_impacts": 0,
+        "stopped_power_w": 0.0,
+        "total_errors": 0,
+        "two_d_tangency_errors": 0,
+        "volume_body_not_closed_errors": 0
+      },
+      "state_id": "SP000",
+      "xmp_path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP000/SOURCE_STOKES_SP000.xmp"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 57249,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP045/SOURCE_STOKES_SP045.xmp",
+          "role": "direct_sp045_camera_xmp",
+          "sha256": "3e317995d4de52633d459a52ed40acbf3e14c0631137bd5e259541c901789b35"
+        },
+        {
+          "file_size": 33435,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP045/DIRECT_SOURCE_STOKES_SP045.html",
+          "role": "direct_sp045_html",
+          "sha256": "6e459409855d63451d9f24c32519fb27b087304be63b11f0815e5b116ce9afc3"
+        }
+      ],
+      "duration_seconds": 5.162,
+      "execution_status": "completed",
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "absorbed_power_w": 0.50108,
+        "emitted_rays": 200000,
+        "error_power_w": 0.0,
+        "generated_power_w": 1.0,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d12d2412aa",
+        "radiated_power_w": 0.49892,
+        "source_count": 1,
+        "source_emitted_power_w": 1.0,
+        "stopped_by_max_impacts": 0,
+        "stopped_power_w": 0.0,
+        "total_errors": 0,
+        "two_d_tangency_errors": 0,
+        "volume_body_not_closed_errors": 0
+      },
+      "state_id": "SP045",
+      "xmp_path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP045/SOURCE_STOKES_SP045.xmp"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 56139,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP090/SOURCE_STOKES_SP090.xmp",
+          "role": "direct_sp090_camera_xmp",
+          "sha256": "44093995bb31a48bd694a6642746855fa7a8783309e8ac62801cf4056d3dafef"
+        },
+        {
+          "file_size": 32891,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP090/DIRECT_SOURCE_STOKES_SP090.html",
+          "role": "direct_sp090_html",
+          "sha256": "286023a91a5e124b99f94057d7b51529e6991db575c58bb60c2657e4921ea21f"
+        }
+      ],
+      "duration_seconds": 5.164,
+      "execution_status": "completed",
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "absorbed_power_w": 0.50105,
+        "emitted_rays": 200000,
+        "error_power_w": 0.0,
+        "generated_power_w": 1.0,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d12d731ac4",
+        "radiated_power_w": 0.49895,
+        "source_count": 1,
+        "source_emitted_power_w": 1.0,
+        "stopped_by_max_impacts": 0,
+        "stopped_power_w": 0.0,
+        "total_errors": 0,
+        "two_d_tangency_errors": 0,
+        "volume_body_not_closed_errors": 0
+      },
+      "state_id": "SP090",
+      "xmp_path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP090/SOURCE_STOKES_SP090.xmp"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 56409,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP135/SOURCE_STOKES_SP135.xmp",
+          "role": "direct_sp135_camera_xmp",
+          "sha256": "bbb7abfb460b8175d3bf51f6bf1ee91da4aa2e4256eb78c49fd30c60fb0e42f5"
+        },
+        {
+          "file_size": 33068,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP135/DIRECT_SOURCE_STOKES_SP135.html",
+          "role": "direct_sp135_html",
+          "sha256": "5cf5c23e8a0cd0525a9df7960118ef1b6da09af3c76c319f2121b7e9757f0ce0"
+        }
+      ],
+      "duration_seconds": 5.153,
+      "execution_status": "completed",
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "absorbed_power_w": 0.50029,
+        "emitted_rays": 200000,
+        "error_power_w": 0.0,
+        "generated_power_w": 1.0,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d12dc1f224",
+        "radiated_power_w": 0.49971,
+        "source_count": 1,
+        "source_emitted_power_w": 1.0,
+        "stopped_by_max_impacts": 0,
+        "stopped_power_w": 0.0,
+        "total_errors": 0,
+        "two_d_tangency_errors": 0,
+        "volume_body_not_closed_errors": 0
+      },
+      "state_id": "SP135",
+      "xmp_path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/direct_source_stokes/SP135/SOURCE_STOKES_SP135.xmp"
+    }
+  ],
+  "direct_solver": {
+    "max_impacts": 10,
+    "stop_condition_rays": 200000,
+    "threads": 1
+  },
+  "duration_seconds": 219.822,
+  "engineering_status": "PROVISIONAL INVERSE-CAMERA ANALYZER AXIS CALIBRATION - NOT GLASS DATASET EVIDENCE",
+  "execution_status": "passed",
+  "input_sha256": {
+    "camera_analyzer_audit": "7672af80c23ab384b0c3ed8de98cf5f951dac03242f9f188dd0a5539f4dd76a5",
+    "camera_analyzer_config": "9608b483c6ed264be8a77cde986076d09b838cec8745f398f06e9dfaa7a8a6f4",
+    "camera_analyzer_runner": "ef1866a50952df95b4f7ef88a099079529f1c9b430d4c92d2d00a3165ca9fe33",
+    "camera_analyzer_validation": "9ce9eb8fca3178e22d71bf95c34de10135490439346e72b52e54456e6f3d6b6a",
+    "camera_analyzer_validator": "a80b9c79eae4617a79f8419ac484bfd51759e8a7c74b1a9b808f1424e7731f5f",
+    "camera_distortion": "806741a36ada9ac4b916ba426454017ac34f01c8d706c49b0ca61b9bb5fecb75",
+    "camera_irradiance_extractor": "fedbb1b5b6a5fdc49ac85a0345c114e3384ac8b54e3a63e9c70a5052205a18c9",
+    "camera_sensitivity": "42c2bed9c9a89acf136332c2f1126740eca427c53bc128acc776ae1ce0befeb2",
+    "camera_smoke_audit": "60a54e2962c219f8db3138801316827b1b1bcbff472d473733ba59500a9a9722",
+    "camera_smoke_config": "44db5389683542bb9949b03474a88f77585e97ea8fc167552c374305cb334084",
+    "camera_smoke_runner": "9c1e1ab5db5219d14b5b3da8f64b03129e56352042da305a110eefe1f3b70ca2",
+    "config": "bc1e0763a8941a7a0e0963ded537777f9b3b5e5aea6ebf5d6356692c900aa7a8",
+    "direct_malus_result": "8d69978692a2f740480645de9b121c70e2b4d8615922d6e12d4c62e1d139b2dc",
+    "linear_45_degree_polarizer": "a465f35b2f5d718b689b21057164f6c465bb67aa51cb3b51dcfd2b6bc2ed99f4",
+    "linear_x_polarizer": "32daa242a96227d113ee60b3fc70fe379124b1b6f2cd51fad566845b10ee4d61",
+    "linear_y_polarizer": "b6c23570e06d877ad441fb60864f264fa6efd9416a268aeab95f88a820973c6b",
+    "plugin_sop": "c8478985cd3b57c8e669982bd1e1e5ba3dd422cffa4c67af5cfa700e14932815",
+    "runner": "8fa599e8fd85ef490d6373e8578be886ef1e4df2f8814846d3f6b269bdee233e",
+    "source_spectrum": "eaa034dc30588ef66e250949556f6855999d66d2348896328a77d6df4486a6b2",
+    "viewer_python": "d2c3d6c6e5fefc86a1db5af95b01fbdf3793c5e44f8813d176e344fe9158d298",
+    "xmp_extractor": "105aec792068a465e055a93f74f362f940ad463851ba74a95c3ae6191b35ff37"
+  },
+  "inverse_results": [
+    {
+      "artifacts": [
+        {
+          "file_size": 7419880,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.Irradiance.xmp",
+          "role": "inverse_sp000_none_irradiance_xmp",
+          "sha256": "1c747957a34741cb9d194897f31949ffa499c2b8a700b57063d7dede13d61962"
+        },
+        {
+          "file_size": 967415,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.hdr",
+          "role": "inverse_sp000_none_hdr",
+          "sha256": "992427c9ced9544d7a67a13d6c03a00a4b9aa12f1c9ba0f849c17e763a410f94"
+        },
+        {
+          "file_size": 1223422,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.xmp",
+          "role": "inverse_sp000_none_camera_xmp",
+          "sha256": "08634b72ab322a9a577e74daca5e9d6c572196269562d2e5bede92eadd0ac049"
+        },
+        {
+          "file_size": 558151,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.png",
+          "role": "inverse_sp000_none_png",
+          "sha256": "6d3db64b84bffcdc682e62b49788597d3c9a2c69b7366adb159f144e0c02bbed"
+        },
+        {
+          "file_size": 1502164,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/INVERSE_CAMERA_MALUS_SP000_NONE.html",
+          "role": "inverse_sp000_none_html",
+          "sha256": "acb4eb423633c0bef732558bf9234ada4e5551f8719667e6b76dea5e5a09fda1"
+        }
+      ],
+      "case_id": "SP000_NONE",
+      "detector_state_id": "NONE",
+      "duration_seconds": 10.551,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 108975.50259785392,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.Irradiance.xmp",
+        "sha256": "1c747957a34741cb9d194897f31949ffa499c2b8a700b57063d7dede13d61962"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_NONE/CAMERA_MALUS_SP000_NONE.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d12e12286d",
+        "passes": 3,
+        "pixels_per_body": {
+          "SOURCE_POLARIZER_SP000_NONE_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP000"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 7424673,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.Irradiance.xmp",
+          "role": "inverse_sp000_da000_irradiance_xmp",
+          "sha256": "196227164b5c467b88b7e6b10ef60c5174076ea09350e329e3df5f972feb5baa"
+        },
+        {
+          "file_size": 967069,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.hdr",
+          "role": "inverse_sp000_da000_hdr",
+          "sha256": "5524c7754f9fd83f12ae7647d732e58449f41e80b695ff431faeb7914f0468ce"
+        },
+        {
+          "file_size": 1219175,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.xmp",
+          "role": "inverse_sp000_da000_camera_xmp",
+          "sha256": "54d15a9c2e64b883008ece04606cc0c1d4a96eadc755918f059a273498cf54fd"
+        },
+        {
+          "file_size": 557843,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.png",
+          "role": "inverse_sp000_da000_png",
+          "sha256": "ac67f49eb5f1880106c03cffb0c9f74eedfabe29ba835b491611d79325a103b4"
+        },
+        {
+          "file_size": 1503563,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/INVERSE_CAMERA_MALUS_SP000_DA000.html",
+          "role": "inverse_sp000_da000_html",
+          "sha256": "0595cc3cf86030e9df3e24fe1a0c988686a7f03a2170dc7a587ef21d9adf6caf"
+        }
+      ],
+      "case_id": "SP000_DA000",
+      "detector_state_id": "DA000",
+      "duration_seconds": 10.583,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 108720.36536682812,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.Irradiance.xmp",
+        "sha256": "196227164b5c467b88b7e6b10ef60c5174076ea09350e329e3df5f972feb5baa"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA000/CAMERA_MALUS_SP000_DA000.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d12eb32730",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_SP000_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP000"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5445646,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.Irradiance.xmp",
+          "role": "inverse_sp000_da045_irradiance_xmp",
+          "sha256": "52af06991ce44dff7b9daea396c50c8bbb47e894eb80441cc1559db6eaf439dd"
+        },
+        {
+          "file_size": 931629,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.hdr",
+          "role": "inverse_sp000_da045_hdr",
+          "sha256": "1ced3f47a3b206a9ce8cea1ce793c62ef5c61f033db9d6b1a91c05d026cbf4d0"
+        },
+        {
+          "file_size": 915373,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.xmp",
+          "role": "inverse_sp000_da045_camera_xmp",
+          "sha256": "ccf59b185fa15536638c1ef32a049917d9522f1b6e53929552fa97bcdef496c5"
+        },
+        {
+          "file_size": 419317,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.png",
+          "role": "inverse_sp000_da045_png",
+          "sha256": "01dc8a638d8123e6c1c0a6be428c2a9895d1d6cc3c5841b01f8d53a854abf9d9"
+        },
+        {
+          "file_size": 1015210,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/INVERSE_CAMERA_MALUS_SP000_DA045.html",
+          "role": "inverse_sp000_da045_html",
+          "sha256": "053a072da2ad711c2d8b5af195a5f95e6e8c7a4327933350874333c0a26fb2af"
+        }
+      ],
+      "case_id": "SP000_DA045",
+      "detector_state_id": "DA045",
+      "duration_seconds": 10.573,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85577.71746373712,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.Irradiance.xmp",
+        "sha256": "52af06991ce44dff7b9daea396c50c8bbb47e894eb80441cc1559db6eaf439dd"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA045/CAMERA_MALUS_SP000_DA045.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d12f556f1f",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_SP000_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP000"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 839835,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.Irradiance.xmp",
+          "role": "inverse_sp000_da090_irradiance_xmp",
+          "sha256": "64f57c340a0b31b39f83faf18da629e87225b80b2430813d5823186afc3706bb"
+        },
+        {
+          "file_size": 22602,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.hdr",
+          "role": "inverse_sp000_da090_hdr",
+          "sha256": "1e59bae82e9d2081b66fc6c82344660d3397a0cd2e78ec042734f2a7893f86c3"
+        },
+        {
+          "file_size": 18719,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.xmp",
+          "role": "inverse_sp000_da090_camera_xmp",
+          "sha256": "48ba4aaf0980c762dff2304741e84afdcc0aae910279d3485811d74f4063f8e0"
+        },
+        {
+          "file_size": 8314,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.png",
+          "role": "inverse_sp000_da090_png",
+          "sha256": "59ee7b108825ac47c455fa4e33d4ac43fa08f3aa64251c7963f280a144c5528d"
+        },
+        {
+          "file_size": 31382,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/INVERSE_CAMERA_MALUS_SP000_DA090.html",
+          "role": "inverse_sp000_da090_html",
+          "sha256": "f743b68bd42c46c3b1ff1e9edb45eeb52bbfbc647bbe16e60a2abcba349cc3e2"
+        }
+      ],
+      "case_id": "SP000_DA090",
+      "detector_state_id": "DA090",
+      "duration_seconds": 5.534,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.Irradiance.xmp",
+        "sha256": "64f57c340a0b31b39f83faf18da629e87225b80b2430813d5823186afc3706bb"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA090/CAMERA_MALUS_SP000_DA090.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d12ff71989",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_SP000_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      },
+      "source_state_id": "SP000"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5436151,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.Irradiance.xmp",
+          "role": "inverse_sp000_da135_irradiance_xmp",
+          "sha256": "2966f0ae7b0de1722222e1f930486cd05052ee1c69b8e96889fdf7a6e91e74e5"
+        },
+        {
+          "file_size": 930430,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.hdr",
+          "role": "inverse_sp000_da135_hdr",
+          "sha256": "4fe78c94c441a69219641206703d985cdb92fe880815704e5a36853b98095dc1"
+        },
+        {
+          "file_size": 915342,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.xmp",
+          "role": "inverse_sp000_da135_camera_xmp",
+          "sha256": "7eb10e780c51d5ef38aa930580a515dbf36bdbe576a8eb587ecbd9597a42e23f"
+        },
+        {
+          "file_size": 418984,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.png",
+          "role": "inverse_sp000_da135_png",
+          "sha256": "4267b402a5256aacdb11dc017f74eb5ad3fdaca001125984505c2502ac37d5e9"
+        },
+        {
+          "file_size": 1012530,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/INVERSE_CAMERA_MALUS_SP000_DA135.html",
+          "role": "inverse_sp000_da135_html",
+          "sha256": "b67cd3059d206003badc9e1329e41c1f6ce27dedc5be79eb40595da48015ab80"
+        }
+      ],
+      "case_id": "SP000_DA135",
+      "detector_state_id": "DA135",
+      "duration_seconds": 10.572,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85744.07098199287,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.Irradiance.xmp",
+        "sha256": "2966f0ae7b0de1722222e1f930486cd05052ee1c69b8e96889fdf7a6e91e74e5"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP000_DA135/CAMERA_MALUS_SP000_DA135.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d1304bd8cb",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_SP000_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP000"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 7414298,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.Irradiance.xmp",
+          "role": "inverse_sp045_none_irradiance_xmp",
+          "sha256": "65961f0ab0b5daa1d7eb1a25e9d01141ec49b0071760850ffaa4c509b1b77502"
+        },
+        {
+          "file_size": 966961,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.hdr",
+          "role": "inverse_sp045_none_hdr",
+          "sha256": "f8d1c188a25ebe58c56f8057dda2e58614494ddbc6ef69d45a25843ebcb042d9"
+        },
+        {
+          "file_size": 1220184,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.xmp",
+          "role": "inverse_sp045_none_camera_xmp",
+          "sha256": "f7e020d37387652883512f1022b965d574e58f8e90ff5024ce70af82df7e0bad"
+        },
+        {
+          "file_size": 557399,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.png",
+          "role": "inverse_sp045_none_png",
+          "sha256": "4f9f5a888541f0fa898534ce34d6a475da13cc7e728e4deec59b9d59cda888d9"
+        },
+        {
+          "file_size": 1501640,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/INVERSE_CAMERA_MALUS_SP045_NONE.html",
+          "role": "inverse_sp045_none_html",
+          "sha256": "ce43bde9ba70009684b59b1e6b77be20a16398f97c0f72b95f183a0b4b6822d8"
+        }
+      ],
+      "case_id": "SP045_NONE",
+      "detector_state_id": "NONE",
+      "duration_seconds": 5.512,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 109008.84186889144,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.Irradiance.xmp",
+        "sha256": "65961f0ab0b5daa1d7eb1a25e9d01141ec49b0071760850ffaa4c509b1b77502"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_NONE/CAMERA_MALUS_SP045_NONE.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d130ebe606",
+        "passes": 3,
+        "pixels_per_body": {
+          "SOURCE_POLARIZER_SP045_NONE_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP045"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5451295,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.Irradiance.xmp",
+          "role": "inverse_sp045_da000_irradiance_xmp",
+          "sha256": "0f2df6a7d4525e7bd6f2fadbb762efabe42fcceaad21d44332b8b3456c62ddda"
+        },
+        {
+          "file_size": 932406,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.hdr",
+          "role": "inverse_sp045_da000_hdr",
+          "sha256": "02fa8701aa7dc9bbfbcd37148d195b896ee8ce0e428b791a93d7b7631ec7c412"
+        },
+        {
+          "file_size": 919174,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.xmp",
+          "role": "inverse_sp045_da000_camera_xmp",
+          "sha256": "0f2e902c03cc0b362b5a861840d4305f9159bef145f6929c856c67ef98fd7b03"
+        },
+        {
+          "file_size": 419532,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.png",
+          "role": "inverse_sp045_da000_png",
+          "sha256": "6e15eb12ad251f1417af0bf88e50e9986be097ac2f34a2f01f0f17c3f5c3ef1f"
+        },
+        {
+          "file_size": 1016394,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/INVERSE_CAMERA_MALUS_SP045_DA000.html",
+          "role": "inverse_sp045_da000_html",
+          "sha256": "aeb753a97125aa43d668a3c37e0aafa53543922ffb621a0681a08b41c60c2831"
+        }
+      ],
+      "case_id": "SP045_DA000",
+      "detector_state_id": "DA000",
+      "duration_seconds": 10.564,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85486.55650967461,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.Irradiance.xmp",
+        "sha256": "0f2df6a7d4525e7bd6f2fadbb762efabe42fcceaad21d44332b8b3456c62ddda"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA000/CAMERA_MALUS_SP045_DA000.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d13141b057",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_SP045_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP045"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 839835,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.Irradiance.xmp",
+          "role": "inverse_sp045_da045_irradiance_xmp",
+          "sha256": "10e6b213f778b74ffe54562adc0aebade1111ec1c88603299c70d0825413392b"
+        },
+        {
+          "file_size": 22602,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.hdr",
+          "role": "inverse_sp045_da045_hdr",
+          "sha256": "1e59bae82e9d2081b66fc6c82344660d3397a0cd2e78ec042734f2a7893f86c3"
+        },
+        {
+          "file_size": 18718,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.xmp",
+          "role": "inverse_sp045_da045_camera_xmp",
+          "sha256": "f7cb7d19d8744ef465835c661fbd1c8f13d91ce5af619cc6cb397446d925c3ee"
+        },
+        {
+          "file_size": 8314,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.png",
+          "role": "inverse_sp045_da045_png",
+          "sha256": "59ee7b108825ac47c455fa4e33d4ac43fa08f3aa64251c7963f280a144c5528d"
+        },
+        {
+          "file_size": 31414,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/INVERSE_CAMERA_MALUS_SP045_DA045.html",
+          "role": "inverse_sp045_da045_html",
+          "sha256": "15d74c32a98ba4013a8c1f69411f7a8fd2be84586f164278c9d4796ebbf64cec"
+        }
+      ],
+      "case_id": "SP045_DA045",
+      "detector_state_id": "DA045",
+      "duration_seconds": 5.508,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.Irradiance.xmp",
+        "sha256": "10e6b213f778b74ffe54562adc0aebade1111ec1c88603299c70d0825413392b"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA045/CAMERA_MALUS_SP045_DA045.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d131e3041f",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_SP045_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      },
+      "source_state_id": "SP045"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5434118,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.Irradiance.xmp",
+          "role": "inverse_sp045_da090_irradiance_xmp",
+          "sha256": "bb78dcfb55d698d00bfc677d90587a02369776a7ba29c8ded1d3eae163f16c8b"
+        },
+        {
+          "file_size": 930375,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.hdr",
+          "role": "inverse_sp045_da090_hdr",
+          "sha256": "f2cb76aca9d670a162a3e9cb71c6195aaef858bb73152169f1f15131a08755fa"
+        },
+        {
+          "file_size": 914001,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.xmp",
+          "role": "inverse_sp045_da090_camera_xmp",
+          "sha256": "b5736020a816bdd009257167b8f95092b5bcf08993ec639518c3dd06cd0749fb"
+        },
+        {
+          "file_size": 418390,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.png",
+          "role": "inverse_sp045_da090_png",
+          "sha256": "997433637616228fe3e5ccd5c267dcea4dcf716dad10af2b681ac6c03ed0808b"
+        },
+        {
+          "file_size": 1011950,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/INVERSE_CAMERA_MALUS_SP045_DA090.html",
+          "role": "inverse_sp045_da090_html",
+          "sha256": "8b9c8aa6dced448aa0f9f9a0583794ea332e013f2e43e282c2402aff47c27f11"
+        }
+      ],
+      "case_id": "SP045_DA090",
+      "detector_state_id": "DA090",
+      "duration_seconds": 10.591,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85820.25334697102,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.Irradiance.xmp",
+        "sha256": "bb78dcfb55d698d00bfc677d90587a02369776a7ba29c8ded1d3eae163f16c8b"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA090/CAMERA_MALUS_SP045_DA090.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d132381308",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_SP045_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      },
+      "source_state_id": "SP045"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 7431157,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.Irradiance.xmp",
+          "role": "inverse_sp045_da135_irradiance_xmp",
+          "sha256": "73bd0f9ef9fe08be8ddc9f2a2c0473a50be4bd116405b66440a3e572a8b0b9c2"
+        },
+        {
+          "file_size": 967223,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.hdr",
+          "role": "inverse_sp045_da135_hdr",
+          "sha256": "84ca5c30ab0927a41686a00fe12b18da3a539f91d585129a9a75b9b87c53bf39"
+        },
+        {
+          "file_size": 1226261,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.xmp",
+          "role": "inverse_sp045_da135_camera_xmp",
+          "sha256": "a97a865a51c719469999f909a1b9d106e70956baf34fc75b9832b4daaba5697e"
+        },
+        {
+          "file_size": 558118,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.png",
+          "role": "inverse_sp045_da135_png",
+          "sha256": "3a0d5dbcb0721783987cf314fd8300c72850ebfc56c77607a1049abfd1298269"
+        },
+        {
+          "file_size": 1504606,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/INVERSE_CAMERA_MALUS_SP045_DA135.html",
+          "role": "inverse_sp045_da135_html",
+          "sha256": "77a6214fed7126191eb8174c93d4c9e8547ff6d86bb35cc89e33e26eee909dbb"
+        }
+      ],
+      "case_id": "SP045_DA135",
+      "detector_state_id": "DA135",
+      "duration_seconds": 10.545,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 109243.28034551747,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.Irradiance.xmp",
+        "sha256": "73bd0f9ef9fe08be8ddc9f2a2c0473a50be4bd116405b66440a3e572a8b0b9c2"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP045_DA135/CAMERA_MALUS_SP045_DA135.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d132d96e02",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_SP045_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP045"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 7404988,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.Irradiance.xmp",
+          "role": "inverse_sp090_none_irradiance_xmp",
+          "sha256": "567aad5a30c034f6c45b3026d18fd2029d4815c8443af301245834bded8cbb43"
+        },
+        {
+          "file_size": 967070,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.hdr",
+          "role": "inverse_sp090_none_hdr",
+          "sha256": "344daf198205d2845b715265f47633437cde0da061a606e5333926721355a1e0"
+        },
+        {
+          "file_size": 1218641,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.xmp",
+          "role": "inverse_sp090_none_camera_xmp",
+          "sha256": "18b09d77a2fb59d28d9fc4a9a792289a63e4ca93981f42d1066fcd3a4c2ade96"
+        },
+        {
+          "file_size": 557260,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.png",
+          "role": "inverse_sp090_none_png",
+          "sha256": "3fcb33ace379d4e82b13053b10797bf7df7943511581da62f89bcdf3a6893eb0"
+        },
+        {
+          "file_size": 1499500,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/INVERSE_CAMERA_MALUS_SP090_NONE.html",
+          "role": "inverse_sp090_none_html",
+          "sha256": "13116024fdc9c7c409fded549360ff51527af7aca8280ef727d30db32df5b278"
+        }
+      ],
+      "case_id": "SP090_NONE",
+      "detector_state_id": "NONE",
+      "duration_seconds": 10.46,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 109129.86925005421,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.Irradiance.xmp",
+        "sha256": "567aad5a30c034f6c45b3026d18fd2029d4815c8443af301245834bded8cbb43"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_NONE/CAMERA_MALUS_SP090_NONE.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d133796402",
+        "passes": 3,
+        "pixels_per_body": {
+          "SOURCE_POLARIZER_SP090_NONE_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP090"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 839835,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.Irradiance.xmp",
+          "role": "inverse_sp090_da000_irradiance_xmp",
+          "sha256": "7f922564fa584c5a352934e32c777228f99482af638dd097c0140d0e6b2294dd"
+        },
+        {
+          "file_size": 22602,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.hdr",
+          "role": "inverse_sp090_da000_hdr",
+          "sha256": "1e59bae82e9d2081b66fc6c82344660d3397a0cd2e78ec042734f2a7893f86c3"
+        },
+        {
+          "file_size": 18719,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.xmp",
+          "role": "inverse_sp090_da000_camera_xmp",
+          "sha256": "7ce2acc2d2360f1c338909a3b14f81cf2694698951b9174ff967968b977ea92e"
+        },
+        {
+          "file_size": 8314,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.png",
+          "role": "inverse_sp090_da000_png",
+          "sha256": "59ee7b108825ac47c455fa4e33d4ac43fa08f3aa64251c7963f280a144c5528d"
+        },
+        {
+          "file_size": 31382,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/INVERSE_CAMERA_MALUS_SP090_DA000.html",
+          "role": "inverse_sp090_da000_html",
+          "sha256": "12a9954675ac925fd3eb66ef8b40376692bd393559646689a8daafb7adece00d"
+        }
+      ],
+      "case_id": "SP090_DA000",
+      "detector_state_id": "DA000",
+      "duration_seconds": 5.533,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.Irradiance.xmp",
+        "sha256": "7f922564fa584c5a352934e32c777228f99482af638dd097c0140d0e6b2294dd"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA000/CAMERA_MALUS_SP090_DA000.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d1341aa4fe",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_SP090_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP090"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5446432,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.Irradiance.xmp",
+          "role": "inverse_sp090_da045_irradiance_xmp",
+          "sha256": "d4a2e4b6f4630b94b682f7660e6c489d883674e907d2ba8cd7eb6c97d3edbed9"
+        },
+        {
+          "file_size": 931886,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.hdr",
+          "role": "inverse_sp090_da045_hdr",
+          "sha256": "5e39cb0ba419c8993d656a32417bae28de1cebe18b0c5139dc84ffd21bbcad2a"
+        },
+        {
+          "file_size": 917266,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.xmp",
+          "role": "inverse_sp090_da045_camera_xmp",
+          "sha256": "f1888a3601b3e94743594b6577c6bb292af67be6b5c60948ba10779ee584ff28"
+        },
+        {
+          "file_size": 419631,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.png",
+          "role": "inverse_sp090_da045_png",
+          "sha256": "3cbeb4c19533c6f8688ed8352beca836531b39e703c0059b15de7488430b6e8f"
+        },
+        {
+          "file_size": 1014242,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/INVERSE_CAMERA_MALUS_SP090_DA045.html",
+          "role": "inverse_sp090_da045_html",
+          "sha256": "16056731c01dc47e7a6a62d1288855d939879a01954d266909f3b0af2c751577"
+        }
+      ],
+      "case_id": "SP090_DA045",
+      "detector_state_id": "DA045",
+      "duration_seconds": 10.601,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85566.48071154176,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.Irradiance.xmp",
+        "sha256": "d4a2e4b6f4630b94b682f7660e6c489d883674e907d2ba8cd7eb6c97d3edbed9"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA045/CAMERA_MALUS_SP090_DA045.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d13470065d",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_SP090_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      },
+      "source_state_id": "SP090"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 7425274,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.Irradiance.xmp",
+          "role": "inverse_sp090_da090_irradiance_xmp",
+          "sha256": "364d237a111e9d0ff6f8e6cb8d55cb3e0db4bf552de182026f66398d1b501bce"
+        },
+        {
+          "file_size": 967312,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.hdr",
+          "role": "inverse_sp090_da090_hdr",
+          "sha256": "c2518eea79eed9a0313c4718d4e2e94a4b0c72caa658d4c86fd0a790d5adaeef"
+        },
+        {
+          "file_size": 1222629,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.xmp",
+          "role": "inverse_sp090_da090_camera_xmp",
+          "sha256": "8753f10309c6829c66914f223a38a44d5915872b8a67fc53b68b695b0832e67f"
+        },
+        {
+          "file_size": 558125,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.png",
+          "role": "inverse_sp090_da090_png",
+          "sha256": "98f4756dfaed6b058889a0e6f4fab7caec5686ac42a1911672d84b2e2123824f"
+        },
+        {
+          "file_size": 1503162,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/INVERSE_CAMERA_MALUS_SP090_DA090.html",
+          "role": "inverse_sp090_da090_html",
+          "sha256": "a809cb6fdeed0f0ad049eed7cb3677d9ad0c2dad9d55e0cd596eba6312ef951c"
+        }
+      ],
+      "case_id": "SP090_DA090",
+      "detector_state_id": "DA090",
+      "duration_seconds": 10.523,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 108764.12429267599,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.Irradiance.xmp",
+        "sha256": "364d237a111e9d0ff6f8e6cb8d55cb3e0db4bf552de182026f66398d1b501bce"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA090/CAMERA_MALUS_SP090_DA090.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d135110db8",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_SP090_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      },
+      "source_state_id": "SP090"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5428984,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.Irradiance.xmp",
+          "role": "inverse_sp090_da135_irradiance_xmp",
+          "sha256": "d909bf9d054dee7b08df327929f3c241460b74adb72f7ee729c2e2eddd7f9f08"
+        },
+        {
+          "file_size": 930545,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.hdr",
+          "role": "inverse_sp090_da135_hdr",
+          "sha256": "22d893e4181bc4c0d67de7976372e254299758deb42738f47b5a1a8b8c3e5d98"
+        },
+        {
+          "file_size": 913998,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.xmp",
+          "role": "inverse_sp090_da135_camera_xmp",
+          "sha256": "3daf345d37eace5c9d9190105cd65cdc52506248db4fa9c823174815e2808e2b"
+        },
+        {
+          "file_size": 417915,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.png",
+          "role": "inverse_sp090_da135_png",
+          "sha256": "c4b5a963a9958416612ed31f2a040418c8d36cf8a0301a40de095476ab31d9fd"
+        },
+        {
+          "file_size": 1009866,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/INVERSE_CAMERA_MALUS_SP090_DA135.html",
+          "role": "inverse_sp090_da135_html",
+          "sha256": "6369d30f5f7e27948e888770f371e05c662744c3545c021423096dc0652f2c5b"
+        }
+      ],
+      "case_id": "SP090_DA135",
+      "detector_state_id": "DA135",
+      "duration_seconds": 10.611,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85673.6573830455,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.Irradiance.xmp",
+        "sha256": "d909bf9d054dee7b08df327929f3c241460b74adb72f7ee729c2e2eddd7f9f08"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP090_DA135/CAMERA_MALUS_SP090_DA135.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d135b30969",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_SP090_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      },
+      "source_state_id": "SP090"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 7416870,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.Irradiance.xmp",
+          "role": "inverse_sp135_none_irradiance_xmp",
+          "sha256": "65e6777ff9638b71e0b721bb7db73ae8a8e8f8da8580ba6b21fde5938a635b36"
+        },
+        {
+          "file_size": 967205,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.hdr",
+          "role": "inverse_sp135_none_hdr",
+          "sha256": "b7c95948ae3dc4446f42376b49c54c3f40709a0644892762521ce4102ab1d6ee"
+        },
+        {
+          "file_size": 1223826,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.xmp",
+          "role": "inverse_sp135_none_camera_xmp",
+          "sha256": "24e745fbf0bd7088c78207d2a1445764c387b2b1c47e1e1234f6cb2ca27e7a46"
+        },
+        {
+          "file_size": 557452,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.png",
+          "role": "inverse_sp135_none_png",
+          "sha256": "78344b85e45f10978588429428207fe3e4b9f552f4573f4651b89b68f326a35b"
+        },
+        {
+          "file_size": 1502112,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/INVERSE_CAMERA_MALUS_SP135_NONE.html",
+          "role": "inverse_sp135_none_html",
+          "sha256": "6f854f321ba7c388bd67ed3d3896d24a700c488136d191e7c973ed222fd3784c"
+        }
+      ],
+      "case_id": "SP135_NONE",
+      "detector_state_id": "NONE",
+      "duration_seconds": 5.474,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 108963.05798364029,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.Irradiance.xmp",
+        "sha256": "65e6777ff9638b71e0b721bb7db73ae8a8e8f8da8580ba6b21fde5938a635b36"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_NONE/CAMERA_MALUS_SP135_NONE.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 2,
+        "geometry_face_count": 2,
+        "geometry_triangle_count": 4,
+        "main_seed_hex": "0x662d13653643a",
+        "passes": 3,
+        "pixels_per_body": {
+          "SOURCE_POLARIZER_SP135_NONE_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 3,
+        "total_errors": 0
+      },
+      "source_state_id": "SP135"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5451588,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.Irradiance.xmp",
+          "role": "inverse_sp135_da000_irradiance_xmp",
+          "sha256": "4b5cb1c886722e7fa600e34a7ab86c5be92ee76ff869bad54662dbabffe3f260"
+        },
+        {
+          "file_size": 931950,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.hdr",
+          "role": "inverse_sp135_da000_hdr",
+          "sha256": "6cc76846288b4b7bfc4412df4bc2e8a63920ac71665cd585a0e0b1911eaa8856"
+        },
+        {
+          "file_size": 917524,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.xmp",
+          "role": "inverse_sp135_da000_camera_xmp",
+          "sha256": "ddd877fbaecf91727572527168bef3cf54b2a84f532881cea879812f268fafe9"
+        },
+        {
+          "file_size": 420089,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.png",
+          "role": "inverse_sp135_da000_png",
+          "sha256": "7b618eb335c2673c571f4b2a4fdf824fa0fc5223d1f680da94497d4cc3ab18ac"
+        },
+        {
+          "file_size": 1017042,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/INVERSE_CAMERA_MALUS_SP135_DA000.html",
+          "role": "inverse_sp135_da000_html",
+          "sha256": "d05bdeef3b8cd54a4b6265b51ddd429bfc1efe1dd06cb6b07d5950041a8a1f50"
+        }
+      ],
+      "case_id": "SP135_DA000",
+      "detector_state_id": "DA000",
+      "duration_seconds": 10.591,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85983.62793523718,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.Irradiance.xmp",
+        "sha256": "4b5cb1c886722e7fa600e34a7ab86c5be92ee76ff869bad54662dbabffe3f260"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA000/CAMERA_MALUS_SP135_DA000.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d136a8c1ac",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_SP135_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP135"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 7426802,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.Irradiance.xmp",
+          "role": "inverse_sp135_da045_irradiance_xmp",
+          "sha256": "dcd363261de2143e90d30cc5a3393cb73f20bb49c05a2a533b77fe34189ec8dc"
+        },
+        {
+          "file_size": 967135,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.hdr",
+          "role": "inverse_sp135_da045_hdr",
+          "sha256": "99c4b76216844e1f1019b14379b7b8378006f151764c09957e02436caafd31fe"
+        },
+        {
+          "file_size": 1219764,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.xmp",
+          "role": "inverse_sp135_da045_camera_xmp",
+          "sha256": "95879e813b6fa02360811c5e96609d15501bd75536c776ebb09ccf54c9c28878"
+        },
+        {
+          "file_size": 557810,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.png",
+          "role": "inverse_sp135_da045_png",
+          "sha256": "e03f5a562e0c96bf93be58cf61e27fcd023639217b50c28bb3f101651da5a2a8"
+        },
+        {
+          "file_size": 1503555,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/INVERSE_CAMERA_MALUS_SP135_DA045.html",
+          "role": "inverse_sp135_da045_html",
+          "sha256": "72619ef846d88e1c52114f6a3c8f71a5b27539b9234194c00abfcea0217e7db7"
+        }
+      ],
+      "case_id": "SP135_DA045",
+      "detector_state_id": "DA045",
+      "duration_seconds": 10.577,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 109143.05782339575,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.Irradiance.xmp",
+        "sha256": "dcd363261de2143e90d30cc5a3393cb73f20bb49c05a2a533b77fe34189ec8dc"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA045/CAMERA_MALUS_SP135_DA045.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d1374a220f",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_SP135_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      },
+      "source_state_id": "SP135"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 5443227,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.Irradiance.xmp",
+          "role": "inverse_sp135_da090_irradiance_xmp",
+          "sha256": "652593e5599867a02396b379ed150f1c92433983daf186d0bf465ae0e3c1c668"
+        },
+        {
+          "file_size": 930831,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.hdr",
+          "role": "inverse_sp135_da090_hdr",
+          "sha256": "5290ed9ed99319ba343d7f551d54b8a11ccc44380486a9c95ccdcd15a9aef396"
+        },
+        {
+          "file_size": 918889,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.xmp",
+          "role": "inverse_sp135_da090_camera_xmp",
+          "sha256": "75d7541c48575120103665559bdb12e071fc19e533dd5660f54f90991d519d76"
+        },
+        {
+          "file_size": 419198,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.png",
+          "role": "inverse_sp135_da090_png",
+          "sha256": "6284378202a2e5737c3a2d7c7edefeed3d16cdef8d56dc7233427b4b1c094854"
+        },
+        {
+          "file_size": 1013775,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/INVERSE_CAMERA_MALUS_SP135_DA090.html",
+          "role": "inverse_sp135_da090_html",
+          "sha256": "3abb5ebd2e67acbe01d60a04c1593f3a51ef5896ab1d1d03796cf1af56151dab"
+        }
+      ],
+      "case_id": "SP135_DA090",
+      "detector_state_id": "DA090",
+      "duration_seconds": 10.599,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 85716.61086044088,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.Irradiance.xmp",
+        "sha256": "652593e5599867a02396b379ed150f1c92433983daf186d0bf465ae0e3c1c668"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA090/CAMERA_MALUS_SP135_DA090.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d137ec7bda",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_SP135_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP135"
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 840570,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.Irradiance.xmp",
+          "role": "inverse_sp135_da135_irradiance_xmp",
+          "sha256": "0741157d1503a84203859eb4052423bbf855289290d25f453c40c543b18f5c13"
+        },
+        {
+          "file_size": 22610,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.hdr",
+          "role": "inverse_sp135_da135_hdr",
+          "sha256": "1b3838789c9cef7dfb498a279fb60a3bd69af932d48aebab92ea31f8ff0ea7a8"
+        },
+        {
+          "file_size": 18890,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.xmp",
+          "role": "inverse_sp135_da135_camera_xmp",
+          "sha256": "a34599435d475db010f898e7f6a63ac28024312fa6c58c7f55f7293fc1548712"
+        },
+        {
+          "file_size": 8321,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.png",
+          "role": "inverse_sp135_da135_png",
+          "sha256": "cf4e7a78b81b6a3255f71f77b0fc3f6a03ec9374f10fedefcb591727340c473b"
+        },
+        {
+          "file_size": 31426,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/INVERSE_CAMERA_MALUS_SP135_DA135.html",
+          "role": "inverse_sp135_da135_html",
+          "sha256": "493f0879cdf9e15ca68338333d24ed33ab8abbe0ae351bc3221bceac3e87a17a"
+        }
+      ],
+      "case_id": "SP135_DA135",
+      "detector_state_id": "DA135",
+      "duration_seconds": 5.502,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 1.0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.Irradiance.xmp",
+        "sha256": "0741157d1503a84203859eb4052423bbf855289290d25f453c40c543b18f5c13"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_malus_v1/inverse_camera/SP135_DA135/CAMERA_MALUS_SP135_DA135.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 3,
+        "geometry_triangle_count": 6,
+        "main_seed_hex": "0x662d1388d9b56",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_SP135_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 4,
+        "total_errors": 0
+      },
+      "source_state_id": "SP135"
+    }
+  ],
+  "inverse_solver": {
+    "max_impacts": 20,
+    "number_of_gathering_rays_per_source": 1,
+    "stop_condition_passes": 3,
+    "threads": 1
+  },
+  "last_completed_stage": "camera_analyzer_axes_calibrated",
+  "resolved_geometry": {
+    "detector_analyzer_center_world_mm": [
+      174.95,
+      174.95,
+      247.41666232188135
+    ],
+    "source_axis_x_world": [
+      0.7071067811865476,
+      -0.7071067811865476,
+      0.0
+    ],
+    "source_axis_y_world": [
+      0.5,
+      0.5,
+      -0.7071067811865476
+    ],
+    "source_center_world_mm": [
+      0.0,
+      0.0,
+      -4.1529165173415095e-07
+    ],
+    "source_cosine_exponent": 70.87687267912754,
+    "source_emission_axis_world": [
+      0.5,
+      0.5,
+      0.7071067811865476
+    ],
+    "source_polarizer_center_world_mm": [
+      2.5,
+      2.5,
+      3.535533490641086
+    ],
+    "stokes_monitor_center_world_mm": [
+      25.0,
+      25.0,
+      35.355338644035726
+    ]
+  },
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "solver_python": "3.13.13",
+    "viewer_python": "C:\\Program Files\\ANSYS Inc\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\python.exe"
+  },
+  "source_geometry": {
+    "half_power_half_angle_deg": 8.0,
+    "radiant_flux_w": 1.0,
+    "source_plane_distance_mm": 350.0,
+    "source_plane_size_mm": [
+      120.0,
+      100.0
+    ],
+    "source_polarizer_distance_mm": 345.0,
+    "source_polarizer_size_mm": [
+      160.0,
+      140.0
+    ],
+    "stokes_monitor_distance_mm": 300.0,
+    "stokes_monitor_samples": [
+      64,
+      64
+    ],
+    "stokes_monitor_size_mm": [
+      160.0,
+      140.0
+    ],
+    "total_emission_angle_deg": 30.0,
+    "wavelength_nm": 500.0
+  },
+  "source_states": [
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_x_polarizer",
+      "plugin_label_deg": 0,
+      "state_id": "SP000"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "plugin_label_deg": 45,
+      "state_id": "SP045"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_y_polarizer",
+      "plugin_label_deg": 90,
+      "state_id": "SP090"
+    },
+    {
+      "mapping_rotation_deg": 90.0,
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "plugin_label_deg": 135,
+      "state_id": "SP135"
+    }
+  ],
+  "source_stokes_extraction": {
+    "return_code": 0,
+    "stderr": ""
+  }
+}

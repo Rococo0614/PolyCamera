@@ -1,0 +1,296 @@
+{
+  "artifacts": [
+    {
+      "file_size": 214712,
+      "path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/045_light_TT03_stair_plastic_ring/TARGET_3D.rawxm3",
+      "role": "target_3d_irradiance_raw_hdf5",
+      "sha256": "f6f3331c1b4d3aa095a889b63fb8fb995797f1bf5b7cbd33c93d2974ac2bc57d"
+    },
+    {
+      "file_size": 3259,
+      "path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/045_light_TT03_stair_plastic_ring/TARGET_3D.xm3",
+      "role": "target_3d_irradiance_raw",
+      "sha256": "840a0880c80c639c8919afe56c3c21e0d5bba208a3c6b4914668c2fa0cfbf86e"
+    },
+    {
+      "file_size": 3849,
+      "path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/045_light_TT03_stair_plastic_ring/TARGET_3D.txt",
+      "role": "target_3d_irradiance_text_export",
+      "sha256": "d2bc7d9668724cf0433a8c10a5b1ab2e95402408541c0f4c8d56c36eaa3b597d"
+    },
+    {
+      "file_size": 45041,
+      "path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/045_light_TT03_stair_plastic_ring/solver_report.html",
+      "role": "solver_html_report",
+      "sha256": "fd5935bd7fac0b3f0c1423c19e8df3d26738d6770ad0d53fa547b6ddfca4e66f"
+    }
+  ],
+  "attempt": 1,
+  "axes": {
+    "camera_profile_id": "CAMERA_BASELINE",
+    "case_matrix_id": "V7_L0_RELATIVE_LIGHTING",
+    "light_state_id": "RING_BASELINE",
+    "material_id": "MAT_PLASTIC_MATTE_20",
+    "target_geometry_id": "near_stair_90x50x40",
+    "turntable_station_id": "TT03"
+  },
+  "camera_proxy_metrics": {
+    "blocked_centroid_ray_count": 0,
+    "field_margin_percent": {
+      "bottom": 11.766684475681787,
+      "left": 15.965083220058355,
+      "right": 18.0076898898973,
+      "top": 35.49773726152234
+    },
+    "front_facing_triangle_count": 30,
+    "minimum_field_margin_percent": 11.766684475681787,
+    "occluded_projected_fraction": 0.0,
+    "projected_area_weight_mm2": 4567.927872742449,
+    "projected_bounds_on_measurement_plane_mm": [
+      -47.40383209110272,
+      -44.550158918609675,
+      44.55888952135104,
+      16.89830193428228
+    ],
+    "projection_model": "nominal_lens_front_pinhole_proxy_not_calibrated_camera",
+    "sensor_fill_fraction": 0.3481983991135314
+  },
+  "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+  "case_index": 45,
+  "claim_boundary": [
+    "The 80 cases use procedural targets without released specimen-fixture or cable geometry.",
+    "The fixed-versus-rotating context is a triangle-verified partition of the authoritative v7 STEP tessellation; it is suitable for provisional pose-dependent screening, not manufacturing release.",
+    "Camera-like metrics use the nominal lens-front datum as a pinhole proxy and the registered Mode A field plane. They are not calibrated camera-image predictions.",
+    "Every light state is normalized to 1 W at 555 nm. Ring-versus-spot results are relative geometry screens, not hardware radiometry.",
+    "The material-response metric is total target reflected power relative to the paired matte-plastic case, not camera return.",
+    "Procedural targets are lifted 0.1 mm from the load-plate contact plane to avoid a coplanar numerical interface; this is not a physical fixture gap.",
+    "Procedural targets must pass a zero-boundary, consistently oriented 2-manifold check. Speos volume-dielectric ray-crossing errors remain numerical-only and are capped separately with an error-power gate.",
+    "Fixture/cable occlusion acceptance, absolute irradiance, exposure, CNR, MTF, polarization, and deployment light-count claims remain blocked."
+  ],
+  "context_import": {
+    "body_count": 1,
+    "bounds_mm": [
+      -358.25,
+      -358.25,
+      -188.0,
+      358.25,
+      358.25,
+      378.0
+    ],
+    "face_count": 1,
+    "triangle_count": 412722
+  },
+  "date": "2026-12-16",
+  "duration_seconds": 8.726,
+  "execution_status": "completed",
+  "input_sha256": {
+    "acquisition_contract": "319b114fb321ebb5fface584ed1f4e7c4929c2413f9b1980024468dbdfc867fa",
+    "component_step_exporter": "f105c78a535f17fa10e5d5c2e4d12d9c709a50d996a5a9c9d04ab3bf7dd32beb",
+    "config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "full_context_exporter": "a5b6a426a0d6a17b08056b99d72f72e2c6e8d5bca27e8344ebc19040e8f73af8",
+    "load_fasteners_step": "9c1a80f8f24a433102ed1c2091641e1a062dad30d2404e5b0127e4c6e3453bbc",
+    "load_plate_step": "3eee8db705288b0054fc1998bb43005dbf9144e455667d2a3c9cc966abfd49cd",
+    "locators_step": "b8a92328c088f55bac8c15b211ccec7142c3200e3a58bc32f86afe43c6cfbc86",
+    "matrix_v1": "9c0073bd086ecbf7eb0a708ef1700642086dc0dd5de772596441a9d9dd2bc6c9",
+    "matrix_v2": "7a61ce724debe14a4044711ba80dc6c555d37c86fcb70334c40033c1ee210b63",
+    "optical_baseline_v1": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "optical_baseline_v2": "58bc01bc8b1c44f073152822cae387a120ff6c0d1840c24be8d150d3ab96074f",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "partition_script": "5eed5bc11d1524fa8c50c32c88792afa4cdcc02613a894bd4821d36fc0a76b7a",
+    "runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "v7_assembly_report": "da0d1c0f43616b7810dd8f24d438d51e5e2665314b871d2c8f2742fcdab4e054",
+    "v7_authoritative_step": "93eb46faf2bf4164137ba9861c61b3a61b7552fddf948407ef752b9f2fbcb979",
+    "v7_manifest": "20f3b09679ada4aa29b0758c80528c9510c6bb6accc23a85fd87010517b00475",
+    "v7_step_verification": "d2b2bfd526ba564963a91b68b79625daf18c528765881984561d593b7797d58a",
+    "xm3_text_exporter": "afbd0169ada604d328e7301c84d5a11dc7bad06102b66ab65e1ef114891960d7",
+    "zaber_source_part": "e153e555f6fe7f3c7d8b4ab6a3a02bb59f73c05c8b8a6477b0cbb592eda3cb5a",
+    "zaber_top_exporter": "c902c8878bc30a1882c16780ab691d8be6eee3ffe0faa99f65e2ac2877d853e2"
+  },
+  "numerical_gates": [
+    {
+      "comparator": "eq",
+      "gate": "emitted_rays",
+      "observed": 100000,
+      "status": "passed",
+      "threshold": 100000
+    },
+    {
+      "comparator": "lte",
+      "gate": "total_errors",
+      "observed": 0,
+      "status": "passed",
+      "threshold": 100
+    },
+    {
+      "comparator": "lte",
+      "gate": "error_fraction",
+      "observed": 0.0,
+      "status": "passed",
+      "threshold": 0.001
+    },
+    {
+      "comparator": "lte",
+      "gate": "error_power_w",
+      "observed": 0.0,
+      "status": "passed",
+      "threshold": 0.001
+    },
+    {
+      "comparator": "lte",
+      "gate": "stopped_by_max_impacts",
+      "observed": 0,
+      "status": "passed",
+      "threshold": 1000
+    },
+    {
+      "comparator": "lte",
+      "gate": "volume_body_not_closed_errors",
+      "observed": 0,
+      "status": "passed",
+      "threshold": 25
+    },
+    {
+      "comparator": "lte",
+      "gate": "stopped_power_w",
+      "observed": 0.0,
+      "status": "passed",
+      "threshold": 0.01
+    },
+    {
+      "comparator": "close",
+      "gate": "generated_power_w",
+      "observed": 1.0,
+      "status": "passed",
+      "threshold": 1.0
+    },
+    {
+      "comparator": "close",
+      "gate": "source_emitted_power_w",
+      "observed": 1.0,
+      "status": "passed",
+      "threshold": 1.0
+    },
+    {
+      "comparator": "lte",
+      "gate": "power_balance_absolute_error_w",
+      "observed": 0.0,
+      "status": "passed",
+      "threshold": 0.0001
+    },
+    {
+      "comparator": "gte",
+      "gate": "target_sample_count",
+      "observed": 90,
+      "status": "passed",
+      "threshold": 1
+    },
+    {
+      "comparator": "gte",
+      "gate": "positive_target_sample_count",
+      "observed": 47,
+      "status": "passed",
+      "threshold": 1
+    },
+    {
+      "comparator": "eq",
+      "gate": "all_errors_are_predeclared_classes",
+      "observed": true,
+      "status": "passed",
+      "threshold": true
+    }
+  ],
+  "numerical_quality_status": "passed",
+  "pose": {
+    "commanded_angle_deg": 135.0,
+    "turntable_station_id": "TT03"
+  },
+  "relative_material_pairing_status": "passed",
+  "relative_material_reference_case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE__CAMERA_BASELINE",
+  "relative_material_response": 1.0,
+  "run_id": "v7-l0-matrix-v1-attempt-1-case-045",
+  "screening_gate_status": "not_evaluated",
+  "screening_gates": [
+    {
+      "gate": "maximum_occluded_projected_fraction",
+      "status": "not_evaluated",
+      "threshold": null
+    },
+    {
+      "gate": "minimum_normalized_coverage",
+      "status": "not_evaluated",
+      "threshold": null
+    },
+    {
+      "gate": "uniformity_cv_maximum",
+      "status": "not_evaluated",
+      "threshold": null
+    },
+    {
+      "gate": "relative_material_response_range",
+      "status": "not_evaluated",
+      "threshold": null
+    }
+  ],
+  "solver_job_state": "FINISHED",
+  "solver_report": {
+    "absorbed_power_w": 0.549142,
+    "emitted_rays": 100000,
+    "error_power_w": 0.0,
+    "generated_power_w": 1.0,
+    "geometry_body_count": 3,
+    "geometry_face_count": 14,
+    "geometry_triangle_count": 412922,
+    "main_seed_hex": "0x662c2e73c40f9",
+    "radiated_power_w": 0.450858,
+    "source_count": 1,
+    "source_emitted_power_w": 1.0,
+    "stopped_by_max_impacts": 0,
+    "stopped_power_w": 0.0,
+    "total_errors": 0,
+    "two_d_tangency_errors": 0,
+    "volume_body_not_closed_errors": 0
+  },
+  "target_irradiance": {
+    "normalized_irradiance_mean_w_m2_per_source_w": 0.7423223333333333,
+    "normalized_irradiance_p10_p50_p90_w_m2_per_source_w": [
+      0.0,
+      0.036,
+      2.0160670000000005
+    ],
+    "normalized_uniformity_cv": 1.2403813907632117,
+    "positive_sample_count": 47,
+    "sample_count": 90,
+    "target_absorbed_power_w_per_source_w": 0.010192966076040177,
+    "target_reflected_power_w_per_source_w": 0.002548239587759879,
+    "target_transmitted_power_w_per_source_w": 0.0,
+    "text_columns": [
+      "x",
+      "y",
+      "z",
+      "Irradiance",
+      "Reflection (Radiometric)",
+      "Transmission (Radiometric)",
+      "Absorption (Radiometric)"
+    ]
+  },
+  "target_mesh": {
+    "bounds_mm": [
+      -49.497474670410156,
+      -49.497474670410156,
+      -39.900001525878906,
+      49.497474670410156,
+      49.497474670410156,
+      0.10000000149011612
+    ],
+    "closed_mesh_topology": {
+      "boundary_edge_count": 0,
+      "edge_count": 108,
+      "nonmanifold_edge_count": 0,
+      "orientation_error_count": 0,
+      "vertex_count": 38
+    },
+    "face_count": 12,
+    "triangle_count": 72,
+    "vertex_count": 90
+  }
+}

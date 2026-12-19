@@ -1,0 +1,520 @@
+{
+  "array_layout": "maps_w_m2[detector_state, source_feature, pixel_y, pixel_x]",
+  "detector_state_ids_canonical_order": [
+    "NONE",
+    "DA000",
+    "DA045",
+    "DA090",
+    "DA135"
+  ],
+  "expected_native_layer_name_set": [
+    "SOURCE_SPOT_0_POLARIZED",
+    "SOURCE_SPOT_90_POLARIZED"
+  ],
+  "files": [
+    {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "canonical_layers": [
+        {
+          "integrated_flux_w": 1.129536865724532e-05,
+          "integration_native_difference_w": -3.3881317890172014e-21,
+          "maximum_w_m2": 72.83329772949219,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 0,
+          "native_layer_name": "SOURCE_SPOT_0_POLARIZED",
+          "native_radiometric_flux_w": 1.1295368657245323e-05,
+          "nonzero_pixel_count": 1398,
+          "source_feature_name": "SOURCE_SPOT_0_POLARIZED",
+          "source_index": 0
+        },
+        {
+          "integrated_flux_w": 1.1140928814083706e-05,
+          "integration_native_difference_w": 0.0,
+          "maximum_w_m2": 69.24845123291016,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 1,
+          "native_layer_name": "SOURCE_SPOT_90_POLARIZED",
+          "native_radiometric_flux_w": 1.1140928814083706e-05,
+          "nonzero_pixel_count": 1423,
+          "source_feature_name": "SOURCE_SPOT_90_POLARIZED",
+          "source_index": 1
+        }
+      ],
+      "detector_state_id": "NONE",
+      "file_size": 876720,
+      "is_irradiance": true,
+      "is_radiometric": false,
+      "layer_count": 2,
+      "measure_type": 0,
+      "native_flux_accessor": "GetRadiometricFlux",
+      "observed_layer_names_in_native_order": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_anchor_v1\\cases\\NONE\\camera.Irradiance.xmp",
+      "pixel_area_m2": 1.9044000000000002e-10,
+      "pixel_dimensions_x_y": [
+        612,
+        512
+      ],
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "sensor_type": 3,
+      "separation_mode": "Source",
+      "separation_mode_code": 1,
+      "sha256": "dc06aca880239146961abb2aee79190bc152c0f3ff9ca562efe6d07b22c7e724",
+      "state_index": 0
+    },
+    {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "canonical_layers": [
+        {
+          "integrated_flux_w": 1.1017869422626007e-05,
+          "integration_native_difference_w": -1.6940658945086007e-21,
+          "maximum_w_m2": 70.7667007446289,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 0,
+          "native_layer_name": "SOURCE_SPOT_0_POLARIZED",
+          "native_radiometric_flux_w": 1.1017869422626008e-05,
+          "nonzero_pixel_count": 1388,
+          "source_feature_name": "SOURCE_SPOT_0_POLARIZED",
+          "source_index": 0
+        },
+        {
+          "integrated_flux_w": 1.0981709057068433e-05,
+          "integration_native_difference_w": 1.6940658945086007e-21,
+          "maximum_w_m2": 69.63231658935547,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 1,
+          "native_layer_name": "SOURCE_SPOT_90_POLARIZED",
+          "native_radiometric_flux_w": 1.0981709057068431e-05,
+          "nonzero_pixel_count": 1422,
+          "source_feature_name": "SOURCE_SPOT_90_POLARIZED",
+          "source_index": 1
+        }
+      ],
+      "detector_state_id": "DA000",
+      "file_size": 988520,
+      "is_irradiance": true,
+      "is_radiometric": false,
+      "layer_count": 2,
+      "measure_type": 0,
+      "native_flux_accessor": "GetRadiometricFlux",
+      "observed_layer_names_in_native_order": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_anchor_v1\\cases\\DA000\\camera.Irradiance.xmp",
+      "pixel_area_m2": 1.9044000000000002e-10,
+      "pixel_dimensions_x_y": [
+        612,
+        512
+      ],
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "sensor_type": 3,
+      "separation_mode": "Source",
+      "separation_mode_code": 1,
+      "sha256": "a2c8c7f76eb4e9cd9b99412ffe287577566a2b7375d393ac65b63f5da6654231",
+      "state_index": 1
+    },
+    {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "canonical_layers": [
+        {
+          "integrated_flux_w": 6.2429768825901405e-06,
+          "integration_native_difference_w": -8.470329472543003e-22,
+          "maximum_w_m2": 48.64505386352539,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 0,
+          "native_layer_name": "SOURCE_SPOT_0_POLARIZED",
+          "native_radiometric_flux_w": 6.242976882590141e-06,
+          "nonzero_pixel_count": 1369,
+          "source_feature_name": "SOURCE_SPOT_0_POLARIZED",
+          "source_index": 0
+        },
+        {
+          "integrated_flux_w": 4.980355124138541e-06,
+          "integration_native_difference_w": 0.0,
+          "maximum_w_m2": 41.11741256713867,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 1,
+          "native_layer_name": "SOURCE_SPOT_90_POLARIZED",
+          "native_radiometric_flux_w": 4.980355124138541e-06,
+          "nonzero_pixel_count": 1331,
+          "source_feature_name": "SOURCE_SPOT_90_POLARIZED",
+          "source_index": 1
+        }
+      ],
+      "detector_state_id": "DA045",
+      "file_size": 984410,
+      "is_irradiance": true,
+      "is_radiometric": false,
+      "layer_count": 2,
+      "measure_type": 0,
+      "native_flux_accessor": "GetRadiometricFlux",
+      "observed_layer_names_in_native_order": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_anchor_v1\\cases\\DA045\\camera.Irradiance.xmp",
+      "pixel_area_m2": 1.9044000000000002e-10,
+      "pixel_dimensions_x_y": [
+        612,
+        512
+      ],
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "sensor_type": 3,
+      "separation_mode": "Source",
+      "separation_mode_code": 1,
+      "sha256": "5c04772fb5a48dc97546753e1845dac384675a1058d4a9d06a02349de5db22c5",
+      "state_index": 2
+    },
+    {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "canonical_layers": [
+        {
+          "integrated_flux_w": 1.6423422982454845e-07,
+          "integration_native_difference_w": -2.9116757561866574e-22,
+          "maximum_w_m2": 5.989237308502197,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 0,
+          "native_layer_name": "SOURCE_SPOT_0_POLARIZED",
+          "native_radiometric_flux_w": 1.6423422982454875e-07,
+          "nonzero_pixel_count": 686,
+          "source_feature_name": "SOURCE_SPOT_0_POLARIZED",
+          "source_index": 0
+        },
+        {
+          "integrated_flux_w": 1.5242754894069133e-07,
+          "integration_native_difference_w": -3.441071348220595e-22,
+          "maximum_w_m2": 4.930675506591797,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 1,
+          "native_layer_name": "SOURCE_SPOT_90_POLARIZED",
+          "native_radiometric_flux_w": 1.5242754894069168e-07,
+          "nonzero_pixel_count": 687,
+          "source_feature_name": "SOURCE_SPOT_90_POLARIZED",
+          "source_index": 1
+        }
+      ],
+      "detector_state_id": "DA090",
+      "file_size": 935766,
+      "is_irradiance": true,
+      "is_radiometric": false,
+      "layer_count": 2,
+      "measure_type": 0,
+      "native_flux_accessor": "GetRadiometricFlux",
+      "observed_layer_names_in_native_order": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_anchor_v1\\cases\\DA090\\camera.Irradiance.xmp",
+      "pixel_area_m2": 1.9044000000000002e-10,
+      "pixel_dimensions_x_y": [
+        612,
+        512
+      ],
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "sensor_type": 3,
+      "separation_mode": "Source",
+      "separation_mode_code": 1,
+      "sha256": "af3a499be9bbe207c9af5ee5160be782a1e87f0b82599cbf7883bf7dcfc67aa9",
+      "state_index": 3
+    },
+    {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "canonical_layers": [
+        {
+          "integrated_flux_w": 5.020023699287199e-06,
+          "integration_native_difference_w": -8.470329472543003e-22,
+          "maximum_w_m2": 42.75171661376953,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 0,
+          "native_layer_name": "SOURCE_SPOT_0_POLARIZED",
+          "native_radiometric_flux_w": 5.0200236992872e-06,
+          "nonzero_pixel_count": 1331,
+          "source_feature_name": "SOURCE_SPOT_0_POLARIZED",
+          "source_index": 0
+        },
+        {
+          "integrated_flux_w": 6.156647758923919e-06,
+          "integration_native_difference_w": 0.0,
+          "maximum_w_m2": 47.216915130615234,
+          "minimum_w_m2": 0.0,
+          "native_layer_index": 1,
+          "native_layer_name": "SOURCE_SPOT_90_POLARIZED",
+          "native_radiometric_flux_w": 6.156647758923919e-06,
+          "nonzero_pixel_count": 1371,
+          "source_feature_name": "SOURCE_SPOT_90_POLARIZED",
+          "source_index": 1
+        }
+      ],
+      "detector_state_id": "DA135",
+      "file_size": 984264,
+      "is_irradiance": true,
+      "is_radiometric": false,
+      "layer_count": 2,
+      "measure_type": 0,
+      "native_flux_accessor": "GetRadiometricFlux",
+      "observed_layer_names_in_native_order": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_anchor_v1\\cases\\DA135\\camera.Irradiance.xmp",
+      "pixel_area_m2": 1.9044000000000002e-10,
+      "pixel_dimensions_x_y": [
+        612,
+        512
+      ],
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "sensor_type": 3,
+      "separation_mode": "Source",
+      "separation_mode_code": 1,
+      "sha256": "3db1bd9b0e3c1eb0f9cbda32ade24de154f410490e00a1c8b140970b6a7dd79e",
+      "state_index": 4
+    }
+  ],
+  "hash_convention": {
+    "algorithm": "sha256",
+    "other_files": "raw bytes",
+    "recognized_text_suffixes": [
+      ".csv",
+      ".html",
+      ".json",
+      ".md",
+      ".ps1",
+      ".py",
+      ".svg",
+      ".txt"
+    ],
+    "text_newline_normalization": "CRLF and CR converted to LF"
+  },
+  "input_sha256_by_detector_state": {
+    "DA000": "a2c8c7f76eb4e9cd9b99412ffe287577566a2b7375d393ac65b63f5da6654231",
+    "DA045": "5c04772fb5a48dc97546753e1845dac384675a1058d4a9d06a02349de5db22c5",
+    "DA090": "af3a499be9bbe207c9af5ee5160be782a1e87f0b82599cbf7883bf7dcfc67aa9",
+    "DA135": "3db1bd9b0e3c1eb0f9cbda32ade24de154f410490e00a1c8b140970b6a7dd79e",
+    "NONE": "dc06aca880239146961abb2aee79190bc152c0f3ff9ca562efe6d07b22c7e724"
+  },
+  "integration_tolerance": {
+    "absolute_w": 1e-15,
+    "relative": 1e-06
+  },
+  "native_xmp_to_camera_raster_transform": "horizontal_flip",
+  "npz": {
+    "allow_pickle_required": false,
+    "field_names": [
+      "detector_state_ids",
+      "source_feature_names",
+      "native_layer_names",
+      "maps_w_m2",
+      "bounds_mm",
+      "pixel_size_mm",
+      "integrated_flux_w",
+      "native_radiometric_flux_w",
+      "separation_modes",
+      "source_paths"
+    ],
+    "file_size": 69331,
+    "path": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\hardware\\simulation\\speos\\results\\v7_camera_source_layer_anchor_v1\\camera_source_layer_stack_float32.npz",
+    "schema": {
+      "bounds_mm": {
+        "axes": [
+          "detector_state",
+          "source_feature",
+          "x_min_x_max_y_min_y_max"
+        ],
+        "dtype": "float64",
+        "shape": [
+          5,
+          2,
+          4
+        ]
+      },
+      "detector_state_ids": {
+        "axes": [
+          "detector_state"
+        ],
+        "dtype": "<U5",
+        "shape": [
+          5
+        ]
+      },
+      "integrated_flux_w": {
+        "axes": [
+          "detector_state",
+          "source_feature"
+        ],
+        "dtype": "float64",
+        "shape": [
+          5,
+          2
+        ]
+      },
+      "maps_w_m2": {
+        "axes": [
+          "detector_state",
+          "source_feature",
+          "pixel_y",
+          "pixel_x"
+        ],
+        "dtype": "float32",
+        "shape": [
+          5,
+          2,
+          512,
+          612
+        ]
+      },
+      "native_layer_names": {
+        "axes": [
+          "detector_state",
+          "source_feature"
+        ],
+        "dtype": "<U24",
+        "shape": [
+          5,
+          2
+        ]
+      },
+      "native_radiometric_flux_w": {
+        "axes": [
+          "detector_state",
+          "source_feature"
+        ],
+        "dtype": "float64",
+        "shape": [
+          5,
+          2
+        ]
+      },
+      "pixel_size_mm": {
+        "axes": [
+          "detector_state",
+          "source_feature",
+          "x_y"
+        ],
+        "dtype": "float64",
+        "shape": [
+          5,
+          2,
+          2
+        ]
+      },
+      "separation_modes": {
+        "axes": [
+          "detector_state"
+        ],
+        "dtype": "<U6",
+        "shape": [
+          5
+        ]
+      },
+      "source_feature_names": {
+        "axes": [
+          "source_feature"
+        ],
+        "dtype": "<U24",
+        "shape": [
+          2
+        ]
+      },
+      "source_paths": {
+        "axes": [
+          "detector_state"
+        ],
+        "dtype": "<U134",
+        "shape": [
+          5
+        ]
+      }
+    },
+    "sha256": "dcbcbfb22f9f20a0f782cd01d96d4a73c18641fbedc5247362dae85a9a8b562b"
+  },
+  "observed_is_radiometric_by_detector_state": {
+    "DA000": false,
+    "DA045": false,
+    "DA090": false,
+    "DA135": false,
+    "NONE": false
+  },
+  "observed_native_layer_order_by_detector_state": {
+    "DA000": [
+      "SOURCE_SPOT_0_POLARIZED",
+      "SOURCE_SPOT_90_POLARIZED"
+    ],
+    "DA045": [
+      "SOURCE_SPOT_0_POLARIZED",
+      "SOURCE_SPOT_90_POLARIZED"
+    ],
+    "DA090": [
+      "SOURCE_SPOT_0_POLARIZED",
+      "SOURCE_SPOT_90_POLARIZED"
+    ],
+    "DA135": [
+      "SOURCE_SPOT_0_POLARIZED",
+      "SOURCE_SPOT_90_POLARIZED"
+    ],
+    "NONE": [
+      "SOURCE_SPOT_0_POLARIZED",
+      "SOURCE_SPOT_90_POLARIZED"
+    ]
+  },
+  "output_sha256": {
+    "npz": "dcbcbfb22f9f20a0f782cd01d96d4a73c18641fbedc5247362dae85a9a8b562b"
+  },
+  "quantity": "camera sensor-plane irradiance",
+  "schema_version": 1,
+  "software": {
+    "architecture_bits": 64,
+    "python": "3.10.19",
+    "python_executable": "C:\\Program Files\\ANSYS Inc\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\python.exe",
+    "python_implementation": "CPython",
+    "viewer_directory": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\Viewers"
+  },
+  "source_feature_names_canonical_order": [
+    "SOURCE_SPOT_0_POLARIZED",
+    "SOURCE_SPOT_90_POLARIZED"
+  ],
+  "status": "passed",
+  "units": "W/m^2"
+}

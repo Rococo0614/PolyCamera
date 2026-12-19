@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "contract_id": "polycamera_v7_mode_a_acquisition_contract_v1",
+  "status": "simulation_contract_not_hardware_release",
+  "mode_id": "MODE_A_NEARFIELD_AUTOMATED_INDEXING",
+  "scope": {
+    "camera_motion": "fixed",
+    "specimen_motion": "eight_turntable_stations",
+    "pose_axis": "turntable_station_id",
+    "illumination_axis": "light_state_id",
+    "camera_axis": "camera_profile_id",
+    "key_rule": "pose, illumination, and camera settings are independent axes"
+  },
+  "control_architecture": {
+    "logical_orchestrator": "host_pc",
+    "stage_controller": "zaber_x_rst120ak_de50_integrated_controller",
+    "stage_transport": "x_usbdc_zaber_ascii_or_motion_library",
+    "camera_transport": "gige_poe_lucid_sdk",
+    "camera_trigger_baseline": "software_trigger",
+    "light_transport": null,
+    "dedicated_master_controller": "deferred_until_simulation_and_timing_gates",
+    "personnel_safety": "independent_qualified_safety_release_required"
+  },
+  "controller_selection_gate": {
+    "keep_host_pc_baseline_if": [
+      "measured_host_timing_meets_algorithm_budget",
+      "light_controllers_have_host_accessible_interfaces",
+      "one_requested_capture_maps_to_exactly_one_frame",
+      "faults_leave_motion_and_trigger_inhibited"
+    ],
+    "add_plc_mcu_or_trigger_controller_if": [
+      "required_trigger_or_light_jitter_is_tighter_than_measured_host_path",
+      "multiple_light_channels_require_deterministic_hardware_edges",
+      "vendor_light_interfaces_are_only_discrete_24v_io",
+      "standalone_or_production_operation_is_required"
+    ],
+    "never_delegate_to_normal_control_only": [
+      "personnel_safety",
+      "emergency_power_removal",
+      "protective_guard_interlock"
+    ]
+  },
+  "turntable_poses": [
+    {"turntable_station_id": "TT00", "commanded_angle_deg": 0.0},
+    {"turntable_station_id": "TT01", "commanded_angle_deg": 45.0},
+    {"turntable_station_id": "TT02", "commanded_angle_deg": 90.0},
+    {"turntable_station_id": "TT03", "commanded_angle_deg": 135.0},
+    {"turntable_station_id": "TT04", "commanded_angle_deg": 180.0},
+    {"turntable_station_id": "TT05", "commanded_angle_deg": 225.0},
+    {"turntable_station_id": "TT06", "commanded_angle_deg": 270.0},
+    {"turntable_station_id": "TT07", "commanded_angle_deg": 315.0}
+  ],
+  "light_state_templates": [
+    {
+      "light_state_id": "LIGHTS_OFF",
+      "intended_role": "dark_and_ambient_characterization",
+      "ring_enabled": false,
+      "spot_channel_ids": [],
+      "command_payload": null,
+      "release_state": "simulation_template"
+    },
+    {
+      "light_state_id": "RING_BASELINE",
+      "intended_role": "intensity_and_snr_baseline",
+      "ring_enabled": true,
+      "spot_channel_ids": [],
+      "command_payload": null,
+      "release_state": "simulation_template"
+    },
+    {
+      "light_state_id": "SPOT_PAIR_CANDIDATE",
+      "intended_role": "polarized_source_characterization_candidate",
+      "ring_enabled": false,
+      "spot_channel_ids": ["SPOT_0", "SPOT_1"],
+      "command_payload": null,
+      "release_state": "simulation_template"
+    },
+    {
+      "light_state_id": "ALGORITHM_SELECTED_SINGLE_STATE",
+      "intended_role": "single_exposure_geometry_candidate",
+      "ring_enabled": null,
+      "spot_channel_ids": null,
+      "command_payload": null,
+      "release_state": "algorithm_selection_required"
+    }
+  ],
+  "camera_profiles": [
+    {
+      "camera_profile_id": "CAMERA_BASELINE",
+      "pixel_format": null,
+      "exposure_us": null,
+      "gain_db": null,
+      "trigger_mode": "software",
+      "release_state": "simulation_template"
+    }
+  ],
+  "algorithm_plan_interface": {
+    "ordered_step_fields": [
+      "step_id",
+      "turntable_station_id",
+      "light_state_id",
+      "camera_profile_id",
+      "expected_frame_count"
+    ],
+    "algorithm_may_choose": [
+      "pose_subset",
+      "light_state_subset",
+      "camera_profile",
+      "step_order",
+      "retry_policy"
+    ],
+    "executor_must_not_infer": [
+      "light_state_from_turntable_station",
+      "camera_profile_from_light_state",
+      "eight_turntable_poses_as_same_view_illumination_frames"
+    ]
+  },
+  "protocol_candidates": [
+    {
+      "protocol_id": "SINGLE_STATE_PER_POSE",
+      "purpose": "deployment_geometry_candidate",
+      "pose_selection": "all_eight",
+      "light_state_selection": "algorithm_selected_one",
+      "camera_profile_id": "CAMERA_BASELINE",
+      "expected_frame_count": 8,
+      "release_state": "simulation_only"
+    },
+    {
+      "protocol_id": "LIGHT_ATTRIBUTION_SWEEP",
+      "purpose": "calibration_and_algorithm_selection_only",
+      "pose_selection": "algorithm_selected_subset",
+      "light_state_selection": "algorithm_selected_multiple",
+      "camera_profile_id": "CAMERA_BASELINE",
+      "expected_frame_count": null,
+      "release_state": "simulation_only"
+    }
+  ],
+  "executor_state_machine": [
+    "STARTUP",
+    "HOME",
+    "MOVE",
+    "WAIT_IDLE",
+    "CHECK_WARNING",
+    "SETTLE",
+    "APPLY_LIGHT_STATE",
+    "WAIT_LIGHT_STABLE",
+    "ARM_CAMERA",
+    "TRIGGER",
+    "WAIT_FRAME",
+    "VALIDATE_BINDING",
+    "NEXT_OR_FAULT"
+  ],
+  "trigger_guards": [
+    "safety_ok",
+    "stage_idle",
+    "stage_warning_clear",
+    "settling_complete",
+    "requested_light_state_confirmed",
+    "light_stable",
+    "camera_armed",
+    "previous_frame_accounted"
+  ],
+  "timing_budget": {
+    "stage_settle_ms": null,
+    "light_settle_ms": null,
+    "trigger_to_exposure_jitter_us_max": null,
+    "frame_timeout_ms": null,
+    "capture_cycle_ms_max": null
+  },
+  "required_frame_binding": [
+    "frame_id",
+    "mode_id",
+    "turntable_station_id",
+    "specimen_pose_id",
+    "commanded_angle_deg",
+    "reported_angle_deg",
+    "index_sequence_id",
+    "homing_cycle_id",
+    "light_state_id",
+    "camera_profile_id",
+    "camera_id",
+    "lens_id",
+    "calibration_id",
+    "acquisition_config_id"
+  ],
+  "unreleased_inputs": [
+    "light_controller_protocol_and_electrical_interface",
+    "per_channel_light_command_payload",
+    "camera_pixel_format_exposure_and_gain",
+    "stage_settle_time",
+    "light_settle_time",
+    "trigger_jitter_budget",
+    "deployment_light_state_count",
+    "minimum_valid_pose_count",
+    "fault_retry_policy"
+  ]
+}

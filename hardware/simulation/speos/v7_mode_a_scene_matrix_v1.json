@@ -1,0 +1,156 @@
+{
+  "matrix_id": "polycamera-v7-mode-a-speos-scene-matrix-v1",
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "engineering_status": "PLANNED DETERMINISTIC L0 CASE MATRIX - NO V7 SPEOS CASE HAS BEEN CONSTRUCTED OR RUN",
+  "claim_boundary": [
+    "The matrix defines deterministic case identities and transforms. It contains no solver result.",
+    "Every turntable station is a distinct specimen view. Light states remain an independent axis.",
+    "The geometry matrix is independent of absolute source power. The relative-lighting matrix uses normalized sources only.",
+    "Fixture, cable and tagged rotating-subassembly geometry are absent and must be added before occlusion acceptance."
+  ],
+  "baseline": {
+    "path": "hardware/simulation/speos/optical_baseline_v2.json",
+    "manifest_id": "polycamera-speos-optical-baseline-v2"
+  },
+  "acquisition_contract": {
+    "path": "hardware/control/acquisition_contract_v1.json",
+    "contract_id": "polycamera_v7_mode_a_acquisition_contract_v1"
+  },
+  "pose_transform_definition": {
+    "notation": "T_W_T maps turntable-frame homogeneous coordinates into W",
+    "rotation_axis_world": [0.0, 0.0, 1.0],
+    "rotation_origin_world_mm": [0.0, 0.0, -40.0],
+    "positive_angle_rule": "right_hand_about_positive_Z_T",
+    "matrix_length_unit": "mm",
+    "moving_scope": "procedural specimen target only until tagged rotating geometry and fixture are released"
+  },
+  "turntable_poses": [
+    {
+      "turntable_station_id": "TT00",
+      "commanded_angle_deg": 0.0,
+      "T_W_T": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    },
+    {
+      "turntable_station_id": "TT01",
+      "commanded_angle_deg": 45.0,
+      "T_W_T": [[0.707106781, -0.707106781, 0.0, 0.0], [0.707106781, 0.707106781, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    },
+    {
+      "turntable_station_id": "TT02",
+      "commanded_angle_deg": 90.0,
+      "T_W_T": [[0.0, -1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    },
+    {
+      "turntable_station_id": "TT03",
+      "commanded_angle_deg": 135.0,
+      "T_W_T": [[-0.707106781, -0.707106781, 0.0, 0.0], [0.707106781, -0.707106781, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    },
+    {
+      "turntable_station_id": "TT04",
+      "commanded_angle_deg": 180.0,
+      "T_W_T": [[-1.0, 0.0, 0.0, 0.0], [0.0, -1.0, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    },
+    {
+      "turntable_station_id": "TT05",
+      "commanded_angle_deg": 225.0,
+      "T_W_T": [[-0.707106781, 0.707106781, 0.0, 0.0], [-0.707106781, -0.707106781, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    },
+    {
+      "turntable_station_id": "TT06",
+      "commanded_angle_deg": 270.0,
+      "T_W_T": [[0.0, 1.0, 0.0, 0.0], [-1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    },
+    {
+      "turntable_station_id": "TT07",
+      "commanded_angle_deg": 315.0,
+      "T_W_T": [[0.707106781, 0.707106781, 0.0, 0.0], [-0.707106781, 0.707106781, 0.0, 0.0], [0.0, 0.0, 1.0, -40.0], [0.0, 0.0, 0.0, 1.0]]
+    }
+  ],
+  "axis_catalogs": {
+    "target_geometry_ids": ["near_sphere_80", "near_stair_90x50x40"],
+    "material_ids": ["MAT_PLASTIC_MATTE_20", "MAT_GLASS_NBK7_SMOOTH"],
+    "light_state_ids": ["RING_BASELINE", "SPOT_PAIR_CANDIDATE"],
+    "camera_profile_ids": ["CAMERA_BASELINE"]
+  },
+  "matrices": [
+    {
+      "case_matrix_id": "V7_L0_FOV_OCCLUSION",
+      "simulation_level": "L0_GEOMETRY_RELATIVE",
+      "purpose": "pose-dependent field-of-view and occlusion screen",
+      "axes": {
+        "turntable_station_id": ["TT00", "TT01", "TT02", "TT03", "TT04", "TT05", "TT06", "TT07"],
+        "target_geometry_id": ["near_sphere_80", "near_stair_90x50x40"],
+        "camera_profile_id": ["CAMERA_BASELINE"]
+      },
+      "fixed_assignments": {
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "light_state_id": "RING_BASELINE"
+      },
+      "expected_case_count": 16,
+      "output_metrics": [
+        "sensor_fill_fraction",
+        "field_margin_percent",
+        "occluded_projected_fraction"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "case_matrix_id": "V7_L0_RELATIVE_LIGHTING",
+      "simulation_level": "L0_GEOMETRY_RELATIVE",
+      "purpose": "normalized ring-versus-selected-spot-pair coverage comparison at every specimen pose",
+      "axes": {
+        "turntable_station_id": ["TT00", "TT01", "TT02", "TT03", "TT04", "TT05", "TT06", "TT07"],
+        "target_geometry_id": ["near_sphere_80", "near_stair_90x50x40"],
+        "material_id": ["MAT_PLASTIC_MATTE_20", "MAT_GLASS_NBK7_SMOOTH"],
+        "light_state_id": ["RING_BASELINE", "SPOT_PAIR_CANDIDATE"],
+        "camera_profile_id": ["CAMERA_BASELINE"]
+      },
+      "fixed_assignments": {},
+      "expected_case_count": 64,
+      "output_metrics": [
+        "normalized_irradiance_p10_p50_p90",
+        "normalized_uniformity_cv",
+        "relative_material_response",
+        "occluded_projected_fraction"
+      ],
+      "execution_status": "not_run"
+    }
+  ],
+  "case_identity": {
+    "key_order": [
+      "case_matrix_id",
+      "turntable_station_id",
+      "target_geometry_id",
+      "material_id",
+      "light_state_id",
+      "camera_profile_id"
+    ],
+    "separator": "__",
+    "rule": "Every expanded case key must be unique and retain all acquisition axes even when an assignment is fixed."
+  },
+  "screening_gates": {
+    "minimum_linear_field_margin_each_side_percent": 5.0,
+    "field_margin_scope": "procedural targets only; not the blocked full 120 x 80 mm volume",
+    "maximum_occluded_projected_fraction": null,
+    "minimum_normalized_coverage": null,
+    "gate_status": "field_margin_is_existing_screen_other_acceptance_thresholds_not_released"
+  },
+  "excluded_contract_light_states": [
+    {
+      "light_state_id": "LIGHTS_OFF",
+      "reason": "retained for physical dark and ambient characterization; no normalized illumination solve"
+    },
+    {
+      "light_state_id": "ALGORITHM_SELECTED_SINGLE_STATE",
+      "reason": "unresolved algorithm output cannot be expanded into a source binding"
+    }
+  ],
+  "execution": {
+    "scene_builder": null,
+    "geometry_partition_status": "blocked_until_fixed_and_rotating_body_partition_is_verified",
+    "fixture_status": "blocked",
+    "result_index": [],
+    "execution_status": "not_run"
+  }
+}

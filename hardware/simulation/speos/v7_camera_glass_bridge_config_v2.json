@@ -1,0 +1,27 @@
+{
+  "base_config": "hardware/simulation/speos/v7_camera_glass_bridge_config_v1.json",
+  "manifest_id": "polycamera-v7-camera-glass-bridge-config-v2",
+  "schema_version": 2,
+  "audit_id": "polycamera-v7-camera-glass-bridge-results-v2",
+  "engineering_status": "PROVISIONAL POLARIZED N-BK7 SENSORCAMERA BRIDGE WITH REVISED GATHERING BUDGET - NOT PRODUCTION DATASET EVIDENCE",
+  "claim_boundary": [
+    "This bridge combines the frozen TT03 context, procedural polished N-BK7 sphere, validated dual polarized spot state, provisional inverse SensorCamera, and calibrated physical detector-analyzer mapping for the first time.",
+    "Only TT03_S0_A135_S1_A045 is evaluated, with one no-analyzer baseline and raw detector states DA000, DA045, DA090 and DA135.",
+    "Canonical I0/I45/I90/I135 are assigned only through the passed independent inverse-camera Malus calibration; raw detector-state maps remain archived.",
+    "Version 1 completed all five 3-pass simulations with one gathering ray per source and passed integrated complementarity, but had zero four-analyzer pixel overlap and a 0.9850 linear-physicality violation fraction because the specular glass maps were severely undersampled.",
+    "Version 2 preregisters 16 gathering rays per source while preserving the version-1 physical acceptance gates. This is a sampling-budget correction, not a relaxation of the failed pixel-level gate.",
+    "The camera remains a field-matched pinhole proxy without a physical lens prescription, real PHX050S-QC response, noise, MTF, exposure calibration or measured source Stokes.",
+    "A pass establishes a viable polarized-glass camera signal and analyzer complementarity for this bridge state. It does not establish final Monte Carlo convergence or authorize the full 16-state production run."
+  ],
+  "dependencies": {
+    "preflight_config_v1": "hardware/simulation/speos/v7_camera_glass_bridge_config_v1.json",
+    "preflight_audit_v1": "hardware/simulation/speos/v7_camera_glass_bridge_results_v1.json"
+  },
+  "solver": {
+    "number_of_gathering_rays_per_source": 16
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_glass_bridge_results_v2.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_glass_bridge_v2"
+  }
+}

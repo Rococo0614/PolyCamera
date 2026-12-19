@@ -1,0 +1,49 @@
+{
+  "failures": [],
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "independent_geometry_validation": {
+    "boundary_non_front_facing_shading_normal_pixel_count": 47,
+    "boundary_rule_difference_pixel_count": 0,
+    "brute_force_context_bvh_mismatch_count": 0,
+    "brute_force_context_sample_count": 17,
+    "geometry_boundary_pixel_count": 1008,
+    "independent_context_occluded_pixel_count": 0,
+    "independent_convex_depth_max_abs_error_m": 1.4217880373035285e-07,
+    "independent_convex_mask_difference_pixel_count": 0,
+    "independent_shading_normal_component_max_abs_error": 2.9802270984369272e-08,
+    "independent_shading_raster_depth_max_abs_error_m": 1.4900853662069835e-08,
+    "independent_shading_raster_mask_difference_pixel_count": 0,
+    "maximum_analytic_sphere_normal_error_deg": 0.7638767354407088,
+    "maximum_analytic_sphere_surface_residual_mm": 0.17073541022012506,
+    "maximum_interior_normal_ray_dot_m": -0.02145528201652347,
+    "maximum_normal_unit_length_error": 4.7793524471373416e-08,
+    "maximum_position_backprojection_error_m": 3.4383643571223033e-09,
+    "visible_target_pixel_count": 98016
+  },
+  "inputs": {
+    "audit": {
+      "path": "hardware/simulation/speos/v7_tt03_camera_geometry_gt_results_v1.json",
+      "sha256": "afc38bde936524943b8b1ae5c81462277a54043631333cc91e0ba0880aa4f806"
+    },
+    "config": {
+      "path": "hardware/simulation/speos/v7_tt03_camera_geometry_gt_config_v1.json",
+      "sha256": "d235b552b62f9329f48453705212e71e436792eaba2d65b7704cb2d897b3b28d"
+    },
+    "generator": {
+      "path": "hardware/simulation/generate_v7_tt03_camera_geometry_gt.py",
+      "sha256": "ef2c01d5d7cff5d0a41a3dee1eb6f66f86a749d6b498fc64f595540b3b34e52b"
+    }
+  },
+  "package": {
+    "artifact_count": 2,
+    "npz_field_count": 7,
+    "path": "hardware/simulation/speos/results/v7_tt03_camera_geometry_gt_v1"
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "validation_id": "polycamera-v7-tt03-camera-geometry-gt-validation-v1",
+  "validator": {
+    "path": "hardware/simulation/validate_v7_tt03_camera_geometry_gt.py",
+    "sha256": "393ea52be9c7c438e644686f36093559203c8ce422cb22a84a8346d44ba2c0d1"
+  }
+}

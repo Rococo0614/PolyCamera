@@ -1,0 +1,192 @@
+{
+  "manifest_id": "polycamera-polarization-malus-smoke-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "engineering_status": "UNIT POLARIZATION PROPAGATION TEST - NOT A POLYCAMERA PERFORMANCE RESULT",
+  "claim_boundary": [
+    "This smoke test validates ideal linear-polarizer propagation and Stokes-layer output in the local Speos 2026 R1 CPU path only.",
+    "The installed Lumerical sub-wavelength example data are sampled only at 500 nm and normal incidence, so this test deliberately uses that exact operating point.",
+    "The scene contains a synthetic collimated unpolarized ray bundle, planar ideal polarizers and a planar irradiance sensor. It contains no PolyCamera CAD, target material, medium, lens, DoFP camera response or calibrated TSPOT4 source.",
+    "Passing this test is a prerequisite for later polarization experiments, not evidence of descattering, reconstruction or task-level benefit."
+  ],
+  "ansys_release": "261",
+  "installed_assets": {
+    "plugin_sop": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/lumerical-sub-wavelength-2024R1-GPU.sop",
+    "parameter_files": {
+      "linear_x_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_x_polarizer.json",
+      "linear_45_degree_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_45_degree_polarizer.json",
+      "linear_y_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_y_polarizer.json"
+    },
+    "viewer_python": "C:/Program Files/ANSYS Inc/v261/commonfiles/CPython/3_10/winx64/Release/python/python.exe",
+    "viewer_directory": "C:/Program Files/ANSYS Inc/v261/Optical Products/Viewers"
+  },
+  "polarizer_definitions": {
+    "linear_x_polarizer": {
+      "parameter_file_key": "linear_x_polarizer",
+      "horizontal_axis_sign": 1.0,
+      "mapping_rotation_deg": 0.0,
+      "axis_angle_deg": 0.0
+    },
+    "linear_45_degree_polarizer": {
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "horizontal_axis_sign": 1.0,
+      "mapping_rotation_deg": 0.0,
+      "axis_angle_deg": 45.0
+    },
+    "linear_y_polarizer": {
+      "parameter_file_key": "linear_y_polarizer",
+      "horizontal_axis_sign": 1.0,
+      "mapping_rotation_deg": 0.0,
+      "axis_angle_deg": 90.0
+    },
+    "linear_135_degree_polarizer": {
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "horizontal_axis_sign": 1.0,
+      "mapping_rotation_deg": 90.0,
+      "axis_angle_deg": 135.0,
+      "derivation": "The installed 45 degree Jones matrix is rotated by 90 degrees in the anisotropy mapping, producing a 135 degree transmission axis modulo 180."
+    }
+  },
+  "source": {
+    "type": "unpolarized_binary_ray_file",
+    "wavelength_nm": 500.0,
+    "radiant_flux_w": 1.0,
+    "ray_grid": [
+      32,
+      32
+    ],
+    "emitting_size_mm": [
+      20.0,
+      20.0
+    ],
+    "origin_z_mm": 0.0,
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "geometry": {
+    "polarizer_plane_z_mm": [
+      100.0,
+      200.0
+    ],
+    "polarizer_size_mm": [
+      30.0,
+      30.0
+    ],
+    "polarizer_face_normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sensor_center_z_mm": 300.0,
+    "sensor_size_mm": [
+      30.0,
+      30.0
+    ],
+    "sensor_samples": [
+      32,
+      32
+    ],
+    "sensor_integration_direction": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "anisotropy_mapping": "origin_then_projection_plus_z_top_plus_y_horizontal_plus_x"
+  },
+  "cases": [
+    {
+      "case_id": "single_x",
+      "polarizers": [
+        "linear_x_polarizer"
+      ],
+      "expected_normalized_s0": 1.0,
+      "expected_normalized_output_stokes": {
+        "S1": -1.0,
+        "S2": 0.0,
+        "S3": 0.0
+      },
+      "role": "normalization_baseline"
+    },
+    {
+      "case_id": "x_x",
+      "polarizers": [
+        "linear_x_polarizer",
+        "linear_x_polarizer"
+      ],
+      "expected_normalized_s0": 1.0,
+      "expected_normalized_output_stokes": {
+        "S1": -1.0,
+        "S2": 0.0,
+        "S3": 0.0
+      },
+      "role": "parallel_analyzers"
+    },
+    {
+      "case_id": "x_45",
+      "polarizers": [
+        "linear_x_polarizer",
+        "linear_45_degree_polarizer"
+      ],
+      "expected_normalized_s0": 0.5,
+      "expected_normalized_output_stokes": {
+        "S1": 0.0,
+        "S2": -1.0,
+        "S3": 0.0
+      },
+      "role": "malus_45_degree"
+    },
+    {
+      "case_id": "x_135",
+      "polarizers": [
+        "linear_x_polarizer",
+        "linear_135_degree_polarizer"
+      ],
+      "expected_normalized_s0": 0.5,
+      "expected_normalized_output_stokes": {
+        "S1": 0.0,
+        "S2": 1.0,
+        "S3": 0.0
+      },
+      "role": "derived_135_degree_axis_convention"
+    },
+    {
+      "case_id": "x_y",
+      "polarizers": [
+        "linear_x_polarizer",
+        "linear_y_polarizer"
+      ],
+      "expected_normalized_s0": 0.0,
+      "expected_normalized_output_stokes": null,
+      "role": "crossed_analyzers"
+    }
+  ],
+  "solver": {
+    "stop_condition_rays": 16384,
+    "threads": 1,
+    "max_impacts": 10
+  },
+  "acceptance": {
+    "required_layer_names": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "expected_baseline_s0_flux_w": 0.5,
+    "baseline_s0_absolute_tolerance_w": 0.02,
+    "normalized_s0_absolute_tolerance": 0.03,
+    "normalized_output_stokes_absolute_tolerance": 1e-06,
+    "minimum_nonzero_case_dolp": 0.95,
+    "maximum_xmp_integration_difference_w": 1e-10,
+    "maximum_solver_errors": 0
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/polarization_malus_smoke_results_v1.json",
+    "artifact_directory": "hardware/simulation/speos/results/polarization_malus_smoke_v1",
+    "ray_file_name": "malus_unpolarized_500nm.ray",
+    "xmp_metrics_file_name": "polarization_malus_xmp_metrics_v1.json"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "array_dtypes": {
+    "T_camera_world_m": "float64",
+    "depth_camera_z_m": "float32",
+    "geometry_boundary_mask": "bool",
+    "intrinsics_render_px": "float64",
+    "normal_camera_outward_smooth": "float32",
+    "position_camera_m": "float32",
+    "target_visibility_mask": "bool"
+  },
+  "array_shapes": {
+    "T_camera_world_m": [
+      4,
+      4
+    ],
+    "depth_camera_z_m": [
+      512,
+      612
+    ],
+    "geometry_boundary_mask": [
+      512,
+      612
+    ],
+    "intrinsics_render_px": [
+      3,
+      3
+    ],
+    "normal_camera_outward_smooth": [
+      512,
+      612,
+      3
+    ],
+    "position_camera_m": [
+      512,
+      612,
+      3
+    ],
+    "target_visibility_mask": [
+      512,
+      612
+    ]
+  },
+  "claim_boundary": [
+    "This package supplies deterministic camera-aligned geometry labels for the frozen TT03 near_sphere_80 polarized-glass bridge scene without modifying any frozen L0 or camera evidence.",
+    "The labels describe the nearest un-refracted external target interface visible from the provisional central-pinhole camera after opaque frozen-context occlusion; they are not optical path length or geometry inferred from radiometry.",
+    "Depth is camera-axis Z in metres, normals are outward Speos shading normals in the project camera frame, and positions are single-view visible surface points in metres. Normal-facing checks exclude the declared geometry boundary because smooth shading normals can cross a faceted silhouette without changing their outward orientation.",
+    "The target mask excludes the opaque context and does not represent a complete object reconstruction. The boundary mask marks target silhouettes and configured adjacent depth or normal discontinuities.",
+    "The camera remains a field-matched nominal-lens-front proxy without calibrated intrinsics, distortion, entrance pupil, physical lens, real PHX050S-QC sampling, or scanner registration.",
+    "This synthetic package can support controlled surface-recovery and polarization-input ablations, but it does not establish an algorithmic gain, a parameter-efficiency claim, or parity with Poppy."
+  ],
+  "engineering_status": "PROVISIONAL TT03 PINHOLE VISIBLE-SURFACE GEOMETRY GROUND TRUTH - NOT CALIBRATED HARDWARE EVIDENCE",
+  "frames": {
+    "camera": "C_CAMERA_DOFPCAM_01",
+    "world": "W"
+  },
+  "geometry_contract": {
+    "array_layout": "row_y_column_x",
+    "boundary_depth_jump_m": 0.005,
+    "boundary_normal_jump_deg": 15.0,
+    "depth_definition": "camera_axis_z",
+    "length_unit": "m",
+    "mask_definition": "nearest_target_external_interface_visible_before_opaque_frozen_context",
+    "normal_frame": "camera",
+    "normal_orientation": "outward_from_target",
+    "normal_sampling": "perspective_correct_barycentric_interpolation_of_speos_vertex_shading_normals",
+    "outside_mask_fill_value": 0.0,
+    "pixel_center_convention": "integer_coordinates",
+    "position_definition": "camera_frame_point_reconstructed_from_integer_pixel_ray_and_axis_depth",
+    "transform_from_frame": "world",
+    "transform_name": "T_camera_world_m",
+    "transform_to_frame": "camera",
+    "transform_vector_convention": "column_vector_left_multiply"
+  },
+  "metadata_id": "polycamera-v7-tt03-camera-geometry-gt-metadata-v1",
+  "npz_path": "hardware/simulation/speos/results/v7_tt03_camera_geometry_gt_v1/tt03_near_sphere_80_camera_geometry_gt_float32.npz",
+  "npz_sha256": "3f0b5da1b4d93cd95d9b081132cffedaef7d1cef1a92cbcda8a4dd8e92165023",
+  "scene": {
+    "commanded_angle_deg": 135.0,
+    "opaque_context_policy": "target_hit_is_valid_only_when_no_context_segment_hit_precedes_it",
+    "source_bridge_case_id": "TT03_S0_A135_S1_A045",
+    "target_geometry_id": "near_sphere_80",
+    "target_interface_policy": "nearest_external_interface_before_refraction",
+    "target_material_id": "MAT_GLASS_NBK7_SMOOTH",
+    "turntable_station_id": "TT03"
+  },
+  "schema_version": 1,
+  "transforms": {
+    "T_camera_world_m": {
+      "from_frame": "world",
+      "length_unit": "m",
+      "to_frame": "camera",
+      "vector_convention": "column_vector_left_multiply"
+    }
+  }
+}

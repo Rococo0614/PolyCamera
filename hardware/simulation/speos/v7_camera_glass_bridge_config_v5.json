@@ -1,0 +1,36 @@
+{
+  "base_config": "hardware/simulation/speos/v7_camera_glass_bridge_config_v4.json",
+  "manifest_id": "polycamera-v7-camera-glass-bridge-config-v5",
+  "schema_version": 5,
+  "audit_id": "polycamera-v7-camera-glass-bridge-results-v5",
+  "engineering_status": "PROVISIONAL POLARIZED N-BK7 SENSORCAMERA 256-PASS CONVERGENCE EXPERIMENT - NOT PRODUCTION DATASET EVIDENCE",
+  "claim_boundary": [
+    "This bridge combines the frozen TT03 context, procedural polished N-BK7 sphere, validated dual polarized spot state, provisional inverse SensorCamera, and calibrated physical detector-analyzer mapping for the first time.",
+    "Only TT03_S0_A135_S1_A045 is evaluated, with one no-analyzer baseline and raw detector states DA000, DA045, DA090 and DA135.",
+    "Canonical I0/I45/I90/I135 are assigned only through the passed independent inverse-camera Malus calibration; raw detector-state maps remain archived.",
+    "Versions 1 and 2 used three passes and failed the unchanged 0.25 pixel linear-physicality gate with violation fractions of 0.9850 and 0.9908.",
+    "Version 3 used 32 passes and improved the violation fraction to 0.8432, with physically consistent integrated complementarity and integrated DoLP, but still failed because only 13 pixels had support in all four analyzer runs.",
+    "Version 4 isolated first-impact path splitting at three passes and failed with a 0.9864 violation fraction, showing that splitting is not an effective sampling correction for this scene.",
+    "Version 5 preregisters 256 passes without splitting and uses 16 CPU threads while preserving every version-1 radiometric and polarization acceptance gate.",
+    "The absolute solver-error count allowance is scaled for the larger pass budget and paired with a new maximum solver-error fraction of 0.01 percent; this does not relax any signal or Stokes physicality gate.",
+    "The camera remains a field-matched pinhole proxy without a physical lens prescription, real PHX050S-QC response, noise, MTF, exposure calibration or measured source Stokes.",
+    "A pass establishes a viable polarized-glass camera signal and analyzer complementarity for this bridge state. It does not establish final Monte Carlo convergence or authorize the full 16-state production run."
+  ],
+  "dependencies": {
+    "preflight_config_v4": "hardware/simulation/speos/v7_camera_glass_bridge_config_v4.json",
+    "preflight_audit_v4": "hardware/simulation/speos/v7_camera_glass_bridge_results_v4.json"
+  },
+  "solver": {
+    "stop_condition_passes": 256,
+    "threads": 16,
+    "splitting": false
+  },
+  "acceptance": {
+    "maximum_solver_errors": 16000,
+    "maximum_solver_error_fraction": 0.0001
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_glass_bridge_results_v5.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "L1_status": "blocked",
+  "L2_status": "blocked",
+  "artifacts": [
+    {
+      "file_size": 130,
+      "path": "hardware/simulation/speos/results/v7_tt00_l0_import_v1/v7_context_black_absorber.simplescattering",
+      "role": "context_surface_material",
+      "sha256": "e63bee0e50b9b2db58a42d8b35fe4a295058875a64801f0a7e9bb7df21f4dd96",
+      "transport": "versioned_path"
+    },
+    {
+      "file_size": 20147,
+      "path": "hardware/simulation/speos/results/v7_tt00_l0_import_v1/SENSOR_MEASUREMENT_CENTER_PLANE.xmp",
+      "role": "solver_result",
+      "sha256": "eecf661d35750a73c75f3ddd37f4c51441b6b8627b47946e8b2e3ca70b93c360",
+      "transport": "local_path"
+    },
+    {
+      "file_size": 32354,
+      "path": "hardware/simulation/speos/results/v7_tt00_l0_import_v1/V7_TT00_L0_RING_COVERAGE_IMPORT_SMOKE.html",
+      "role": "solver_result",
+      "sha256": "16650ee133c41e3bbb413116449f06b8fc69ce57f663b49f1a1c3f3dd339a61e",
+      "transport": "local_path"
+    }
+  ],
+  "audit_id": "polycamera-v7-tt00-l0-import-v1",
+  "claim_boundary": [
+    "PySpeos 0.10.0 cannot load STEP directly. SolidWorks imports the authoritative v7 STEP as 354 visible solids and exports a binary STL; the runner deterministically converts that STL to one GLB context mesh.",
+    "The STL and GLB must reproduce the verified STEP bounds and the registered tessellation triangle count before a solve may start. Both are local generated caches, not new authoritative CAD sources.",
+    "The scene uses TT00 only, a normalized 1 W monochromatic annular source and a virtual irradiance plane through the measurement center.",
+    "The numerical annular launch face is offset 0.1 mm from the ring front datum along the emission axis to avoid a coplanar self-intersection with the imported ring housing.",
+    "The tessellated GLB smoke permits at most 0.1% 2D-tangency errors and 0.001 W error power as numerical import-quality gates; these values are not physical loss claims.",
+    "PySpeos 0.10.0 does not expose a Direct-simulation random-seed control. Speos generates the seed, the HTML/audit records it, and acceptance uses predeclared gates rather than exact replay of flux samples.",
+    "The solve can prove geometry ingestion, source-to-plane ray propagation, CAD occlusion participation and result generation only.",
+    "The virtual plane is not the PHX050S-QC sensor, the source is not calibrated LDR2-90SW2 radiometry, and no lens, target return, noise, polarization, DoLP, AoLP, MTF, exposure or CNR result is modeled.",
+    "This construction smoke is outside the target/material matrix. A pass does not release any of the 80 L0 matrix cases or change L1/L2 from blocked."
+  ],
+  "config_path": "hardware/simulation/speos/v7_tt00_l0_import_config_v1.json",
+  "construction_proof_status": "tt00_full_context_import_cpu_compute_passed",
+  "date": "2026-12-16",
+  "evidence_class": "full_v7_context_import_and_normalized_cpu_trace_proof",
+  "execution_status": "passed",
+  "full_matrix_status": "all_80_cases_not_run",
+  "glb_geometry": {
+    "bounds_m": [
+      -0.3582499921321869,
+      -0.3582499921321869,
+      -0.18799999356269836,
+      0.3582499921321869,
+      0.3582499921321869,
+      0.3779999911785126
+    ],
+    "embedded_buffer_byte_length": 34668648,
+    "file_size": 34669644,
+    "mesh_count": 1,
+    "node_count": 1,
+    "nonempty_mesh_count": 1,
+    "path": "cache/polycamera_v7_tt00_context.glb",
+    "primitive_count": 1,
+    "sha256": "657c1c6a5e08608e3dc43107d3c22436e0bf9897bbc213ef73673a0ed049f9cc",
+    "triangle_count": 412722,
+    "version": 2
+  },
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "input_sha256": {
+    "acquisition_contract": "319b114fb321ebb5fface584ed1f4e7c4929c2413f9b1980024468dbdfc867fa",
+    "base_evidence_v1": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "config": "dfa9f256ec2cc257b9a34bba8feda9285a443e446ac7ac6012877f502faf9219",
+    "optical_baseline_v2": "58bc01bc8b1c44f073152822cae387a120ff6c0d1840c24be8d150d3ab96074f",
+    "scene_matrix": "9c0073bd086ecbf7eb0a708ef1700642086dc0dd5de772596441a9d9dd2bc6c9",
+    "script": "1ef64ea754c4dd890f64c4cd52703937bdf604d2d8bbe61f13f718012c1ff513",
+    "solidworks_context_exporter": "a5b6a426a0d6a17b08056b99d72f72e2c6e8d5bca27e8344ebc19040e8f73af8",
+    "v7_authoritative_step": "93eb46faf2bf4164137ba9861c61b3a61b7552fddf948407ef752b9f2fbcb979",
+    "v7_design_config": "4a441f7ea4478b3a266b7880e00b04cfdd09b428b980dd867e34aab25ea212f8",
+    "v7_generation_report": "bc731bd7e6a8f22b702d919c81a651282a7166509f7d3b62fccf28f03d10f67a",
+    "v7_step_verification": "d2b2bfd526ba564963a91b68b79625daf18c528765881984561d593b7797d58a"
+  },
+  "last_completed_stage": "tt00_import_smoke_verified",
+  "local_cache_artifacts": [
+    {
+      "file_size": 20636184,
+      "path": "cache/polycamera_v7_tt00_context.STL",
+      "role": "solidworks_stl_cache",
+      "sha256": "3cbf486bb646d58fd6f19724568e371e3cad34b7b4d9c3549884c7b0da228653",
+      "transport": "ignored_local_cache"
+    },
+    {
+      "file_size": 34669644,
+      "path": "cache/polycamera_v7_tt00_context.glb",
+      "role": "converted_glb_cache",
+      "sha256": "657c1c6a5e08608e3dc43107d3c22436e0bf9897bbc213ef73673a0ed049f9cc",
+      "transport": "ignored_local_cache"
+    },
+    {
+      "file_size": 10155259,
+      "path": "cache/v7_tt00_l0_import_v1/V7_TT00_L0_RING_COVERAGE_IMPORT_SMOKE.speos",
+      "role": "speos_model_cache",
+      "sha256": "d65081c885ccfe09c6ec014ebc114b2d14b2ae49eecbd6cd948dbc3bf8847eb4",
+      "transport": "ignored_local_cache"
+    }
+  ],
+  "pyspeos_import": {
+    "body_count": 1,
+    "body_names": [
+      "V7_AUTHORITATIVE_STEP_CONTEXT_MERGED_MESH"
+    ],
+    "bounds_mm": [
+      -358.25,
+      -358.25,
+      -188.0,
+      358.25,
+      358.25,
+      378.0
+    ],
+    "face_count": 1,
+    "subpart_count": 1,
+    "triangle_count": 412722,
+    "vertex_count": 1238166
+  },
+  "scene_construction": {
+    "sensor_center_world_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_datum_center_world_mm": [
+      168.0,
+      168.0,
+      237.587878
+    ],
+    "source_emission_axis_world": [
+      -0.5000000000659546,
+      -0.5000000000659546,
+      -0.7071067810932737
+    ],
+    "source_launch_center_world_mm": [
+      167.9499999999934,
+      167.9499999999934,
+      237.51716732189067
+    ],
+    "source_numerical_launch_offset_mm": 0.1
+  },
+  "scene_id": "V7_TT00_L0_RING_COVERAGE_IMPORT_SMOKE",
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "python": "3.13.13"
+  },
+  "solidworks_export": {
+    "bytes": 20636184,
+    "document_type": 1,
+    "load_errors": 0,
+    "native_open_warnings": 0,
+    "native_save_warnings": 0,
+    "output": "cache/polycamera_v7_tt00_context.STL",
+    "save_warnings": 0,
+    "solid_bodies": 354,
+    "source": "hardware/cad/polycamera_concept_v7_mode_a_assembly.step",
+    "visible_solid_bodies": 354
+  },
+  "solver_job_state": "FINISHED",
+  "solver_license_checkout": "demonstrated_by_completed_cpu_compute",
+  "solver_report": {
+    "absorbed_power_w": 0.54881,
+    "active_model_tokens_verified": true,
+    "context_absorber_fop_assignment_count": 1,
+    "context_absorber_fop_names": [
+      "v7_context_black_absorber_dd68-8c90-0911-68bf..simplescattering"
+    ],
+    "emitted_rays": 100000,
+    "error_fraction": 0.0,
+    "error_power_w": 0.0,
+    "generated_power_w": 1.0,
+    "geometry_body_count": 2,
+    "geometry_face_count": 2,
+    "geometry_triangle_count": 412850,
+    "main_seed_hex": "0x662bf63b2c662",
+    "radiated_power_w": 0.45119,
+    "sensor_count": 1,
+    "sensor_fluxes_w": [
+      0.04203
+    ],
+    "sensor_resolution": [
+      128,
+      107
+    ],
+    "sensor_size_mm": [
+      139.28,
+      116.522
+    ],
+    "source_count": 1,
+    "source_emitted_power_w": 1.0,
+    "source_wavelength_nm": 555.0,
+    "stopped_by_max_impacts": 0,
+    "stopped_power_w": 0.0,
+    "total_errors": 0,
+    "two_d_tangency_errors": 0
+  },
+  "stl_geometry": {
+    "bounds_mm": [
+      -358.25,
+      -358.25,
+      -188.0,
+      358.25,
+      358.25,
+      378.0
+    ],
+    "degenerate_triangle_count": 0,
+    "file_size": 20636184,
+    "path": "cache/polycamera_v7_tt00_context.STL",
+    "sha256": "3cbf486bb646d58fd6f19724568e371e3cad34b7b4d9c3549884c7b0da228653",
+    "triangle_count": 412722
+  }
+}

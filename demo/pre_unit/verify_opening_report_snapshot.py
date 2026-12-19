@@ -19,6 +19,7 @@ EXPECTED_ARTIFACTS = {
     "docx": "demo/pre_unit/紧凑偏振三维开题报告-v2.docx",
     "pdf": "demo/pre_unit/紧凑偏振三维开题报告-v2.pdf",
     "route_figure": "demo/pre_unit/images/opening_report_v2_route.png",
+    "matrix_figure": "demo/pre_unit/images/speos_polarization_matrix_evidence.png",
     "reference_template": "demo/pre_unit/opening_report_reference_v2.docx",
 }
 CP = "{http://schemas.openxmlformats.org/package/2006/metadata/core-properties}"

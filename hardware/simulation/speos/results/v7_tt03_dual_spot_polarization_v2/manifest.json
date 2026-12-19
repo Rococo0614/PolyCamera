@@ -1,0 +1,262 @@
+{
+  "acceptance_results": {
+    "camera_s0_modulation_depth": 0.661904761904762,
+    "case_matrix_completeness": "passed_16_of_16",
+    "maximum_camera_pairwise_linear_stokes_distance": 1.0025572554432145,
+    "maximum_single_source_angle_power_relative_span": 0.001238421149680532,
+    "maximum_single_source_cross_talk_power_relative_span": 0.003668947035510469,
+    "polarization_sensitivity_gate": "passed",
+    "single_source_angle_power": {
+      "SOURCE_SPOT_0": {
+        "mean_s0_w_by_angle": {
+          "0": 0.225809681954579,
+          "135": 0.2260552443485676,
+          "45": 0.2260895567874195,
+          "90": 0.2260185568164934
+        },
+        "relative_span": 0.001238421149680532
+      },
+      "SOURCE_SPOT_90": {
+        "mean_s0_w_by_angle": {
+          "0": 0.22590349423287534,
+          "135": 0.22605355680944286,
+          "45": 0.22586349427554525,
+          "90": 0.2260584318419342
+        },
+        "relative_span": 0.0008626710934310343
+      }
+    },
+    "single_source_cross_talk_power_relative_spans": {
+      "SOURCE_SPOT_0_A000": 0.0013130534909457049,
+      "SOURCE_SPOT_0_A045": 0.0019251216688688801,
+      "SOURCE_SPOT_0_A090": 0.003668947035510469,
+      "SOURCE_SPOT_0_A135": 0.0006580257238399078,
+      "SOURCE_SPOT_90_A000": 0.0006960943558968529,
+      "SOURCE_SPOT_90_A045": 0.0015020114377050579,
+      "SOURCE_SPOT_90_A090": 0.0022372515465154345,
+      "SOURCE_SPOT_90_A135": 0.001727466548416327
+    },
+    "total_post_polarizer_power_relative_span": 0.0020477332722268664
+  },
+  "artifacts": [
+    {
+      "file_size": 125,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/materials/context_black_absorber.simplescattering",
+      "role": "context_black_material",
+      "sha256": "89b1256c9ffc10154e8a22d6de86003c25c2678f288f74aa302596b784deb086"
+    },
+    {
+      "file_size": 4326,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/case_results.csv",
+      "role": "case_results_csv",
+      "sha256": "b4356562f05e7c88dc9a8db2f140272fb69410e4b00ea0d6b988086c2a084ace"
+    },
+    {
+      "file_size": 105282,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/integrated_stokes_metrics.json",
+      "role": "integrated_stokes_metrics",
+      "sha256": "86127f802dcbea9cca835ab31d151df4a41acffb1d0542033d19d32abc2264ec"
+    },
+    {
+      "file_size": 24969,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/camera_pixel_metrics.json",
+      "role": "camera_pixel_metrics",
+      "sha256": "87ade493014e0d1ae041a4a3ab4ecbded2322ef7aba7cdab3589b1bf73fc36b2"
+    },
+    {
+      "file_size": 227516,
+      "path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/camera_dofp_maps.json.gz",
+      "role": "camera_dofp_maps",
+      "sha256": "714d205f1f6554fd8eb64c5c4571f535402dd41eadcc7fe97bdfcf2c506f4ece"
+    }
+  ],
+  "case_count": 16,
+  "case_index": [
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A000_S1_A000/audit.json",
+      "audit_sha256": "ef9216c2fac1f51f2e3fd41983d27541a77268a3be07f869fc1379aa5e191761",
+      "case_id": "TT03_S0_A000_S1_A000",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 0,
+      "spot_1_angle_deg": 0
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A000_S1_A045/audit.json",
+      "audit_sha256": "40a1e77a5e6dfbc4908bd4584c4e41d8ace00bdbd60c40cdc3cbd6e3f6bda15b",
+      "case_id": "TT03_S0_A000_S1_A045",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 0,
+      "spot_1_angle_deg": 45
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A000_S1_A090/audit.json",
+      "audit_sha256": "ce640bf35c7605e477318b5834e527d4d338deed2cc16a81146f021358176212",
+      "case_id": "TT03_S0_A000_S1_A090",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 0,
+      "spot_1_angle_deg": 90
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A000_S1_A135/audit.json",
+      "audit_sha256": "53f3a531d497847eec86d09f162b667511b0f6a4a9c748b5ddcb3c4ccfd52edd",
+      "case_id": "TT03_S0_A000_S1_A135",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 0,
+      "spot_1_angle_deg": 135
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A045_S1_A000/audit.json",
+      "audit_sha256": "7d45df8f1482ba75f6f74eca881d1c86000047bc3c455b9ed5b7937e8af681df",
+      "case_id": "TT03_S0_A045_S1_A000",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 45,
+      "spot_1_angle_deg": 0
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A045_S1_A045/audit.json",
+      "audit_sha256": "960a915d76a1e273d79e35a9ffcb5c3c6632036a804503d394df3a4f93c1ccfc",
+      "case_id": "TT03_S0_A045_S1_A045",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 45,
+      "spot_1_angle_deg": 45
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A045_S1_A090/audit.json",
+      "audit_sha256": "0a461b70d2d407160c938bfe7333f881e92d844aec0acfed5e32c619d4e9a9c7",
+      "case_id": "TT03_S0_A045_S1_A090",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 45,
+      "spot_1_angle_deg": 90
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A045_S1_A135/audit.json",
+      "audit_sha256": "b7a83057007c6b68d93537b793c5c98ef26ed412d69a3b8d44bfc76d55ccb5c8",
+      "case_id": "TT03_S0_A045_S1_A135",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 45,
+      "spot_1_angle_deg": 135
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A090_S1_A000/audit.json",
+      "audit_sha256": "fbe3f48111c5eacff4ba9b99bfb73d9ffec8c7fd07fda36e16997fc97dceddaf",
+      "case_id": "TT03_S0_A090_S1_A000",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 90,
+      "spot_1_angle_deg": 0
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A090_S1_A045/audit.json",
+      "audit_sha256": "12c395370bcf93cecb549c540910c26b1e6270a148d19ae7da134b944b60f647",
+      "case_id": "TT03_S0_A090_S1_A045",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 90,
+      "spot_1_angle_deg": 45
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A090_S1_A090/audit.json",
+      "audit_sha256": "441bf475533cf47c6169c9e76745bbe98491a456eb5fdd7c703c06fd978719b6",
+      "case_id": "TT03_S0_A090_S1_A090",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 90,
+      "spot_1_angle_deg": 90
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A090_S1_A135/audit.json",
+      "audit_sha256": "0cabeb78e5f003e2a4147f3ee5c81684de6eb97a78e52a68b394bc3e560749f5",
+      "case_id": "TT03_S0_A090_S1_A135",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 90,
+      "spot_1_angle_deg": 135
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A000/audit.json",
+      "audit_sha256": "aa69a99a084bcd18366893865b07e2cc1bd228c9d62ed3ce6eb4d59cbc52bf07",
+      "case_id": "TT03_S0_A135_S1_A000",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 135,
+      "spot_1_angle_deg": 0
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A045/audit.json",
+      "audit_sha256": "1a2fc21736e378d9ae5bd4e591a2af4991844d6b61a245bd5d59bef56e5ed87d",
+      "case_id": "TT03_S0_A135_S1_A045",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 135,
+      "spot_1_angle_deg": 45
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A090/audit.json",
+      "audit_sha256": "2d1b3dfac3346cf6a1f807c36cdda03940c27e785bb968a6fb94b381570d0119",
+      "case_id": "TT03_S0_A135_S1_A090",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 135,
+      "spot_1_angle_deg": 90
+    },
+    {
+      "audit_path": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v2/cases/TT03_S0_A135_S1_A135/audit.json",
+      "audit_sha256": "1791a16a56596e4f0b86e682f8811c4f520747fe01f52e30f0b84a70a6f16fa5",
+      "case_id": "TT03_S0_A135_S1_A135",
+      "execution_status": "passed",
+      "numerical_quality_status": "passed",
+      "spot_0_angle_deg": 135,
+      "spot_1_angle_deg": 135
+    }
+  ],
+  "claim_boundary": [
+    "This independent experiment reuses the frozen v7 TT03 context and case-044 source, target and camera datums without modifying the L0 evidence package.",
+    "The installed ideal-polarizer plugin is exercised at 500 nm. Its supplied data do not establish quantitative behavior for the divergent off-normal rays in this scene.",
+    "The receiver is a 26 x 26 mm virtual collection plane located 0.1 mm scene-side of the nominal lens-front datum. Its size is tied to the legacy lens-envelope diameter, but it is a square numerical collector rather than a physical circular aperture.",
+    "No lens, entrance pupil, image formation, active sensor plane, detector response or serial-camera calibration is modeled. Spatial samples on the collection plane are not camera pixels or an image.",
+    "The 2x2 analyzer mosaic is an ideal receiver-frame post-process over the collection plane. Its axes are not a calibrated mapping to the physical PHX050S-QC analyzer tile.",
+    "A passing run supports only qualitative normalized sensitivity of the procedural polished-NBK7 sphere to independently selected source-local polarizer states. It does not validate installed source polarization, quantitative DoLP or AoLP, exposure, imaging, reconstruction or task benefit.",
+    "Version 2 follows a documented version-1 preflight in which an active-raster-sized no-lens plane received only zero to five rays per case at 500000 emitted rays. Version 2 preregisters the larger collection proxy and 4000000-ray budget before rerunning the matrix."
+  ],
+  "config_path": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_config_v2.json",
+  "date": "2026-12-17",
+  "evidence_class": "qualitative_normalized_polarization_sensitivity",
+  "execution_status": "passed",
+  "input_sha256": {
+    "config": "099c4aee09751d6de3945b5ee0712fb41c5e02cab55ed1bdfa5f163e5416cb70",
+    "fresnel_config": "6b8342fcad1310c8df85d8e7619ebc1e77b246513796672082e652e1bc91f6d4",
+    "fresnel_result": "fa89816c0233baddd22861a3db413afaf8ae178d56e53f049655bfd5f035d11d",
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_engineering_summary": "a2544a9fd96a5f1907fd7d9c92c53956281242e1eccea1b87f161ee2e64aac11",
+    "l0_results_manifest": "77efe5395919cbf6b22721a201821a48cd381b6c8e4df7e90eeb00918aaa46c3",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "malus_config": "11b41ed074fb843543134de14ba2cf9d2ab54af7c01e4f3209be352fb0641629",
+    "malus_result": "8d69978692a2f740480645de9b121c70e2b4d8615922d6e12d4c62e1d139b2dc",
+    "matrix_v1": "9c0073bd086ecbf7eb0a708ef1700642086dc0dd5de772596441a9d9dd2bc6c9",
+    "matrix_v2": "7a61ce724debe14a4044711ba80dc6c555d37c86fcb70334c40033c1ee210b63",
+    "optical_baseline_v1": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "optical_baseline_v2": "58bc01bc8b1c44f073152822cae387a120ff6c0d1840c24be8d150d3ab96074f",
+    "parameter_linear_45_degree_polarizer": "a465f35b2f5d718b689b21057164f6c465bb67aa51cb3b51dcfd2b6bc2ed99f4",
+    "parameter_linear_x_polarizer": "32daa242a96227d113ee60b3fc70fe379124b1b6f2cd51fad566845b10ee4d61",
+    "parameter_linear_y_polarizer": "b6c23570e06d877ad441fb60864f264fa6efd9416a268aeab95f88a820973c6b",
+    "parent_case_audit": "a84754b77143173906bac8aabea2960a479dea2bad0ca87cac4c24b8295784eb",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "plugin_sop": "c8478985cd3b57c8e669982bd1e1e5ba3dd422cffa4c67af5cfa700e14932815",
+    "preflight_v1_config": "33f6d8d7ba1f7f7211b16efaf3b11af9bba90bf12bfa669764a58714a21b2267",
+    "preflight_v1_result": "3039c16604b7ee041cec76babb6ea24a3882cfba34e8164f0f1a6a69d9e4b3f3",
+    "runner": "f0e10eb20f42d68ea106750ae956bf8550be004f5ff09013bac631bfb95e969f",
+    "stokes_pixel_extractor": "0016d1239190be7d752933d0bc9cca9ce46d526ee94a76eeeaece41f05ea290c",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0",
+    "xmp_extractor": "105aec792068a465e055a93f74f362f940ad463851ba74a95c3ae6191b35ff37"
+  },
+  "result_id": "polycamera-v7-tt03-dual-spot-polarization-v2",
+  "schema_version": 1
+}

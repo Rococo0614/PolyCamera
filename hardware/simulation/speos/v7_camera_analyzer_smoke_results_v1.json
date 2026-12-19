@@ -1,0 +1,1013 @@
+{
+  "acceptance": {
+    "expected_context_body_count": 1,
+    "expected_context_face_count": 1,
+    "expected_context_triangle_count": 412722,
+    "expected_png_bit_depth": 16,
+    "expected_png_height_px": 512,
+    "expected_png_width_px": 612,
+    "expected_scene_body_count": 3,
+    "expected_scene_face_count": 14,
+    "expected_scene_triangle_count": 412796,
+    "maximum_analyzer_integrated_irradiance_relative_span": 0.05,
+    "maximum_analyzer_projection_edge_error_px": 12.0,
+    "maximum_analyzer_to_baseline_integrated_irradiance_ratio": 0.65,
+    "maximum_monochromatic_hdr_channel_delta": 1e-12,
+    "maximum_png_quantized_away_hdr_fraction": 0.002,
+    "maximum_projection_edge_error_px": 12.0,
+    "minimum_analyzer_nonzero_pixel_count": 1000,
+    "minimum_analyzer_to_baseline_integrated_irradiance_ratio": 0.35,
+    "minimum_nonzero_pixel_count": 1000,
+    "minimum_target_body_pixel_count": 1000
+  },
+  "aggregate_validation": {
+    "analyzer_to_baseline_integrated_irradiance_ratios": [
+      0.5016304546803444,
+      0.49934226808628845,
+      0.5000981598701841,
+      0.5007628428878018
+    ],
+    "analyzer_to_baseline_ratio_failed_cases": [],
+    "angle_order_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "hdr_preview": {
+      "integrated_signals": [
+        69220.20153183858,
+        69230.23768703149,
+        69486.49472032387,
+        69593.11735272357
+      ],
+      "quantitative_use": "none; camera-processed preview only",
+      "relative_span": 0.005374781133056266
+    },
+    "integrated_irradiance_fluxes_w": [
+      6.020028928148475e-05,
+      5.9925685748930174e-05,
+      6.0016399746917035e-05,
+      6.009616785024435e-05
+    ],
+    "integrated_irradiance_relative_span": 0.004572181125495345,
+    "integrated_irradiance_relative_span_status": "passed",
+    "npz": {
+      "analyzer_stack_shape_angle_y_x": [
+        4,
+        512,
+        612
+      ],
+      "camera_frame_angle_use": "none until inverse-camera Malus calibration",
+      "dtype": "float32",
+      "native_xmp_to_camera_raster_transform": "horizontal_flip",
+      "nominal_plugin_label_mosaic_shape_y_x": [
+        512,
+        612
+      ],
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/camera_analyzer_control_float32.npz",
+      "units": "W/m^2"
+    }
+  },
+  "analytic_target_bounds_px": [
+    97.0,
+    59.0,
+    502.0,
+    330.0
+  ],
+  "artifacts": [
+    {
+      "file_size": 126,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/materials/context_black_absorber.simplescattering",
+      "role": "context_black_material",
+      "sha256": "45af0680d0e64218f74113f89f3b7df656bc4743958e69ca9c32b4017a376896"
+    },
+    {
+      "file_size": 3326991,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.Irradiance.xmp",
+      "role": "analyzer_a000_irradiance_xmp",
+      "sha256": "b69c82eba108a005307752c8ee0536076a7082c792f244983bf214be2ea514d0"
+    },
+    {
+      "file_size": 376313,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.hdr",
+      "role": "analyzer_a000_hdr",
+      "sha256": "e02e64d37409c2c3994223b875b6b28c73a5bd96bc677ef6d2f8797638589cfb"
+    },
+    {
+      "file_size": 481372,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.xmp",
+      "role": "analyzer_a000_camera_xmp",
+      "sha256": "51a514eaa9e5df15f2e2a15428ff11e0fa9caf75950a3fbff64b5682190e60ea"
+    },
+    {
+      "file_size": 180967,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.png",
+      "role": "analyzer_a000_png",
+      "sha256": "a2d6e77302b024f92b87c4986b97dfdad08962ace749d7b887b142603d45bdc5"
+    },
+    {
+      "file_size": 464492,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/V7_TT03_CAMERA_ANALYZER_A000.html",
+      "role": "analyzer_a000_html",
+      "sha256": "67c7fffbd645d2a3f3711233ad831b715fbe12ec7dbcb5b265e96dbf488bdcc6"
+    },
+    {
+      "file_size": 3326581,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.Irradiance.xmp",
+      "role": "analyzer_a045_irradiance_xmp",
+      "sha256": "a5275895090df24289ee5f377fc8ad7c8a58628af4e7e9445a83d6cd0b18264c"
+    },
+    {
+      "file_size": 376470,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.hdr",
+      "role": "analyzer_a045_hdr",
+      "sha256": "2d3763f9b99047556222bd4fb5bbf4ba54587f28396cf0857798ab1570925259"
+    },
+    {
+      "file_size": 481444,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.xmp",
+      "role": "analyzer_a045_camera_xmp",
+      "sha256": "d87fc68609c6c457755127536718432dd23b21fa6a035f828689361141e6d026"
+    },
+    {
+      "file_size": 181015,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.png",
+      "role": "analyzer_a045_png",
+      "sha256": "e1ecd767ff1f6b44e42be4c92f2a4193c088ef8d3c563a08d7e5e02b480b0e8d"
+    },
+    {
+      "file_size": 464492,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/V7_TT03_CAMERA_ANALYZER_A045.html",
+      "role": "analyzer_a045_html",
+      "sha256": "f9f9a41b390ef4e49a5332242e75d1b3afd4baadfd361a9e7919330d829ac453"
+    },
+    {
+      "file_size": 3327826,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.Irradiance.xmp",
+      "role": "analyzer_a090_irradiance_xmp",
+      "sha256": "3109dd8d16579f6549b4d4f64f17385d3a430e061c30079fd05b583a7a58bed4"
+    },
+    {
+      "file_size": 376576,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.hdr",
+      "role": "analyzer_a090_hdr",
+      "sha256": "cfac160476ab3c7bbcb32dafe4a6c26e822a4035a2ef7724fa311adf072593bf"
+    },
+    {
+      "file_size": 481293,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.xmp",
+      "role": "analyzer_a090_camera_xmp",
+      "sha256": "f383e50b4799d1899798850bd0ab55778c6ebc5fa09dac161499b23a21ea2de0"
+    },
+    {
+      "file_size": 181132,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.png",
+      "role": "analyzer_a090_png",
+      "sha256": "63b8f8a30850f5ef590dba9fb42c70ee39aaaf4c36214350dd6b37c2a006574f"
+    },
+    {
+      "file_size": 465048,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/V7_TT03_CAMERA_ANALYZER_A090.html",
+      "role": "analyzer_a090_html",
+      "sha256": "e13c0b0ef5a99e11b837748f59b787ec1f376ac1125eb71e10314e8091957c1c"
+    },
+    {
+      "file_size": 3327962,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.Irradiance.xmp",
+      "role": "analyzer_a135_irradiance_xmp",
+      "sha256": "8eeb933297535791c66b6f262bfd5655cb92f1ef37d581d34298d6cd0b440142"
+    },
+    {
+      "file_size": 376383,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.hdr",
+      "role": "analyzer_a135_hdr",
+      "sha256": "dd665a4f2c225020c4d933729074118ecc34a9be32b292a7303c896901998330"
+    },
+    {
+      "file_size": 482297,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.xmp",
+      "role": "analyzer_a135_camera_xmp",
+      "sha256": "97fea8e54fe40a854f143d2dcb9dad375e365483aaac740ee25e0e65b33f93b5"
+    },
+    {
+      "file_size": 181155,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.png",
+      "role": "analyzer_a135_png",
+      "sha256": "821a22cd59231cf3be30b881e44be4c5e87324ce1c2175c5b910be2622577623"
+    },
+    {
+      "file_size": 465620,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/V7_TT03_CAMERA_ANALYZER_A135.html",
+      "role": "analyzer_a135_html",
+      "sha256": "4208a15d0f693827cb57fbd43f9866549d9b1c30be9c99d648f5f23d1b59dbac"
+    },
+    {
+      "file_size": 1511549,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/camera_irradiance_xmp_maps_float32.npz",
+      "role": "camera_irradiance_extractor_npz",
+      "sha256": "9874cbf41e60e6c59531fc0ebe77bac60fd265a27216c5d3e8c02eedc87ba5f5"
+    },
+    {
+      "file_size": 5298,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/camera_irradiance_xmp_summary.json",
+      "role": "camera_irradiance_extractor_summary",
+      "sha256": "59527d037c22f50232be977dca766ab77c18ac5024e788eb556d3f693c01368f"
+    },
+    {
+      "file_size": 1813230,
+      "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/camera_analyzer_control_float32.npz",
+      "role": "irradiance_analyzer_and_dofp_npz",
+      "sha256": "345dd87ebb63557cda1acb20ec40e09898008c314d4ec27253e868fb4f790eeb"
+    }
+  ],
+  "audit_id": "polycamera-v7-camera-analyzer-smoke-results-v1",
+  "baseline": {
+    "audit": "hardware/simulation/speos/v7_camera_imaging_smoke_results_v1.json",
+    "hdr": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.hdr",
+    "hdr_preview_nonzero_pixel_count": 89232,
+    "integrated_hdr_preview_signal": 84691.60546875,
+    "irradiance": {
+      "bounds_mm": [
+        -4.2228,
+        4.2228,
+        -3.5328,
+        3.5328
+      ],
+      "integrated_flux_w": 0.00012000923931113071,
+      "native_radiometric_flux_w": 0.00012000923931113072,
+      "nonzero_bounds_px": [
+        96,
+        58,
+        503,
+        330
+      ],
+      "nonzero_pixel_count": 89232,
+      "pixel_size_mm": [
+        0.013800000000000002,
+        0.0138
+      ],
+      "units": "W/m^2"
+    },
+    "irradiance_xmp": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.Irradiance.xmp"
+  },
+  "camera": {
+    "acquisition_integration_s": 0.01,
+    "active_raster_mm": [
+      8.4456,
+      7.0656
+    ],
+    "axis_x_world": [
+      0.7071067811865476,
+      -0.7071067811865476,
+      0.0
+    ],
+    "axis_y_world": [
+      -0.5,
+      -0.5,
+      0.7071067811865476
+    ],
+    "axis_z_world": [
+      -0.5,
+      -0.5,
+      -0.7071067811865476
+    ],
+    "calibration_id": "PROVISIONAL_FIELD_MODEL_NOT_CALIBRATED",
+    "camera_id": "CAMERA_DOFPCAM_01",
+    "camera_model": "field_matched_central_pinhole_proxy",
+    "distortion_model": "ideal central projection r_over_f=tan(theta), sampled to 0.4 rad",
+    "f_number": 1.4,
+    "field_at_working_distance_mm": [
+      139.28,
+      116.52183
+    ],
+    "field_matched_focal_length_mm": 21.22314762,
+    "gamma": 1.0,
+    "intrinsics_render_px": [
+      [
+        1537.909248,
+        0.0,
+        305.5
+      ],
+      [
+        0.0,
+        1537.909248,
+        255.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens_id": "LENS_A_CITRINE_23_1001917",
+    "native_resolution_px": [
+      2448,
+      2048
+    ],
+    "origin_world_mm": [
+      175.0,
+      175.0,
+      247.487373
+    ],
+    "pixel_center_convention": "integer_coordinates",
+    "png_bits": 16,
+    "projection_center_datum": "nominal_lens_front_proxy",
+    "render_resolution_px": [
+      612,
+      512
+    ],
+    "working_distance_mm": 350.0
+  },
+  "case_results": [
+    {
+      "acceptance_status": "passed",
+      "analyzer_angle_deg": 0,
+      "artifacts": [
+        {
+          "file_size": 3326991,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.Irradiance.xmp",
+          "role": "analyzer_a000_irradiance_xmp",
+          "sha256": "b69c82eba108a005307752c8ee0536076a7082c792f244983bf214be2ea514d0"
+        },
+        {
+          "file_size": 376313,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.hdr",
+          "role": "analyzer_a000_hdr",
+          "sha256": "e02e64d37409c2c3994223b875b6b28c73a5bd96bc677ef6d2f8797638589cfb"
+        },
+        {
+          "file_size": 481372,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.xmp",
+          "role": "analyzer_a000_camera_xmp",
+          "sha256": "51a514eaa9e5df15f2e2a15428ff11e0fa9caf75950a3fbff64b5682190e60ea"
+        },
+        {
+          "file_size": 180967,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.png",
+          "role": "analyzer_a000_png",
+          "sha256": "a2d6e77302b024f92b87c4986b97dfdad08962ace749d7b887b142603d45bdc5"
+        },
+        {
+          "file_size": 464492,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/V7_TT03_CAMERA_ANALYZER_A000.html",
+          "role": "analyzer_a000_html",
+          "sha256": "67c7fffbd645d2a3f3711233ad831b715fbe12ec7dbcb5b265e96dbf488bdcc6"
+        }
+      ],
+      "case_id": "A000",
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "duration_seconds": 12.811,
+      "execution_status": "completed",
+      "hdr": {
+        "channel_max": [
+          7.1875,
+          7.1875,
+          7.1875
+        ],
+        "channel_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "integrated_preview_signal": 69220.20153183858,
+        "maximum_channel_delta": 0.0,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77915,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.hdr",
+        "png_nonzero_pixel_count": 77839,
+        "png_quantized_away_hdr_fraction": 0.0009754219341590194,
+        "png_quantized_away_hdr_pixel_count": 76,
+        "png_signal_outside_hdr_pixel_count": 0,
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "irradiance": {
+        "analyzer_to_baseline_integrated_flux_ratio": 0.5016304546803444,
+        "bounds_mm": [
+          -4.2228,
+          4.2228,
+          -3.5328,
+          3.5328
+        ],
+        "integrated_flux_w": 6.020028928148475e-05,
+        "native_radiometric_flux_w": 6.0200289281484786e-05,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77915,
+        "pixel_size_mm": [
+          0.013800000000000002,
+          0.0138
+        ],
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "units": "W/m^2"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.Irradiance.xmp",
+        "sha256": "b69c82eba108a005307752c8ee0536076a7082c792f244983bf214be2ea514d0"
+      },
+      "mapping_rotation_deg": 0.0,
+      "parameter_file": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\OpticalLibraries\\Optical_Property\\surface_optical_plugins\\Lumerical-Sub-Wavelength-Model\\JSON_FILES\\linear_x_polarizer.json",
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A000/CAMERA_ANALYZER_A000.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 14,
+        "geometry_triangle_count": 412796,
+        "main_seed_hex": "0x662d12825d978",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_A000_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      }
+    },
+    {
+      "acceptance_status": "passed",
+      "analyzer_angle_deg": 45,
+      "artifacts": [
+        {
+          "file_size": 3326581,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.Irradiance.xmp",
+          "role": "analyzer_a045_irradiance_xmp",
+          "sha256": "a5275895090df24289ee5f377fc8ad7c8a58628af4e7e9445a83d6cd0b18264c"
+        },
+        {
+          "file_size": 376470,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.hdr",
+          "role": "analyzer_a045_hdr",
+          "sha256": "2d3763f9b99047556222bd4fb5bbf4ba54587f28396cf0857798ab1570925259"
+        },
+        {
+          "file_size": 481444,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.xmp",
+          "role": "analyzer_a045_camera_xmp",
+          "sha256": "d87fc68609c6c457755127536718432dd23b21fa6a035f828689361141e6d026"
+        },
+        {
+          "file_size": 181015,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.png",
+          "role": "analyzer_a045_png",
+          "sha256": "e1ecd767ff1f6b44e42be4c92f2a4193c088ef8d3c563a08d7e5e02b480b0e8d"
+        },
+        {
+          "file_size": 464492,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/V7_TT03_CAMERA_ANALYZER_A045.html",
+          "role": "analyzer_a045_html",
+          "sha256": "f9f9a41b390ef4e49a5332242e75d1b3afd4baadfd361a9e7919330d829ac453"
+        }
+      ],
+      "case_id": "A045",
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "duration_seconds": 12.216,
+      "execution_status": "completed",
+      "hdr": {
+        "channel_max": [
+          7.15625,
+          7.15625,
+          7.15625
+        ],
+        "channel_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "integrated_preview_signal": 69230.23768703149,
+        "maximum_channel_delta": 0.0,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77885,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.hdr",
+        "png_nonzero_pixel_count": 77811,
+        "png_quantized_away_hdr_fraction": 0.0009501187648456057,
+        "png_quantized_away_hdr_pixel_count": 74,
+        "png_signal_outside_hdr_pixel_count": 0,
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "irradiance": {
+        "analyzer_to_baseline_integrated_flux_ratio": 0.49934226808628845,
+        "bounds_mm": [
+          -4.2228,
+          4.2228,
+          -3.5328,
+          3.5328
+        ],
+        "integrated_flux_w": 5.9925685748930174e-05,
+        "native_radiometric_flux_w": 5.9925685748930215e-05,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77885,
+        "pixel_size_mm": [
+          0.013800000000000002,
+          0.0138
+        ],
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "units": "W/m^2"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.Irradiance.xmp",
+        "sha256": "a5275895090df24289ee5f377fc8ad7c8a58628af4e7e9445a83d6cd0b18264c"
+      },
+      "mapping_rotation_deg": 0.0,
+      "parameter_file": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\OpticalLibraries\\Optical_Property\\surface_optical_plugins\\Lumerical-Sub-Wavelength-Model\\JSON_FILES\\linear_45_degree_polarizer.json",
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A045/CAMERA_ANALYZER_A045.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 14,
+        "geometry_triangle_count": 412796,
+        "main_seed_hex": "0x662d128e1bf0b",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_A045_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      }
+    },
+    {
+      "acceptance_status": "passed",
+      "analyzer_angle_deg": 90,
+      "artifacts": [
+        {
+          "file_size": 3327826,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.Irradiance.xmp",
+          "role": "analyzer_a090_irradiance_xmp",
+          "sha256": "3109dd8d16579f6549b4d4f64f17385d3a430e061c30079fd05b583a7a58bed4"
+        },
+        {
+          "file_size": 376576,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.hdr",
+          "role": "analyzer_a090_hdr",
+          "sha256": "cfac160476ab3c7bbcb32dafe4a6c26e822a4035a2ef7724fa311adf072593bf"
+        },
+        {
+          "file_size": 481293,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.xmp",
+          "role": "analyzer_a090_camera_xmp",
+          "sha256": "f383e50b4799d1899798850bd0ab55778c6ebc5fa09dac161499b23a21ea2de0"
+        },
+        {
+          "file_size": 181132,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.png",
+          "role": "analyzer_a090_png",
+          "sha256": "63b8f8a30850f5ef590dba9fb42c70ee39aaaf4c36214350dd6b37c2a006574f"
+        },
+        {
+          "file_size": 465048,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/V7_TT03_CAMERA_ANALYZER_A090.html",
+          "role": "analyzer_a090_html",
+          "sha256": "e13c0b0ef5a99e11b837748f59b787ec1f376ac1125eb71e10314e8091957c1c"
+        }
+      ],
+      "case_id": "A090",
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "duration_seconds": 12.21,
+      "execution_status": "completed",
+      "hdr": {
+        "channel_max": [
+          7.28125,
+          7.28125,
+          7.28125
+        ],
+        "channel_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "integrated_preview_signal": 69486.49472032387,
+        "maximum_channel_delta": 0.0,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77927,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.hdr",
+        "png_nonzero_pixel_count": 77850,
+        "png_quantized_away_hdr_fraction": 0.0009881042514147855,
+        "png_quantized_away_hdr_pixel_count": 77,
+        "png_signal_outside_hdr_pixel_count": 0,
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "irradiance": {
+        "analyzer_to_baseline_integrated_flux_ratio": 0.5000981598701841,
+        "bounds_mm": [
+          -4.2228,
+          4.2228,
+          -3.5328,
+          3.5328
+        ],
+        "integrated_flux_w": 6.0016399746917035e-05,
+        "native_radiometric_flux_w": 6.001639974691707e-05,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77927,
+        "pixel_size_mm": [
+          0.013800000000000002,
+          0.0138
+        ],
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "units": "W/m^2"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.Irradiance.xmp",
+        "sha256": "3109dd8d16579f6549b4d4f64f17385d3a430e061c30079fd05b583a7a58bed4"
+      },
+      "mapping_rotation_deg": 0.0,
+      "parameter_file": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\OpticalLibraries\\Optical_Property\\surface_optical_plugins\\Lumerical-Sub-Wavelength-Model\\JSON_FILES\\linear_y_polarizer.json",
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A090/CAMERA_ANALYZER_A090.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 14,
+        "geometry_triangle_count": 412796,
+        "main_seed_hex": "0x662d1299d9700",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_A090_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      }
+    },
+    {
+      "acceptance_status": "passed",
+      "analyzer_angle_deg": 135,
+      "artifacts": [
+        {
+          "file_size": 3327962,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.Irradiance.xmp",
+          "role": "analyzer_a135_irradiance_xmp",
+          "sha256": "8eeb933297535791c66b6f262bfd5655cb92f1ef37d581d34298d6cd0b440142"
+        },
+        {
+          "file_size": 376383,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.hdr",
+          "role": "analyzer_a135_hdr",
+          "sha256": "dd665a4f2c225020c4d933729074118ecc34a9be32b292a7303c896901998330"
+        },
+        {
+          "file_size": 482297,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.xmp",
+          "role": "analyzer_a135_camera_xmp",
+          "sha256": "97fea8e54fe40a854f143d2dcb9dad375e365483aaac740ee25e0e65b33f93b5"
+        },
+        {
+          "file_size": 181155,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.png",
+          "role": "analyzer_a135_png",
+          "sha256": "821a22cd59231cf3be30b881e44be4c5e87324ce1c2175c5b910be2622577623"
+        },
+        {
+          "file_size": 465620,
+          "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/V7_TT03_CAMERA_ANALYZER_A135.html",
+          "role": "analyzer_a135_html",
+          "sha256": "4208a15d0f693827cb57fbd43f9866549d9b1c30be9c99d648f5f23d1b59dbac"
+        }
+      ],
+      "case_id": "A135",
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "duration_seconds": 12.186,
+      "execution_status": "completed",
+      "hdr": {
+        "channel_max": [
+          6.96875,
+          6.96875,
+          6.96875
+        ],
+        "channel_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "integrated_preview_signal": 69593.11735272357,
+        "maximum_channel_delta": 0.0,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77963,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.hdr",
+        "png_nonzero_pixel_count": 77896,
+        "png_quantized_away_hdr_fraction": 0.0008593820145453612,
+        "png_quantized_away_hdr_pixel_count": 67,
+        "png_signal_outside_hdr_pixel_count": 0,
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "irradiance": {
+        "analyzer_to_baseline_integrated_flux_ratio": 0.5007628428878018,
+        "bounds_mm": [
+          -4.2228,
+          4.2228,
+          -3.5328,
+          3.5328
+        ],
+        "integrated_flux_w": 6.009616785024435e-05,
+        "native_radiometric_flux_w": 6.0096167850244393e-05,
+        "nonzero_bounds_px": [
+          96,
+          58,
+          503,
+          330
+        ],
+        "nonzero_pixel_count": 77963,
+        "pixel_size_mm": [
+          0.013800000000000002,
+          0.0138
+        ],
+        "projection_edge_errors_px": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "units": "W/m^2"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.Irradiance.xmp",
+        "sha256": "8eeb933297535791c66b6f262bfd5655cb92f1ef37d581d34298d6cd0b440142"
+      },
+      "mapping_rotation_deg": 90.0,
+      "parameter_file": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\OpticalLibraries\\Optical_Property\\surface_optical_plugins\\Lumerical-Sub-Wavelength-Model\\JSON_FILES\\linear_45_degree_polarizer.json",
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "path": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1/A135/CAMERA_ANALYZER_A135.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 1,
+        "geometry_body_count": 3,
+        "geometry_face_count": 14,
+        "geometry_triangle_count": 412796,
+        "main_seed_hex": "0x662d12a58f86c",
+        "passes": 3,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_A135_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 1,
+        "source_count": 1,
+        "total_duration_seconds": 5,
+        "total_errors": 0
+      }
+    }
+  ],
+  "claim_boundary": [
+    "This control reuses the passed TT03 SensorCamera image-formation smoke and does not modify any frozen L0 or TT03 polarization evidence package.",
+    "A 26 x 26 mm ideal-polarizer plugin plane is placed 0.1 mm scene-side of the nominal lens-front proxy and is evaluated at 0, 45, 90 and 135 degrees in four independent inverse simulations.",
+    "The self-emissive stair is unpolarized, so analyzer-angle invariance and approximately one-half of the no-analyzer sensor-plane irradiance are the preregistered controls.",
+    "The installed Lumerical example polarizers are validated separately at 500 nm and normal incidence; their divergent off-normal response is not established quantitatively.",
+    "A000/A045/A090/A135 are raw installed-plugin labels, not camera-frame analyzer angles; the separate inverse-camera Malus calibration is required before assigning I0/I45/I90/I135 or a PHX050S-QC tile.",
+    "Quantitative maps are extracted from the camera Irradiance XMP in W/m^2; PNG and HDR are retained only as camera-processed previews.",
+    "The float32 NPZ contains no glass response, Stokes ground truth, noise, MTF or task-performance evidence."
+  ],
+  "config_path": "hardware/simulation/speos/v7_camera_analyzer_smoke_config_v1.json",
+  "date": "2026-12-17",
+  "detector_analyzer": {
+    "angles_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "definitions": {
+      "0": {
+        "mapping_rotation_deg": 0.0,
+        "parameter_file_key": "linear_x_polarizer"
+      },
+      "135": {
+        "mapping_rotation_deg": 90.0,
+        "parameter_file_key": "linear_45_degree_polarizer"
+      },
+      "45": {
+        "mapping_rotation_deg": 0.0,
+        "parameter_file_key": "linear_45_degree_polarizer"
+      },
+      "90": {
+        "mapping_rotation_deg": 0.0,
+        "parameter_file_key": "linear_y_polarizer"
+      }
+    },
+    "nominal_plugin_label_tile_deg": [
+      [
+        90,
+        45
+      ],
+      [
+        135,
+        0
+      ]
+    ],
+    "plane_center_offset_scene_side_mm": 0.1,
+    "plane_size_mm": [
+      26.0,
+      26.0
+    ]
+  },
+  "duration_seconds": 61.093,
+  "engineering_status": "PROVISIONAL FOUR-ANGLE DETECTOR-ANALYZER CAMERA CONTROL - NOT GLASS DATASET EVIDENCE",
+  "execution_status": "passed",
+  "input_sha256": {
+    "camera_distortion": "806741a36ada9ac4b916ba426454017ac34f01c8d706c49b0ca61b9bb5fecb75",
+    "camera_irradiance_extractor": "fedbb1b5b6a5fdc49ac85a0345c114e3384ac8b54e3a63e9c70a5052205a18c9",
+    "camera_sensitivity": "42c2bed9c9a89acf136332c2f1126740eca427c53bc128acc776ae1ce0befeb2",
+    "camera_smoke_audit": "60a54e2962c219f8db3138801316827b1b1bcbff472d473733ba59500a9a9722",
+    "camera_smoke_config": "44db5389683542bb9949b03474a88f77585e97ea8fc167552c374305cb334084",
+    "camera_smoke_hdr": "9b770bf1604e31d1339d628ef59ead5577e612857add7a1365aeafbb5e5b11e1",
+    "camera_smoke_irradiance_xmp": "f0abf0cb695470232be4b419e9fadcb4b6a97e9f5f5497996432ed0fde8d5ec0",
+    "camera_smoke_runner": "9c1e1ab5db5219d14b5b3da8f64b03129e56352042da305a110eefe1f3b70ca2",
+    "config": "9608b483c6ed264be8a77cde986076d09b838cec8745f398f06e9dfaa7a8a6f4",
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "malus_result": "8d69978692a2f740480645de9b121c70e2b4d8615922d6e12d4c62e1d139b2dc",
+    "optical_baseline_v1": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "parameter_linear_45_degree_polarizer": "a465f35b2f5d718b689b21057164f6c465bb67aa51cb3b51dcfd2b6bc2ed99f4",
+    "parameter_linear_x_polarizer": "32daa242a96227d113ee60b3fc70fe379124b1b6f2cd51fad566845b10ee4d61",
+    "parameter_linear_y_polarizer": "b6c23570e06d877ad441fb60864f264fa6efd9416a268aeab95f88a820973c6b",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "plugin_sop": "c8478985cd3b57c8e669982bd1e1e5ba3dd422cffa4c67af5cfa700e14932815",
+    "runner": "ef1866a50952df95b4f7ef88a099079529f1c9b430d4c92d2d00a3165ca9fe33",
+    "source_spectrum": "eaa034dc30588ef66e250949556f6855999d66d2348896328a77d6df4486a6b2",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0",
+    "viewer_python": "d2c3d6c6e5fefc86a1db5af95b01fbdf3793c5e44f8813d176e344fe9158d298"
+  },
+  "irradiance_extraction": {
+    "duration_seconds": 3.017,
+    "extractor": "hardware/simulation/extract_speos_camera_irradiance.py",
+    "return_code": 0,
+    "stderr": "",
+    "stdout": "{\"case_count\": 5, \"npz\": \"C:\\\\Users\\\\Jru06\\\\Desktop\\\\PolyCamera\\\\hardware\\\\simulation\\\\speos\\\\results\\\\v7_camera_analyzer_smoke_v1\\\\camera_irradiance_xmp_maps_float32.npz\", \"shape\": [5, 512, 612], \"status\": \"passed\", \"summary\": \"C:\\\\Users\\\\Jru06\\\\Desktop\\\\PolyCamera\\\\hardware\\\\simulation\\\\speos\\\\results\\\\v7_camera_analyzer_smoke_v1\\\\camera_irradiance_xmp_summary.json\"}",
+    "viewer_directory": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\Viewers",
+    "viewer_python": "C:\\Program Files\\ANSYS Inc\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\python.exe"
+  },
+  "last_completed_stage": "four_analyzers_and_dofp_validated",
+  "scene": {
+    "commanded_angle_deg": 135.0,
+    "source_radiant_flux_w": 1.0,
+    "target_geometry_id": "near_stair_90x50x40",
+    "target_role": "self_emissive_asymmetric_orientation_target",
+    "turntable_station_id": "TT03",
+    "wavelength_nm": 500.0
+  },
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "python": "3.13.13"
+  },
+  "solver": {
+    "max_impacts": 20,
+    "number_of_gathering_rays_per_source": 1,
+    "simulation_type": "inverse",
+    "stop_condition_passes": 3,
+    "threads": 1
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "protocol": "polycamera-surface-recovery-polarization-value-v1",
+  "schema_version": 3,
+  "frozen_on": "2026-12-17",
+  "status": "design_preregistered_execution_freeze_pending",
+  "primary_scope": "single-exposure camera-frame visible-surface normal recovery; depth and point-map reconstruction are separately gated secondary outputs",
+  "claim_hypotheses": {
+    "measurement_value": "Within the preregistered compact pipeline, the held-out normal-MAE improvement from replacing the specified active input-independent neutral polarization package with the calibrated sample-specific polarization package is positive and larger than the positive improvement from replacing learned-gate control fusion with physics-gated fusion while measured polarization is present.",
+    "combined_system": "The development-selected compact calibrated-polarization deployment checkpoint is non-inferior to the frozen Poppy reference within a 0.5 degree margin on the same held-out data while using at most 5 percent as many resident model parameters and lower post-capture end-to-end software latency."
+  },
+  "claim_boundary": [
+    "The hypotheses are not current results. Every primary gate applicable to a sentence must pass before that sentence is promoted to a result claim. Explicitly secondary depth, point-map, or drift gates block only their corresponding secondary-output claims unless a primary gate incorporates them.",
+    "The internal experiment uses path-specific matched-budget contrasts plus intensity-only fallback diagnostics. NC versus PC and PC versus PA match resident/trainable budgets and audit active parameter paths; neither equal counts nor the neutral control are described as equal functional capacity or equal input distribution.",
+    "Poppy is an external normal-accuracy and cost reference with a much larger model and test-time optimization; it is reported in a separate Pareto table and is not part of the matched-budget causal comparison.",
+    "Previously viewed SfPUEL real1/sync results are capability-only. They cannot select the proposed model, representation, checkpoint, threshold, non-inferiority margin, or lighting state.",
+    "Speos evidence can establish calibrated signal availability, source/analyzer behavior, geometry alignment, and simulation ablations. It cannot substitute for held-out task-quality evidence from independently referenced surfaces.",
+    "The current TT03 glass sphere is an optical bridge and geometry-alignment case, not a sufficient training or test distribution for a surface-recovery claim.",
+    "A synthetic analyzer-state stack represents simultaneous DoFP channels only after the sampling, response, noise, and registration model is frozen; four sequential simulations must not be described as four deployment exposures.",
+    "The NC-versus-PC contrast estimates replacement of one explicitly frozen neutral package by sample-specific calibrated polarization conditional on this compact interface. It is not a pure information, equal-distribution, equal-functional-capacity, or optical-device-only effect and must not be generalized to other controls or architectures.",
+    "Internal accuracy is the arithmetic mean performance of three fixed independently trained checkpoints, not an ensemble prediction and not an inference over the population of all possible training runs. The external Poppy claim instead uses one deployment checkpoint selected on development by the frozen rule; parameter and latency audits apply to that single loaded checkpoint."
+  ],
+  "evidence_dependencies": {
+    "network_structure": "polar_representation/configs/shared_polar_encoder_v1.json",
+    "network_design": "polar_representation/NETWORK_DESIGN.md",
+    "public_poppy_capability": "polar_representation/evidence/public_polar_capability_summary_v1.json",
+    "supplementary_protocol": "polar_representation/configs/supplementary_software_experiments_v1.json",
+    "geometry_gt_config": "hardware/simulation/speos/v7_tt03_camera_geometry_gt_config_v1.json",
+    "geometry_gt_validation": "hardware/simulation/speos/v7_tt03_camera_geometry_gt_validation_v1.json",
+    "source_layer_probe_config": "hardware/simulation/speos/v7_camera_source_layer_probe_config_v1.json",
+    "source_layer_probe_validation": "hardware/simulation/speos/v7_camera_source_layer_probe_validation_v1.json",
+    "glass_bridge_validation": "hardware/simulation/speos/v7_camera_glass_bridge_validation_v1.json"
+  },
+  "capacity_contract": {
+    "reference_encoder_resident_parameters": 4898952,
+    "reference_normal_head_resident_parameters": 402051,
+    "target_total_resident_parameters": 5301003,
+    "target_total_trainable_parameters": 1981611,
+    "parameter_snapshot_source": "shared_polar_encoder_v1.json plus shared_encoder_k1_summary_v1.json; both counts must be re-audited from the exact final constructors before fitting",
+    "maximum_pairwise_resident_parameter_relative_difference": 0.01,
+    "maximum_pairwise_trainable_parameter_relative_difference": 0.01,
+    "counting_policy": [
+      "Count every loaded model parameter, including frozen visual-backbone parameters.",
+      "Count adapters, input projections, fusion gates, physical probes, task heads, and learned uncertainty modules.",
+      "Instantiate budget-matching inactive modules rather than deleting them in ablations; report resident, requires-gradient, prediction-influential, task-gradient, and cumulatively updated scalar counts separately.",
+      "For NC versus PC and PC versus PA, both polar processing paths must influence predictions under the parameter-level VJP audit and their active scalar counts must differ by at most 1 percent.",
+      "Do not count optimizer state, activations, input tensors, or non-learned calibration constants as model parameters; report memory separately."
+    ],
+    "activity_audit": {
+      "audit_batch": "A frozen fit-only batch containing calibrated valid polarization, the corresponding neutral package, boundaries, and low-signal pixels; its manifest SHA-256 must be written to the executable config before final fitting.",
+      "scalar_counting_rule": "Deduplicate parameter storages, then count scalar elements (numel), not tensors or enclosing modules.",
+      "prediction_influence": "At initialization and for every selected checkpoint, backpropagate eight frozen Rademacher projections of the independently valid normalized output-normal tensor. A scalar parameter is prediction-influential when any finite VJP element has absolute value greater than 1e-12. Parameters disconnected in a mode, including learned-gate physical probes, must count as zero.",
+      "task_gradient_and_update": "Also count scalar elements with absolute unscaled FP32 supervised-loss gradient greater than 1e-12 on the audit batch and scalar elements receiving any nonzero optimizer update over training. Report sensitivity at thresholds 1e-10, 1e-12, and exact floating-point nonzero.",
+      "required_times": ["initialized_checkpoint", "every_selected_checkpoint", "cumulative_training_updates"],
+      "required_reports": ["resident_numel", "requires_gradient_numel", "prediction_influential_numel", "task_gradient_numel", "updated_numel"],
+      "pending_audit_batch_manifest_sha256": null
+    },
+    "execution_freeze_gate": {
+      "status": "pending",
+      "required_before_final_fit": [
+        "immutable fit/development/test manifests and hashes",
+        "exact cell constructor overrides and initialized shared-weight hashes",
+        "optimizer, scheduler, step count, batch construction, augmentations, checkpoint-selection rule, and all loss weights",
+        "repository revision plus a SHA-256 bundle of any dirty source diff",
+        "Python, PyTorch, CUDA, driver, dependency-lock, camera-calibration, and reference-pipeline hashes",
+        "machine-executable capacity/activity audit and statistical evaluator"
+      ],
+      "executable_run_config_sha256": null,
+      "statistical_evaluator_sha256": null
+    }
+  },
+  "internal_factorial": {
+    "design": "paired path-specific matched-budget and audited-active-path controls with a 2x2 intensity-fallback diagnostic",
+    "input_factor": {
+      "I": "appearance is the canonical response-aware J = 0.5 * S0_hat computed once from the same calibrated analyzer capture; sample-specific Q/U, analyzer observations, covariance, and polarization validity are explicitly unavailable",
+      "N": "the identical J appearance plus a dedicated active neutral builder whose polarization-derived encoder inputs are sample-independent after declared transforms: fixed positive neutral S0 separate from J, zero S1/S2 and observed polarization, fixed Stokes/degree/analyzer masks, fit residual, covariance, noise support, cone violation, availability and support; it contains no test identity, label, J-derived uncertainty, or sample-specific measurement information",
+      "P": "the identical J appearance plus same-capture calibrated analyzer observations, derived signed Q/U, covariance, and polarization validity",
+      "ideal_response_identity": "For ideal equally weighted 0/45/90/135 analyzers, J equals (I0 + I45 + I90 + I135) / 4. Under nonideal responses, use the frozen response-aware estimator rather than the arithmetic mean."
+    },
+    "algorithm_factor": {
+      "C": {
+        "fusion_mode": "learned_gate",
+        "multiscale_measurement_consistency_weight": 0.0,
+        "task_physics_loss_weight": 0.0,
+        "role": "matched-budget compact control; its polar path is prediction-active for N and P and exact-fallback inactive for I"
+      },
+      "A": {
+        "fusion_mode": "physics_gate",
+        "multiscale_measurement_consistency_weight": 0.0,
+        "task_physics_loss_weight": 0.0,
+        "role": "matched-budget proposed fusion with the same feature widths and head; any loss-enabled variant is a separately labelled exploratory experiment"
+      }
+    },
+    "cells": [
+      {"cell_id": "IC", "input": "I", "algorithm": "C", "role": "common intensity-only compact baseline"},
+      {"cell_id": "NC", "input": "N", "algorithm": "C", "role": "primary active-path neutral-package control"},
+      {"cell_id": "PC", "input": "P", "algorithm": "C", "role": "sample-specific calibrated polarization information with control fusion"},
+      {"cell_id": "IA", "input": "I", "algorithm": "A", "role": "intensity-only exact-fallback negative control; not the primary algorithm-gain contrast"},
+      {"cell_id": "PA", "input": "P", "algorithm": "A", "role": "combined device and compact algorithm"}
+    ],
+    "paired_controls": [
+      "Identical object-identity split, crop/sample plan, initialization family, normal head, optimizer, scheduler, step budget, image resolution, and checkpoint-selection rule.",
+      "Use the same three paired seeds for all five cells and retain per-object paired predictions.",
+      "Compute canonical response-aware J once before cell dispatch, persist its content hash, and assert bitwise identity in I, N, and P. No separately exposed RGB image, arithmetic-mean substitute under nonideal response, or factor-of-two alternative may be used.",
+      "I, N, and P receive identical nonpolar metadata, rays, exposure, gain, independent evaluation masks, and polarization-aware geometric/radiometric augmentations. The measured intervention is the full calibrated sample-specific polarization package, not Q/U alone.",
+      "Unknown polarization in I is represented by an explicit missing mask, not by fabricated zero Q/U observations.",
+      "N keeps the polar path active through a dedicated neutral PolarimetricBatch builder. After every paired crop/warp, assert and hash that all polarization-derived PolarEvidence fields and subfields (polar, availability, support, stokes, stokes_mask, degree, degree_mask, log-S0, fit residual, cone violation, noise-known, and uncertainty) equal the transformed neutral template. Only explicitly nonpolar ray/context slots may vary, identically across cells. Neutral S0 is a fixed positive fit-frozen constant and is never copied from sample-specific J.",
+      "IC and IA verify the exact intensity-only fallback. Their contrast is reported as an implementation negative control and is not used as the primary algorithm-gain estimate.",
+      "Primary PC and PA use zero measurement-consistency and task-physics loss weights so PC-versus-PA isolates the forward fusion rule. Loss-enabled variants are exploratory and cannot replace PA in the primary gates.",
+      "The same initialized values are used for every parameter shared between paired cells; cell-specific initialization tensors and data-order hashes are recorded.",
+      "All representation and architecture choices are frozen on fit/development before the held-out test is opened."
+    ],
+    "paired_seeds": [20261217, 20261218, 20261219]
+  },
+  "gain_definitions": {
+    "error_metric": "object-macro camera-frame normal angular MAE in degrees",
+    "measurement_information_gain_deg": "MAE(NC) - MAE(PC)",
+    "practical_polarization_package_gain_deg": "MAE(IC) - MAE(PC)",
+    "algorithm_fusion_gain_deg": "MAE(PC) - MAE(PA)",
+    "combined_gain_deg": "MAE(IC) - MAE(PA)",
+    "interaction_deg": "MAE(PC) + MAE(IA) - MAE(IC) - MAE(PA)",
+    "intensity_fallback_difference_deg": "MAE(IC) - MAE(IA)",
+    "measurement_over_algorithm_deg": "measurement_information_gain_deg - algorithm_fusion_gain_deg",
+    "claim_gate": [
+      "The calibrated paired 95 percent combined object-sampling and metrology interval lower bound for measurement_information_gain_deg is greater than zero.",
+      "The calibrated paired 95 percent combined object-sampling and metrology interval lower bound for algorithm_fusion_gain_deg is greater than zero.",
+      "The calibrated paired 95 percent combined object-sampling and metrology interval lower bound for measurement_over_algorithm_deg is greater than zero.",
+      "Every preregistered safety metric in safety_metrics passes its fixed tolerance.",
+      "At least two of three fixed paired seeds improve for PC versus NC, PA versus PC, and PA versus IC; report every seed-specific contrast."
+    ]
+  },
+  "analysis_plan": {
+    "independent_unit": "physical object identity",
+    "within_object_aggregation": "Average valid pixels within each capture, repeated captures within each frozen condition, then frozen conditions within each object. Frames, pixels, poses, and repeated captures are never treated as independent samples.",
+    "primary_accuracy_estimand": "For each object and cell, compute the arithmetic mean of the three fixed seed-checkpoint object errors. Contrast those fixed-seed means across objects. This estimates the mean performance of the preregistered three-run procedure; it is not an ensemble output or a population-of-training-runs estimand.",
+    "seed_policy": "Seeds are fixed design replicates and are not bootstrap-resampled. Report all seed-specific object-macro results and contrasts as sensitivity analyses. Parameter counts apply to one checkpoint, never the sum of three checkpoints. External Poppy gates use only the deployment PA checkpoint selected on development by poppy_external_comparison.deployment_checkpoint_selection.",
+    "accuracy_interval": {
+      "method": "paired stratified uncertainty-aware percentile bootstrap calibrated by the frozen pre-test simulation",
+      "replicates": 10000,
+      "random_seed": 2026121701,
+      "resampling": "Resample test objects with replacement within the frozen material-by-shape strata. Keep all three fixed paired seed checkpoints attached to each sampled object and use their prespecified arithmetic mean; do not resample seeds.",
+      "interval": "combined two-sided 95 percent interval at 2.5 and 97.5 percent; call it a confidence interval only if the boundary-null calibration and coverage simulation in power_analysis pass",
+      "poppy_pairing": "For PA-versus-Poppy, pair Poppy's one frozen object error with the one development-selected deployment PA checkpoint error for that object.",
+      "reference_uncertainty_propagation": "Use the frozen GUM-S1-style Monte Carlo measurement model in data_contract.reference_uncertainty_framework. Each object-bootstrap replicate draws one shared calibration perturbation and object-specific registration/reference-surface perturbations, recomputes reference normals and paired errors, and uses the same uncertainty draw for every method. Unresolved bounded bias is swept adversarially and the least favorable interval endpoint is used."
+    },
+    "latency_interval": {
+      "warmup": "three complete unmeasured samples per method and the selected deployment checkpoint after model load",
+      "timed_repetitions_per_sample": 5,
+      "per_repetition_reset": "Reconstruct Poppy optimization state and all mutable per-sample buffers from the same frozen initialization before every repetition; synchronize the GPU at stage boundaries. Model load and the three warmups are outside the timed region.",
+      "execution_order": "Use a frozen deterministic randomized, counterbalanced order across Poppy and the selected deployment PA checkpoint within thermal-session blocks; record clocks, power mode, temperature, and throttling.",
+      "per_object_statistic": "For each frozen capture condition, take the median synchronized post-capture latency over five repetitions. Average log latency across conditions, then exponentiate. Benchmark the one development-selected deployment PA checkpoint for the primary gate; report the other two checkpoints secondarily.",
+      "paired_ratio": "per-object latency_poppy / latency_selected_deployment_pa_checkpoint",
+      "overall_statistic": "geometric mean of the per-object paired ratios",
+      "interval": "10000-replicate object-stratified percentile bootstrap with seed 2026121702 for the selected deployment checkpoint",
+      "timeout_semantics": "The software timeout applies to each timed repetition. A timeout is assigned the frozen timeout duration for descriptive intervals and independently fails the zero-failure gate."
+    }
+  },
+  "power_analysis": {
+    "status": "required_before_test_open",
+    "one_sided_alpha_equivalent": 0.025,
+    "target_power_each_primary_statistical_gate": 0.8,
+    "target_joint_power_all_primary_statistical_gates": 0.8,
+    "monte_carlo_replicates_per_candidate_n": 10000,
+    "outer_pilot_bootstrap_replicates": 1000,
+    "random_seed": 2026121703,
+    "pilot_data": "Split development by object identity into a checkpoint-selection subset and a disjoint post-selection power-pilot subset, with at least six independent objects per planned stratum in each subset; acquire more development objects when needed. Train all compared checkpoints on fit objects only. Select and freeze the deployment checkpoint on the selection subset, then run that checkpoint and Poppy on the untouched power-pilot subset. Never use in-sample fit predictions or selection-subset residuals for power.",
+    "data_generating_model": "Conditional on the already frozen deployment checkpoint, form for each independent power-pilot object the joint vector of all three fixed-seed internal contrasts, selected-checkpoint PA-minus-Poppy contrast, and selected-checkpoint log latency ratio. Within each material-by-shape stratum, center these joint vectors, resample whole vectors with replacement to preserve dependence and tails, and add alternatives on their declared scales. Apply paired GUM-S1 reference perturbations and the exact final evaluator.",
+    "minimum_relevant_alternatives": {
+      "measurement_information_gain_deg": 0.5,
+      "algorithm_fusion_gain_deg": 0.25,
+      "measurement_over_algorithm_deg": 0.25,
+      "pa_minus_poppy_mae_deg": 0.0,
+      "poppy_to_pa_log_latency_ratio": 0.1823215567939546
+    },
+    "procedure": "Before test access, preserve planned stratum allocation and run the empirical joint-residual simulation for each candidate test count. Repeat the full power estimate over 1000 outer stratified bootstraps of the development pilot. Choose the smallest count whose one-sided 95 percent Monte Carlo lower confidence bound and fifth percentile across outer pilot bootstraps are both at least 80 percent for every listed gate and their conjunction, subject to the global and per-stratum minima.",
+    "null_and_coverage_calibration": "Before accepting a count, shift each primary contrast to its boundary null and verify that the one-sided 95 percent Clopper-Pearson upper bound on rejection probability is at most 0.025 for each directional gate. Under the minimum-relevant alternatives and frozen measurement model, the lower 95 percent Monte Carlo bound on nominal combined-interval coverage must be at least 0.95. If either check fails, revise and re-freeze the evaluator before test; increasing n alone is not assumed to repair it.",
+    "insufficient_pilot_policy": "If empirical support, stratum counts, or outer-bootstrap stability are inadequate, increase the independent development pilot. Do not replace missing support with an unvalidated Gaussian covariance-only extrapolation.",
+    "power_report_sha256": null
+  },
+  "safety_metrics": {
+    "pa_vs_pc_normal_p90_maximum_regression_deg": 1.0,
+    "pa_vs_pc_boundary_normal_mae_maximum_regression_deg": 1.0,
+    "pa_minimum_valid_output_coverage_fraction": 0.99,
+    "pa_vs_pc_maximum_coverage_loss_fraction": 0.005,
+    "maximum_absolute_ic_vs_ia_object_macro_mae_difference_deg": 0.25,
+    "maximum_failed_test_object_count": 0,
+    "minimum_fraction_test_objects_with_poppy_to_pa_latency_ratio_above_one": 0.75,
+    "gate_policy": "All object-macro point estimates and the stated per-object coverage requirements must pass. Accuracy is evaluated on one independently frozen reference-valid mask shared by every method; an invalid or omitted method pixel receives 180 degrees error and zero output coverage. P90, boundary MAE, coverage, timeout, OOM, non-finite output, and failed-prediction counts are reported per object and fixed seed. Any method failure blocks all primary claims."
+  },
+  "surface_recovery_outputs": {
+    "primary": "camera-frame outward unit normal on the independently valid visible-surface mask",
+    "secondary": [
+      "camera-axis depth in metres from a fixed parameter-free normal-integration and deployment-available scale-anchor pipeline",
+      "camera-frame visible-surface point map in metres",
+      "geometry boundary and discontinuity probability",
+      "calibrated confidence or uncertainty; any learned module is added to the audited parameter budget"
+    ],
+    "metrics": [
+      "object-macro normal angular MAE, median, RMSE, P90, Acc11.25, Acc22.5, and Acc30",
+      "depth MAE and RMSE in millimetres without test-GT scale fitting",
+      "point-to-plane error, Chamfer distance, F-score, and boundary-region errors",
+      "risk-coverage curve and AURC for confidence",
+      "failure counts by material, low signal, saturation, silhouette, and depth discontinuity"
+    ]
+  },
+  "data_contract": {
+    "split_unit": "physical object identity, never frame, pixel, turntable pose, or lighting state",
+    "required_reference": "registered scanner or traceable standard surface with camera calibration and an explicit reference uncertainty budget",
+    "required_fit_development_test_separation": true,
+    "minimum_object_counts": {"fit": 36, "development": 12, "test": 12},
+    "minimum_test_objects_per_populated_material_by_shape_stratum": 3,
+    "test_manifest_policy": "Freeze paths, object/material/shape strata, reference hashes, capture IDs, calibration IDs, and exclusions in an immutable manifest before reading any test prediction or label-derived metric. Record its SHA-256 in the executable run config.",
+    "test_manifest_sha256": null,
+    "power_policy": "Complete and freeze power_analysis before opening test. The final test count may increase but may not fall below 12 objects or three object identities in every populated material-by-shape stratum.",
+    "exclusion_policy": "Exclude only preregistered acquisition, reference-registration, or calibration failures detected without method predictions, and exclude the same object from every method. Never exclude for high error.",
+    "failure_policy": "Timeout, OOM, non-finite output, empty output, or missing prediction is a method failure, not a removable sample. It fails the zero-failed-object gate. For accuracy intervals, every failed or invalid output pixel on the independent reference-valid mask is assigned 180 degrees angular error and zero coverage. For latency intervals, a timed-out repetition is assigned 180.0 seconds. No failed object or pixel is dropped.",
+    "software_timeout_seconds_per_timed_repetition": 180.0,
+    "evaluation_mask_policy": "Freeze a method-independent visible-surface and reference-valid mask using acquisition/reference QC only. Score every method on exactly that mask; method-specific confidence or validity may affect coverage reporting but never remove a pixel from accuracy metrics.",
+    "reference_uncertainty_policy": "Before scoring, freeze the traceable measurement model below and its implementation hash. Propagate it through every primary accuracy interval using paired draws shared by all methods.",
+    "reference_uncertainty_framework": {
+      "framework": "GUM Supplement 1 Monte Carlo propagation combined with the separately calibrated object-resampling procedure; resulting endpoints are called combined intervals unless simulation validates nominal confidence coverage",
+      "input_distributions": "Derive centered random-term distributions and covariance from calibration certificates, repeated scanner/camera calibration, repeated registrations, and scanner surface uncertainty. Record distribution family, degrees of freedom or finite support, correlation, units, bias correction, and provenance for every input.",
+      "shared_and_object_specific_terms": "Draw camera/scanner systematic calibration terms once per replicate and share them across all objects and methods; draw registration and local reference-surface terms per object and share them across methods for that object.",
+      "bias_policy": "Correct traceable estimated bias before scoring. Sweep any unresolved bounded bias over its certified bounds and use the least favorable endpoint rather than assigning it a zero-centered distribution.",
+      "expanded_uncertainty_gate": "For each object, propagate the measurement model to angular reference-normal uncertainty on the fixed evaluation mask, compute the RMS standard angular uncertainty, multiply by coverage factor k=2, and require the maximum object value to be at most 0.25 degrees.",
+      "double_counting_control": "Estimate measurement-model inputs from calibration/registration repetitions separate from the object performance residuals; do not infer the same reference-noise term again from between-object method errors.",
+      "model_sha256": null,
+      "implementation_sha256": null
+    },
+    "scale_anchor_policy": "Anchor locations and values come only from the acquisition manifest and deployment-available fixture or sensor measurements. Apply the identical anchors to every method. No test-GT scale/shift fit, per-method ICP, or label-selected anchor is allowed.",
+    "minimum_scene_factors": [
+      "multiple non-rotationally-symmetric shapes",
+      "continuous curvature and explicit depth discontinuities",
+      "matte, glossy, and separately reported transparent exploratory materials",
+      "held-out object identities and held-out material instances",
+      "calibrated signal, low-signal, saturation, and analyzer-angle perturbation conditions"
+    ],
+    "simulation_role": "mechanism and controlled-input ablation support; synthetic and measured results remain separate",
+    "real_capture_role": "primary system claim after camera, source, scanner, and coordinate registration calibration"
+  },
+  "poppy_external_comparison": {
+    "reference_repository": "/mnt/ssd/polycamera_offline/cache/geometry_supplement/poppy",
+    "reference_revision": "eda424a5a5cdc2d26f4799f688040b0230a33b76",
+    "reference_backbone": "Ruicheng/moge-2-vitl-normal",
+    "reference_backbone_revision": "cb0e8bbd6b1e243589717c78e750b1ba4c093acf",
+    "reference_num_opt": 100,
+    "deployment_checkpoint_selection": {
+      "candidates": [20261217, 20261218, 20261219],
+      "rule": "Select the PA checkpoint with the lowest development object-macro normal angular MAE after all architecture and calibration choices are frozen; break an exact tie by the lowest numeric seed. Record the selected checkpoint hash before generating any test prediction.",
+      "selected_seed": null,
+      "selected_checkpoint_sha256": null,
+      "external_gate_scope": "All Poppy non-inferiority, parameter, memory, and primary latency gates use this one loaded deployment checkpoint. The other two PA checkpoints are reported as internal robustness and secondary latency results only."
+    },
+    "historical_capability_only": {
+      "dataset": "previously viewed SfPUEL real1/sync, 13 samples",
+      "normal_mae_deg": 8.96516923076923,
+      "mean_elapsed_seconds_per_sample": 42.726561538461524,
+      "use_as_final_gate": false
+    },
+    "fair_rerun_requirements": [
+      "Run Poppy and PA on the same newly frozen held-out samples, foreground masks, camera convention, image resolution, and calibrated analyzer input.",
+      "Use the frozen official 100-step Poppy configuration without selecting steps or hyperparameters on test.",
+      "Measure on the same GPU, software power mode, precision policy, warmup policy, and synchronization boundaries.",
+      "Report preprocessing, model forward, test-time optimization, normal-to-depth integration, and total latency separately.",
+      "Audit exact resident and trainable parameters from loaded modules for both methods; frozen parameters remain included and the PA audit uses the selected deployment checkpoint.",
+      "Report peak allocated and reserved GPU memory, FLOPs where meaningful, and per-sample latency distribution."
+    ],
+    "accuracy_noninferiority": {
+      "primary_metric": "object-macro normal angular MAE in degrees",
+      "margin_deg": 0.5,
+      "margin_rationale": "The 0.5 degree object-macro MAE margin is a provisional application-level tolerance that must be independently approved and hashed before test. The 0.44 mm over 50 mm calculation gives only the angular scale of a coherent slope error; it motivates but does not mathematically derive or guarantee an MAE margin. Actual integrated drift is a separate secondary-output gate and does not block the normal-only claim. The margin is independent of previously viewed real1/sync outcomes.",
+      "engineering_requirement": {
+        "local_integration_span_mm": 50.0,
+        "maximum_added_height_drift_mm": 0.44,
+        "derived_angle_deg": 0.5041898451633419,
+        "frozen_margin_deg": 0.5,
+        "interpretation": "The derived angle is a scale reference only. Object-macro angular MAE does not bound coherent local bias, spatial correlation, or integrated height drift.",
+        "separate_secondary_output_gate": "On the frozen secondary reconstruction protocol, added local height drift relative to Poppy over every preregistered 50 mm integration path must be at most 0.44 mm. Passing the normal-MAE gate cannot substitute for this secondary result, and failing or not executing it does not invalidate an explicitly normal-only claim.",
+        "approval_document_sha256": null,
+        "gate": "No Poppy non-inferiority claim is allowed while approval_document_sha256 is null."
+      },
+      "maximum_reference_normal_expanded_uncertainty_deg": 0.25,
+      "maximum_absolute_pa_normal_mae_deg": 10.0,
+      "absolute_error_rationale": "Ten degrees is a separately frozen project failure ceiling below the conventional 11.25 degree accuracy threshold; the engineering approval document must accept it, and passing non-inferiority against a poor reference cannot waive it.",
+      "gate": "For the one development-selected deployment PA checkpoint, the calibrated reference-uncertainty-aware paired 95 percent combined-interval upper bound for MAE(PA) - MAE(Poppy) is at most 0.5 degrees, PA object-macro MAE is at most 10.0 degrees, the engineering-requirement hash is populated, and the reference-normal expanded-uncertainty gate passes.",
+      "allowed_wording": "the development-selected deployment checkpoint's normal-MAE is non-inferior to Poppy within the approved preregistered 0.5 degree margin",
+      "forbidden_wording": "statistically equivalent to Poppy or full 3D reconstruction parity"
+    },
+    "parameter_efficiency": {
+      "minimum_poppy_to_pa_resident_parameter_ratio": 20.0,
+      "implied_minimum_poppy_parameters_for_current_pa_budget": 106020060,
+      "counting_rule": "Resident model parameters are persistent learned model/checkpoint state loaded before and reused across samples; count numel over unique storages once, including frozen weights, independent of whether code stores them as Parameter, tensor, or another container. Per-sample state recreated or optimized from each input is excluded from the model-parameter ratio for both methods and reported separately by semantic role, scalar count, bytes, and optimization steps, independent of Python container type.",
+      "gate": "audited_resident_parameters(Poppy) / audited_resident_parameters(PA) >= 20",
+      "audited_poppy_resident_parameters": null
+    },
+    "speed": {
+      "gate": "For the one development-selected deployment PA checkpoint, the object-bootstrap 95 percent interval lower bound for the geometric mean paired ratio latency(Poppy) / latency(PA) is greater than 1.0, and at least 75 percent of test objects have a ratio above 1.0.",
+      "deployment_metric": "median post-capture end-to-end software seconds per sample at batch size one, including RAW/analyzer reconstruction, model computation, and fixed normal-to-surface integration",
+      "allowed_wording": "lower geometric-mean paired post-capture software latency under the frozen benchmark",
+      "forbidden_wording": "universally faster on every object or lower capture latency",
+      "also_report": "P90 software latency, throughput, exposure, SDK transfer, capture-to-surface latency, all three PA checkpoints, and object win fraction; only post-capture software latency is the primary speed gate"
+    }
+  },
+  "simulation_prerequisites": {
+    "passed": [
+      "camera-aligned TT03 depth, normal, position, mask, and boundary GT package",
+      "4096-pass repeated aggregate polarized-glass bridge at one anchor state",
+      "three-pass SensorCamera source-layer naming and integration contract smoke"
+    ],
+    "pending": [
+      "4096-pass production-mirroring source-layer anchor control for NONE and all four detector analyzer states",
+      "source-layer production matrix over the four paired source-angle cases",
+      "independent repeat or convergence evidence adequate for any pixel-level training claim",
+      "non-symmetric and discontinuous geometry GT cases for algorithm evaluation",
+      "measured camera response, noise, source Stokes, lens, and scanner-registration contracts"
+    ]
+  },
+  "reporting_tables": [
+    "Table A: matched-budget and audited-active-path NC/PC/PA primary path plus IC/IA fallback diagnostics, with fixed-seed quality and neutral-package-versus-fusion gains",
+    "Table B: PA versus Poppy external accuracy/parameters/memory/latency Pareto comparison",
+    "Table C: simulation-to-real signal and geometry validation; never substitute this table for task accuracy",
+    "Table D: failures and claim boundaries by material, signal, boundary, and calibration condition"
+  ]
+}

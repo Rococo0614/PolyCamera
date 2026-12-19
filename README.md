@@ -27,7 +27,8 @@
 - 首轮程序目标为球体和阶梯，分别比较20% Lambertian塑料与光滑N-BK7；透明目标是探索项，不自动扩展正式三维指标范围；
 - 三维输出为法向、真实锚深度、可见表面点云、可信度和边界；远距输出为彩色偏振去雾/水下去散射及物理量；
 - 结构光扫描仪只生成离线GT，不进入部署输入；
-- v7机械与转台决策见`hardware/cad/polycamera_concept_v7_manifest.json`和`hardware/turntable/README.md`；v6历史计划见`hardware/dual_mode_v6_design_plan.md`，机器可读首轮光学输入仍见`hardware/simulation/speos/optical_baseline_v1.json`。
+- v7机械与转台决策见`hardware/cad/polycamera_concept_v7_manifest.json`和`hardware/turntable/README.md`；v6冻结光学证据见`hardware/simulation/speos/optical_baseline_v1.json`，v7预注册输入见`hardware/simulation/speos/optical_baseline_v2.json`与`hardware/simulation/speos/v7_mode_a_scene_matrix_v2.json`，80例L0结果见`hardware/simulation/speos/v7_mode_a_l0_matrix_engineering_summary_v1.json`及`hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/`。
+- v7无夹具程序目标L0矩阵已完成80/80例数值通过，但5%逐边FOV余量只通过10/16例；阶梯在六个姿态失败，夹具/线缆遮挡、绝对辐射、曝光、CNR、MTF和定量偏振仍未验收。
 
 ## 仓库结构
 

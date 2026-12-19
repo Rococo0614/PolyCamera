@@ -1,0 +1,399 @@
+{
+  "bound_evidence": {
+    "camera_glass_bridge_v8": {
+      "audit_status": "passed",
+      "reference_sha256": "223bbc1d3bd4ce2f87f25ad9198d66fd3fabd8ce2a43368498d6c88809f8da5f",
+      "validation_status": "passed"
+    },
+    "camera_source_layer_probe_v1": {
+      "audit_status": "passed",
+      "reference_sha256": "3615b1072120efa01de2e0ae1bfbf3eec6428f45d81142e52f8dc7ec1d65b848",
+      "validation_status": "passed"
+    },
+    "installed_asset_sha256": {
+      "parameter_linear_45_degree_polarizer": "a465f35b2f5d718b689b21057164f6c465bb67aa51cb3b51dcfd2b6bc2ed99f4",
+      "parameter_linear_x_polarizer": "32daa242a96227d113ee60b3fc70fe379124b1b6f2cd51fad566845b10ee4d61",
+      "parameter_linear_y_polarizer": "b6c23570e06d877ad441fb60864f264fa6efd9416a268aeab95f88a820973c6b",
+      "plugin_sop": "c8478985cd3b57c8e669982bd1e1e5ba3dd422cffa4c67af5cfa700e14932815",
+      "viewer_python": "d2c3d6c6e5fefc86a1db5af95b01fbdf3793c5e44f8813d176e344fe9158d298"
+    }
+  },
+  "extractor_validation": {
+    "field_names": [
+      "detector_state_ids",
+      "source_feature_names",
+      "native_layer_names",
+      "maps_w_m2",
+      "bounds_mm",
+      "pixel_size_mm",
+      "integrated_flux_w",
+      "native_radiometric_flux_w",
+      "separation_modes",
+      "source_paths"
+    ],
+    "maps_dtype": "float32",
+    "maps_shape_state_source_y_x": [
+      5,
+      2,
+      512,
+      612
+    ],
+    "maximum_map_native_relative_difference": 2.2575127476198467e-15,
+    "native_layer_order_by_detector_state": {
+      "DA000": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "DA045": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "DA090": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "DA135": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ],
+      "NONE": [
+        "SOURCE_SPOT_0_POLARIZED",
+        "SOURCE_SPOT_90_POLARIZED"
+      ]
+    },
+    "native_xmp_to_camera_raster_transform": "horizontal_flip"
+  },
+  "failures": [],
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "inputs": {
+    "audit": {
+      "path": "hardware/simulation/speos/v7_camera_source_layer_anchor_results_v1.json",
+      "sha256": "841310717080b0a95c031edc78abfc79efc72e2ebded4d0c7d808cdb3a1672da"
+    },
+    "config": {
+      "path": "hardware/simulation/speos/v7_camera_source_layer_anchor_config_v1.json",
+      "sha256": "33c60b5c4a399ff0dd14c0792cffc2d1e97957700fbccf87994cad560f2de4a8"
+    },
+    "extractor": {
+      "path": "hardware/simulation/extract_speos_camera_source_layer_stack.py",
+      "sha256": "bec421c3cb0f88ff797ca0852bec2709372b5a72ce3edaf348ad0137f6f78304"
+    },
+    "frozen_dependency_sha256": {
+      "glass_bridge_audit_v8": "a6c33c5426d68ad1f49cbd7be941e1042783eab3df545e7db71c0950e2f52107",
+      "glass_bridge_config_v8": "45e49ce255b6a9f14de9bfb3d824b71e31bb86e9760bdfa90b17a2b80296acf0",
+      "glass_bridge_reference_npz_v8": "223bbc1d3bd4ce2f87f25ad9198d66fd3fabd8ce2a43368498d6c88809f8da5f",
+      "glass_bridge_runner": "06cfe87b7582eb97441370cfa4918f8842024c261bb1d60106a90960c7ebf263",
+      "glass_bridge_validation_v1": "8fbf1d1981774044ee3b5fce9b2805c14b3b508877219cead0c54e6f1e5baccb",
+      "glass_bridge_validator": "a07b4dfa1332fef6d42a99137d5bc23a65afa2806de94e88e595a3c90643cbda",
+      "source_layer_probe_audit_v1": "c566c29bf350f8864a4cba77b9eed723c9497a125dd1743ab7542c5c67022975",
+      "source_layer_probe_config_v1": "3fff1c2a52fe4fdc2f27ceddef8b466bcadc47a7dddb533c8eb5e7396a3f5908",
+      "source_layer_probe_extractor": "ae2860faf629f56fdd13d1c62fa345523afedd9525d091109b7568c657763f08",
+      "source_layer_probe_reference_npz_v1": "3615b1072120efa01de2e0ae1bfbf3eec6428f45d81142e52f8dc7ec1d65b848",
+      "source_layer_probe_runner": "70625d8aced0bd7838728228212a4d0367d81846dee0fabc54ce1544fea2b34f",
+      "source_layer_probe_validation_v1": "90f1e1fa032cd79ee693587d20da2883ecd73ba950cdff31956131a659abc805",
+      "source_layer_probe_validator": "e480f1c79e65a564df326a76eca840c3f5b080f95fe11853decddddc58178883"
+    },
+    "runner": {
+      "path": "hardware/simulation/run_pyspeos_v7_camera_source_layer_anchor.py",
+      "sha256": "0a5e66347f7822ca15f09e08fc69b0cf16d131abb86d1bae5396905ba34f44f1"
+    }
+  },
+  "package": {
+    "file_count": 29,
+    "path": "hardware/simulation/speos/results/v7_camera_source_layer_anchor_v1",
+    "tree_hash_convention": "SHA-256 over sorted UTF-8 records relative_path NUL file_size NUL repository-normalized-file-sha256 LF",
+    "tree_sha256": "7904dcd4932874e95abc19f445644a07abec1e95899a09ebc4295e7dba2c5002"
+  },
+  "quantitative_validation": {
+    "acceptance_gates": [
+      {
+        "comparator": "eq",
+        "gate": "all_ten_source_layers_positive",
+        "observed": true,
+        "status": "passed",
+        "threshold": true
+      },
+      {
+        "absolute_tolerance_w": 1e-15,
+        "gate": "map_to_native_flux_integration",
+        "observed_maximum_absolute_difference_w": 3.3881317890172014e-21,
+        "observed_maximum_relative_difference": 2.2575127476198467e-15,
+        "relative_tolerance": 1e-06,
+        "status": "passed"
+      },
+      {
+        "comparator": "eq",
+        "gate": "five_new_seeds_unique",
+        "observed": true,
+        "status": "passed",
+        "threshold": true
+      },
+      {
+        "comparator": "eq",
+        "gate": "five_new_seeds_disjoint_from_v8",
+        "observed": true,
+        "status": "passed",
+        "threshold": true
+      },
+      {
+        "comparator": "lte",
+        "gate": "strong_state_integrated_flux_relative_difference",
+        "observed_maximum": 0.0052461941952914705,
+        "state_ids": [
+          "NONE",
+          "DA000",
+          "DA045",
+          "DA135"
+        ],
+        "status": "passed",
+        "threshold": 0.05
+      },
+      {
+        "comparator": "lte",
+        "gate": "weak_state_integrated_flux_relative_difference",
+        "observed": 0.036658695378777216,
+        "state_id": "DA090",
+        "status": "passed",
+        "threshold": 0.2
+      },
+      {
+        "comparator": "lte",
+        "gate": "integrated_dolp_absolute_difference",
+        "observed": 0.00285266974247278,
+        "status": "passed",
+        "threshold": 0.03
+      },
+      {
+        "comparator": "lte",
+        "gate": "physicality_violation_fraction_absolute_difference",
+        "observed": 0.004105380267652364,
+        "status": "passed",
+        "threshold": 0.1
+      }
+    ],
+    "canonical_mapping": {
+      "0": "DA090",
+      "45": "DA045",
+      "90": "DA000",
+      "135": "DA135"
+    },
+    "integrated_dolp_absolute_difference": 0.00285266974247278,
+    "integrated_flux_relative_difference": [
+      0.002942712057704964,
+      0.0052461941952914705,
+      0.004467601061050143,
+      0.036658695378777216,
+      0.000392578988276042
+    ],
+    "integrated_linear_dolp": 0.969802697544897,
+    "integrated_stokes_w": [
+      2.2358121870855484e-05,
+      -2.1682916696874303e-05,
+      4.6660547455701914e-08
+    ],
+    "linear_physicality_violation_fraction": 0.2002039428959891,
+    "map_symmetric_normalized_l1_difference_diagnostic": [
+      0.10089681515008873,
+      0.10563268096383115,
+      0.14338979858345366,
+      0.6445053844794701,
+      0.14583039511424528
+    ],
+    "map_union_pearson_correlation_defined": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "map_union_pearson_correlation_diagnostic": [
+      0.963282349395729,
+      0.958491038324911,
+      0.9325883094506587,
+      0.631432872673658,
+      0.9290348731838171
+    ],
+    "physicality_violation_fraction_absolute_difference": 0.004105380267652364,
+    "reference_integrated_flux_w": [
+      2.2370467626508003e-05,
+      2.211560121843196e-05,
+      1.117341365204127e-05,
+      3.28711929246871e-07,
+      1.118106090779015e-05
+    ],
+    "reference_integrated_linear_dolp": 0.9726553672873698,
+    "reference_linear_physicality_violation_fraction": 0.19609856262833675,
+    "source_integrated_flux_w": [
+      [
+        1.129536865724532e-05,
+        1.1140928814083706e-05
+      ],
+      [
+        1.1017869422626007e-05,
+        1.0981709057068433e-05
+      ],
+      [
+        6.2429768825901405e-06,
+        4.980355124138541e-06
+      ],
+      [
+        1.6423422982454845e-07,
+        1.5242754894069133e-07
+      ],
+      [
+        5.020023699287199e-06,
+        6.156647758923919e-06
+      ]
+    ],
+    "source_sum_integrated_flux_w": [
+      2.2436297471329026e-05,
+      2.199957847969444e-05,
+      1.1223332006728681e-05,
+      3.1666177876523976e-07,
+      1.1176671458211118e-05
+    ]
+  },
+  "schema_version": 1,
+  "solver_validation": {
+    "detector_state_order": [
+      "NONE",
+      "DA000",
+      "DA045",
+      "DA090",
+      "DA135"
+    ],
+    "new_seed_by_detector_state": {
+      "DA000": "0x662d840952dd2",
+      "DA045": "0x662d871571ebb",
+      "DA090": "0x662d8a8a82104",
+      "DA135": "0x662d903f9a054",
+      "NONE": "0x662d82a5c9c02"
+    },
+    "reports": {
+      "DA000": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d840952dd2",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 809,
+        "total_error_fraction": 3.00805e-05,
+        "total_errors": 38607
+      },
+      "DA045": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d871571ebb",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 920,
+        "total_error_fraction": 2.90832e-05,
+        "total_errors": 37327
+      },
+      "DA090": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d8a8a82104",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 850,
+        "total_error_fraction": 2.8653900000000004e-05,
+        "total_errors": 36776
+      },
+      "DA135": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d903f9a054",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 811,
+        "total_error_fraction": 2.97789e-05,
+        "total_errors": 38220
+      },
+      "NONE": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 6,
+        "geometry_face_count": 6,
+        "geometry_triangle_count": 414938,
+        "main_seed_hex": "0x662d82a5c9c02",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "TARGET_PROCEDURAL_NBK7": 98897.3,
+          "V7_FIXED_PLUS_ROTATING_CONTEXT_TT03": 145528.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 366,
+        "total_error_fraction": 7.51443e-05,
+        "total_errors": 75656
+      }
+    },
+    "v8_seed_by_detector_state": {
+      "DA000": "0x662d2ec4517f3",
+      "DA045": "0x662d31d527b37",
+      "DA090": "0x662d34dc8290d",
+      "DA135": "0x662d37e3bcd91",
+      "NONE": "0x662d2d73edb2b"
+    }
+  },
+  "status": "passed",
+  "validation_id": "polycamera-v7-camera-source-layer-anchor-validation-v1",
+  "validator": {
+    "path": "hardware/simulation/validate_v7_camera_source_layer_anchor_results.py",
+    "sha256": "43c3f87ebc63b701275e0911ad2725102284c19fb964db5161d99e60185ffb0c"
+  }
+}

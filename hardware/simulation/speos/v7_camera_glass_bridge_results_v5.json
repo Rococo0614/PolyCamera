@@ -1,0 +1,935 @@
+{
+  "acceptance": {
+    "expected_analyzer_scene_body_count": 7,
+    "expected_analyzer_scene_face_count": 7,
+    "expected_analyzer_scene_triangle_count": 414940,
+    "expected_baseline_scene_body_count": 6,
+    "expected_baseline_scene_face_count": 6,
+    "expected_baseline_scene_triangle_count": 414938,
+    "expected_context_body_count": 1,
+    "expected_context_face_count": 1,
+    "expected_context_triangle_count": 412722,
+    "maximum_complementary_pair_relative_disagreement": 0.25,
+    "maximum_complementary_pair_to_baseline_integrated_relative_error": 0.25,
+    "maximum_integrated_linear_dop": 1.1,
+    "maximum_monochromatic_hdr_channel_delta": 1e-12,
+    "maximum_pixel_linear_physicality_violation_fraction": 0.25,
+    "maximum_signal_outside_projected_target_fraction": 0.05,
+    "maximum_solver_error_fraction": 0.0001,
+    "maximum_solver_errors": 16000,
+    "minimum_analyzer_integrated_flux_w": 1e-14,
+    "minimum_baseline_integrated_flux_w": 1e-12,
+    "minimum_baseline_nonzero_pixel_count": 100,
+    "pixel_linear_physicality_relative_tolerance": 0.1,
+    "projected_target_margin_px": 12
+  },
+  "analytic_target_bounds_px": [
+    128.98997670848686,
+    78.88298180269442,
+    482.01002329151316,
+    432.74796393896224
+  ],
+  "artifacts": [
+    {
+      "file_size": 124,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/materials/context_black_absorber.simplescattering",
+      "role": "context_black_material",
+      "sha256": "ef3e4f036bef855a5f05621be04819be3b1c239991ef77b572c64ae3b880e2ff"
+    },
+    {
+      "file_size": 824024,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.Irradiance.xmp",
+      "role": "glass_bridge_none_irradiance_xmp",
+      "sha256": "33e3c0761ee59c18ed4a586eea9d34c997beab2503033888a5ab297f1901b9aa"
+    },
+    {
+      "file_size": 33221,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.hdr",
+      "role": "glass_bridge_none_hdr",
+      "sha256": "5babca083942fe422c8bd94b3ffadba0d9475f3805dd638372c12fca103678db"
+    },
+    {
+      "file_size": 35216,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.xmp",
+      "role": "glass_bridge_none_camera_xmp",
+      "sha256": "da63b76313480fd64321a2e11ada9a7c036a493883eda016e43c36829aae0f25"
+    },
+    {
+      "file_size": 16807,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.png",
+      "role": "glass_bridge_none_png",
+      "sha256": "1a417475ade7eaf71d3ea061074a9f69cc10dbed5a2fe11846a3cf95ee55ef19"
+    },
+    {
+      "file_size": 56361,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/V7_CAMERA_GLASS_BRIDGE_NONE.html",
+      "role": "glass_bridge_none_html",
+      "sha256": "a9c101e8e803da3c334e8543f76a2daee82532e953187645d95ef9c07e259583"
+    },
+    {
+      "file_size": 936966,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.Irradiance.xmp",
+      "role": "glass_bridge_da000_irradiance_xmp",
+      "sha256": "10fa9175286980df6a9ceaf3e99df13820bb7a9a0af839231d52b9bb8eb2b74a"
+    },
+    {
+      "file_size": 33466,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.hdr",
+      "role": "glass_bridge_da000_hdr",
+      "sha256": "df009a2bfc29f70f3cc9bb804cb9ac87d5162c45fa30ca17a56b9bc09a0f1a27"
+    },
+    {
+      "file_size": 35503,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.xmp",
+      "role": "glass_bridge_da000_camera_xmp",
+      "sha256": "e0ca575ec5dee7353875cdf5828684c13c4bd948a8d5f200913b3eaa53335d8c"
+    },
+    {
+      "file_size": 16999,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.png",
+      "role": "glass_bridge_da000_png",
+      "sha256": "143e4182926ff3af3a9b98f046f5765e8445fc1dbe4a2c9ef1920eee30359168"
+    },
+    {
+      "file_size": 57363,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/V7_CAMERA_GLASS_BRIDGE_DA000.html",
+      "role": "glass_bridge_da000_html",
+      "sha256": "4e7de11d76c489cbba8206112d3352730f49b18d9259d3a47ca9755c4837a765"
+    },
+    {
+      "file_size": 932140,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.Irradiance.xmp",
+      "role": "glass_bridge_da045_irradiance_xmp",
+      "sha256": "276505c33abeac36891a7ae706fdd3ccf48abadee0f249cb93b7ef279a42dcf5"
+    },
+    {
+      "file_size": 33216,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.hdr",
+      "role": "glass_bridge_da045_hdr",
+      "sha256": "ace9893823332245ec724901a8440711aaa24feb2bce7522de198ba3dac2695e"
+    },
+    {
+      "file_size": 35007,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.xmp",
+      "role": "glass_bridge_da045_camera_xmp",
+      "sha256": "b895c404af3d309f584f8be5605b5189f08d5a8db24bb559576cef7235745e42"
+    },
+    {
+      "file_size": 16580,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.png",
+      "role": "glass_bridge_da045_png",
+      "sha256": "4519b9a4e834d2a770b0f476ff63c211d8b34e2508b96503e5582f9679f21ae8"
+    },
+    {
+      "file_size": 56398,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/V7_CAMERA_GLASS_BRIDGE_DA045.html",
+      "role": "glass_bridge_da045_html",
+      "sha256": "d44eb6b50d398cbc6ad7e81024ae899e62eb245f79e620ffdf5e100375635193"
+    },
+    {
+      "file_size": 857315,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.Irradiance.xmp",
+      "role": "glass_bridge_da090_irradiance_xmp",
+      "sha256": "90bd64da0ae80cc8671f02592b1b3ffff255baf29f7f9f914d6828227e77e2ac"
+    },
+    {
+      "file_size": 25903,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.hdr",
+      "role": "glass_bridge_da090_hdr",
+      "sha256": "3c137190157ccdbb296c800b62e3e6f7e4073fbc353e19bc6fe9370861cb7d91"
+    },
+    {
+      "file_size": 22601,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.xmp",
+      "role": "glass_bridge_da090_camera_xmp",
+      "sha256": "02f8006faca7b43b3888316f26f7c562de383ee5a3e945e5890361ee0d39ed76"
+    },
+    {
+      "file_size": 10052,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.png",
+      "role": "glass_bridge_da090_png",
+      "sha256": "db7539f1d3ea9b45c524a4ec33180679410ce42ddb41315965461cc8b152c2c9"
+    },
+    {
+      "file_size": 37729,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/V7_CAMERA_GLASS_BRIDGE_DA090.html",
+      "role": "glass_bridge_da090_html",
+      "sha256": "7f82ea9fc19ca509115fcdb5fcd6cf594c1a129571d01cd9ebf058bf72977268"
+    },
+    {
+      "file_size": 931297,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.Irradiance.xmp",
+      "role": "glass_bridge_da135_irradiance_xmp",
+      "sha256": "3e92728178f66ab5b1dfd66b9d76aec579a2642f6b214b0b72b6287c1b3ebe6f"
+    },
+    {
+      "file_size": 33113,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.hdr",
+      "role": "glass_bridge_da135_hdr",
+      "sha256": "df28b38f229d0e968ef34086e78f1b0a817e1e56b4c9d41bf32c205b918f19fc"
+    },
+    {
+      "file_size": 34894,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.xmp",
+      "role": "glass_bridge_da135_camera_xmp",
+      "sha256": "afbcbb3c7a5a15f5f3d5d4d3023a2e6fe43e107946ad9b42f05340f495bbab99"
+    },
+    {
+      "file_size": 16549,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.png",
+      "role": "glass_bridge_da135_png",
+      "sha256": "402f6dca9e97acf855eba989b34a7793202d18a45c91b2410f66e71d8c9f2a55"
+    },
+    {
+      "file_size": 56199,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/V7_CAMERA_GLASS_BRIDGE_DA135.html",
+      "role": "glass_bridge_da135_html",
+      "sha256": "0fa28c818b16685582b144dd3a086ee021ad14474ab96a23f37aa50e56a84530"
+    },
+    {
+      "file_size": 51830,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/camera_glass_bridge_irradiance_maps_float32.npz",
+      "role": "glass_bridge_irradiance_extractor_npz",
+      "sha256": "3174becc2869ebe2b69e8a76896f354151e767aa6b05da7ff1dd9b0b032f1b6b"
+    },
+    {
+      "file_size": 5341,
+      "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/camera_glass_bridge_irradiance_summary.json",
+      "role": "glass_bridge_irradiance_extractor_summary",
+      "sha256": "75748abec933999adb7787de40f9d9afa47d4ddec50390f828c59a8d56e47746"
+    }
+  ],
+  "audit_id": "polycamera-v7-camera-glass-bridge-results-v5",
+  "bridge_case": {
+    "commanded_angle_deg": 135.0,
+    "material_id": "MAT_GLASS_NBK7_SMOOTH",
+    "parent_case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+    "polarization_case_id": "TT03_S0_A135_S1_A045",
+    "spot_0_angle_deg": 135,
+    "spot_1_angle_deg": 45,
+    "target_geometry_id": "near_sphere_80",
+    "turntable_station_id": "TT03",
+    "wavelength_nm": 500.0
+  },
+  "camera": {
+    "acquisition_integration_s": 0.01,
+    "active_raster_mm": [
+      8.4456,
+      7.0656
+    ],
+    "axis_x_world": [
+      0.7071067811865476,
+      -0.7071067811865476,
+      0.0
+    ],
+    "axis_y_world": [
+      -0.5,
+      -0.5,
+      0.7071067811865476
+    ],
+    "axis_z_world": [
+      -0.5,
+      -0.5,
+      -0.7071067811865476
+    ],
+    "calibration_id": "PROVISIONAL_FIELD_MODEL_NOT_CALIBRATED",
+    "camera_id": "CAMERA_DOFPCAM_01",
+    "camera_model": "field_matched_central_pinhole_proxy",
+    "distortion_model": "ideal central projection r_over_f=tan(theta), sampled to 0.4 rad",
+    "f_number": 1.4,
+    "field_at_working_distance_mm": [
+      139.28,
+      116.52183
+    ],
+    "field_matched_focal_length_mm": 21.22314762,
+    "gamma": 1.0,
+    "intrinsics_render_px": [
+      [
+        1537.909248,
+        0.0,
+        305.5
+      ],
+      [
+        0.0,
+        1537.909248,
+        255.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens_id": "LENS_A_CITRINE_23_1001917",
+    "native_resolution_px": [
+      2448,
+      2048
+    ],
+    "origin_world_mm": [
+      175.0,
+      175.0,
+      247.487373
+    ],
+    "pixel_center_convention": "integer_coordinates",
+    "png_bits": 16,
+    "projection_center_datum": "nominal_lens_front_proxy",
+    "render_resolution_px": [
+      612,
+      512
+    ],
+    "working_distance_mm": 350.0
+  },
+  "camera_frame_dofp_tile_deg": [
+    [
+      90,
+      45
+    ],
+    [
+      135,
+      0
+    ]
+  ],
+  "case_results": [
+    {
+      "artifacts": [
+        {
+          "file_size": 824024,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.Irradiance.xmp",
+          "role": "glass_bridge_none_irradiance_xmp",
+          "sha256": "33e3c0761ee59c18ed4a586eea9d34c997beab2503033888a5ab297f1901b9aa"
+        },
+        {
+          "file_size": 33221,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.hdr",
+          "role": "glass_bridge_none_hdr",
+          "sha256": "5babca083942fe422c8bd94b3ffadba0d9475f3805dd638372c12fca103678db"
+        },
+        {
+          "file_size": 35216,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.xmp",
+          "role": "glass_bridge_none_camera_xmp",
+          "sha256": "da63b76313480fd64321a2e11ada9a7c036a493883eda016e43c36829aae0f25"
+        },
+        {
+          "file_size": 16807,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.png",
+          "role": "glass_bridge_none_png",
+          "sha256": "1a417475ade7eaf71d3ea061074a9f69cc10dbed5a2fe11846a3cf95ee55ef19"
+        },
+        {
+          "file_size": 56361,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/V7_CAMERA_GLASS_BRIDGE_NONE.html",
+          "role": "glass_bridge_none_html",
+          "sha256": "a9c101e8e803da3c334e8543f76a2daee82532e953187645d95ef9c07e259583"
+        }
+      ],
+      "camera_angle_deg": null,
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "detector_state_id": "NONE",
+      "duration_seconds": 33.337,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 723.8548386096954,
+        "maximum_channel_delta": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.Irradiance.xmp",
+        "sha256": "33e3c0761ee59c18ed4a586eea9d34c997beab2503033888a5ab297f1901b9aa"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "nonzero_pixel_count": 2507,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/NONE/CAMERA_GLASS_BRIDGE_NONE.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 6,
+        "geometry_face_count": 6,
+        "geometry_triangle_count": 414938,
+        "main_seed_hex": "0x662d1c40957a0",
+        "passes": 256,
+        "pixels_per_body": {
+          "TARGET_PROCEDURAL_NBK7": 98898.3,
+          "V7_FIXED_PLUS_ROTATING_CONTEXT_TT03": 145528.0
+        },
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 24,
+        "total_error_fraction": 7.61852e-05,
+        "total_errors": 4794
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 936966,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.Irradiance.xmp",
+          "role": "glass_bridge_da000_irradiance_xmp",
+          "sha256": "10fa9175286980df6a9ceaf3e99df13820bb7a9a0af839231d52b9bb8eb2b74a"
+        },
+        {
+          "file_size": 33466,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.hdr",
+          "role": "glass_bridge_da000_hdr",
+          "sha256": "df009a2bfc29f70f3cc9bb804cb9ac87d5162c45fa30ca17a56b9bc09a0f1a27"
+        },
+        {
+          "file_size": 35503,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.xmp",
+          "role": "glass_bridge_da000_camera_xmp",
+          "sha256": "e0ca575ec5dee7353875cdf5828684c13c4bd948a8d5f200913b3eaa53335d8c"
+        },
+        {
+          "file_size": 16999,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.png",
+          "role": "glass_bridge_da000_png",
+          "sha256": "143e4182926ff3af3a9b98f046f5765e8445fc1dbe4a2c9ef1920eee30359168"
+        },
+        {
+          "file_size": 57363,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/V7_CAMERA_GLASS_BRIDGE_DA000.html",
+          "role": "glass_bridge_da000_html",
+          "sha256": "4e7de11d76c489cbba8206112d3352730f49b18d9259d3a47ca9755c4837a765"
+        }
+      ],
+      "camera_angle_deg": 90,
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "detector_state_id": "DA000",
+      "duration_seconds": 57.417,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 903.8967826832086,
+        "maximum_channel_delta": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.Irradiance.xmp",
+        "sha256": "10fa9175286980df6a9ceaf3e99df13820bb7a9a0af839231d52b9bb8eb2b74a"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "nonzero_pixel_count": 2522,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA000/CAMERA_GLASS_BRIDGE_DA000.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d1c5f91127",
+        "passes": 256,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 52,
+        "total_error_fraction": 3.04677e-05,
+        "total_errors": 2444
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 932140,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.Irradiance.xmp",
+          "role": "glass_bridge_da045_irradiance_xmp",
+          "sha256": "276505c33abeac36891a7ae706fdd3ccf48abadee0f249cb93b7ef279a42dcf5"
+        },
+        {
+          "file_size": 33216,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.hdr",
+          "role": "glass_bridge_da045_hdr",
+          "sha256": "ace9893823332245ec724901a8440711aaa24feb2bce7522de198ba3dac2695e"
+        },
+        {
+          "file_size": 35007,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.xmp",
+          "role": "glass_bridge_da045_camera_xmp",
+          "sha256": "b895c404af3d309f584f8be5605b5189f08d5a8db24bb559576cef7235745e42"
+        },
+        {
+          "file_size": 16580,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.png",
+          "role": "glass_bridge_da045_png",
+          "sha256": "4519b9a4e834d2a770b0f476ff63c211d8b34e2508b96503e5582f9679f21ae8"
+        },
+        {
+          "file_size": 56398,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/V7_CAMERA_GLASS_BRIDGE_DA045.html",
+          "role": "glass_bridge_da045_html",
+          "sha256": "d44eb6b50d398cbc6ad7e81024ae899e62eb245f79e620ffdf5e100375635193"
+        }
+      ],
+      "camera_angle_deg": 45,
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "detector_state_id": "DA045",
+      "duration_seconds": 57.369,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 508.09072472155094,
+        "maximum_channel_delta": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.Irradiance.xmp",
+        "sha256": "276505c33abeac36891a7ae706fdd3ccf48abadee0f249cb93b7ef279a42dcf5"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "nonzero_pixel_count": 2432,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA045/CAMERA_GLASS_BRIDGE_DA045.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d1c965e472",
+        "passes": 256,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 51,
+        "total_error_fraction": 2.88346e-05,
+        "total_errors": 2313
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 857315,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.Irradiance.xmp",
+          "role": "glass_bridge_da090_irradiance_xmp",
+          "sha256": "90bd64da0ae80cc8671f02592b1b3ffff255baf29f7f9f914d6828227e77e2ac"
+        },
+        {
+          "file_size": 25903,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.hdr",
+          "role": "glass_bridge_da090_hdr",
+          "sha256": "3c137190157ccdbb296c800b62e3e6f7e4073fbc353e19bc6fe9370861cb7d91"
+        },
+        {
+          "file_size": 22601,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.xmp",
+          "role": "glass_bridge_da090_camera_xmp",
+          "sha256": "02f8006faca7b43b3888316f26f7c562de383ee5a3e945e5890361ee0d39ed76"
+        },
+        {
+          "file_size": 10052,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.png",
+          "role": "glass_bridge_da090_png",
+          "sha256": "db7539f1d3ea9b45c524a4ec33180679410ce42ddb41315965461cc8b152c2c9"
+        },
+        {
+          "file_size": 37729,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/V7_CAMERA_GLASS_BRIDGE_DA090.html",
+          "role": "glass_bridge_da090_html",
+          "sha256": "7f82ea9fc19ca509115fcdb5fcd6cf594c1a129571d01cd9ebf058bf72977268"
+        }
+      ],
+      "camera_angle_deg": 0,
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "detector_state_id": "DA090",
+      "duration_seconds": 57.409,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 71.10476521588862,
+        "maximum_channel_delta": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.Irradiance.xmp",
+        "sha256": "90bd64da0ae80cc8671f02592b1b3ffff255baf29f7f9f914d6828227e77e2ac"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "nonzero_pixel_count": 339,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA090/CAMERA_GLASS_BRIDGE_DA090.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d1ccd34655",
+        "passes": 256,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 52,
+        "total_error_fraction": 2.9083999999999998e-05,
+        "total_errors": 2333
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "file_size": 931297,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.Irradiance.xmp",
+          "role": "glass_bridge_da135_irradiance_xmp",
+          "sha256": "3e92728178f66ab5b1dfd66b9d76aec579a2642f6b214b0b72b6287c1b3ebe6f"
+        },
+        {
+          "file_size": 33113,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.hdr",
+          "role": "glass_bridge_da135_hdr",
+          "sha256": "df28b38f229d0e968ef34086e78f1b0a817e1e56b4c9d41bf32c205b918f19fc"
+        },
+        {
+          "file_size": 34894,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.xmp",
+          "role": "glass_bridge_da135_camera_xmp",
+          "sha256": "afbcbb3c7a5a15f5f3d5d4d3023a2e6fe43e107946ad9b42f05340f495bbab99"
+        },
+        {
+          "file_size": 16549,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.png",
+          "role": "glass_bridge_da135_png",
+          "sha256": "402f6dca9e97acf855eba989b34a7793202d18a45c91b2410f66e71d8c9f2a55"
+        },
+        {
+          "file_size": 56199,
+          "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/V7_CAMERA_GLASS_BRIDGE_DA135.html",
+          "role": "glass_bridge_da135_html",
+          "sha256": "0fa28c818b16685582b144dd3a086ee021ad14474ab96a23f37aa50e56a84530"
+        }
+      ],
+      "camera_angle_deg": 135,
+      "context_import": {
+        "body_count": 1,
+        "bounds_mm": [
+          -358.25,
+          -358.25,
+          -188.0,
+          358.25,
+          358.25,
+          378.0
+        ],
+        "face_count": 1,
+        "triangle_count": 412722
+      },
+      "detector_state_id": "DA135",
+      "duration_seconds": 57.347,
+      "execution_status": "completed",
+      "hdr_preview": {
+        "integrated_signal": 573.99965518713,
+        "maximum_channel_delta": 0.0,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.hdr"
+      },
+      "irradiance_xmp": {
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.Irradiance.xmp",
+        "sha256": "3e92728178f66ab5b1dfd66b9d76aec579a2642f6b214b0b72b6287c1b3ebe6f"
+      },
+      "png": {
+        "bit_depth": 16,
+        "color_type": 2,
+        "compression_method": 0,
+        "filter_method": 0,
+        "height_px": 512,
+        "interlace_method": 0,
+        "nonzero_pixel_count": 2419,
+        "path": "hardware/simulation/speos/results/v7_camera_glass_bridge_v5/cases/DA135/CAMERA_GLASS_BRIDGE_DA135.png",
+        "width_px": 612
+      },
+      "solver_job_state": "FINISHED",
+      "solver_report": {
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662d1d03f93b4",
+        "passes": 256,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_GEOMETRY": 313344.0
+        },
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 54,
+        "total_error_fraction": 2.97073e-05,
+        "total_errors": 2383
+      }
+    }
+  ],
+  "claim_boundary": [
+    "This bridge combines the frozen TT03 context, procedural polished N-BK7 sphere, validated dual polarized spot state, provisional inverse SensorCamera, and calibrated physical detector-analyzer mapping for the first time.",
+    "Only TT03_S0_A135_S1_A045 is evaluated, with one no-analyzer baseline and raw detector states DA000, DA045, DA090 and DA135.",
+    "Canonical I0/I45/I90/I135 are assigned only through the passed independent inverse-camera Malus calibration; raw detector-state maps remain archived.",
+    "Versions 1 and 2 used three passes and failed the unchanged 0.25 pixel linear-physicality gate with violation fractions of 0.9850 and 0.9908.",
+    "Version 3 used 32 passes and improved the violation fraction to 0.8432, with physically consistent integrated complementarity and integrated DoLP, but still failed because only 13 pixels had support in all four analyzer runs.",
+    "Version 4 isolated first-impact path splitting at three passes and failed with a 0.9864 violation fraction, showing that splitting is not an effective sampling correction for this scene.",
+    "Version 5 preregisters 256 passes without splitting and uses 16 CPU threads while preserving every version-1 radiometric and polarization acceptance gate.",
+    "The absolute solver-error count allowance is scaled for the larger pass budget and paired with a new maximum solver-error fraction of 0.01 percent; this does not relax any signal or Stokes physicality gate.",
+    "The camera remains a field-matched pinhole proxy without a physical lens prescription, real PHX050S-QC response, noise, MTF, exposure calibration or measured source Stokes.",
+    "A pass establishes a viable polarized-glass camera signal and analyzer complementarity for this bridge state. It does not establish final Monte Carlo convergence or authorize the full 16-state production run."
+  ],
+  "config_path": "hardware/simulation/speos/v7_camera_glass_bridge_config_v5.json",
+  "date": "2026-12-17",
+  "detector_state_to_camera_angle_deg": {
+    "DA000": 90,
+    "DA045": 45,
+    "DA090": 0,
+    "DA135": 135
+  },
+  "detector_states": [
+    {
+      "mapping_rotation_deg": null,
+      "parameter_file_key": null,
+      "state_id": "NONE"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_x_polarizer",
+      "state_id": "DA000"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "state_id": "DA045"
+    },
+    {
+      "mapping_rotation_deg": 0.0,
+      "parameter_file_key": "linear_y_polarizer",
+      "state_id": "DA090"
+    },
+    {
+      "mapping_rotation_deg": 90.0,
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "state_id": "DA135"
+    }
+  ],
+  "duration_seconds": 273.855,
+  "engineering_status": "PROVISIONAL POLARIZED N-BK7 SENSORCAMERA 256-PASS CONVERGENCE EXPERIMENT - NOT PRODUCTION DATASET EVIDENCE",
+  "error": "RuntimeError: glass-bridge pixel linear physicality violations exceed the gate: 0.49122122512680455",
+  "execution_status": "failed",
+  "input_sha256": {
+    "analyzer_calibration_audit": "26079f814547be187e090d60f53b6235055e8153753f610d7e51b26493f159af",
+    "analyzer_calibration_config": "bc1e0763a8941a7a0e0963ded537777f9b3b5e5aea6ebf5d6356692c900aa7a8",
+    "analyzer_calibration_runner": "8fa599e8fd85ef490d6373e8578be886ef1e4df2f8814846d3f6b269bdee233e",
+    "analyzer_calibration_validation": "356499c7f62901fcf4229316f033a80039d9bd4e68c97cadcb2c0d78073b23ba",
+    "analyzer_calibration_validator": "7f006fae94beda365d23b058d415e66e6eb0b5379a8dab173ad4401b237ac145",
+    "camera_distortion": "806741a36ada9ac4b916ba426454017ac34f01c8d706c49b0ca61b9bb5fecb75",
+    "camera_irradiance_extractor": "fedbb1b5b6a5fdc49ac85a0345c114e3384ac8b54e3a63e9c70a5052205a18c9",
+    "camera_sensitivity": "42c2bed9c9a89acf136332c2f1126740eca427c53bc128acc776ae1ce0befeb2",
+    "camera_smoke_audit": "60a54e2962c219f8db3138801316827b1b1bcbff472d473733ba59500a9a9722",
+    "camera_smoke_config": "44db5389683542bb9949b03474a88f77585e97ea8fc167552c374305cb334084",
+    "config": "3eb6afb4a59622627897ff41133d433da2c6da117b96e950a7b41bc531323348",
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "parameter_linear_45_degree_polarizer": "a465f35b2f5d718b689b21057164f6c465bb67aa51cb3b51dcfd2b6bc2ed99f4",
+    "parameter_linear_x_polarizer": "32daa242a96227d113ee60b3fc70fe379124b1b6f2cd51fad566845b10ee4d61",
+    "parameter_linear_y_polarizer": "b6c23570e06d877ad441fb60864f264fa6efd9416a268aeab95f88a820973c6b",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "plugin_sop": "c8478985cd3b57c8e669982bd1e1e5ba3dd422cffa4c67af5cfa700e14932815",
+    "polarization_audit": "3bd97569de8bc184edb7500982af50d26061ce6c49b286a1b1d61c67cce7035a",
+    "polarization_config_v1": "33f6d8d7ba1f7f7211b16efaf3b11af9bba90bf12bfa669764a58714a21b2267",
+    "polarization_config_v2": "099c4aee09751d6de3945b5ee0712fb41c5e02cab55ed1bdfa5f163e5416cb70",
+    "polarization_manifest": "2aa61127d9e54a89d8aed1a3985f2db8de993b2adb0c6fa02b7d418163e5a9da",
+    "polarization_runner": "f0e10eb20f42d68ea106750ae956bf8550be004f5ff09013bac631bfb95e969f",
+    "polarization_validation": "4bc448a3c3c6a11e3124c1a22f61dd883d06dfd01c2647e02c8dc6d332a88717",
+    "polarization_validator": "1ce540cd2b0815e21bf2a36d43a99eb9fdfaaccc6402735ea2c647f9fcfad167",
+    "preflight_audit_v1": "d795f60889ee79d6050a6f048a8b8fbd271060089c19f4b6ebe9bc7ed820b075",
+    "preflight_audit_v2": "510f7ab164c003d38f10b1d5d3798d040374399d0631dfd9b20985fdb53e3dfe",
+    "preflight_audit_v3": "ea7a46de660a9a7b6243d55eeaeed52dac9bf7911b9560fa51c52b791ab3aac0",
+    "preflight_audit_v4": "88b249318e23f056c193e1395dfe1de1584a4e6f7796b3a3a73d5db698d81570",
+    "preflight_config_v1": "f5d10835cbd98e16fa6708990447878355e96fd452c85ed1b1b4ee75fd53b147",
+    "preflight_config_v2": "78b72a0fe9c1d4c9ec4df7baa54245ea5e31f5c17f0c00ac778c7b6985f52d3b",
+    "preflight_config_v3": "9748c5f74a2f5a7ea06c1bae334b86ffd2bbf2f0f6dd3f5d9f484b8725721a04",
+    "preflight_config_v4": "6f541a71efc76055255abd1fd7afac5c5434f6d5b72c81c704d421574b320b08",
+    "runner": "74717f60addc2c17de0b9aa1d5ebabc0345150e0c1545ce950006d9e30ef6c9c",
+    "source_spectrum": "eaa034dc30588ef66e250949556f6855999d66d2348896328a77d6df4486a6b2",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0",
+    "viewer_python": "d2c3d6c6e5fefc86a1db5af95b01fbdf3793c5e44f8813d176e344fe9158d298"
+  },
+  "irradiance_extraction": {
+    "return_code": 0,
+    "stderr": "",
+    "stdout": "{\"case_count\": 5, \"npz\": \"C:\\\\Users\\\\Jru06\\\\Desktop\\\\PolyCamera\\\\hardware\\\\simulation\\\\speos\\\\results\\\\v7_camera_glass_bridge_v5\\\\camera_glass_bridge_irradiance_maps_float32.npz\", \"shape\": [5, 512, 612], \"status\": \"passed\", \"summary\": \"C:\\\\Users\\\\Jru06\\\\Desktop\\\\PolyCamera\\\\hardware\\\\simulation\\\\speos\\\\results\\\\v7_camera_glass_bridge_v5\\\\camera_glass_bridge_irradiance_summary.json\"}"
+  },
+  "last_completed_stage": "five_camera_simulations_completed",
+  "resolved_inputs": {
+    "context_glb": {
+      "bounds_mm": [
+        -358.25,
+        -358.25,
+        -188.0,
+        358.25,
+        358.25,
+        378.0
+      ],
+      "commanded_angle_deg": 135.0,
+      "file_size": 34669612,
+      "path": "cache/v7_l0_matrix/pose_context_TT03.glb",
+      "sha256": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0",
+      "triangle_count": 412722,
+      "turntable_station_id": "TT03"
+    },
+    "material": {
+      "bulk_absorption_per_mm": 0.0,
+      "refractive_index": 1.5214144757734767
+    },
+    "source_cosine_exponent": 55.95277225882061,
+    "source_frames": [
+      {
+        "axis_x_world": [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_y_world": [
+          -0.6427876099290709,
+          0.0,
+          0.76604444291547
+        ],
+        "center_world_mm": [
+          214.492,
+          0.0,
+          179.981
+        ],
+        "emission_axis_world": [
+          -0.76604444291547,
+          0.0,
+          -0.6427876099290709
+        ],
+        "polarizer_plugin_label_deg": 135,
+        "source_id": "SOURCE_SPOT_0"
+      },
+      {
+        "axis_x_world": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "axis_y_world": [
+          0.0,
+          -0.6427876099290709,
+          0.76604444291547
+        ],
+        "center_world_mm": [
+          0.0,
+          214.492,
+          179.981
+        ],
+        "emission_axis_world": [
+          0.0,
+          -0.76604444291547,
+          -0.6427876099290709
+        ],
+        "polarizer_plugin_label_deg": 45,
+        "source_id": "SOURCE_SPOT_90"
+      }
+    ],
+    "target_geometry": {
+      "closed_mesh_topology": {
+        "boundary_edge_count": 0,
+        "edge_count": 3312,
+        "nonmanifold_edge_count": 0,
+        "orientation_error_count": 0,
+        "vertex_count": 1106
+      },
+      "face_count": 1,
+      "triangle_count": 2208,
+      "vertex_count": 1106
+    }
+  },
+  "software": {
+    "ansys_release": "261",
+    "ansys_speos_core_version": "0.10.0",
+    "solver_python": "3.13.13",
+    "viewer_python": "C:\\Program Files\\ANSYS Inc\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\python.exe"
+  },
+  "solver": {
+    "max_impacts": 20,
+    "number_of_gathering_rays_per_source": 16,
+    "simulation_type": "inverse",
+    "splitting": false,
+    "stop_condition_passes": 256,
+    "threads": 16
+  }
+}

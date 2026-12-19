@@ -1,0 +1,82 @@
+{
+  "files": [
+    {
+      "bounds_mm": [
+        -10.0,
+        10.0,
+        -10.0,
+        10.0
+      ],
+      "file_size": 9391,
+      "is_polarization_separated": true,
+      "is_radiometric": true,
+      "is_spectral": false,
+      "layer_separation": 4,
+      "layers": [
+        {
+          "index": 0,
+          "integrated_flux_w": 0.04970550537109374,
+          "integration_native_difference_w": -6.938893903907228e-18,
+          "maximum": 820.3125,
+          "minimum": 0.0,
+          "name": "S0",
+          "native_radiometric_flux_w": 0.04970550537109375,
+          "sample_sum": 127246.09375
+        },
+        {
+          "index": 1,
+          "integrated_flux_w": 0.04123046830892563,
+          "integration_native_difference_w": 0.0,
+          "maximum": 696.6978759765625,
+          "minimum": 0.0,
+          "name": "S1",
+          "native_radiometric_flux_w": 0.04123046830892563,
+          "sample_sum": 105549.99887084961
+        },
+        {
+          "index": 2,
+          "integrated_flux_w": -0.00010350539920618756,
+          "integration_native_difference_w": 1.3552527156068805e-20,
+          "maximum": 117.32759094238281,
+          "minimum": -104.79341888427734,
+          "name": "S2",
+          "native_radiometric_flux_w": -0.00010350539920618758,
+          "sample_sum": -264.9738219678402
+        },
+        {
+          "index": 3,
+          "integrated_flux_w": 0.00019009701387840322,
+          "integration_native_difference_w": 0.0,
+          "maximum": 116.82263946533203,
+          "minimum": -85.06541442871094,
+          "name": "S3",
+          "native_radiometric_flux_w": 0.00019009701387840322,
+          "sample_sum": 486.6483555287123
+        }
+      ],
+      "measure_type": 0,
+      "path": "hardware/simulation/speos/results/polarization_fresnel_smoke_v1/SENSOR_FRESNEL_REFLECTION.xmp",
+      "pixel_area_m2": 3.9062499999999997e-07,
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "pixel_size_mm": [
+        0.625,
+        0.625
+      ],
+      "sensor_type": 0,
+      "sha256": "f1e1bbd221de5e5b603e3ddbbf19c5ff3b5bc0079cfec70ecdead279e5c2c6ef"
+    }
+  ],
+  "provenance": {
+    "extractor": "hardware/simulation/extract_speos_xmp.py",
+    "extractor_sha256": "105aec792068a465e055a93f74f362f940ad463851ba74a95c3ae6191b35ff37"
+  },
+  "schema_version": 1,
+  "software": {
+    "python": "3.10.19",
+    "python_executable": "C:\\Program Files\\ANSYS Inc\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\python.exe",
+    "viewer_directory": "C:\\Program Files\\ANSYS Inc\\v261\\Optical Products\\Viewers"
+  }
+}

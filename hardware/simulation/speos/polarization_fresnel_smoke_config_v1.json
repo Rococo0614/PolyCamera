@@ -1,0 +1,125 @@
+{
+  "manifest_id": "polycamera-polarization-fresnel-smoke-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "engineering_status": "UNIT FRESNEL POLARIZATION TEST - NOT A POLYCAMERA PERFORMANCE RESULT",
+  "claim_boundary": [
+    "This smoke test validates the local Speos 2026 R1 polarization response for one ideal air-to-dielectric interface at 45 degree incidence.",
+    "The closed dielectric slab uses strong bulk absorption and a large thickness so the receiver isolates the first reflected interface rather than a physical glass coupon.",
+    "The source is a synthetic unpolarized collimated ray bundle and the receiver is a virtual planar Stokes sensor. No PolyCamera CAD, lens, detector response or source calibration is present.",
+    "Passing this test permits qualitative polished-dielectric polarization sensitivity work only; it does not validate quantitative camera polarimetry or a full glass target model."
+  ],
+  "ansys_release": "261",
+  "installed_assets": {
+    "viewer_python": "C:/Program Files/ANSYS Inc/v261/commonfiles/CPython/3_10/winx64/Release/python/python.exe",
+    "viewer_directory": "C:/Program Files/ANSYS Inc/v261/Optical Products/Viewers"
+  },
+  "interface": {
+    "incident_index": 1.0,
+    "transmitted_index": 1.5,
+    "incidence_angle_deg": 45.0,
+    "wavelength_nm": 500.0,
+    "slab_minimum_mm": [
+      -200.0,
+      -100.0,
+      -100.0
+    ],
+    "slab_maximum_mm": [
+      200.0,
+      100.0,
+      0.0
+    ],
+    "slab_absorption_per_mm": 1.0
+  },
+  "source": {
+    "center_mm": [
+      -50.0,
+      0.0,
+      50.0
+    ],
+    "direction": [
+      0.7071067811865476,
+      0.0,
+      -0.7071067811865476
+    ],
+    "transverse_x": [
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476
+    ],
+    "transverse_y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "emitting_size_mm": [
+      10.0,
+      10.0
+    ],
+    "ray_grid": [
+      64,
+      64
+    ],
+    "radiant_flux_w": 1.0
+  },
+  "sensor": {
+    "center_mm": [
+      50.0,
+      0.0,
+      50.0
+    ],
+    "axis_x": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "axis_y": [
+      -0.7071067811865476,
+      0.0,
+      0.7071067811865476
+    ],
+    "axis_z": [
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476
+    ],
+    "integration_direction": [
+      -0.7071067811865476,
+      0.0,
+      -0.7071067811865476
+    ],
+    "size_mm": [
+      20.0,
+      20.0
+    ],
+    "samples": [
+      32,
+      32
+    ]
+  },
+  "solver": {
+    "stop_condition_rays": 131072,
+    "threads": 1,
+    "max_impacts": 10
+  },
+  "acceptance": {
+    "required_layer_names": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "maximum_reflectance_absolute_error": 0.005,
+    "maximum_dolp_absolute_error": 0.05,
+    "maximum_normalized_abs_s2": 0.02,
+    "maximum_normalized_abs_s3": 0.02,
+    "maximum_xmp_integration_difference_w": 1e-10,
+    "maximum_solver_errors": 0
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/polarization_fresnel_smoke_results_v1.json",
+    "artifact_directory": "hardware/simulation/speos/results/polarization_fresnel_smoke_v1",
+    "ray_file_name": "fresnel_unpolarized_500nm.ray",
+    "xmp_metrics_file_name": "polarization_fresnel_xmp_metrics_v1.json"
+  }
+}

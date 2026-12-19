@@ -1,0 +1,73 @@
+{
+  "claim_boundaries_checked": [
+    "camera_analyzer_malus_v1",
+    "camera_glass_bridge_v8",
+    "camera_imaging_smoke",
+    "tt03_dual_spot_polarization_v2"
+  ],
+  "failures": [],
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "inputs": {
+    "audit": {
+      "path": "hardware/simulation/speos/v7_camera_source_layer_probe_results_v1.json",
+      "sha256": "c566c29bf350f8864a4cba77b9eed723c9497a125dd1743ab7542c5c67022975"
+    },
+    "config": {
+      "path": "hardware/simulation/speos/v7_camera_source_layer_probe_config_v1.json",
+      "sha256": "3fff1c2a52fe4fdc2f27ceddef8b466bcadc47a7dddb533c8eb5e7396a3f5908"
+    },
+    "extractor": {
+      "path": "hardware/simulation/extract_speos_camera_source_layers.py",
+      "sha256": "ae2860faf629f56fdd13d1c62fa345523afedd9525d091109b7568c657763f08"
+    },
+    "runner": {
+      "path": "hardware/simulation/run_pyspeos_v7_camera_source_layer_probe.py",
+      "sha256": "70625d8aced0bd7838728228212a4d0367d81846dee0fabc54ce1544fea2b34f"
+    }
+  },
+  "observed_layer_semantics": {
+    "ALL_SOURCES": {
+      "layer_count": 1,
+      "raw_names_in_native_order": [
+        "All Sources"
+      ],
+      "separation_mode": "_None"
+    },
+    "BY_SOURCE": {
+      "layer_count": 2,
+      "raw_names_in_native_order": [
+        "SOURCE_SPOT_0",
+        "SOURCE_SPOT_90"
+      ],
+      "separation_mode": "Source"
+    }
+  },
+  "package": {
+    "file_count": 14,
+    "path": "hardware/simulation/speos/results/v7_camera_source_layer_probe_v1",
+    "tree_hash_convention": "SHA-256 over sorted UTF-8 records relative_path NUL file_size NUL repository-normalized-file-sha256 LF",
+    "tree_sha256": "d9500b904e069b2cbe16808f1d08ca81e8636b6507d80bc6007b4e78cb051ad5"
+  },
+  "quantitative_validation": {
+    "all_sources_integrated_flux_w": 2.0729855954339333e-05,
+    "integrated_relative_difference": 0.11341720858959717,
+    "map_symmetric_normalized_l1_diagnostic": 1.8839413428860992,
+    "map_union_pearson_correlation_diagnostic": -0.48751356347845337,
+    "solver_seeds_by_mode": {
+      "ALL_SOURCES": "0x662d57f364655",
+      "BY_SOURCE": "0x662d57fa34a49"
+    },
+    "source_integrated_flux_w": [
+      1.1954795004123931e-05,
+      1.1126183347021008e-05
+    ],
+    "source_sum_integrated_flux_w": 2.308097835114494e-05
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "validation_id": "polycamera-v7-camera-source-layer-probe-validation-v1",
+  "validator": {
+    "path": "hardware/simulation/validate_v7_camera_source_layer_probe_results.py",
+    "sha256": "e480f1c79e65a564df326a76eca840c3f5b080f95fe11853decddddc58178883"
+  }
+}

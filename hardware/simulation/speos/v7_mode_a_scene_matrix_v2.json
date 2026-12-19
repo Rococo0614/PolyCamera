@@ -1,0 +1,142 @@
+{
+  "matrix_id": "polycamera-v7-mode-a-speos-scene-matrix-v2",
+  "schema_version": 2,
+  "date": "2026-12-16",
+  "source_matrix": {
+    "path": "hardware/simulation/speos/v7_mode_a_scene_matrix_v1.json",
+    "matrix_id": "polycamera-v7-mode-a-speos-scene-matrix-v1",
+    "inheritance": "case_axes_and_case_identity_only"
+  },
+  "engineering_status": "PREREGISTERED UNFIXTURED PROCEDURAL-TARGET L0 SCREENING MATRIX",
+  "claim_boundary": [
+    "The 80 cases use procedural targets without released specimen-fixture or cable geometry.",
+    "The fixed-versus-rotating context is a triangle-verified partition of the authoritative v7 STEP tessellation; it is suitable for provisional pose-dependent screening, not manufacturing release.",
+    "Camera-like metrics use the nominal lens-front datum as a pinhole proxy and the registered Mode A field plane. They are not calibrated camera-image predictions.",
+    "Every light state is normalized to 1 W at 555 nm. Ring-versus-spot results are relative geometry screens, not hardware radiometry.",
+    "The material-response metric is total target reflected power relative to the paired matte-plastic case, not camera return.",
+    "Procedural targets are lifted 0.1 mm from the load-plate contact plane to avoid a coplanar numerical interface; this is not a physical fixture gap.",
+    "Procedural targets must pass a zero-boundary, consistently oriented 2-manifold check. Speos volume-dielectric ray-crossing errors remain numerical-only and are capped separately with an error-power gate.",
+    "Fixture/cable occlusion acceptance, absolute irradiance, exposure, CNR, MTF, polarization, and deployment light-count claims remain blocked."
+  ],
+  "pose_transform_definition": {
+    "rotation_axis_world": [0.0, 0.0, 1.0],
+    "rotation_origin_world_mm": [0.0, 0.0, -40.0],
+    "positive_angle_rule": "right_hand_about_positive_Z_T",
+    "world_authored_geometry_pose_delta": "pure_world_Z_rotation_about_x0_y0",
+    "fixed_scope": "camera_lights_frame_stage_base_and_nonrotating_context",
+    "moving_scope": "Zaber_19_body_top_load_plate_locators_load_fasteners_and_procedural_target"
+  },
+  "turntable_poses": [
+    {"turntable_station_id": "TT00", "commanded_angle_deg": 0.0},
+    {"turntable_station_id": "TT01", "commanded_angle_deg": 45.0},
+    {"turntable_station_id": "TT02", "commanded_angle_deg": 90.0},
+    {"turntable_station_id": "TT03", "commanded_angle_deg": 135.0},
+    {"turntable_station_id": "TT04", "commanded_angle_deg": 180.0},
+    {"turntable_station_id": "TT05", "commanded_angle_deg": 225.0},
+    {"turntable_station_id": "TT06", "commanded_angle_deg": 270.0},
+    {"turntable_station_id": "TT07", "commanded_angle_deg": 315.0}
+  ],
+  "axis_catalogs": {
+    "target_geometry_ids": ["near_sphere_80", "near_stair_90x50x40"],
+    "material_ids": ["MAT_PLASTIC_MATTE_20", "MAT_GLASS_NBK7_SMOOTH"],
+    "light_state_ids": ["RING_BASELINE", "SPOT_PAIR_CANDIDATE"],
+    "camera_profile_ids": ["CAMERA_BASELINE"]
+  },
+  "target_conventions": {
+    "contact_plane_world_z_mm": -40.0,
+    "numerical_contact_offset_mm": 0.1,
+    "near_sphere_80": {
+      "center_world_at_TT00_mm": [0.0, 0.0, 0.1],
+      "diameter_mm": 80.0,
+      "pose_rule": "rotate_with_turntable; rotationally symmetric"
+    },
+    "near_stair_90x50x40": {
+      "footprint_center_world_at_TT00_mm": [0.0, 0.0, -39.9],
+      "bounding_box_mm": [90.0, 50.0, 40.0],
+      "step_count": 4,
+      "step_run_mm": 22.5,
+      "step_rise_mm": 10.0,
+      "ascent_direction_at_TT00": "+X_W",
+      "pose_rule": "rotate_geometry_and_ascent_direction_with_turntable"
+    }
+  },
+  "source_normalization": {
+    "wavelength_nm": 555.0,
+    "total_radiant_flux_per_light_state_w": 1.0,
+    "RING_BASELINE": "one 1 W annular cosine emitter",
+    "SPOT_PAIR_CANDIDATE": "two adjacent cosine-power emitters at 0.5 W each"
+  },
+  "matrices": [
+    {
+      "case_matrix_id": "V7_L0_FOV_OCCLUSION",
+      "purpose": "provisional pose-dependent field and context-occlusion screen",
+      "axes": {
+        "turntable_station_id": ["TT00", "TT01", "TT02", "TT03", "TT04", "TT05", "TT06", "TT07"],
+        "target_geometry_id": ["near_sphere_80", "near_stair_90x50x40"],
+        "camera_profile_id": ["CAMERA_BASELINE"]
+      },
+      "fixed_assignments": {
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "light_state_id": "RING_BASELINE"
+      },
+      "expected_case_count": 16
+    },
+    {
+      "case_matrix_id": "V7_L0_RELATIVE_LIGHTING",
+      "purpose": "normalized ring-versus-spot-pair target-irradiance and reflected-power comparison",
+      "axes": {
+        "turntable_station_id": ["TT00", "TT01", "TT02", "TT03", "TT04", "TT05", "TT06", "TT07"],
+        "target_geometry_id": ["near_sphere_80", "near_stair_90x50x40"],
+        "material_id": ["MAT_PLASTIC_MATTE_20", "MAT_GLASS_NBK7_SMOOTH"],
+        "light_state_id": ["RING_BASELINE", "SPOT_PAIR_CANDIDATE"],
+        "camera_profile_id": ["CAMERA_BASELINE"]
+      },
+      "fixed_assignments": {},
+      "expected_case_count": 64
+    }
+  ],
+  "case_identity": {
+    "key_order": [
+      "case_matrix_id",
+      "turntable_station_id",
+      "target_geometry_id",
+      "material_id",
+      "light_state_id",
+      "camera_profile_id"
+    ],
+    "separator": "__"
+  },
+  "metric_semantics": {
+    "field_margin_percent": "Perspective-project target vertices from nominal lens_front_world_mm onto the registered measurement plane; report left, right, bottom, and top clearances divided by full field width or height times 100.",
+    "sensor_fill_fraction": "Area of the projected target bounding rectangle divided by the registered field-plane area; this is a pinhole-proxy bounding fill, not a segmented image fraction.",
+    "occluded_projected_fraction": "Projected-area-weighted fraction of front-facing target-triangle centroids whose lens-front ray is blocked before reaching the centroid; includes target self-occlusion and v7 context occlusion.",
+    "normalized_irradiance_p10_p50_p90": "Percentiles over all finite target 3D-sensor irradiance samples after division by the declared 1 W light-state flux; zero samples are retained and linear percentile interpolation is used.",
+    "normalized_uniformity_cv": "Population standard deviation divided by mean over the same normalized target irradiance samples; zero samples are retained.",
+    "target_reflected_power_w_per_source_w": "Area integration of the target 3D-sensor reflection field divided by the declared 1 W light-state flux.",
+    "relative_material_response": "For matching matrix, pose, target, light, and camera axes: reflected power for the case divided by reflected power of MAT_PLASTIC_MATTE_20."
+  },
+  "screening_gates": {
+    "minimum_linear_field_margin_each_side_percent": 5.0,
+    "maximum_occluded_projected_fraction": null,
+    "minimum_normalized_coverage": null,
+    "uniformity_cv_maximum": null,
+    "relative_material_response_range": null,
+    "gate_status": "field_margin_only; all null gates are recorded as not_evaluated"
+  },
+  "numerical_quality_gates": {
+    "stop_condition_rays": 100000,
+    "maximum_total_errors": 100,
+    "maximum_error_fraction": 0.001,
+    "maximum_error_power_w": 0.001,
+    "allowed_propagation_error_classes": ["2D tangency", "Volume body not closed"],
+    "maximum_volume_body_not_closed_errors": 25,
+    "maximum_stopped_by_max_impacts": 1000,
+    "maximum_stopped_power_w": 0.01,
+    "generated_power_w": 1.0,
+    "power_balance_absolute_tolerance_w": 0.0001,
+    "minimum_target_irradiance_sample_count": 1,
+    "minimum_positive_target_irradiance_sample_count": 1
+  },
+  "planned_case_count": 80,
+  "execution_status": "not_run"
+}

@@ -1,0 +1,90 @@
+{
+  "base_config": "hardware/simulation/speos/v7_camera_imaging_smoke_config_v1.json",
+  "manifest_id": "polycamera-v7-camera-analyzer-smoke-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "engineering_status": "PROVISIONAL FOUR-ANGLE DETECTOR-ANALYZER CAMERA CONTROL - NOT GLASS DATASET EVIDENCE",
+  "claim_boundary": [
+    "This control reuses the passed TT03 SensorCamera image-formation smoke and does not modify any frozen L0 or TT03 polarization evidence package.",
+    "A 26 x 26 mm ideal-polarizer plugin plane is placed 0.1 mm scene-side of the nominal lens-front proxy and is evaluated at 0, 45, 90 and 135 degrees in four independent inverse simulations.",
+    "The self-emissive stair is unpolarized, so analyzer-angle invariance and approximately one-half of the no-analyzer sensor-plane irradiance are the preregistered controls.",
+    "The installed Lumerical example polarizers are validated separately at 500 nm and normal incidence; their divergent off-normal response is not established quantitatively.",
+    "A000/A045/A090/A135 are raw installed-plugin labels, not camera-frame analyzer angles; the separate inverse-camera Malus calibration is required before assigning I0/I45/I90/I135 or a PHX050S-QC tile.",
+    "Quantitative maps are extracted from the camera Irradiance XMP in W/m^2; PNG and HDR are retained only as camera-processed previews.",
+    "The float32 NPZ contains no glass response, Stokes ground truth, noise, MTF or task-performance evidence."
+  ],
+  "dependencies": {
+    "camera_smoke_config": "hardware/simulation/speos/v7_camera_imaging_smoke_config_v1.json",
+    "camera_smoke_runner": "hardware/simulation/run_pyspeos_v7_camera_imaging_smoke.py",
+    "camera_smoke_audit": "hardware/simulation/speos/v7_camera_imaging_smoke_results_v1.json",
+    "camera_smoke_hdr": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.hdr",
+    "camera_smoke_irradiance_xmp": "hardware/simulation/speos/results/v7_camera_imaging_smoke_v1/CAMERA_FIELD_MATCHED_SMOKE.Irradiance.xmp",
+    "camera_irradiance_extractor": "hardware/simulation/extract_speos_camera_irradiance.py",
+    "malus_result": "hardware/simulation/speos/polarization_malus_smoke_results_v1.json"
+  },
+  "installed_assets": {
+    "plugin_sop": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/lumerical-sub-wavelength-2024R1-GPU.sop",
+    "parameter_files": {
+      "linear_x_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_x_polarizer.json",
+      "linear_45_degree_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_45_degree_polarizer.json",
+      "linear_y_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_y_polarizer.json"
+    },
+    "viewer_python": "C:/Program Files/ANSYS Inc/v261/commonfiles/CPython/3_10/winx64/Release/python/python.exe",
+    "viewer_directory": "C:/Program Files/ANSYS Inc/v261/Optical Products/Viewers"
+  },
+  "detector_analyzer": {
+    "angles_deg": [0, 45, 90, 135],
+    "plane_center_offset_scene_side_mm": 0.1,
+    "plane_size_mm": [26.0, 26.0],
+    "nominal_plugin_label_tile_deg": [
+      [90, 45],
+      [135, 0]
+    ],
+    "definitions": {
+      "0": {
+        "parameter_file_key": "linear_x_polarizer",
+        "mapping_rotation_deg": 0.0
+      },
+      "45": {
+        "parameter_file_key": "linear_45_degree_polarizer",
+        "mapping_rotation_deg": 0.0
+      },
+      "90": {
+        "parameter_file_key": "linear_y_polarizer",
+        "mapping_rotation_deg": 0.0
+      },
+      "135": {
+        "parameter_file_key": "linear_45_degree_polarizer",
+        "mapping_rotation_deg": 90.0
+      }
+    }
+  },
+  "solver": {
+    "simulation_type": "inverse",
+    "stop_condition_passes": 3,
+    "number_of_gathering_rays_per_source": 1,
+    "threads": 1,
+    "max_impacts": 20
+  },
+  "acceptance": {
+    "minimum_analyzer_nonzero_pixel_count": 1000,
+    "minimum_analyzer_to_baseline_integrated_irradiance_ratio": 0.35,
+    "maximum_analyzer_to_baseline_integrated_irradiance_ratio": 0.65,
+    "maximum_analyzer_integrated_irradiance_relative_span": 0.05,
+    "maximum_analyzer_projection_edge_error_px": 12.0,
+    "maximum_png_quantized_away_hdr_fraction": 0.002,
+    "maximum_monochromatic_hdr_channel_delta": 1e-12,
+    "expected_scene_body_count": 3,
+    "expected_scene_face_count": 14,
+    "expected_scene_triangle_count": 412796
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_analyzer_smoke_results_v1.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_analyzer_smoke_v1",
+    "context_material": "materials/context_black_absorber.simplescattering",
+    "analyzer_npz": "camera_analyzer_control_float32.npz",
+    "irradiance_extractor_npz": "camera_irradiance_xmp_maps_float32.npz",
+    "irradiance_extractor_summary": "camera_irradiance_xmp_summary.json",
+    "camera_result_name_pattern": "CAMERA_ANALYZER_A{angle:03d}"
+  }
+}

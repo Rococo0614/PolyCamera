@@ -1,0 +1,38 @@
+{
+  "base_config": "hardware/simulation/speos/v7_camera_glass_bridge_config_v7.json",
+  "manifest_id": "polycamera-v7-camera-glass-bridge-config-v8",
+  "schema_version": 8,
+  "audit_id": "polycamera-v7-camera-glass-bridge-results-v8",
+  "engineering_status": "PROVISIONAL POLARIZED N-BK7 SENSORCAMERA 4096-PASS REPEAT CONVERGENCE EVIDENCE - NOT PRODUCTION DATASET EVIDENCE",
+  "claim_boundary": [
+    "This bridge combines the frozen TT03 context, procedural polished N-BK7 sphere, validated dual polarized spot state, provisional inverse SensorCamera, and calibrated physical detector-analyzer mapping for the first time.",
+    "Only TT03_S0_A135_S1_A045 is evaluated, with one no-analyzer baseline and raw detector states DA000, DA045, DA090 and DA135.",
+    "Canonical I0/I45/I90/I135 are assigned only through the passed independent inverse-camera Malus calibration; raw detector-state maps remain archived.",
+    "Version 7 passed every preregistered radiometric and polarization gate at 4096 CPU passes, including a 0.2032 pixel linear-physicality violation fraction against the unchanged 0.25 limit.",
+    "Version 8 independently repeats the same 4096-pass, 16-thread CPU configuration and preregisters repeat gates for strong and weak integrated flux, integrated DoLP, and the physicality-violation fraction.",
+    "Pixel-map symmetric normalized L1 differences and union correlations are reported as convergence diagnostics but are not acceptance gates in this bridge repeat.",
+    "Integrated Stokes values are explicitly pixel-area integrated and reported in watts; Stokes image arrays remain sensor-plane irradiance in watts per square metre.",
+    "The absolute solver-error count allowance is scaled for the larger pass budget while the maximum solver-error fraction remains 0.01 percent.",
+    "The camera remains a field-matched pinhole proxy without a physical lens prescription, real PHX050S-QC response, noise, MTF, exposure calibration or measured source Stokes.",
+    "A pass establishes repeatable integrated polarized-glass camera evidence for this bridge state. It does not by itself authorize the full 16-state production run."
+  ],
+  "dependencies": {
+    "preflight_config_v7": "hardware/simulation/speos/v7_camera_glass_bridge_config_v7.json",
+    "preflight_audit_v7": "hardware/simulation/speos/v7_camera_glass_bridge_results_v7.json",
+    "convergence_reference_npz_v7": "hardware/simulation/speos/results/v7_camera_glass_bridge_v7/camera_glass_bridge_irradiance_maps_float32.npz"
+  },
+  "convergence_reference": {
+    "audit_dependency": "preflight_audit_v7",
+    "extractor_npz_dependency": "convergence_reference_npz_v7",
+    "strong_state_ids": ["NONE", "DA000", "DA045", "DA135"],
+    "weak_state_id": "DA090",
+    "maximum_strong_flux_relative_difference": 0.05,
+    "maximum_weak_flux_relative_difference": 0.20,
+    "maximum_integrated_dolp_absolute_difference": 0.03,
+    "maximum_physicality_violation_fraction_difference": 0.10
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_glass_bridge_results_v8.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_glass_bridge_v8"
+  }
+}

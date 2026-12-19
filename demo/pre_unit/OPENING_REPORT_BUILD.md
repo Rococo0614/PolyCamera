@@ -3,10 +3,11 @@
 ## 当前发布快照
 
 v2报告源最初从提交`ee664daf088ec3efd173bc2a40661e63f96d3aa5`引入，并在以
-`20fe183cca77a8297c834012df276df2adc47cc0`为主库基线的整合工作树中更新硬件与证据边界。
-2026-12-14已在Windows上同步重建Markdown对应的DOCX/PDF；路线图保持引入快照的原始字节，参考
-模板仅清除了本地作者和WPS设备属性。全部文件哈希见`opening_report_v2_build.json`。Markdown按
-规范LF字节计算SHA-256；DOCX、PDF、PNG和参考模板按原始字节计算，避免`core.autocrlf`改变文本证据。
+`20fe183cca77a8297c834012df276df2adc47cc0`为主库基线的整合工作树中更新为v7模式A、冻结v6模式B、
+TT03等效DoFP偏振矩阵及当前证据边界。2026-12-18已在Windows上同步重建Markdown对应的DOCX/PDF、
+v7研究路线图和TT03矩阵证据图；参考模板仅清除了本地作者和WPS设备属性。全部文件哈希见
+`opening_report_v2_build.json`。Markdown按规范LF字节计算SHA-256；DOCX、PDF、PNG和参考模板按
+原始字节计算，避免`core.autocrlf`改变文本证据。
 
 在仓库根目录核对当前快照：
 
@@ -15,7 +16,7 @@ python demo/pre_unit/verify_opening_report_snapshot.py
 ```
 
 本次构建使用Python 3.13.13、Pandoc 3.14和Microsoft Word 16.0
-（`WINWORD.EXE`文件版本16.0.17932.21140）。DOCX为35页、包含109个原生Word公式；保存时有12个
+（`WINWORD.EXE`文件版本16.0.17932.21222）。DOCX为37页、包含119个原生Word公式；保存时有16个
 公式包含Word对Unicode负号、script ell和prime三类字形的规范化，公式数量、结构、顺序及规范化
 后的内容校验通过。
 Word包和PDF可能包含非确定性元数据，因此现有二进制是可校验发布快照，不承诺未来逐字节重建。
@@ -29,6 +30,7 @@ Word包和PDF可能包含非确定性元数据，因此现有二进制是可校�
 - Pandoc；
 - LibreOffice及与当前Python可导入的UNO绑定，或Windows上的Microsoft Word；
 - Pillow；
+- NumPy和Matplotlib，用于从冻结NPZ生成TT03矩阵证据图；
 - 路线图使用Noto Sans CJK SC，或通过`--font`传入可用的中文TrueType/OpenType字体。
 
 构建前记录实际版本：
@@ -39,6 +41,18 @@ pandoc --version
 libreoffice --version  # Windows安装也可使用 soffice --version
 # Windows Word后端：在Word中查看“文件→帐户→关于Word”，或读取COM Version
 ```
+
+## TT03矩阵证据图
+
+脚本直接读取冻结的raw/final NPZ和独立validation JSON，并在绘图前核对验证状态、数组形状及规范检偏映射：
+
+```bash
+python demo/pre_unit/make_speos_polarization_matrix_figure.py \
+  --font C:/Windows/Fonts/msyh.ttc \
+  --output demo/pre_unit/images/speos_polarization_matrix_evidence.png
+```
+
+Windows上省略`--font`时脚本依次尝试Microsoft YaHei和SimHei；其他平台应显式传入可用中文字体。
 
 ## 路线图
 
@@ -71,4 +85,6 @@ python demo/pre_unit/build_opening_report.py \
 
 重新发布时必须同时更新Markdown、DOCX、PDF及`opening_report_v2_build.json`中的哈希，并记录实际
 Pandoc、Office后端、Python和字体版本。仅修改Markdown而不重建二进制不构成新的发布版本。本次
-Word文档使用的本机主要字体版本已写入manifest；路线PNG未重建，其哈希和原图字节保持不变。
+Word文档使用的本机主要字体版本已写入manifest；路线PNG使用Microsoft YaHei 6.31（`msyh.ttc`）
+重新生成，TT03矩阵图由冻结NPZ和独立validation JSON确定性生成；两张图均与Markdown、DOCX和PDF
+一起纳入当前快照。

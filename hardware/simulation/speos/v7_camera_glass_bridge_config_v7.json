@@ -1,0 +1,36 @@
+{
+  "base_config": "hardware/simulation/speos/v7_camera_glass_bridge_config_v6.json",
+  "manifest_id": "polycamera-v7-camera-glass-bridge-config-v7",
+  "schema_version": 7,
+  "audit_id": "polycamera-v7-camera-glass-bridge-results-v7",
+  "engineering_status": "PROVISIONAL POLARIZED N-BK7 SENSORCAMERA 4096-PASS CONVERGENCE EXPERIMENT - NOT PRODUCTION DATASET EVIDENCE",
+  "claim_boundary": [
+    "This bridge combines the frozen TT03 context, procedural polished N-BK7 sphere, validated dual polarized spot state, provisional inverse SensorCamera, and calibrated physical detector-analyzer mapping for the first time.",
+    "Only TT03_S0_A135_S1_A045 is evaluated, with one no-analyzer baseline and raw detector states DA000, DA045, DA090 and DA135.",
+    "Canonical I0/I45/I90/I135 are assigned only through the passed independent inverse-camera Malus calibration; raw detector-state maps remain archived.",
+    "The measured pixel linear-physicality violation fractions were approximately 0.99 at three CPU passes, 0.8432 at 32 CPU passes, and 0.4912 at 256 CPU passes; all used the unchanged 0.25 gate.",
+    "First-impact splitting did not improve the three-pass result, and the GPU backend was rejected because its report used single-precision ray tracing and exceeded the preregistered solver-error fraction gate.",
+    "Version 7 preregisters 4096 passes without splitting on 16 CPU threads while preserving every version-1 radiometric and polarization acceptance gate.",
+    "The absolute solver-error count allowance is scaled for the larger pass budget while the maximum solver-error fraction remains 0.01 percent.",
+    "The camera remains a field-matched pinhole proxy without a physical lens prescription, real PHX050S-QC response, noise, MTF, exposure calibration or measured source Stokes.",
+    "A pass establishes a viable polarized-glass camera signal and analyzer complementarity for this bridge state. It does not establish final Monte Carlo convergence or authorize the full 16-state production run."
+  ],
+  "dependencies": {
+    "preflight_config_v6": "hardware/simulation/speos/v7_camera_glass_bridge_config_v6.json",
+    "preflight_audit_v6": "hardware/simulation/speos/v7_camera_glass_bridge_results_v6.json"
+  },
+  "solver": {
+    "compute_backend": "cpu",
+    "stop_condition_passes": 4096,
+    "threads": 16,
+    "splitting": false
+  },
+  "acceptance": {
+    "maximum_solver_errors": 256000,
+    "maximum_solver_error_fraction": 0.0001
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_camera_glass_bridge_results_v7.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_camera_glass_bridge_v7"
+  }
+}

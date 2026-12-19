@@ -1,0 +1,905 @@
+{
+  "artifact_validation": {
+    "hardlink_alias_count": 0,
+    "per_solve_artifact_count": 100,
+    "unique_content_hash_count_by_role": {
+      "camera_xmp": 20,
+      "hdr": 20,
+      "irradiance_xmp": 20,
+      "png": 20,
+      "solver_html": 20
+    }
+  },
+  "extractor_validation": {
+    "deterministic_npz": {
+      "byte_count": 268295,
+      "byte_for_byte_regeneration_passed": true,
+      "member_count": 12,
+      "path": "hardware/simulation/speos/results/v7_tt03_camera_polarization_matrix_v1/camera_source_layer_matrix_float32.npz",
+      "sha256": "5e0778a49f1e880dca354fcbcdbedc98216bba0fdc22138b32545de887e5800a"
+    },
+    "field_names": [
+      "polarization_case_ids",
+      "source_polarizer_angles_deg",
+      "detector_state_ids",
+      "source_feature_names",
+      "native_layer_names",
+      "maps_w_m2",
+      "bounds_mm",
+      "pixel_size_mm",
+      "integrated_flux_w",
+      "native_radiometric_flux_w",
+      "separation_modes",
+      "source_paths"
+    ],
+    "maps_dtype": "float32",
+    "maps_shape_case_state_source_y_x": [
+      4,
+      5,
+      2,
+      512,
+      612
+    ],
+    "status": "passed_extraction_contract_only"
+  },
+  "failures": [],
+  "final_npz_validation": {
+    "deterministic_npz": {
+      "byte_count": 339518,
+      "byte_for_byte_regeneration_passed": true,
+      "member_count": 39,
+      "path": "hardware/simulation/speos/results/v7_tt03_camera_polarization_matrix_v1/camera_polarization_matrix_float32.npz",
+      "sha256": "1bdfa1adcbdfa9514aa153c79c9ef4aa9897c3d7dd8b7fc1068ec779ff4bacf8"
+    },
+    "field_count": 39,
+    "field_names": [
+      "polarization_case_ids",
+      "source_feature_names",
+      "detector_state_ids",
+      "canonical_analyzer_angles_deg",
+      "detector_state_for_canonical_angle",
+      "bounds_mm",
+      "pixel_size_mm",
+      "source_sum_integrated_flux_w",
+      "per_source_stokes_s0_w_m2",
+      "per_source_stokes_s1_w_m2",
+      "per_source_stokes_s2_w_m2",
+      "source_summed_stokes_s0_w_m2",
+      "source_summed_stokes_s1_w_m2",
+      "source_summed_stokes_s2_w_m2",
+      "per_source_integrated_stokes_w",
+      "per_source_integrated_linear_dolp",
+      "per_source_positive_s0_pixel_count",
+      "per_source_physicality_violation_pixel_count",
+      "per_source_physicality_violation_fraction",
+      "source_summed_integrated_stokes_w",
+      "source_summed_integrated_linear_dolp",
+      "source_summed_positive_s0_pixel_count",
+      "source_summed_physicality_violation_pixel_count",
+      "source_summed_physicality_violation_fraction",
+      "anchor_repeat_case_index",
+      "anchor_reference_integrated_flux_w",
+      "anchor_repeat_integrated_flux_relative_difference",
+      "anchor_repeat_map_symmetric_normalized_l1_difference",
+      "anchor_repeat_map_union_pearson_correlation",
+      "anchor_repeat_map_union_pearson_correlation_defined",
+      "anchor_reference_integrated_linear_dolp",
+      "anchor_repeat_integrated_dolp_absolute_difference",
+      "anchor_reference_physicality_violation_fraction",
+      "anchor_repeat_physicality_violation_fraction_absolute_difference",
+      "anchor_repeat_strong_flux_gate_passed",
+      "anchor_repeat_weak_flux_gate_passed",
+      "anchor_repeat_integrated_dolp_gate_passed",
+      "anchor_repeat_physicality_gate_passed",
+      "anchor_repeat_all_quantitative_gates_passed"
+    ],
+    "path": "hardware/simulation/speos/results/v7_tt03_camera_polarization_matrix_v1/camera_polarization_matrix_float32.npz",
+    "raw_source_maps_duplicated": false,
+    "sha256": "1bdfa1adcbdfa9514aa153c79c9ef4aa9897c3d7dd8b7fc1068ec779ff4bacf8"
+  },
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "inputs": {
+    "audit": {
+      "path": "hardware/simulation/speos/v7_tt03_camera_polarization_matrix_results_v1.json",
+      "sha256": "88cd2f2225be39daa67838be31fd611068fad68288ba1b5566ff875461d4af3d"
+    },
+    "config": {
+      "path": "hardware/simulation/speos/v7_tt03_camera_polarization_matrix_config_v1.json",
+      "sha256": "1a772245a04093ac0083a4d41bb9ba7898f32fc87592f96de1a907e7b600fc8b"
+    },
+    "extractor": {
+      "path": "hardware/simulation/extract_speos_camera_source_layer_matrix.py",
+      "sha256": "2022178624095c0af288e59cecc6a21d70ba6054ccfae1287bd32e08726bc9f6"
+    },
+    "frozen_dependency_sha256": {
+      "anchor_audit_v1": "841310717080b0a95c031edc78abfc79efc72e2ebded4d0c7d808cdb3a1672da",
+      "anchor_config_v1": "33c60b5c4a399ff0dd14c0792cffc2d1e97957700fbccf87994cad560f2de4a8",
+      "anchor_extractor": "bec421c3cb0f88ff797ca0852bec2709372b5a72ce3edaf348ad0137f6f78304",
+      "anchor_final_npz_v1": "6ce9aad67536e1535d525e82969bd59cd3905f7b80692a1b89829ea3f5197b03",
+      "anchor_runner": "0a5e66347f7822ca15f09e08fc69b0cf16d131abb86d1bae5396905ba34f44f1",
+      "anchor_stack_npz_v1": "dcbcbfb22f9f20a0f782cd01d96d4a73c18641fbedc5247362dae85a9a8b562b",
+      "anchor_validation_v1": "17978579bb1139bfe1c9a4cf6becd52069a45f293ad17005f18ff53c8e6990cc",
+      "anchor_validator": "43c3f87ebc63b701275e0911ad2725102284c19fb964db5161d99e60185ffb0c",
+      "dual_spot_polarization_config_v1": "33f6d8d7ba1f7f7211b16efaf3b11af9bba90bf12bfa669764a58714a21b2267"
+    },
+    "runner": {
+      "path": "hardware/simulation/run_pyspeos_v7_tt03_camera_polarization_matrix.py",
+      "sha256": "77f864ca66dd5e27ddda23b44ebdd977e0a4e7ce58d0bc0839ffc781bfce24cb"
+    }
+  },
+  "package": {
+    "file_count": 104,
+    "path": "hardware/simulation/speos/results/v7_tt03_camera_polarization_matrix_v1",
+    "tree_hash_convention": "SHA-256 over sorted UTF-8 records relative_path NUL file_size NUL repository-normalized-file-sha256 LF",
+    "tree_sha256": "aae78cb325b9795178f79488180b5985d73852233e334fe91a142efa04e6c927"
+  },
+  "quantitative_validation": {
+    "acceptance_gates": {
+      "all_forty_source_layers_positive": true,
+      "anchor_repeat_all_quantitative_gates_passed": true,
+      "map_to_native_flux_integration": true
+    },
+    "anchor_repeat": {
+      "all_quantitative_gates_passed": true,
+      "case_id": "TT03_S0_A135_S1_A045",
+      "integrated_dolp_absolute_difference": 0.00023231685667168822,
+      "integrated_dolp_gate_passed": true,
+      "integrated_flux_relative_difference": [
+        0.0008947385587261264,
+        0.00107512051951401,
+        0.0019587731643602143,
+        0.04920379132753629,
+        0.0008965961185564499
+      ],
+      "map_symmetric_normalized_l1_difference_diagnostic": [
+        0.10133866622078563,
+        0.10518758279276877,
+        0.1464116278997537,
+        0.6707251744609711,
+        0.14236009642987227
+      ],
+      "map_union_pearson_correlation_defined": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "map_union_pearson_correlation_diagnostic": [
+        0.9624267196667922,
+        0.9591762642882952,
+        0.9307657915820778,
+        0.5972064462243462,
+        0.9304601502689679
+      ],
+      "physicality_gate_passed": true,
+      "physicality_violation_fraction_absolute_difference": 0.00682058682504777,
+      "strong_flux_gate_passed": true,
+      "weak_flux_gate_passed": true
+    },
+    "maximum_map_native_absolute_difference_w": 3.3881317890172014e-21,
+    "maximum_map_native_relative_difference": 2.0647480813397333e-15,
+    "non_reference_case_ids": [
+      "TT03_S0_A000_S1_A090",
+      "TT03_S0_A045_S1_A135",
+      "TT03_S0_A090_S1_A000"
+    ],
+    "non_reference_case_policy": "structural_and_physical_diagnostics_only_no_quantitative_reference_gates",
+    "per_source_integrated_linear_dolp": [
+      [
+        0.9673669325652839,
+        0.6092395257585389
+      ],
+      [
+        0.5521592292539902,
+        0.5500475292508915
+      ],
+      [
+        0.6145505192215331,
+        0.9672874090471621
+      ],
+      [
+        0.9750197152643522,
+        0.9760541684554594
+      ]
+    ],
+    "per_source_integrated_stokes_w": [
+      [
+        [
+          1.068218869029291e-05,
+          -9.553748038396747e-06,
+          3.938160345807179e-06
+        ],
+        [
+          3.1640554994350335e-06,
+          -1.4541160926945316e-06,
+          1.2654837187597403e-06
+        ]
+      ],
+      [
+        [
+          2.6662435049605873e-06,
+          -1.806242514455143e-07,
+          1.4610684784345735e-06
+        ],
+        [
+          2.6103930429031412e-06,
+          -1.3968556550254293e-07,
+          -1.4290294426625406e-06
+        ]
+      ],
+      [
+        [
+          3.203422776889841e-06,
+          -1.5000664622858164e-06,
+          -1.2749286278245375e-06
+        ],
+        [
+          1.0649465093047253e-05,
+          -9.542195464981997e-06,
+          -3.880596984254685e-06
+        ]
+      ],
+      [
+        [
+          1.123598707271616e-05,
+          -1.0888042198478037e-05,
+          1.212159451928419e-06
+        ],
+        [
+          1.1135769867332401e-05,
+          -1.080294574347422e-05,
+          -1.1975038235293413e-06
+        ]
+      ]
+    ],
+    "per_source_physicality_violation_fraction": [
+      [
+        0.19017980636237897,
+        0.29537105069801617
+      ],
+      [
+        0.3579418344519016,
+        0.3387334315169367
+      ],
+      [
+        0.31723625557206536,
+        0.19495569188820722
+      ],
+      [
+        0.18831615120274914,
+        0.1983750846310088
+      ]
+    ],
+    "per_source_physicality_violation_pixel_count": [
+      [
+        275,
+        402
+      ],
+      [
+        480,
+        460
+      ],
+      [
+        427,
+        286
+      ],
+      [
+        274,
+        293
+      ]
+    ],
+    "per_source_positive_s0_pixel_count": [
+      [
+        1446,
+        1361
+      ],
+      [
+        1341,
+        1358
+      ],
+      [
+        1346,
+        1467
+      ],
+      [
+        1455,
+        1477
+      ]
+    ],
+    "positive_source_layer_count": 40,
+    "source_sum_integrated_flux_w": [
+      [
+        1.3884537507825209e-05,
+        1.2413746304616751e-05,
+        9.538251973433073e-06,
+        1.4058821732809142e-06,
+        4.334607900472791e-06
+      ],
+      [
+        5.250683975228701e-06,
+        2.7985812557041928e-06,
+        2.6542297197701925e-06,
+        2.4782714420572683e-06,
+        2.6221906838841663e-06
+      ],
+      [
+        1.3790185512707157e-05,
+        1.2448787424514983e-05,
+        4.347468612110572e-06,
+        1.4065255046194496e-06,
+        9.502994222284936e-06
+      ],
+      [
+        2.241622285086638e-05,
+        2.202323067793862e-05,
+        1.1201348045179196e-05,
+        3.322427388490111e-07,
+        1.118669241845893e-05
+      ]
+    ],
+    "source_summed_integrated_linear_dolp": [
+      0.8793602015452477,
+      0.061006321099739004,
+      0.8797088919918424,
+      0.9695703806882253
+    ],
+    "source_summed_integrated_stokes_w": [
+      [
+        1.3846244189727943e-05,
+        -1.1007864131091278e-05,
+        5.203644064566919e-06
+      ],
+      [
+        5.276636547863729e-06,
+        -3.203098169480572e-07,
+        3.203903577203294e-08
+      ],
+      [
+        1.3852887869937093e-05,
+        -1.1042261927267812e-05,
+        -5.155525612079222e-06
+      ],
+      [
+        2.237175694004856e-05,
+        -2.169098794195226e-05,
+        1.4655628399077842e-08
+      ]
+    ],
+    "source_summed_physicality_violation_fraction": [
+      0.2411827573922337,
+      0.3482771396813635,
+      0.25346605047991466,
+      0.19338335607094134
+    ],
+    "source_summed_physicality_violation_pixel_count": [
+      677,
+      940,
+      713,
+      567
+    ],
+    "source_summed_positive_s0_pixel_count": [
+      2807,
+      2699,
+      2813,
+      2932
+    ]
+  },
+  "residual_provenance_limitations": [
+    "Positive finite PNG/HDR parsing establishes preview integrity but does not establish pixelwise support equivalence with native XMP source layers."
+  ],
+  "runtime": {
+    "architecture_bits": 64,
+    "numpy": "2.5.4",
+    "python": "3.13.13",
+    "python_executable": "C:\\Users\\Jru06\\Desktop\\PolyCamera\\.venv-speos261\\Scripts\\python.exe",
+    "python_implementation": "CPython",
+    "zlib_compile_version": "1.3.1",
+    "zlib_runtime_version": "1.3.1"
+  },
+  "schema_version": 1,
+  "solver_validation": {
+    "new_seeds": [
+      "0x662e3dacfc190",
+      "0x662e3f28908ca",
+      "0x662e42433763e",
+      "0x662e45543869c",
+      "0x662e4b61f68e2",
+      "0x662e4e76eccbd",
+      "0x662e50013937a",
+      "0x662e53509aa89",
+      "0x662e58e0d559d",
+      "0x662e5c515112c",
+      "0x662e5f542bfde",
+      "0x662e60de134c1",
+      "0x662e6666c9f32",
+      "0x662e69c440311",
+      "0x662e6cd0b78cb",
+      "0x662e6fe68c737",
+      "0x662e73ddb869f",
+      "0x662e76e53a9fe",
+      "0x662e7a3450f57",
+      "0x662e7d2d74685"
+    ],
+    "reports": {
+      "TT03_S0_A000_S1_A090/DA000": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e3f28908ca",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_C090_A000_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 829,
+        "total_error_fraction": 2.99722e-05,
+        "total_errors": 38468
+      },
+      "TT03_S0_A000_S1_A090/DA045": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e42433763e",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_C045_A045_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 819,
+        "total_error_fraction": 2.8794100000000003e-05,
+        "total_errors": 36956
+      },
+      "TT03_S0_A000_S1_A090/DA090": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e45543869c",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_C000_A090_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 821,
+        "total_error_fraction": 2.84388e-05,
+        "total_errors": 36500
+      },
+      "TT03_S0_A000_S1_A090/DA135": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e4b61f68e2",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_C135_A135_R090_GEOMETRY": 313636.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 820,
+        "total_error_fraction": 2.98657e-05,
+        "total_errors": 38367
+      },
+      "TT03_S0_A000_S1_A090/NONE": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 6,
+        "geometry_face_count": 6,
+        "geometry_triangle_count": 414938,
+        "main_seed_hex": "0x662e3dacfc190",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "TARGET_PROCEDURAL_NBK7": 98897.6,
+          "V7_FIXED_PLUS_ROTATING_CONTEXT_TT03": 145528.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 394,
+        "total_error_fraction": 7.47739e-05,
+        "total_errors": 75283
+      },
+      "TT03_S0_A045_S1_A135/DA000": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e50013937a",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_C090_A000_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 883,
+        "total_error_fraction": 3.01942e-05,
+        "total_errors": 38753
+      },
+      "TT03_S0_A045_S1_A135/DA045": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e53509aa89",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_C045_A045_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 849,
+        "total_error_fraction": 2.8798e-05,
+        "total_errors": 36961
+      },
+      "TT03_S0_A045_S1_A135/DA090": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e58e0d559d",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_C000_A090_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 916,
+        "total_error_fraction": 2.86726e-05,
+        "total_errors": 36800
+      },
+      "TT03_S0_A045_S1_A135/DA135": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e5c515112c",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_C135_A135_R090_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 800,
+        "total_error_fraction": 2.97228e-05,
+        "total_errors": 38148
+      },
+      "TT03_S0_A045_S1_A135/NONE": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 6,
+        "geometry_face_count": 6,
+        "geometry_triangle_count": 414938,
+        "main_seed_hex": "0x662e4e76eccbd",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "TARGET_PROCEDURAL_NBK7": 98897.5,
+          "V7_FIXED_PLUS_ROTATING_CONTEXT_TT03": 145528.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 406,
+        "total_error_fraction": 7.48682e-05,
+        "total_errors": 75378
+      },
+      "TT03_S0_A090_S1_A000/DA000": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e60de134c1",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_C090_A000_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 850,
+        "total_error_fraction": 3.00259e-05,
+        "total_errors": 38537
+      },
+      "TT03_S0_A090_S1_A000/DA045": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e6666c9f32",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_C045_A045_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 899,
+        "total_error_fraction": 2.88977e-05,
+        "total_errors": 37089
+      },
+      "TT03_S0_A090_S1_A000/DA090": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e69c440311",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_C000_A090_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 811,
+        "total_error_fraction": 2.88783e-05,
+        "total_errors": 37064
+      },
+      "TT03_S0_A090_S1_A000/DA135": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e6cd0b78cb",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_C135_A135_R090_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 823,
+        "total_error_fraction": 2.99504e-05,
+        "total_errors": 38440
+      },
+      "TT03_S0_A090_S1_A000/NONE": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 6,
+        "geometry_face_count": 6,
+        "geometry_triangle_count": 414938,
+        "main_seed_hex": "0x662e5f542bfde",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "TARGET_PROCEDURAL_NBK7": 98897.3,
+          "V7_FIXED_PLUS_ROTATING_CONTEXT_TT03": 145528.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 407,
+        "total_error_fraction": 7.45663e-05,
+        "total_errors": 75074
+      },
+      "TT03_S0_A135_S1_A045/DA000": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e73ddb869f",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA000_C090_A000_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 806,
+        "total_error_fraction": 3.0049299999999997e-05,
+        "total_errors": 38567
+      },
+      "TT03_S0_A135_S1_A045/DA045": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e76e53a9fe",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA045_C045_A045_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 881,
+        "total_error_fraction": 2.8757499999999997e-05,
+        "total_errors": 36909
+      },
+      "TT03_S0_A135_S1_A045/DA090": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e7a3450f57",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA090_C000_A090_R000_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 795,
+        "total_error_fraction": 2.8959300000000002e-05,
+        "total_errors": 37168
+      },
+      "TT03_S0_A135_S1_A045/DA135": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 7,
+        "geometry_face_count": 7,
+        "geometry_triangle_count": 414940,
+        "main_seed_hex": "0x662e7d2d74685",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "DETECTOR_ANALYZER_DA135_C135_A135_R090_GEOMETRY": 313344.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 827,
+        "total_error_fraction": 2.9866200000000002e-05,
+        "total_errors": 38332
+      },
+      "TT03_S0_A135_S1_A045/NONE": {
+        "compute_backend": "cpu",
+        "emitted_photons": null,
+        "equivalent_cpu_passes": null,
+        "gathering_rays_per_source": 16,
+        "geometry_body_count": 6,
+        "geometry_face_count": 6,
+        "geometry_triangle_count": 414938,
+        "main_seed_hex": "0x662e6fe68c737",
+        "maximum_surface_interactions": 20,
+        "passes": 4096,
+        "pixels_per_body": {
+          "TARGET_PROCEDURAL_NBK7": 98897.1,
+          "V7_FIXED_PLUS_ROTATING_CONTEXT_TT03": 145529.0
+        },
+        "ray_tracer_precision": "Double",
+        "simulation_threads": 16,
+        "source_count": 2,
+        "splitting": false,
+        "total_duration_seconds": 392,
+        "total_error_fraction": 7.4461e-05,
+        "total_errors": 74968
+      }
+    },
+    "solve_order": [
+      "TT03_S0_A000_S1_A090/NONE",
+      "TT03_S0_A000_S1_A090/DA000",
+      "TT03_S0_A000_S1_A090/DA045",
+      "TT03_S0_A000_S1_A090/DA090",
+      "TT03_S0_A000_S1_A090/DA135",
+      "TT03_S0_A045_S1_A135/NONE",
+      "TT03_S0_A045_S1_A135/DA000",
+      "TT03_S0_A045_S1_A135/DA045",
+      "TT03_S0_A045_S1_A135/DA090",
+      "TT03_S0_A045_S1_A135/DA135",
+      "TT03_S0_A090_S1_A000/NONE",
+      "TT03_S0_A090_S1_A000/DA000",
+      "TT03_S0_A090_S1_A000/DA045",
+      "TT03_S0_A090_S1_A000/DA090",
+      "TT03_S0_A090_S1_A000/DA135",
+      "TT03_S0_A135_S1_A045/NONE",
+      "TT03_S0_A135_S1_A045/DA000",
+      "TT03_S0_A135_S1_A045/DA045",
+      "TT03_S0_A135_S1_A045/DA090",
+      "TT03_S0_A135_S1_A045/DA135"
+    ]
+  },
+  "status": "passed",
+  "validation_id": "polycamera-v7-tt03-camera-polarization-matrix-validation-v1",
+  "validator": {
+    "path": "hardware/simulation/validate_v7_tt03_camera_polarization_matrix_results.py",
+    "sha256": "20e952fbed462948e73234953cc0329fd001171145fb05a0d4024508a0c2e841"
+  },
+  "whole_run_validation": {
+    "asset_count": 63,
+    "lock_binding_sha256": "b7bcfcafcc6000d339431549356618918d334db2e90f0c78a97c36dca2076d8f",
+    "recheck_count": 13,
+    "status": "passed"
+  }
+}

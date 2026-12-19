@@ -4,7 +4,7 @@ Status: ACTIVE V7 DESIGN INPUT - selected Zaber package; production release requ
 Applies to: PolyCamera v7 Mode A with integrated `X-RST120AK-DE50`
 Related decision: [`README.md`](README.md)
 
-PolyCamera v7 Mode A keeps the camera fixed and indexes the specimen through eight 45 deg poses. One stationary DoFP exposure is acquired after each accepted move and settling interval. Mode B remains the unchanged v6 reference.
+PolyCamera v7 Mode A keeps the camera fixed and indexes the specimen through eight 45 deg poses. The deployment candidate acquires one stationary DoFP exposure after each accepted move and settling interval. Calibration and algorithm-selection protocols may request multiple light states at a pose, but that cardinality is not frozen. Mode B remains the unchanged v6 reference.
 
 The baseline is `X-RST120AK-DE50` plus `X-USBDC`, with a PC controlling motion through the Zaber ASCII protocol or supported Motion Library and triggering through the LUCID SDK. The neighboring `azd_kd_*_v1.csv` files are frozen historical DGM drafts and must not be loaded into the selected system.
 
@@ -22,14 +22,21 @@ PC -- USB / X-USBDC / Zaber protocol ----------> X-RST120AK-DE50
  | GigE/PoE and LUCID SDK software trigger
  v
 LUCID camera
+ |
+ | abstract light-state request; transport and controller TBD
+ v
+Ring-light / TSPOT4 controllers
 ```
 
-The PC is the baseline motion and trigger arbiter. A PLC may replace the host-side sequencing for production use, but it is not required to select or bench the actuator. A camera trigger is permitted only when all of these are true:
+The PC is the baseline logical orchestrator and motion/trigger arbiter. The Zaber stage retains its own closed-loop motion controller; the PC is not replacing the servo controller. No dedicated master-control board is selected. A PLC, MCU, FPGA, or trigger controller is considered only after simulation and measured timing show that the PC path or vendor light interfaces cannot meet the algorithm budget. The machine-readable contract is `../control/acquisition_contract_v1.json`.
+
+Turntable pose, illumination state, and camera profile are independent axes. The executor must receive an explicit ordered step containing all three IDs; it must not infer a light state from a station or treat the eight poses as same-view illumination frames. A camera trigger is permitted only when all of these are true:
 
 - The requested index has a matching sequence ID.
 - No turntable or safety alarm is active.
 - Motion completion has been observed through the package-specific interface.
 - The validated settling interval has elapsed without motion becoming active again.
+- The requested light state is confirmed and the validated light-settling interval has elapsed.
 - The camera is armed and the preceding frame has been accounted for.
 
 Record commanded angle, controller-reported angle, turntable station ID, motion sequence ID, trigger sequence ID, frame ID, host timestamps, camera timestamp, homing cycle ID, approach direction, and warning/alarm state together. This binding is required to prevent an image from being assigned to the wrong specimen orientation.

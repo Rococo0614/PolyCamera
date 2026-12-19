@@ -1,0 +1,247 @@
+{
+  "manifest_id": "polycamera-v7-tt03-dual-spot-polarization-config-v1",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "engineering_status": "QUALITATIVE TT03 POLARIZATION SENSITIVITY EXPERIMENT - NOT CAMERA OR TASK VALIDATION",
+  "claim_boundary": [
+    "This independent experiment reuses the frozen v7 TT03 context and case-044 source, target and camera datums without modifying the L0 evidence package.",
+    "The installed ideal-polarizer plugin is exercised at 500 nm. Its supplied data do not establish quantitative behavior for the divergent off-normal rays in this scene.",
+    "The receiver is an active-raster-sized virtual Stokes plane relocated to the scene side of the nominal lens-front datum. No lens, entrance pupil, image formation, detector response or serial-camera calibration is modeled.",
+    "The 2x2 analyzer mosaic is an ideal receiver-frame post-process. Its axes are not a calibrated mapping to the physical PHX050S-QC analyzer tile.",
+    "A passing run supports only qualitative normalized sensitivity of the procedural polished-NBK7 sphere to independently selected source-local polarizer states. It does not validate installed source polarization, quantitative DoLP or AoLP, exposure, imaging, reconstruction or task benefit."
+  ],
+  "ansys_release": "261",
+  "dependencies": {
+    "l0_config": "hardware/simulation/speos/v7_l0_matrix_run_config_v1.json",
+    "l0_runner": "hardware/simulation/run_pyspeos_v7_l0_matrix.py",
+    "matrix_v1": "hardware/simulation/speos/v7_mode_a_scene_matrix_v1.json",
+    "matrix_v2": "hardware/simulation/speos/v7_mode_a_scene_matrix_v2.json",
+    "optical_baseline_v1": "hardware/simulation/speos/optical_baseline_v1.json",
+    "optical_baseline_v2": "hardware/simulation/speos/optical_baseline_v2.json",
+    "partition_manifest": "cache/v7_l0_matrix/partition_manifest.json",
+    "tt03_context_glb": "cache/v7_l0_matrix/pose_context_TT03.glb",
+    "l0_results_manifest": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/manifest.json",
+    "parent_case_audit": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/cases/044_light_TT03_sphere_glass_spots/audit.json",
+    "l0_engineering_summary": "hardware/simulation/speos/v7_mode_a_l0_matrix_engineering_summary_v1.json",
+    "malus_config": "hardware/simulation/speos/polarization_malus_smoke_config_v1.json",
+    "malus_result": "hardware/simulation/speos/polarization_malus_smoke_results_v1.json",
+    "fresnel_config": "hardware/simulation/speos/polarization_fresnel_smoke_config_v1.json",
+    "fresnel_result": "hardware/simulation/speos/polarization_fresnel_smoke_results_v1.json",
+    "xmp_extractor": "hardware/simulation/extract_speos_xmp.py",
+    "stokes_pixel_extractor": "hardware/simulation/extract_speos_stokes_pixels.py"
+  },
+  "frozen_sha256": {
+    "l0_config": "9866c5c2bfcf93a71ddab0b2e6559a168cfc5c99ef35aa1ff8092baa48a36adf",
+    "l0_runner": "c68b871628d5e8ea52c145237cd4ccf5779aa16636cb898f094a62e99181d855",
+    "matrix_v1": "9c0073bd086ecbf7eb0a708ef1700642086dc0dd5de772596441a9d9dd2bc6c9",
+    "matrix_v2": "7a61ce724debe14a4044711ba80dc6c555d37c86fcb70334c40033c1ee210b63",
+    "optical_baseline_v1": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "optical_baseline_v2": "58bc01bc8b1c44f073152822cae387a120ff6c0d1840c24be8d150d3ab96074f",
+    "partition_manifest": "518e4766774cf8971bb9b567819da8cd20355bd1d71c9e5e3d334b1b0f4d842f",
+    "tt03_context_glb": "7d1b176248e10ad0ed14bc9087b729ce26ac03b0d69c374bc82687c01dccb8e0",
+    "l0_results_manifest": "77efe5395919cbf6b22721a201821a48cd381b6c8e4df7e90eeb00918aaa46c3",
+    "parent_case_audit": "a84754b77143173906bac8aabea2960a479dea2bad0ca87cac4c24b8295784eb",
+    "l0_engineering_summary": "a2544a9fd96a5f1907fd7d9c92c53956281242e1eccea1b87f161ee2e64aac11"
+  },
+  "installed_assets": {
+    "plugin_sop": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/lumerical-sub-wavelength-2024R1-GPU.sop",
+    "parameter_files": {
+      "linear_x_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_x_polarizer.json",
+      "linear_45_degree_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_45_degree_polarizer.json",
+      "linear_y_polarizer": "C:/Program Files/ANSYS Inc/v261/Optical Products/OpticalLibraries/Optical_Property/surface_optical_plugins/Lumerical-Sub-Wavelength-Model/JSON_FILES/linear_y_polarizer.json"
+    },
+    "viewer_python": "C:/Program Files/ANSYS Inc/v261/commonfiles/CPython/3_10/winx64/Release/python/python.exe",
+    "viewer_directory": "C:/Program Files/ANSYS Inc/v261/Optical Products/Viewers"
+  },
+  "parent_case": {
+    "case_index": 44,
+    "case_id": "V7_L0_RELATIVE_LIGHTING__TT03__near_sphere_80__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE__CAMERA_BASELINE",
+    "turntable_station_id": "TT03",
+    "commanded_angle_deg": 135.0,
+    "target_geometry_id": "near_sphere_80",
+    "material_id": "MAT_GLASS_NBK7_SMOOTH",
+    "light_state_id": "SPOT_PAIR_CANDIDATE",
+    "camera_profile_id": "CAMERA_BASELINE"
+  },
+  "experiment": {
+    "wavelength_nm": 500.0,
+    "source_ids": [
+      "SOURCE_SPOT_0",
+      "SOURCE_SPOT_90"
+    ],
+    "source_radiant_flux_each_w": 0.5,
+    "nbk7_refractive_index": 1.5214144757734767,
+    "nbk7_bulk_absorption_per_mm": 0.0,
+    "polarizer_center_offset_from_source_datum_mm": 1.0,
+    "polarizer_size_mm": [
+      50.0,
+      50.0
+    ],
+    "post_polarizer_monitor_offset_from_source_datum_mm": 17.1,
+    "post_polarizer_monitor_size_mm": [
+      50.0,
+      50.0
+    ],
+    "post_polarizer_monitor_samples": [
+      64,
+      64
+    ],
+    "camera_proxy": {
+      "datum": "active raster relocated 0.1 mm scene-side of nominal lens front",
+      "lens_front_world_mm": [
+        175.0,
+        175.0,
+        247.487373
+      ],
+      "scene_side_offset_mm": 0.1,
+      "center_world_mm": [
+        174.95,
+        174.95,
+        247.41666232188135
+      ],
+      "axis_x_world": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "axis_y_world": [
+        -0.5,
+        -0.5,
+        0.7071067811865476
+      ],
+      "axis_z_world": [
+        -0.5,
+        -0.5,
+        -0.7071067811865476
+      ],
+      "size_mm": [
+        8.4456,
+        7.0656
+      ],
+      "samples": [
+        144,
+        120
+      ],
+      "receiver_frame_polarization_tile_deg": [
+        [
+          90,
+          45
+        ],
+        [
+          135,
+          0
+        ]
+      ]
+    }
+  },
+  "polarizer_definitions": {
+    "0": {
+      "parameter_file_key": "linear_x_polarizer",
+      "mapping_rotation_deg": 0.0,
+      "expected_monitor_normalized_stokes": {
+        "S1": -1.0,
+        "S2": 0.0,
+        "S3": 0.0
+      }
+    },
+    "45": {
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "mapping_rotation_deg": 0.0,
+      "expected_monitor_normalized_stokes": {
+        "S1": 0.0,
+        "S2": -1.0,
+        "S3": 0.0
+      }
+    },
+    "90": {
+      "parameter_file_key": "linear_y_polarizer",
+      "mapping_rotation_deg": 0.0,
+      "expected_monitor_normalized_stokes": {
+        "S1": 1.0,
+        "S2": 0.0,
+        "S3": 0.0
+      }
+    },
+    "135": {
+      "parameter_file_key": "linear_45_degree_polarizer",
+      "mapping_rotation_deg": 90.0,
+      "expected_monitor_normalized_stokes": {
+        "S1": 0.0,
+        "S2": 1.0,
+        "S3": 0.0
+      }
+    }
+  },
+  "cases": [
+    {"case_id": "TT03_S0_A000_S1_A000", "spot_0_angle_deg": 0, "spot_1_angle_deg": 0},
+    {"case_id": "TT03_S0_A000_S1_A045", "spot_0_angle_deg": 0, "spot_1_angle_deg": 45},
+    {"case_id": "TT03_S0_A000_S1_A090", "spot_0_angle_deg": 0, "spot_1_angle_deg": 90},
+    {"case_id": "TT03_S0_A000_S1_A135", "spot_0_angle_deg": 0, "spot_1_angle_deg": 135},
+    {"case_id": "TT03_S0_A045_S1_A000", "spot_0_angle_deg": 45, "spot_1_angle_deg": 0},
+    {"case_id": "TT03_S0_A045_S1_A045", "spot_0_angle_deg": 45, "spot_1_angle_deg": 45},
+    {"case_id": "TT03_S0_A045_S1_A090", "spot_0_angle_deg": 45, "spot_1_angle_deg": 90},
+    {"case_id": "TT03_S0_A045_S1_A135", "spot_0_angle_deg": 45, "spot_1_angle_deg": 135},
+    {"case_id": "TT03_S0_A090_S1_A000", "spot_0_angle_deg": 90, "spot_1_angle_deg": 0},
+    {"case_id": "TT03_S0_A090_S1_A045", "spot_0_angle_deg": 90, "spot_1_angle_deg": 45},
+    {"case_id": "TT03_S0_A090_S1_A090", "spot_0_angle_deg": 90, "spot_1_angle_deg": 90},
+    {"case_id": "TT03_S0_A090_S1_A135", "spot_0_angle_deg": 90, "spot_1_angle_deg": 135},
+    {"case_id": "TT03_S0_A135_S1_A000", "spot_0_angle_deg": 135, "spot_1_angle_deg": 0},
+    {"case_id": "TT03_S0_A135_S1_A045", "spot_0_angle_deg": 135, "spot_1_angle_deg": 45},
+    {"case_id": "TT03_S0_A135_S1_A090", "spot_0_angle_deg": 135, "spot_1_angle_deg": 90},
+    {"case_id": "TT03_S0_A135_S1_A135", "spot_0_angle_deg": 135, "spot_1_angle_deg": 135}
+  ],
+  "solver": {
+    "stop_condition_rays": 500000,
+    "threads": 1,
+    "max_impacts": 20,
+    "generated_power_w": 1.0,
+    "power_balance_absolute_tolerance_w": 0.0001,
+    "maximum_total_errors": 500,
+    "maximum_error_fraction": 0.001,
+    "maximum_error_power_w": 0.001,
+    "maximum_volume_body_not_closed_errors": 125,
+    "maximum_stopped_by_max_impacts": 5000,
+    "maximum_stopped_power_w": 0.01,
+    "allowed_propagation_error_classes": [
+      "2D tangency",
+      "Volume body not closed"
+    ]
+  },
+  "acceptance": {
+    "required_layer_names": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "maximum_xmp_integration_difference_w": 1e-10,
+    "minimum_monitor_s0_flux_w": 0.1,
+    "minimum_monitor_dolp": 0.9,
+    "maximum_monitor_normalized_abs_s3": 0.05,
+    "maximum_monitor_normalized_stokes_absolute_error": 0.08,
+    "maximum_total_post_polarizer_power_relative_span": 0.05,
+    "maximum_single_source_angle_power_relative_span": 0.05,
+    "maximum_single_source_cross_talk_power_relative_span": 0.05,
+    "minimum_camera_s0_flux_w": 1e-12,
+    "minimum_camera_positive_s0_sample_count": 1,
+    "maximum_camera_integrated_dop": 1.05,
+    "maximum_camera_pixel_physicality_violation_fraction": 0.05,
+    "minimum_camera_pairwise_linear_stokes_distance": 0.05,
+    "expected_context_body_count": 1,
+    "expected_context_face_count": 1,
+    "expected_context_triangle_count": 412722,
+    "expected_scene_body_count": 6,
+    "expected_scene_face_count": 6,
+    "expected_scene_triangle_count": 414938
+  },
+  "outputs": {
+    "audit": "hardware/simulation/speos/v7_tt03_dual_spot_polarization_results_v1.json",
+    "artifact_directory": "hardware/simulation/speos/results/v7_tt03_dual_spot_polarization_v1",
+    "case_results_csv": "case_results.csv",
+    "manifest": "manifest.json",
+    "integrated_xmp_metrics": "integrated_stokes_metrics.json",
+    "camera_pixel_summary": "camera_pixel_metrics.json",
+    "camera_dofp_maps": "camera_dofp_maps.json.gz",
+    "context_material": "materials/context_black_absorber.simplescattering"
+  }
+}

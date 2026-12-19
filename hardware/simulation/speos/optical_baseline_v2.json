@@ -1,0 +1,270 @@
+{
+  "manifest_id": "polycamera-speos-optical-baseline-v2",
+  "schema_version": 2,
+  "date": "2026-12-16",
+  "engineering_status": "V7 MODE A INPUT OVERLAY - TT00 FULL-CONTEXT IMPORT SMOKE PASSED - 80-CASE MATRIX NOT RUN",
+  "claim_boundary": [
+    "This manifest is a v7 Mode A input overlay on the frozen v1 optical evidence plus one TT00 normalized construction proof. It is not a full scene-matrix or camera-performance result.",
+    "The TT00 proof re-imports the authoritative v7 STEP as 354 visible solids, exports a binary STL, deterministically converts it to one GLB context mesh, and checks triangle counts and bounds before tracing a normalized annular source to a virtual irradiance plane.",
+    "The verified v7 STEP is a static assembly context. A tagged fixed-versus-rotating geometry partition, specimen fixture and cable sweep are not yet released.",
+    "L0 may compare field of view, occlusion and normalized relative coverage only. It may not support absolute irradiance, exposure, CNR, MTF or deployment light-count claims.",
+    "L1 radiometry remains blocked by source, lens and camera calibration data. L2 polarimetry remains blocked by source Stokes, analyzer calibration and verified Speos polarization transport.",
+    "The eight turntable poses are different specimen views. They must not be interpreted as co-located multi-illumination frames."
+  ],
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions",
+  "base_evidence": {
+    "path": "hardware/simulation/speos/optical_baseline_v1.json",
+    "sha256": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
+    "manifest_id": "polycamera-speos-optical-baseline-v1",
+    "reuse_scope": [
+      "PHX050S-QC sensor and DoFP metadata",
+      "CITRINE 1.4/23 C first-pass field model",
+      "ring and TSPOT4 source identities and uncertainty boundaries",
+      "procedural target and screening material definitions",
+      "solver settings, environment evidence and known capability blockers"
+    ],
+    "inheritance_rule": "explicit_reference_only_no_implicit_result_promotion",
+    "status": "verified_dependency"
+  },
+  "dependencies": {
+    "v7_design_config": {
+      "path": "hardware/cad/polycamera_concept_v7_mode_a.json",
+      "sha256": "4a441f7ea4478b3a266b7880e00b04cfdd09b428b980dd867e34aab25ea212f8"
+    },
+    "v7_design_manifest": {
+      "path": "hardware/cad/polycamera_concept_v7_manifest.json",
+      "sha256": "20f3b09679ada4aa29b0758c80528c9510c6bb6accc23a85fd87010517b00475"
+    },
+    "v7_generation_report": {
+      "path": "hardware/cad/polycamera_concept_v7_mode_a_generation_report.json",
+      "sha256": "bc731bd7e6a8f22b702d919c81a651282a7166509f7d3b62fccf28f03d10f67a"
+    },
+    "v7_assembly_report": {
+      "path": "hardware/cad/polycamera_concept_v7_mode_a_assembly_report.json",
+      "sha256": "da0d1c0f43616b7810dd8f24d438d51e5e2665314b871d2c8f2742fcdab4e054"
+    },
+    "v7_step_verification": {
+      "path": "hardware/cad/polycamera_concept_v7_mode_a_step_verification.json",
+      "sha256": "d2b2bfd526ba564963a91b68b79625daf18c528765881984561d593b7797d58a"
+    },
+    "acquisition_contract": {
+      "path": "hardware/control/acquisition_contract_v1.json",
+      "sha256": "319b114fb321ebb5fface584ed1f4e7c4929c2413f9b1980024468dbdfc867fa"
+    },
+    "coordinate_contract": {
+      "path": "hardware/coordinate_convention.md",
+      "sha256": "74598c769d975f12d2b33671ab6423068ff4c97a5d76da555f4da904b28f00b7"
+    },
+    "pyspeos_environment": {
+      "path": "hardware/simulation/speos/pyspeos_environment_v1.json",
+      "sha256": "7ee4505f255cb439e9073d1f11882bf1eea4e36902acbdbe0d9beceb31fb72d7"
+    }
+  },
+  "coordinate_contract": {
+    "world_frame": "W",
+    "turntable_frame": "T",
+    "camera_frame": "C_mode_a_theta45_phi45",
+    "camera_station_id": "mode_a_theta45_phi45",
+    "camera_polar_angle_deg": 45.0,
+    "camera_azimuth_deg": 45.0,
+    "camera_motion": "fixed",
+    "turntable_rotation_origin_world_mm": [0.0, 0.0, -40.0],
+    "turntable_rotation_axis_world": [0.0, 0.0, 1.0],
+    "measurement_center_world_mm": [0.0, 0.0, 0.0],
+    "positive_angle_rule": "right_hand_about_positive_Z_T",
+    "specimen_pose_rule": "rotate specimen and released rotating fixture geometry about +Z_T; keep camera and lights fixed in W",
+    "status": "verified_from_v7_geometry_and_coordinate_contract"
+  },
+  "geometry_asset": {
+    "path": "hardware/cad/polycamera_concept_v7_mode_a_assembly.step",
+    "sha256": "93eb46faf2bf4164137ba9861c61b3a61b7552fddf948407ef752b9f2fbcb979",
+    "source_component_count": 23,
+    "source_solid_body_count": 350,
+    "neutral_step_body_count": 354,
+    "neutral_import_load_errors": 0,
+    "neutral_import_bounds_mm": [-358.25, -358.25, -187.999994, 358.25, 358.25, 377.999991],
+    "mechanical_verification_status": "passed_concept_geometry",
+    "manufacturing_status": "concept_not_for_fabrication",
+    "speos_import_status": "authoritative_step_stl_glb_tt00_import_verified",
+    "full_assembly_role": "static_context_import_and_occlusion_smoke_only",
+    "pose_partition": {
+      "required_rotating_component_ids": [
+        "TURNTABLE_LOAD_PLATE_V7",
+        "TURNTABLE_LOCATORS_V7",
+        "FASTENERS_LOAD_PLATE_M6_V7",
+        "SPECIMEN",
+        "FIXTURE"
+      ],
+      "available_separate_step_assets": [
+        "hardware/cad/polycamera_v7_turntable_load_plate.step",
+        "hardware/cad/polycamera_v7_turntable_locators.step",
+        "hardware/cad/polycamera_v7_fasteners_load_plate_m6.step"
+      ],
+      "vendor_rotary_table_subassembly_tagged": false,
+      "specimen_fixture_asset": null,
+      "status": "blocked_until_fixed_and_rotating_body_partition_is_verified"
+    }
+  },
+  "optical_datums": {
+    "source": "hardware/cad/polycamera_concept_v7_mode_a_generation_report.json",
+    "camera_interface_center_world_mm": [187.0, 187.0, 264.457936],
+    "camera_c_mount_target_world_mm": [193.0, 193.0, 272.943218],
+    "camera_view_axis_world": [-0.5, -0.5, -0.707106781],
+    "lens_front_world_mm": [175.0, 175.0, 247.487373],
+    "camera_projection_center_world_mm": null,
+    "camera_projection_center_status": "blocked_pending_real_lens_model_or_calibration",
+    "ring_front_target_world_mm": [168.0, 168.0, 237.587878],
+    "ring_emission_axis_world": [-0.5, -0.5, -0.707106781],
+    "spot_luminous_centers_world_mm": [
+      [214.492, 0.0, 179.981],
+      [0.0, 214.492, 179.981],
+      [-214.492, 0.0, 179.981],
+      [0.0, -214.492, 179.981]
+    ],
+    "spot_aim_axes_world": [
+      [-0.766044443, 0.0, -0.64278761],
+      [0.0, -0.766044443, -0.64278761],
+      [0.766044443, 0.0, -0.64278761],
+      [0.0, 0.766044443, -0.64278761]
+    ],
+    "status": "verified_nominal_mechanical_datums_not_calibrated_optical_centers"
+  },
+  "camera_profile_bindings": {
+    "CAMERA_BASELINE": {
+      "camera_id": "CAMERA_DOFPCAM_01",
+      "camera_model": "PHX050S-QC",
+      "lens_id": "LENS_A_CITRINE_23_1001917",
+      "resolution_px": [2448, 2048],
+      "pixel_pitch_um": 3.45,
+      "pixel_format": null,
+      "exposure_us": null,
+      "gain_db": null,
+      "L0_use": "sensor_geometry_and_normalized_relative_response_only",
+      "L1_L2_status": "blocked_pending_released_camera_profile_and_serial_calibration"
+    }
+  },
+  "light_state_bindings": {
+    "RING_BASELINE": {
+      "source_ids": ["SOURCE_RING_01"],
+      "ring_enabled": true,
+      "spot_channel_ids": [],
+      "L0_model": "uniform_normalized_annular_emitter",
+      "absolute_power_scale": null,
+      "status": "geometry_model_ready_radiometry_blocked"
+    },
+    "SPOT_PAIR_CANDIDATE": {
+      "source_ids": ["SOURCE_SPOT_0", "SOURCE_SPOT_90"],
+      "ring_enabled": false,
+      "spot_channel_ids": ["SPOT_0", "SPOT_1"],
+      "L0_model": "two_normalized_cosine_power_sources_at_9_deg_half_power_half_angle_proxy",
+      "beam_half_power_half_angle_deg": 9.0,
+      "absolute_power_scale": null,
+      "existing_analytic_screen": "selected_9_degree_candidate_fails_near_field_gate",
+      "status": "candidate_geometry_model_ready_radiometry_blocked"
+    }
+  },
+  "target_bindings": {
+    "geometry_ids": ["near_sphere_80", "near_stair_90x50x40"],
+    "material_ids": ["MAT_PLASTIC_MATTE_20", "MAT_GLASS_NBK7_SMOOTH"],
+    "definition_source": "hardware/simulation/speos/optical_baseline_v1.json",
+    "fixture_geometry": null,
+    "status": "procedural_targets_available_fixture_blocked"
+  },
+  "simulation_levels": {
+    "L0_GEOMETRY_RELATIVE": {
+      "purpose": "field_of_view_occlusion_and_normalized_relative_coverage",
+      "allowed_outputs": [
+        "sensor_fill_fraction",
+        "field_margin_percent",
+        "occluded_projected_fraction",
+        "normalized_irradiance_p10_p50_p90",
+        "normalized_uniformity_cv",
+        "relative_material_response"
+      ],
+      "forbidden_claims": [
+        "absolute_irradiance_or_lux",
+        "exposure_or_saturation",
+        "camera_DN_or_CNR",
+        "quantitative_MTF",
+        "quantitative_DoLP_or_AoLP",
+        "deployment_light_count"
+      ],
+      "readiness": "tt00_import_smoke_passed_full_matrix_geometry_partition_pending",
+      "execution_status": "not_run"
+    },
+    "L1_ABSOLUTE_RADIOMETRY": {
+      "required_inputs": [
+        "released_source_SPD",
+        "radiant_output_and_ray_or_intensity_distribution",
+        "lens_transmission_and_aperture",
+        "camera_spectral_response_noise_and_released_exposure_profile"
+      ],
+      "status": "blocked",
+      "execution_status": "not_run"
+    },
+    "L2_QUANTITATIVE_POLARIMETRY": {
+      "required_inputs": [
+        "measured_source_Stokes_vectors",
+        "serial_camera_instrument_matrix",
+        "verified_analyzer_and_Fresnel_unit_tests",
+        "verified_Speos_polarized_source_and_volume_scattering_transport"
+      ],
+      "status": "blocked",
+      "execution_status": "not_run"
+    }
+  },
+  "scene_matrix": {
+    "path": "hardware/simulation/speos/v7_mode_a_scene_matrix_v1.json",
+    "matrix_id": "polycamera-v7-mode-a-speos-scene-matrix-v1",
+    "expected_pose_count": 8,
+    "expected_matrix_count": 2,
+    "expected_total_case_count": 80,
+    "execution_status": "not_run"
+  },
+  "requirement_conflicts": {
+    "mode_a_full_120x80_volume": {
+      "source": "hardware/simulation/speos/optical_baseline_v1.json",
+      "minimum_horizontal_field_implied_by_vertical_requirement_mm": 185.946986,
+      "maximum_raw_horizontal_photosites_across_120_mm": 1579.805,
+      "conclusion": "The current sensor and pose cannot meet full-volume field margin and 2000-horizontal-photosite requirements simultaneously.",
+      "status": "blocked"
+    }
+  },
+  "solver": {
+    "software": "Ansys Speos 2026 R1",
+    "api": "ansys-speos-core 0.10.0",
+    "environment_evidence": "hardware/simulation/speos/pyspeos_environment_v1.json",
+    "environment_status": "standalone_cpu_solve_reduced_mode_b_and_v7_tt00_import_smoke_passed",
+    "v7_scene_builder": "hardware/simulation/run_pyspeos_v7_tt00_l0.py",
+    "v7_execution_status": "tt00_import_smoke_passed_full_matrix_not_run",
+    "tt00_import_smoke": {
+      "scene_id": "V7_TT00_L0_RING_COVERAGE_IMPORT_SMOKE",
+      "config_path": "hardware/simulation/speos/v7_tt00_l0_import_config_v1.json",
+      "audit_path": "hardware/simulation/speos/results/v7_tt00_l0_import_v1/v7_tt00_l0_import_v1.json",
+      "execution_status": "passed",
+      "geometry_transport": "authoritative_STEP_to_354_body_binary_STL_to_single_mesh_GLTF_binary",
+      "source_model": "normalized_1_W_555_nm_annular_Lambertian",
+      "sensor_model": "virtual_radiometric_irradiance_plane_not_a_camera",
+      "matrix_membership": "construction_smoke_outside_the_80_case_target_matrix",
+      "remaining_matrix_case_count": 80,
+      "L1_status": "blocked",
+      "L2_status": "blocked"
+    },
+    "result_artifacts": [
+      "hardware/simulation/speos/results/v7_tt00_l0_import_v1/v7_context_black_absorber.simplescattering",
+      "hardware/simulation/speos/results/v7_tt00_l0_import_v1/SENSOR_MEASUREMENT_CENTER_PLANE.xmp",
+      "hardware/simulation/speos/results/v7_tt00_l0_import_v1/V7_TT00_L0_RING_COVERAGE_IMPORT_SMOKE.html"
+    ]
+  },
+  "blocked_inputs": [
+    "verified fixed-versus-rotating geometry partition for the v7 STEP",
+    "released specimen fixture geometry and eight-pose sweep envelope",
+    "real CITRINE lens STEP or optical model and calibrated projection center",
+    "released ring and spot SPD, radiant output and ray or intensity distributions",
+    "released camera pixel format, exposure, gain, spectral response and noise model",
+    "serial camera analyzer response and instrument matrix",
+    "Speos-compatible polarized source path and polarization unit tests",
+    "verified polarized volume-scattering capability",
+    "resolution of the full 120 x 80 mm volume field-versus-sampling conflict"
+  ]
+}
