@@ -1,0 +1,17 @@
+{
+  "name": "lucid_sampling_K1_U_v1",
+  "camera": "PHX050S-QC",
+  "raw_wh": [[192,160],[1224,1024],[2448,2048]],
+  "output_wh": [612,512],
+  "lamp_az_tilt_axis_gain": [0,45,null,1],
+  "psf_sigma_native_px": 0.85,
+  "spp": 64,
+  "render_seed": 760000,
+  "seeds": [601,602,603],
+  "arms": ["rgb","rgb_grad","intensity","polar","null"],
+  "batch": 4,
+  "steps": 500,
+  "lr": 0.002,
+  "primary": "Single-shot normal MAE on common first-hit foreground, equal objects; within-grid RGB, gradient RGB, CPFA intensity, CPFA q/u, and S1=S2=0 CPFA control. Report all arms, not best of test.",
+  "secondary": "Height MAE, adjacent step rise and 1.5 mm cup top band; 11.25 and 22.5 degree accuracy, foreground IoU. Prior test objects have been inspected."
+}

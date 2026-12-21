@@ -1,0 +1,427 @@
+{
+  "summary_id": "polycamera-v7-mode-a-l0-matrix-engineering-summary-v1",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "engineering_status": "UNFIXTURED PROCEDURAL-TARGET L0 MATRIX COMPLETED - NUMERICAL QUALITY PASSED - FIELD-MARGIN SCREEN FAILED",
+  "summary_method": "Deterministic post-run aggregation of the published manifest, case-results CSV, and 80 case audits; no additional Speos solve was performed.",
+  "hash_convention": "SHA-256 over raw bytes except CRLF and CR are normalized to LF for declared text extensions; binary XM3 and RAWXM3 artifacts are hashed byte-for-byte.",
+  "source_evidence": {
+    "result_id": "polycamera-v7-mode-a-l0-matrix-results-v1",
+    "source_manifest_date": "2026-12-16",
+    "archived_solver_execution_date": "2026-12-17",
+    "result_package": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1",
+    "manifest_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/manifest.json",
+    "manifest_sha256": "77efe5395919cbf6b22721a201821a48cd381b6c8e4df7e90eeb00918aaa46c3",
+    "case_results_csv_path": "hardware/simulation/speos/results/v7_mode_a_l0_matrix_results_v1/case_results.csv",
+    "case_results_csv_sha256": "f9c389cf2553ba90b239860431849bf14182cedf991bbdd01c492aa328fb5208",
+    "case_audit_count": 80,
+    "independent_validator": "hardware/simulation/validate_v7_l0_matrix_results.py",
+    "independent_validation_status": "passed",
+    "independent_validation_observations": {
+      "case_count": 80,
+      "solver_html_recomputed_case_count": 80,
+      "target_text_recomputed_case_count": 80,
+      "unique_recorded_seed_count": 80,
+      "relative_pair_count": 32,
+      "maximum_volume_body_not_closed_errors_observed": 14,
+      "field_margin_screening": "failed"
+    }
+  },
+  "aggregate_status": {
+    "case_coverage": "complete",
+    "execution": "completed",
+    "numerical_quality": "passed",
+    "relative_material_pairing": "passed",
+    "field_margin_screening": "failed",
+    "occlusion_screening": "not_evaluated_no_released_threshold",
+    "relative_lighting_screening": "not_evaluated_no_released_thresholds",
+    "acceptance": "blocked_missing_fixture_cable_and_released_thresholds",
+    "L1_status": "blocked",
+    "L2_status": "blocked"
+  },
+  "case_coverage": {
+    "expected_case_count": 80,
+    "completed_case_count": 80,
+    "numerical_pass_case_count": 80,
+    "V7_L0_FOV_OCCLUSION": {
+      "case_count": 16,
+      "field_margin_pass_count": 10,
+      "field_margin_fail_count": 6
+    },
+    "V7_L0_RELATIVE_LIGHTING": {
+      "case_count": 64,
+      "material_pair_count": 32,
+      "material_pairing_status": "passed"
+    }
+  },
+  "field_and_occlusion_screen": {
+    "minimum_linear_field_margin_each_side_percent": 5.0,
+    "field_margin_status": "failed",
+    "sphere_result": "passed_at_all_eight_poses",
+    "stair_result": "passed_at_TT03_and_TT07_only",
+    "failed_stair_station_ids": [
+      "TT00",
+      "TT01",
+      "TT02",
+      "TT04",
+      "TT05",
+      "TT06"
+    ],
+    "pose_results": [
+      {
+        "turntable_station_id": "TT00",
+        "commanded_angle_deg": 0.0,
+        "sphere_case_index": 1,
+        "sphere_minimum_field_margin_percent": 15.381255844794676,
+        "sphere_status": "passed",
+        "stair_case_index": 2,
+        "stair_minimum_field_margin_percent": -5.323107702127104,
+        "stair_occluded_projected_fraction": 0.0,
+        "stair_status": "failed"
+      },
+      {
+        "turntable_station_id": "TT01",
+        "commanded_angle_deg": 45.0,
+        "sphere_case_index": 3,
+        "sphere_minimum_field_margin_percent": 15.381257315272496,
+        "sphere_status": "passed",
+        "stair_case_index": 4,
+        "stair_minimum_field_margin_percent": -2.057510121411009,
+        "stair_occluded_projected_fraction": 0.24577016957814254,
+        "stair_status": "failed"
+      },
+      {
+        "turntable_station_id": "TT02",
+        "commanded_angle_deg": 90.0,
+        "sphere_case_index": 5,
+        "sphere_minimum_field_margin_percent": 15.381255844794676,
+        "sphere_status": "passed",
+        "stair_case_index": 6,
+        "stair_minimum_field_margin_percent": -5.323107702127104,
+        "stair_occluded_projected_fraction": 0.0,
+        "stair_status": "failed"
+      },
+      {
+        "turntable_station_id": "TT03",
+        "commanded_angle_deg": 135.0,
+        "sphere_case_index": 7,
+        "sphere_minimum_field_margin_percent": 15.381257315272496,
+        "sphere_status": "passed",
+        "stair_case_index": 8,
+        "stair_minimum_field_margin_percent": 11.766684475681787,
+        "stair_occluded_projected_fraction": 0.0,
+        "stair_status": "passed"
+      },
+      {
+        "turntable_station_id": "TT04",
+        "commanded_angle_deg": 180.0,
+        "sphere_case_index": 9,
+        "sphere_minimum_field_margin_percent": 15.381255844794676,
+        "sphere_status": "passed",
+        "stair_case_index": 10,
+        "stair_minimum_field_margin_percent": -5.323107702127104,
+        "stair_occluded_projected_fraction": 0.0,
+        "stair_status": "failed"
+      },
+      {
+        "turntable_station_id": "TT05",
+        "commanded_angle_deg": 225.0,
+        "sphere_case_index": 11,
+        "sphere_minimum_field_margin_percent": 15.381257315272496,
+        "sphere_status": "passed",
+        "stair_case_index": 12,
+        "stair_minimum_field_margin_percent": -2.057510121411009,
+        "stair_occluded_projected_fraction": 0.0,
+        "stair_status": "failed"
+      },
+      {
+        "turntable_station_id": "TT06",
+        "commanded_angle_deg": 270.0,
+        "sphere_case_index": 13,
+        "sphere_minimum_field_margin_percent": 15.381255844794676,
+        "sphere_status": "passed",
+        "stair_case_index": 14,
+        "stair_minimum_field_margin_percent": -5.323107702127104,
+        "stair_occluded_projected_fraction": 0.0,
+        "stair_status": "failed"
+      },
+      {
+        "turntable_station_id": "TT07",
+        "commanded_angle_deg": 315.0,
+        "sphere_case_index": 15,
+        "sphere_minimum_field_margin_percent": 15.381257315272496,
+        "sphere_status": "passed",
+        "stair_case_index": 16,
+        "stair_minimum_field_margin_percent": 11.766684475681787,
+        "stair_occluded_projected_fraction": 0.0,
+        "stair_status": "passed"
+      }
+    ],
+    "occlusion_observation": {
+      "maximum_occluded_projected_fraction": 0.24577016957814254,
+      "pose_target": "TT01__near_stair_90x50x40",
+      "fov_case_index": 4,
+      "nonzero_unique_pose_target_count": 1,
+      "screening_status": "not_evaluated_no_released_threshold",
+      "interpretation": "The metric includes target self-occlusion and v7 context occlusion. It does not include an unreleased specimen fixture or cable envelope."
+    }
+  },
+  "relative_lighting_and_material_observations": {
+    "normalization": "Each light state emitted 1 W at 555 nm; ring-versus-spot values are geometry-normalized comparisons rather than hardware radiometry.",
+    "screening_status": "not_evaluated_no_released_thresholds",
+    "target_reflected_power_w_per_source_w_overall": {
+      "minimum": 0.001832400206063979,
+      "minimum_case_index": 29,
+      "minimum_case_axes": "TT01__near_stair_90x50x40__MAT_PLASTIC_MATTE_20__RING_BASELINE",
+      "maximum": 0.30514001801155116,
+      "maximum_case_index": 32,
+      "maximum_case_axes": "TT01__near_stair_90x50x40__MAT_GLASS_NBK7_SMOOTH__SPOT_PAIR_CANDIDATE"
+    },
+    "normalized_uniformity_cv_overall": {
+      "minimum": 0.3086063150856396,
+      "minimum_case_index": 48,
+      "maximum": 2.246468349209764,
+      "maximum_case_index": 67,
+      "relative_case_count_with_zero_irradiance_p10": 40,
+      "relative_case_count": 64,
+      "screening_status": "not_evaluated_no_released_threshold"
+    },
+    "spot_to_ring_target_reflected_power_ratio": [
+      {
+        "target_geometry_id": "near_sphere_80",
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "minimum": 28.204479848207765,
+        "minimum_station_id": "TT05",
+        "minimum_spot_case_index": 58,
+        "maximum": 30.29563882254832,
+        "maximum_station_id": "TT07",
+        "maximum_spot_case_index": 74,
+        "mean": 29.169725818719037
+      },
+      {
+        "target_geometry_id": "near_sphere_80",
+        "material_id": "MAT_GLASS_NBK7_SMOOTH",
+        "minimum": 22.54062014091297,
+        "minimum_station_id": "TT03",
+        "minimum_spot_case_index": 44,
+        "maximum": 27.211531406291304,
+        "maximum_station_id": "TT01",
+        "maximum_spot_case_index": 28,
+        "mean": 25.165404839804875
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "minimum": 23.213842500734096,
+        "minimum_station_id": "TT06",
+        "minimum_spot_case_index": 70,
+        "maximum": 30.491591785205486,
+        "maximum_station_id": "TT01",
+        "maximum_spot_case_index": 30,
+        "mean": 25.421282487454803
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "material_id": "MAT_GLASS_NBK7_SMOOTH",
+        "minimum": 15.268932390726823,
+        "minimum_station_id": "TT00",
+        "minimum_spot_case_index": 24,
+        "maximum": 38.36956511903839,
+        "maximum_station_id": "TT05",
+        "maximum_spot_case_index": 64,
+        "mean": 24.87252900945122
+      }
+    ],
+    "glass_to_plastic_target_reflected_power_ratio": [
+      {
+        "target_geometry_id": "near_sphere_80",
+        "light_state_id": "RING_BASELINE",
+        "minimum": 0.8753309270329286,
+        "minimum_glass_case_index": 59,
+        "maximum": 1.149551039789553,
+        "maximum_glass_case_index": 43,
+        "mean": 1.0067870720932703
+      },
+      {
+        "target_geometry_id": "near_sphere_80",
+        "light_state_id": "SPOT_PAIR_CANDIDATE",
+        "minimum": 0.838682721111566,
+        "minimum_glass_case_index": 60,
+        "maximum": 0.8912356790623767,
+        "maximum_glass_case_index": 44,
+        "mean": 0.8641227964132132
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "light_state_id": "RING_BASELINE",
+        "minimum": 2.748385136980156,
+        "minimum_glass_case_index": 63,
+        "maximum": 6.251739304707481,
+        "maximum_glass_case_index": 23,
+        "mean": 4.525850625069186
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "light_state_id": "SPOT_PAIR_CANDIDATE",
+        "minimum": 2.908182755897904,
+        "minimum_glass_case_index": 56,
+        "maximum": 5.461334013835846,
+        "maximum_glass_case_index": 32,
+        "mean": 4.066770307567486
+      }
+    ],
+    "combination_ranges": [
+      {
+        "target_geometry_id": "near_sphere_80",
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "light_state_id": "RING_BASELINE",
+        "target_reflected_power_range_w_per_source_w": [0.0026837761037981594, 0.002901760164252361],
+        "normalized_uniformity_cv_range": [1.4629418389520203, 1.5243482703596933]
+      },
+      {
+        "target_geometry_id": "near_sphere_80",
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "light_state_id": "SPOT_PAIR_CANDIDATE",
+        "target_reflected_power_range_w_per_source_w": [0.08093257844380529, 0.08202563047889527],
+        "normalized_uniformity_cv_range": [1.2495182904393283, 1.2610704650776814]
+      },
+      {
+        "target_geometry_id": "near_sphere_80",
+        "material_id": "MAT_GLASS_NBK7_SMOOTH",
+        "light_state_id": "RING_BASELINE",
+        "target_reflected_power_range_w_per_source_w": [0.0025400004146022425, 0.003200000756709987],
+        "normalized_uniformity_cv_range": [2.1875689056428067, 2.246468349209764]
+      },
+      {
+        "target_geometry_id": "near_sphere_80",
+        "material_id": "MAT_GLASS_NBK7_SMOOTH",
+        "light_state_id": "SPOT_PAIR_CANDIDATE",
+        "target_reflected_power_range_w_per_source_w": [0.06864000472799173, 0.07219999463696955],
+        "normalized_uniformity_cv_range": [1.6422753938275416, 1.652939502843326]
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "light_state_id": "RING_BASELINE",
+        "target_reflected_power_range_w_per_source_w": [0.001832400206063979, 0.0027701598183665424],
+        "normalized_uniformity_cv_range": [0.9464305377075006, 1.6682810337031535]
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "material_id": "MAT_PLASTIC_MATTE_20",
+        "light_state_id": "SPOT_PAIR_CANDIDATE",
+        "target_reflected_power_range_w_per_source_w": [0.05416844271226527, 0.0716088941445297],
+        "normalized_uniformity_cv_range": [0.9624801308043403, 1.2180706462997184]
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "material_id": "MAT_GLASS_NBK7_SMOOTH",
+        "light_state_id": "RING_BASELINE",
+        "target_reflected_power_range_w_per_source_w": [0.007360000471378275, 0.014390006152002715],
+        "normalized_uniformity_cv_range": [0.36167914371254106, 0.8271296142225315]
+      },
+      {
+        "target_geometry_id": "near_stair_90x50x40",
+        "material_id": "MAT_GLASS_NBK7_SMOOTH",
+        "light_state_id": "SPOT_PAIR_CANDIDATE",
+        "target_reflected_power_range_w_per_source_w": [0.18823994217092166, 0.30514001801155116],
+        "normalized_uniformity_cv_range": [0.3086063150856396, 0.45377392198203376]
+      }
+    ],
+    "interpretation": [
+      "The normalized spot pair produced 15.2689 to 38.3696 times the integrated target reflected power of the normalized ring across paired pose, target, and material cases.",
+      "Sphere glass-to-plastic reflected-power ratios remained near or below unity, while stair ratios ranged from 2.7484 to 6.2517. The metric is therefore strongly geometry- and material-dependent.",
+      "No minimum normalized coverage, maximum uniformity CV, or acceptable material-response range was preregistered. These observations rank test conditions but do not pass a lighting design."
+    ]
+  },
+  "numerical_quality": {
+    "status": "passed_all_80_cases",
+    "limits": {
+      "emitted_rays_per_case": 100000,
+      "maximum_total_errors": 100,
+      "maximum_error_fraction": 0.001,
+      "maximum_error_power_w": 0.001,
+      "maximum_volume_body_not_closed_errors": 25,
+      "maximum_stopped_by_max_impacts": 1000,
+      "maximum_stopped_power_w": 0.01,
+      "power_balance_absolute_tolerance_w": 0.0001
+    },
+    "observed": {
+      "emitted_rays_per_case": 100000,
+      "generated_power_w_per_case": 1.0,
+      "source_emitted_power_w_per_case": 1.0,
+      "unique_recorded_seed_count": 80,
+      "total_propagation_errors_across_cases": 84,
+      "case_count_with_propagation_errors": 16,
+      "error_case_indices": [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80],
+      "error_case_pattern": "all_and_only_MAT_GLASS_NBK7_SMOOTH_with_SPOT_PAIR_CANDIDATE",
+      "two_d_tangency_errors_across_cases": 0,
+      "volume_body_not_closed_errors_across_cases": 84,
+      "maximum_total_and_volume_body_not_closed_errors": 14,
+      "maximum_error_case_index": 76,
+      "maximum_error_power_w": 0.00014,
+      "maximum_stopped_by_max_impacts": 10,
+      "maximum_stopped_case_indices": [68, 76],
+      "maximum_stopped_power_w": 0.00001,
+      "maximum_stopped_power_case_indices": [68, 76],
+      "maximum_power_balance_absolute_error_w": 6.652935580914177e-17,
+      "maximum_power_balance_error_case_index": 20,
+      "audit_wall_clock_duration_sum_seconds": 712.074,
+      "target_sample_count_by_geometry": {
+        "near_sphere_80": 1106,
+        "near_stair_90x50x40": 90
+      },
+      "positive_target_sample_count_range": {
+        "minimum": 41,
+        "minimum_case_index": 4,
+        "maximum": 1030,
+        "maximum_case_index": 60
+      },
+      "maximum_target_mesh_boundary_edge_count": 0,
+      "maximum_target_mesh_nonmanifold_edge_count": 0,
+      "maximum_target_mesh_orientation_error_count": 0
+    },
+    "interpretation": "The separate closure-error cap and error-power gate passed with closed, consistently oriented 2-manifold target meshes. This supports numerical use of the cases within L0 only; it does not convert the Speos dielectric crossing events into a physical geometry acceptance."
+  },
+  "engineering_conclusions": [
+    "The published package is complete and numerically usable for the preregistered unfixtured L0 comparisons.",
+    "The current nominal pinhole field does not contain the 90 x 50 x 40 mm stair with 5 percent margin at six of eight poses. The field-margin screen therefore failed and must not be promoted to an eight-pose FOV pass.",
+    "TT01 stair is the only pose-target combination with nonzero projected occlusion, at 0.24577016957814254. A released occlusion threshold plus fixture and cable geometry are required before acceptance.",
+    "The normalized spot pair is much stronger than the normalized ring in integrated target reflected power, but the source models are not calibrated hardware radiometry and do not select deployment light count, exposure, or camera performance.",
+    "The sphere glass-to-plastic response straddles unity under the ring and remains below unity under the spot pair, while both stair light states remain above unity. A single material multiplier is not supported by this evidence.",
+    "L1 absolute radiometry and L2 quantitative polarimetry remain blocked."
+  ],
+  "required_actions_before_promotion": [
+    "Resolve the six failed stair field-margin poses through a documented change to the target envelope, lens or working-distance model, camera pose, or field requirement, then preregister and rerun the affected screen.",
+    "Classify the TT01 stair blocking rays, add released fixture and cable geometry, and publish an occlusion threshold before declaring pose-dependent occlusion acceptance.",
+    "Publish normalized coverage, uniformity, and relative-material gates before converting the relative-lighting observations into a pass or fail.",
+    "Acquire released source SPD and intensity or ray data, lens transmission and aperture data, and a calibrated camera response before L1 exposure or CNR work.",
+    "Acquire source Stokes data, the serial-camera instrument matrix, and verified Speos polarization transport before L2 DoLP or AoLP work."
+  ],
+  "claim_boundary": [
+    "The 80 cases use procedural targets without released specimen-fixture or cable geometry.",
+    "The fixed-versus-rotating context is a triangle-verified partition of the authoritative v7 STEP tessellation; it is suitable for provisional pose-dependent screening, not manufacturing release.",
+    "Camera-like metrics use the nominal lens-front datum as a pinhole proxy and the registered Mode A field plane. They are not calibrated camera-image predictions.",
+    "Every light state is normalized to 1 W at 555 nm. Ring-versus-spot results are relative geometry screens, not hardware radiometry.",
+    "The material-response metric is total target reflected power relative to the paired matte-plastic case, not camera return.",
+    "Procedural targets are lifted 0.1 mm from the load-plate contact plane to avoid a coplanar numerical interface; this is not a physical fixture gap.",
+    "Procedural targets must pass a zero-boundary, consistently oriented 2-manifold check. Speos volume-dielectric ray-crossing errors remain numerical-only and are capped separately with an error-power gate.",
+    "Fixture/cable occlusion acceptance, absolute irradiance, exposure, CNR, MTF, polarization, and deployment light-count claims remain blocked."
+  ],
+  "frozen_input_policy": {
+    "status": "source_evidence_must_remain_hash_identical",
+    "preregistered_inputs_keep_not_run_status_by_design": [
+      "hardware/simulation/speos/optical_baseline_v2.json",
+      "hardware/simulation/speos/v7_mode_a_scene_matrix_v1.json",
+      "hardware/simulation/speos/v7_mode_a_scene_matrix_v2.json"
+    ],
+    "rerun_required_if_modified": [
+      "hardware/simulation/speos/v7_l0_matrix_run_config_v1.json",
+      "hardware/simulation/run_pyspeos_v7_l0_matrix.py",
+      "hardware/simulation/prepare_v7_l0_matrix_partition.py",
+      "hardware/simulation/export_xm3_text.py",
+      "cache/v7_l0_matrix/partition_manifest.json",
+      "any dependency recorded under source_evidence result manifest input_sha256"
+    ]
+  }
+}

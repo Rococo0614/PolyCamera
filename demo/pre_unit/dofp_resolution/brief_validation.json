@@ -1,0 +1,139 @@
+{
+  "pages": 45,
+  "toc": {
+    "1 选题背景、意义": 4,
+    "选题背景": 4,
+    "选题及意义": 6,
+    "2 国内外研究动态综述": 7,
+    "可控偏振照明与紧凑测量装置": 7,
+    "近场光源的强度、方向与空间覆盖": 7,
+    "主动偏振照明与单曝光观测": 8,
+    "单目形貌恢复中的偏振表示与轻量化融合": 8,
+    "从四方向采样到可用的偏振特征": 8,
+    "通用视觉模型如何接入偏振信息": 9,
+    "偏振角度响应与三维重建的物理引导": 11,
+    "检偏方向、反射模型与法向歧义": 11,
+    "从局部法向到带尺度的可见表面": 13,
+    "现有研究的局限与本课题的切入点": 14,
+    "3 课题研究内容与方案": 15,
+    "研究问题与实验安排": 15,
+    "受控照明下的观测与采集方案": 15,
+    "装置标定与仿真条件": 15,
+    "普通照明与附加条件的前置实验": 16,
+    "单帧法向估计与轻量化设计": 17,
+    "偏振表示与同帧对照": 17,
+    "双分支设计与主干容量对照": 18,
+    "斜视工位的三维恢复与评价": 19,
+    "观察方向与尺度约束": 19,
+    "从预测法向恢复深度与可见点云": 19,
+    "实机与独立参考验证": 20,
+    "4 已经完成的研究工作": 22,
+    "紧凑偏振成像装置的设计": 22,
+    "装置的作用与器件选型": 22,
+    "总装与测量空间": 23,
+    "光学仿真与模拟采图": 24,
+    "装置光路与受控场景": 24,
+    "待测件与材料模型": 24,
+    "从光场到相机输出": 26,
+    "单帧输入与偏振前处理": 26,
+    "彩色偏振阵列解码": 26,
+    "对齐误差与有效观测": 27,
+    "双分支法向恢复网络": 28,
+    "外观特征与偏振特征的融合": 28,
+    "训练方式与几何输出": 28,
+    "前置实验：普通光与普通 RGB 相机的对照": 29,
+    "普通照明已经提供的形状线索": 29,
+    "光源、接收方式和附加输入的作用": 29,
+    "单帧表面法向恢复结果": 31,
+    "公开数据上的偏振表示与典型样例": 31,
+    "原生采样与单帧监督的比较": 32,
+    "与大主干网络的同条件测试": 34,
+    "单帧处理时延与实时性": 35,
+    "从表面法向到三维重建": 36,
+    "预测表面与局部高度误差": 36,
+    "积分与尺度约束": 38,
+    "可插拔任务头与去散射扩展": 38,
+    "5 论文工作的总体安排": 39,
+    "研究进度与阶段交付": 39,
+    "预期成果与适用范围": 39,
+    "参考文献": 40
+  },
+  "figures": 23,
+  "tables": 30,
+  "references": 60,
+  "equations": 34,
+  "paired": {
+    "B0": {
+      "params": 3525647,
+      "metrics": [
+        3.5355124142434864,
+        0.9448955721325345,
+        0.9824249909983741
+      ],
+      "by_seed": [
+        3.6769341131051383,
+        3.3762945930163064,
+        3.553308536609014
+      ],
+      "model": {
+        "ms": 4.712421388888889,
+        "p95": 5.2105565
+      },
+      "raw": {
+        "ms": 12.140625444444446,
+        "p95": 12.959502249999998
+      }
+    },
+    "B2": {
+      "params": 24408687,
+      "metrics": [
+        3.133965422709783,
+        0.9569301654895147,
+        0.9888429492712021
+      ],
+      "by_seed": [
+        3.2992718517780304,
+        3.024781495332718,
+        3.0778429210186005
+      ],
+      "model": {
+        "ms": 8.091084055555555,
+        "p95": 8.5568636
+      },
+      "raw": {
+        "ms": 15.477647555555556,
+        "p95": 16.0612121
+      }
+    }
+  },
+  "sha256": {
+    "开题报告_v3_精简版.md": "9dde879555d61807e2dde16914b1ddb3874fcf8ffda2c60820d4127bd3247b46",
+    "开题报告_v3_精简版.docx": "86f8fb1fc82f1b8476a67b31fefd82c9a6d957c5d46f17cd784ed3b1df90a1b3",
+    "开题报告_v3_精简版.pdf": "97df2c831500bcda582dada7a9cf5fb7ac7c4678d97aba8038c425c96d1f19fd",
+    "images/opening_v3/background_scale_grasp.png": "1b302f499b2ec0e3e125a7c099f392540a4e7e86ed2a58ff098bdc8bd9a531f2",
+    "images/opening_v3/illumination_controls.png": "6b7dbc6e1adc327330ed58a6f55dd3f6b365a8d01c7224493c8c4fb3c44a9d4c",
+    "images/opening_v3/dino_polar_review.png": "4af2f8464ef5e94ba89f95f35effeed90fcfeb3c1f16a27670086a3a2ac87a0d",
+    "images/opening_v3/review_sharing.png": "e700e2ca645c25e9782b850a94d6c2ef6264050c9057d7d837f44663b38702dc",
+    "images/opening_v3/analyzer_response.png": "247bd4568a93ebf1e6381b7adee2a0a052e06be53f24766a56c28f8cb66efc80",
+    "images/opening_v3/review_physics.png": "8cee3f8aa8482c2677f681994225767b393b271344381591ee6baa42524ff409",
+    "images/opening_v3/surface_route.png": "b44c05552221e1cad72347f3f18c7aab9b70feae7b6d9be54556d129573235c4",
+    "images/opening_v3/measurement.png": "29302c3d8b75bd7c2ed4f47ee4519b858103d04945035d37c440617190f6ff34",
+    "images/opening_v3/geometry_chain.png": "be1b90d028f6e1a5e6e9609b3930a10c823f07375385269ecab8863fac032f3b",
+    "images/opening_brief/component_selection.png": "df8eee8a62a962d0051162af6a904d1b021b57471a64c479734b6aad01a252e5",
+    "images/opening_brief/base_elevation.png": "304daf555a489483597a65bed89eaa1da73bd348e122387cc3f29d97255a9cfe",
+    "images/opening_brief/simulated_objects.png": "e0ea0cd18c75428d77932569aca3ec731fd311233765c0c46bdf9218a80d6006",
+    "images/opening_brief/mosaic.png": "a14c30537beaa7d52ce2c86d97afd29ad024e0bf8ac782ab6a547af8065796c7",
+    "images/opening_brief/branches.png": "bc031d6e8ec1dbb8dab714fa98561344c4771af07198c0e7cbc3ca7cbeff667d",
+    "images/opening_v3/ordinary_rgb.png": "739ed915beecc1fdc2264355f0a413640d74dc3ae2ce696c5efeedfa2ef5f4fb",
+    "images/opening_brief/shoe_star.png": "0386ad28de58e5937bfb201862499976d172be571ece655ba12b65ace0dd895b",
+    "dofp_resolution/单帧法向对照.png": "c72e81ec0d3075a1ef1644d55a60275d8658d1482f7f278789bd3bd9114cf2ed",
+    "images/opening_brief/paired_predictions.png": "d5cc7f088981470715628b6b138e1bff693107007e25fb89e0eb39a37b066da7",
+    "images/opening_brief/speed_accuracy.png": "96ef73aea8f98df93ee4d39e1099cc32235c8a2b78bef0c799b68f6f0371e5d7",
+    "images/opening_v3/predicted_surfaces.png": "7474f02326646aae2cb81fcd9dc482a9ba67ec7616eca5cc7f791c70a6d4d0cb",
+    "dofp_resolution/分辨率与几何误差.png": "2921e9b8cb412357d5c8ad88d4db6d50add6dc713ff290c492d550d2d03ff584",
+    "images/opening_v3/integration.png": "2d209f03864f27bb5d09895f286dff70a03c4aa7b565a8d22fc979fe9c1779ca",
+    "images/opening_v3/geometry_schedule.png": "89c274e6c27d236041387bf50340a4013fdccd8d39bb2157aeb19e20dab98840",
+    "dofp_resolution/backbone_pair.json": "c2a90119b89a0b83431482818814d4c1e92b7b9f95b2df795fa8ebc8f52303da",
+    "images/opening_v3/qualitative_metrics.json": "bf2e19da45588ecfd709c5ec47d9637603ebafb8f2a012f774e61d421d27a9a6"
+  }
+}

@@ -272,14 +272,31 @@
     ]
   },
   "figures": {
-    "review_problem": {
-      "path": "images/opening_v3/review_problem.png",
-      "kind": "论文原图复合（非本项目结果）",
+    "background_scale_grasp": {
+      "path": "images/opening_v3/background_scale_grasp.png",
+      "kind": "原创数据图，文献对象尺寸和透明物体操作实验",
       "sources": [
-        "文献[33] Fig. 4",
-        "文献[48] Fig. 5"
+        "Calli et al., arXiv:1502.03143, Table II, IDs 31, 25, 24",
+        "Sajjan et al., arXiv:1910.02550, robot grasping experiments"
       ],
-      "sha256": "9f2e1fb7dc318e07dd05b7f73c1a3297ebc49ff3a71ce9d97c9d8ad75cce4902"
+      "sha256": "1b302f499b2ec0e3e125a7c099f392540a4e7e86ed2a58ff098bdc8bd9a531f2"
+    },
+    "illumination_controls": {
+      "path": "images/opening_v3/illumination_controls.png",
+      "kind": "近场照明的独立调节变量",
+      "sources": [
+        "demo/pre_unit/make_research_figures.py"
+      ],
+      "sha256": "6b7dbc6e1adc327330ed58a6f55dd3f6b365a8d01c7224493c8c4fb3c44a9d4c"
+    },
+    "dino_polar_review": {
+      "path": "images/opening_v3/dino_polar_review.png",
+      "kind": "DINOv3-SfP原文图2",
+      "sources": [
+        "demo/pre_unit/make_research_figures.py",
+        "demo/pre_unit/images/03-dino-sfp-architecture.webp"
+      ],
+      "sha256": "4af2f8464ef5e94ba89f95f35effeed90fcfeb3c1f16a27670086a3a2ac87a0d"
     },
     "review_sharing": {
       "path": "images/opening_v3/review_sharing.png",
@@ -290,6 +307,14 @@
       ],
       "sha256": "e700e2ca645c25e9782b850a94d6c2ef6264050c9057d7d837f44663b38702dc"
     },
+    "analyzer_response": {
+      "path": "images/opening_v3/analyzer_response.png",
+      "kind": "理想线检偏器的解析示意，非实测",
+      "sources": [
+        "demo/pre_unit/make_research_figures.py"
+      ],
+      "sha256": "247bd4568a93ebf1e6381b7adee2a0a052e06be53f24766a56c28f8cb66efc80"
+    },
     "review_physics": {
       "path": "images/opening_v3/review_physics.png",
       "kind": "论文原图复合（非本项目结果）",
@@ -299,61 +324,30 @@
       ],
       "sha256": "8cee3f8aa8482c2677f681994225767b393b271344381591ee6baa42524ff409"
     },
-    "review_lighting": {
-      "path": "images/opening_v3/review_lighting.png",
-      "kind": "论文原图复合（非本项目结果）",
+    "research_route": {
+      "path": "images/opening_v3/research_route.png",
+      "kind": "单曝光几何主线",
       "sources": [
-        "文献[19] Fig. 4",
-        "文献[20] Fig. 11",
-        "文献[22] Fig. 2"
+        "demo/pre_unit/make_research_figures.py"
       ],
-      "sha256": "6a2354ab0df6a41283ac6c6b99e1e45de5014dab11d7cda74a1768e70774456b"
+      "sha256": "409e42b95ba2f015a649ab2e163592b02e1637861479a320d87fe32c3ba2e56c"
     },
-    "route": {
-      "path": "images/opening_v3/route.png",
-      "kind": "原创研究方案示意",
+    "v7_upright": {
+      "path": "images/opening_v3/v7_upright.png",
+      "kind": "v7正放总装及视线示意",
       "sources": [
-        "开题报告_v3.docx",
-        "polar_representation/NETWORK_DESIGN.md",
-        "hardware/dual_mode_v6_design_plan.md"
+        "make_upright_views.py"
       ],
-      "sha256": "5840557f6b67dd24128596e333520e8db687bd490352a8fac26dc4a9f8ee4281"
+      "sha256": "84576afba5cf4c3808eef252361b8b97fc66a519c8a8a8c28a9a9394772c4123"
     },
-    "network": {
-      "path": "images/opening_v3/network.png",
-      "kind": "已实现软件架构原创图",
+    "lighting_levels": {
+      "path": "images/opening_v3/lighting_levels.png",
+      "kind": "拟执行受控偏振照明研究方案",
       "sources": [
-        "polar_representation/src/polrep/polar_input.py",
-        "polar_representation/src/polrep/polar_set.py",
-        "polar_representation/src/polrep/polar_encoder.py",
-        "polar_representation/scripts/run_shared_encoder_k1.py"
+        "拟执行 L0/L1/L2 配对协议",
+        "文献[9,10,12,16–18]"
       ],
-      "sha256": "1543e638ab4ec57fbc8c639aa91c68594c38452915d68ce6a0603060d861892a"
-    },
-    "set_frontend": {
-      "path": "images/opening_v3/set_frontend.png",
-      "kind": "已实现软件结构原创图",
-      "sources": [
-        "polar_representation/src/polrep/polar_set.py"
-      ],
-      "sha256": "95d6c8867a8d4cfc38eb8ff10fe6ff481eb2b07af84602bde256ade519f48256"
-    },
-    "fusion": {
-      "path": "images/opening_v3/fusion.png",
-      "kind": "已实现软件结构原创图",
-      "sources": [
-        "polar_representation/src/polrep/polar_encoder.py"
-      ],
-      "sha256": "20a69490449e0096afe1706b6849f5f389126cbe7245feda80da013b9de89c41"
-    },
-    "transfer": {
-      "path": "images/opening_v3/transfer.png",
-      "kind": "原创研究方案示意",
-      "sources": [
-        "polar_representation/src/polrep/frozen_transfer.py",
-        "polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md"
-      ],
-      "sha256": "48ab996c099fa2f777eceaf4709559105715096333b0a0696400e64ae2827b01"
+      "sha256": "03d5a1823dbc08ac94b1e073bc28edc505b8e79000886032a97a693628e71a7d"
     },
     "measurement": {
       "path": "images/opening_v3/measurement.png",
@@ -364,6 +358,31 @@
       ],
       "sha256": "29302c3d8b75bd7c2ed4f47ee4519b858103d04945035d37c440617190f6ff34"
     },
+    "dofp_rgb_bridge": {
+      "path": "images/opening_v3/dofp_rgb_bridge.png",
+      "kind": "同帧RGB与偏振条件融合方案",
+      "sources": [
+        "make_illumination_bridge.py"
+      ],
+      "sha256": "d8bb688f093a0f7d7c3a4f0a09b19577b729b678f2cc92aa8ac42c9c156fd405"
+    },
+    "conditional_encoder": {
+      "path": "images/opening_v3/conditional_encoder.png",
+      "kind": "实际条件编码与输出头",
+      "sources": [
+        "dofp_geometry/training.json",
+        "dofp_geometry/summary.json"
+      ],
+      "sha256": "cee1f839d78b15a5611b64cbee8baa46920cf610850dbb0c92be797f788ad1ee"
+    },
+    "paired_normal_training": {
+      "path": "images/opening_v3/paired_normal_training.png",
+      "kind": "跨灯态训练与单帧部署",
+      "sources": [
+        "demo/pre_unit/make_research_figures.py"
+      ],
+      "sha256": "4a58eb28f49619e6f4f2ad455ae6874e6306a9b65a6e0ece96b0bc25c6ab59ca"
+    },
     "geometry_chain": {
       "path": "images/opening_v3/geometry_chain.png",
       "kind": "原创研究方案示意",
@@ -373,57 +392,108 @@
       ],
       "sha256": "be1b90d028f6e1a5e6e9609b3930a10c823f07375385269ecab8863fac032f3b"
     },
-    "platform": {
-      "path": "images/opening_v3/platform.png",
+    "transfer": {
+      "path": "images/opening_v3/transfer.png",
       "kind": "原创研究方案示意",
       "sources": [
-        "hardware/cad/polycamera_concept_v7_manifest.json",
-        "hardware/coordinate_convention.md",
-        "hardware/turntable/integration_and_acceptance.md",
-        "hardware/dual_mode_v6_design_plan.md"
+        "polar_representation/src/polrep/frozen_transfer.py",
+        "polar_representation/P21_SUPPLEMENTARY_SOFTWARE_EXPERIMENTS.md"
       ],
-      "sha256": "ce1355ab939d6fd94ff93a12e19e9eaa485b8f3d871b6c4c9c6fae4e55cde800"
+      "sha256": "48ab996c099fa2f777eceaf4709559105715096333b0a0696400e64ae2827b01"
     },
-    "lighting_attribution": {
-      "path": "images/opening_v3/lighting_attribution.png",
-      "kind": "原创研究方案示意",
+    "hardware_selection": {
+      "path": "images/opening_v3/hardware_selection.png",
+      "kind": "选型对应的CAD与组件渲染（非实物照片）",
       "sources": [
-        "开题报告 v3 研究方案",
-        "hardware/dual_mode_v6_design_plan.md"
+        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.mp4",
+        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.json",
+        "hardware/bom/polycamera_v7_draft_bom.csv",
+        "hardware/turntable/README.md"
       ],
-      "sha256": "5ea5693e7f35471c4ba272041de003f7332abc6dc7595f198073059861485b0b"
+      "sha256": "f4fdf64eaac697a477447689778039055921429e96ab092b97c70974bda16971"
     },
-    "k1_primary": {
-      "path": "images/opening_v3/k1_primary.png",
-      "kind": "本项目软件结果",
+    "hardware_cad": {
+      "path": "images/opening_v3/hardware_cad.png",
+      "kind": "v7 模式 A 与冻结 v6 模式 B 的机械概念装配图",
       "sources": [
-        "polar_representation/evidence/shared_encoder_k1_summary_v1.json"
+        "hardware/drawings/polycamera_concept_v7_mode_a_assembly_isometric.png",
+        "hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png"
       ],
-      "sha256": "46914c971d2e9b37dd8a175ab59654fcd99ee2fcf5a40a66ee2a6c9d1bc6e7b5"
+      "sha256": "f6a2ce70ef1e05f32e9b89e424e2cb69460b9f57b11dd1ffc231d50bb4833632"
     },
-    "k1_secondary": {
-      "path": "images/opening_v3/k1_secondary.png",
-      "kind": "本项目软件结果",
+    "speos_polarization_matrix_evidence": {
+      "path": "images/opening_v3/speos_polarization_matrix_evidence.png",
+      "kind": "TT03玻璃球四检偏通道等效仿真",
       "sources": [
-        "polar_representation/evidence/shared_encoder_k1_summary_v1.json"
+        "hardware/simulation/speos/v7_tt03_camera_polarization_matrix_validation_v1.json",
+        "hardware/simulation/speos/results/v7_tt03_camera_polarization_matrix_v1/camera_source_layer_matrix_float32.npz",
+        "hardware/simulation/speos/results/v7_tt03_camera_polarization_matrix_v1/camera_polarization_matrix_float32.npz"
       ],
-      "sha256": "89e46b4670b14991e37c811221d49da5a207d974842cb742401112bb3a6debda"
+      "sha256": "be352ddba82c327c9c2e74a27b96ae07d17dd4702edc24c2d9ab7fa30ea5d044"
     },
-    "k1_cost": {
-      "path": "images/opening_v3/k1_cost.png",
-      "kind": "本项目软件结果",
+    "ordinary_rgb": {
+      "path": "images/opening_v3/ordinary_rgb.png",
+      "kind": "普通光＋Bayer光谱模拟",
       "sources": [
-        "polar_representation/evidence/shared_encoder_k1_summary_v1.json"
+        "dofp_rgb_control/measurements.json",
+        "controlled_results.py"
       ],
-      "sha256": "873858f2c0a1159ac99596e8a04e0163813f62035839670a46e5f3790bd20f81"
+      "sha256": "739ed915beecc1fdc2264355f0a413640d74dc3ae2ce696c5efeedfa2ef5f4fb"
     },
-    "repr_metrics": {
-      "path": "images/opening_v3/repr_metrics.png",
-      "kind": "本项目软件结果",
+    "camera_cross": {
+      "path": "images/opening_v3/camera_cross.png",
+      "kind": "普通RGB与同光场DoFP观测",
       "sources": [
-        "polar_representation/evidence/sfpuel_geometry_representation_summary_v1.json"
+        "dofp_rgb_control/measurements.json",
+        "controlled_results.py"
       ],
-      "sha256": "fcac0daed31296f1632eb5133e2b12ac8a5bda1717dfcb10a5f23d14465a7ee4"
+      "sha256": "f52a9d6e8d198dc79975203c2cd0725fc306b35e10b8eff3d8aec5a5b74a69cb"
+    },
+    "dofp_power_direction": {
+      "path": "images/opening_v3/dofp_power_direction.png",
+      "kind": "Mitsuba单光源功率及方向对照",
+      "sources": [
+        "dofp_topview/preview.json",
+        "make_illumination_bridge.py"
+      ],
+      "sha256": "4f11708acb41ba1c9c6bb87ddab8ae8215e1538aac250c154fd3673c1af4fb6a"
+    },
+    "dofp_axis_swap": {
+      "path": "images/opening_v3/dofp_axis_swap.png",
+      "kind": "Mitsuba同位置检偏响应",
+      "sources": [
+        "dofp_topview/preview.json",
+        "dofp_topview/repeat.json",
+        "make_illumination_bridge.py"
+      ],
+      "sha256": "5ecb888de64ad80e82203ed3f3c518eca7442e8bdbd764eb3020ec2ec1a6c5c1"
+    },
+    "predicted_surfaces": {
+      "path": "images/opening_v3/predicted_surfaces.png",
+      "kind": "固定样例网络预测与第一交点",
+      "sources": [
+        "dofp_geometry/training.json",
+        "dofp_geometry/summary.json"
+      ],
+      "sha256": "7474f02326646aae2cb81fcd9dc482a9ba67ec7616eca5cc7f791c70a6d4d0cb"
+    },
+    "predicted_profiles": {
+      "path": "images/opening_v3/predicted_profiles.png",
+      "kind": "中心行剖面",
+      "sources": [
+        "dofp_geometry/training.json",
+        "dofp_geometry/summary.json"
+      ],
+      "sha256": "1750847f1241f7237b1faed121d569948dd96e68741263049df37aaa5f1cc99e"
+    },
+    "paired_height_effects": {
+      "path": "images/opening_v3/paired_height_effects.png",
+      "kind": "留出实例高度误差差值",
+      "sources": [
+        "dofp_geometry/training.json",
+        "dofp_geometry/summary.json"
+      ],
+      "sha256": "d01e5eb3b0896a8e6cda407067a075cf7580fd608b167924f4ed0e802978c01e"
     },
     "uncertainty": {
       "path": "images/opening_v3/uncertainty.png",
@@ -441,6 +511,15 @@
       ],
       "sha256": "d6d4be96b6bd6928600c23806539950635d248ff5e6410aeb2d812b6203e99df"
     },
+    "repr_qualitative": {
+      "path": "images/opening_v3/repr_qualitative.png",
+      "kind": "固定开发样本的保存权重推理",
+      "sources": [
+        "固定 K1 法向开发样本",
+        "sfpuel_corruption_robustness_summary_v1.json 的 checkpoint 哈希"
+      ],
+      "sha256": "07ad7f0fed8b24ee8ea54e0c328578a8bac438a0c664fa278c80b066a0f73d79"
+    },
     "robustness": {
       "path": "images/opening_v3/robustness.png",
       "kind": "既有冻结权重抗扰动诊断",
@@ -457,21 +536,32 @@
       ],
       "sha256": "bde0b942db8c6f358ccb3bf1ae2a35b2f11d0155fad198277d5bbdc0d588eb7c"
     },
-    "physics_quality": {
-      "path": "images/opening_v3/physics_quality.png",
-      "kind": "本项目软件结果",
+    "normal_path": {
+      "path": "images/opening_v3/normal_path.png",
+      "kind": "最新正式实验的实际法向部署路径",
       "sources": [
-        "polar_representation/evidence/simulation_physics_ablation_summary_v1.json"
+        "images/opening_v3/normal_optimization_summary_v1.json",
+        "冻结 normal_optimization 源码哈希见汇总；非共享物理 gate 结构"
       ],
-      "sha256": "391532df72ecbf0f286bb85a3e68d4146585b816281c05e4b24a1e6d86fdcdad"
+      "sha256": "ff33fde9905d8f243601ae97546728c2bacb64ddb69bf05c5ef31f1d955af9dd"
     },
-    "physics_residual": {
-      "path": "images/opening_v3/physics_residual.png",
-      "kind": "本项目软件结果",
+    "normal_gains": {
+      "path": "images/opening_v3/normal_gains.png",
+      "kind": "最新 synthetic development 配对法向结果",
       "sources": [
-        "polar_representation/evidence/simulation_physics_ablation_summary_v1.json"
+        "images/opening_v3/normal_optimization_summary_v1.json"
       ],
-      "sha256": "46ec3184dc02d882d3965ca1e4f4cb7cb9c38db5cb80bbf5da5f1fd9b59495d4"
+      "sha256": "ef0e78e5a727c4bafedf2414da142e1222b5a611a64cd37acd8557c92a3122fa"
+    },
+    "normal_external_capacity": {
+      "path": "images/opening_v3/normal_external_capacity.png",
+      "kind": "官方结构／checkpoint 的 CPU 容量审计",
+      "sources": [
+        "images/opening_v3/normal_optimization_summary_v1.json",
+        "images/opening_v3/external_normal_baselines_v1.json",
+        "文献[2,9]"
+      ],
+      "sha256": "e7d21340da6fc20403ae06538c8b1bfcbd083ceeb528b76af65411344a96fe66"
     },
     "physics_training": {
       "path": "images/opening_v3/physics_training.png",
@@ -481,59 +571,6 @@
         "各 run 的 SHA-256 验证后 result.json/history"
       ],
       "sha256": "949cb4c4c8b7455a48391cd625f775398549e407de9e5978055bb15e8aa0432b"
-    },
-    "integration": {
-      "path": "images/opening_v3/integration.png",
-      "kind": "既有合成积分诊断",
-      "sources": [
-        "polar_representation/evidence/normal_integration_supplement_v1.csv"
-      ],
-      "sha256": "2d209f03864f27bb5d09895f286dff70a03c4aa7b565a8d22fc979fe9c1779ca"
-    },
-    "k1_normals": {
-      "path": "images/opening_v3/k1_normals.png",
-      "kind": "固定开发样本的保存权重推理",
-      "sources": [
-        "selection_before_inference.json",
-        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
-      ],
-      "sha256": "2fa5feb781fa4aa0b98b1a873df005f0c183e9c8d59d0af1a41d80a6d06092f4"
-    },
-    "k1_underwater": {
-      "path": "images/opening_v3/k1_underwater.png",
-      "kind": "固定开发样本的保存权重推理",
-      "sources": [
-        "selection_before_inference.json",
-        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
-      ],
-      "sha256": "b2e420f3243969400253273712da09220e428a46291f5f5bfc5e0277a816af7c"
-    },
-    "k1_underwater_clean": {
-      "path": "images/opening_v3/k1_underwater_clean.png",
-      "kind": "固定开发样本的保存权重推理",
-      "sources": [
-        "selection_before_inference.json",
-        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
-      ],
-      "sha256": "32800c8200f202e742e709a460a0e56b75e09efb80635502ebe43f71cd15907a"
-    },
-    "k1_dehaze": {
-      "path": "images/opening_v3/k1_dehaze.png",
-      "kind": "固定开发样本的保存权重推理",
-      "sources": [
-        "selection_before_inference.json",
-        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
-      ],
-      "sha256": "c8de9fe77dced0cc6d309316beaad07c89a86dc51188ff2cab128ed3ef9d93a3"
-    },
-    "repr_qualitative": {
-      "path": "images/opening_v3/repr_qualitative.png",
-      "kind": "固定开发样本的保存权重推理",
-      "sources": [
-        "固定 K1 法向开发样本",
-        "sfpuel_corruption_robustness_summary_v1.json 的 checkpoint 哈希"
-      ],
-      "sha256": "07ad7f0fed8b24ee8ea54e0c328578a8bac438a0c664fa278c80b066a0f73d79"
     },
     "physics_normals_a": {
       "path": "images/opening_v3/physics_normals_a.png",
@@ -572,78 +609,66 @@
       ],
       "sha256": "2ee315b0ed58886b08c709def5847d97e2ed20d08b55838731bcd8aae1afbe6b"
     },
-    "hardware_cad": {
-      "path": "images/opening_v3/hardware_cad.png",
-      "kind": "v7 模式 A 与冻结 v6 模式 B 的机械概念装配图",
+    "integration": {
+      "path": "images/opening_v3/integration.png",
+      "kind": "既有合成积分诊断",
       "sources": [
-        "hardware/drawings/polycamera_concept_v7_mode_a_assembly_isometric.png",
-        "hardware/drawings/polycamera_concept_v6_mode_b_assembly_isometric.png"
+        "polar_representation/evidence/normal_integration_supplement_v1.csv"
       ],
-      "sha256": "f6a2ce70ef1e05f32e9b89e424e2cb69460b9f57b11dd1ffc231d50bb4833632"
+      "sha256": "2d209f03864f27bb5d09895f286dff70a03c4aa7b565a8d22fc979fe9c1779ca"
     },
-    "gantt": {
-      "path": "images/opening_v3/gantt.png",
-      "kind": "拟执行进度图",
+    "k1_primary": {
+      "path": "images/opening_v3/k1_primary.png",
+      "kind": "本项目软件结果",
       "sources": [
-        "开题报告 v3 后续研究计划"
+        "polar_representation/evidence/shared_encoder_k1_summary_v1.json"
       ],
-      "sha256": "5b8c6c475bed5f7b64622f5b1fb216e08e4de34c4fbf9c7c96749245b2b0c2cb"
+      "sha256": "46914c971d2e9b37dd8a175ab59654fcd99ee2fcf5a40a66ee2a6c9d1bc6e7b5"
     },
-    "literature_2026": {
-      "path": "images/opening_v3/literature_2026.png",
-      "kind": "论文原图复合（非本项目结果）",
+    "k1_normals": {
+      "path": "images/opening_v3/k1_normals.png",
+      "kind": "固定开发样本的保存权重推理",
       "sources": [
-        "文献[33] Fig. 2",
-        "文献[48] Fig. 3"
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
       ],
-      "sha256": "9430ff25a0b23c4dc0e4eb611fc172a2f48930a157012c16c1988150cdccc7ee"
+      "sha256": "2fa5feb781fa4aa0b98b1a873df005f0c183e9c8d59d0af1a41d80a6d06092f4"
     },
-    "hardware_selection": {
-      "path": "images/opening_v3/hardware_selection.png",
-      "kind": "选型对应的CAD与组件渲染（非实物照片）",
+    "k1_underwater": {
+      "path": "images/opening_v3/k1_underwater.png",
+      "kind": "固定开发样本的保存权重推理",
       "sources": [
-        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.mp4",
-        "hardware/videos/polycamera_concept_v7_mode_a_component_walkthrough.json",
-        "hardware/bom/polycamera_v7_draft_bom.csv",
-        "hardware/turntable/README.md"
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
       ],
-      "sha256": "f4fdf64eaac697a477447689778039055921429e96ab092b97c70974bda16971"
+      "sha256": "b2e420f3243969400253273712da09220e428a46291f5f5bfc5e0277a816af7c"
     },
-    "normal_path": {
-      "path": "images/opening_v3/normal_path.png",
-      "kind": "最新正式实验的实际法向部署路径",
+    "k1_underwater_clean": {
+      "path": "images/opening_v3/k1_underwater_clean.png",
+      "kind": "固定开发样本的保存权重推理",
       "sources": [
-        "images/opening_v3/normal_optimization_summary_v1.json",
-        "冻结 normal_optimization 源码哈希见汇总；非共享物理 gate 结构"
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
       ],
-      "sha256": "ff33fde9905d8f243601ae97546728c2bacb64ddb69bf05c5ef31f1d955af9dd"
+      "sha256": "32800c8200f202e742e709a460a0e56b75e09efb80635502ebe43f71cd15907a"
     },
-    "normal_gains": {
-      "path": "images/opening_v3/normal_gains.png",
-      "kind": "最新 synthetic development 配对法向结果",
+    "k1_dehaze": {
+      "path": "images/opening_v3/k1_dehaze.png",
+      "kind": "固定开发样本的保存权重推理",
       "sources": [
-        "images/opening_v3/normal_optimization_summary_v1.json"
+        "selection_before_inference.json",
+        "shared_encoder_k1_summary_v1.json 中已核验 SHA-256 的 best.pt"
       ],
-      "sha256": "ef0e78e5a727c4bafedf2414da142e1222b5a611a64cd37acd8557c92a3122fa"
+      "sha256": "c8de9fe77dced0cc6d309316beaad07c89a86dc51188ff2cab128ed3ef9d93a3"
     },
-    "normal_external_capacity": {
-      "path": "images/opening_v3/normal_external_capacity.png",
-      "kind": "官方结构／checkpoint 的 CPU 容量审计",
+    "geometry_schedule": {
+      "path": "images/opening_v3/geometry_schedule.png",
+      "kind": "研究计划，非已完成结果",
       "sources": [
-        "images/opening_v3/normal_optimization_summary_v1.json",
-        "images/opening_v3/external_normal_baselines_v1.json",
-        "文献[2,9]"
+        "demo/pre_unit/make_opening_schedule.py",
+        "表5-1"
       ],
-      "sha256": "e7d21340da6fc20403ae06538c8b1bfcbd083ceeb528b76af65411344a96fe66"
-    },
-    "lighting_levels": {
-      "path": "images/opening_v3/lighting_levels.png",
-      "kind": "拟执行受控偏振照明研究方案",
-      "sources": [
-        "拟执行 L0/L1/L2 配对协议",
-        "文献[9,10,12,16–18]"
-      ],
-      "sha256": "03d5a1823dbc08ac94b1e073bc28edc505b8e79000886032a97a693628e71a7d"
+      "sha256": "89c274e6c27d236041387bf50340a4013fdccd8d39bb2157aeb19e20dab98840"
     }
   },
   "verified_inference_implementation": {
@@ -691,76 +716,108 @@
     "source_sha256": "76caaa3a09d2aa9a3c180b3c13a79e62665f67cb538a8821e2325c561474c6a4",
     "archived_input": "开题报告_v3.docx",
     "archived_input_sha256": "e11cf2d5834c2c62e600f94ef2854cea57b1e8b50938fac17454862b3ae3409a",
-    "revision_summary": "Condensed background and significance; two 2026 overlapping methods, one source-attributed figure, and the compact normal path as a controlled-acquisition starting point",
-    "citation_policy": "Use the v2 bibliography numbers in editable sources, then globally renumber by first appearance"
+    "revision_summary": "The revised significance connects controlled illumination, lightweight fusion of visual priors and polarization, and physics-guided reconstruction.",
+    "citation_policy": "Full v3 numbering by first citation, including six additional references. The split chapter is an archived input.",
+    "significance_sha256": "e31fd3dbbd6781751dfec8898da7e4db0dd193179971d0b896a48399b3d49c8c",
+    "research_directions": [
+      "研究照明强度与角度对偏振测量的影响，指导紧凑偏振照明装置设计",
+      "探索偏振信息与通用视觉先验的轻量化融合方法",
+      "利用偏振角度响应引导三维重建，增强重建过程的物理可解释性"
+    ]
   },
   "reference_mapping_old_to_new": {
-    "1": 1,
-    "2": 2,
-    "3": 3,
-    "4": 4,
-    "7": 5,
-    "8": 6,
-    "9": 7,
-    "10": 8,
-    "11": 9,
-    "12": 10,
-    "13": 11,
-    "19": 12,
-    "20": 13,
-    "21": 14,
-    "22": 15,
-    "33": 16,
-    "48": 17,
-    "23": 18,
-    "24": 19,
-    "32": 20,
-    "29": 21,
-    "34": 22,
-    "35": 23,
-    "25": 24,
-    "44": 25,
-    "45": 26,
-    "46": 27,
-    "47": 28,
-    "49": 29,
-    "50": 30,
+    "1": 8,
+    "2": 9,
+    "3": 10,
+    "4": 11,
+    "7": 12,
+    "8": 13,
+    "9": 14,
+    "10": 15,
+    "11": 16,
+    "12": 17,
+    "13": 18,
+    "19": 20,
+    "20": 21,
+    "21": 22,
+    "22": 23,
+    "33": 24,
+    "48": 42,
+    "23": 35,
+    "24": 36,
+    "32": 47,
+    "29": 38,
+    "34": 40,
+    "35": 48,
+    "25": 37,
+    "44": 43,
+    "45": 44,
+    "46": 45,
+    "47": 46,
+    "49": 39,
+    "50": 41,
     "14": 31,
     "15": 32,
     "36": 33,
     "37": 34,
-    "43": 35,
-    "30": 36,
-    "31": 37,
-    "38": 38,
-    "39": 39,
-    "40": 40,
-    "41": 41,
-    "42": 42,
-    "16": 43,
-    "17": 44,
-    "18": 45,
-    "51": 46,
-    "52": 47,
-    "5": 48,
-    "6": 49,
-    "26": 50,
-    "27": 51,
-    "28": 52,
-    "53": 53
+    "43": 49,
+    "30": 50,
+    "31": 51,
+    "38": 52,
+    "39": 53,
+    "40": 54,
+    "41": 55,
+    "42": 56,
+    "16": 25,
+    "17": 26,
+    "18": 27,
+    "51": 29,
+    "52": 30,
+    "5": 4,
+    "6": 5,
+    "26": 57,
+    "27": 58,
+    "28": 59,
+    "53": 60
   },
-  "figure_count": 37,
-  "table_count": 42,
-  "markdown_sha256": "b3e0d88e6b1d6526dadcf745d46b8fb5ef3e5bf6339b34f262557dafc6034e1c",
-  "figure_table_count": 79,
+  "artifact_stem": "开题报告_v3_对照实验版",
+  "figure_count": 45,
+  "table_count": 59,
+  "markdown_sha256": "1ed3f58dd140fd1f5b5623dd83e44c08454ef66b182f8b9afe35bbac0859731d",
+  "figure_table_count": 104,
+  "v7_review": {
+    "base_revision": "e4d6c65ab5d8399da6df67a9c69aa378cb48a35b",
+    "simulation_revision": "0af85290e46673c98d1ac4572a07e13c9a95518c",
+    "editable_source": "开题报告_v3_完整版.md",
+    "original_split_sources_revision": "49b8acd63ca71353389f33c47749d18659704e0a",
+    "design_only": "polar_representation/configs/surface_recovery_polarization_value_v1.json",
+    "design_sha256": "5db5859163020856e452cf7c051c799df7dde6f3ac63eef1780b73f36f83bff2"
+  },
   "generation_input_sha256": {
+    "make_speos_polarization_matrix_figure.py": "30ebe29a1263383624d7f71b36b9dad0d4f33e92bed8481cba339d735522a129",
     "make_opening_report_v3.py": "15ad4bd312fe651e6dd29f4a7bdbc8f769a0ad444827d1b52e758e94fc8aa47c",
     "opening_normal_evidence.py": "847c01285ef5ba4a95e55f88050551e6ca25fedb4c49cd91247feab0061145af",
-    "build_opening_report.py": "af4454c7d6b63f2076b4099bfa15675e5c91737892053cf1453f38500f91e151",
-    "verify_opening_report_v3.py": "6763ed5d34ebc272eee2dd58a6c44da8d512226b87bb84867d1dce32fd7ad567",
+    "build_opening_report.py": "269bc71a117cdc8972cbefd12e5031ebfeb408cabc3727c4252dfc7ab4187432",
+    "verify_opening_report_v3.py": "d590b0e10401ef28b153889448195f6f9dfec18da9f66ca93a40b0e09f92dec8",
     "opening_report_v3_chapter1.md": "76caaa3a09d2aa9a3c180b3c13a79e62665f67cb538a8821e2325c561474c6a4",
     "opening_report_v3_body.md": "4647c08577bf8ed39f72f14ec4ea7efabd7fd6b9d906cfa4f083cfbf4ccb19b5",
-    "紧凑偏振三维开题报告-v2.md": "78856e7e4d8a61b6f1cfd9c02df23e3c6427290b98bcc2c1c0e696f8de7b8ec7"
+    "紧凑偏振三维开题报告-v2.md": "78856e7e4d8a61b6f1cfd9c02df23e3c6427290b98bcc2c1c0e696f8de7b8ec7",
+    "make_background_figure.py": "eb163748dc05ad74ad192546fcebd24d8c7578ff705252c90ab5de908d6921c9",
+    "make_research_figures.py": "8b74f26856515132fe1e6d058d8822f168be041a508265a4f5fa04295d8c5f8e",
+    "make_opening_schedule.py": "57a899c13df6b60807c3d59326b206035f6951e898e26e851429ace47080e667",
+    "make_illumination_bridge.py": "b4e6ef91a01d1ea18dd60f074a83b7b5f54b487d9e6b47a2aa99ef94bc6a4fd0",
+    "dofp_topview/preview.json": "02c7a37b44d17f012ff735e801edb672780b1957f649005d1dab97ff34102581",
+    "dofp_topview/repeat.json": "2c00ab951e6a03f5ae44ef889bb785c16702fc2555ce5ba71d7b5307595c3b5a",
+    "make_upright_views.py": "d99da73d42d0250d4c139bd5538f4ee755b8c9df80be01b73ea8388a3c8ce525",
+    "controlled_results.py": "461e0eb68585f48dd47c1766e1f3a0bc3c9489cae221d4040209745be02d94df",
+    "draw_ablation.py": "1681ec86bcbcc2c9a70065bfa22c26604c79e761aacb2e2c055e15fe388ba564",
+    "surface_demo.py": "43df55a18b72fda4d42a1ad38acfdfff8ad74482ed0b14d6451e15d0cf63dc4d",
+    "surface_viewer.html.in": "bb3e545c4deb952f3f3c12c003f28d3886f2a6d412e145c6140252b7020ee294",
+    "dofp_geometry/training.json": "db21bff57cce1c956b158bffcfbeb8f07c68d2a464286d69ee07329e0fb46aab",
+    "dofp_geometry/summary.json": "07d3791942655e3d5aa18b6525ad79537207e3998de8f8480da32c5bcebdf53d",
+    "dofp_geometry/lamp_interventions.json": "c74930319fd6a1349938d4b91db1ef3a04632af326b6e3105c61177cca1c16b9",
+    "dofp_geometry/逐对象评价.csv": "51390b5610dbfd5beb84af92434c1ff32f611e6aa9d1b5ca3f7af8ec64c0495a",
+    "dofp_rgb_control/measurements.json": "906120989ca6a7dbe3981430e3f56a52b4a761477d0dca4193893cd06cf097a3"
   },
   "supporting_artifact_sha256": {
     "numeric_tables.json": "a3b204a48460a1ce06d31da00018646017b6e4fbc57b645dce992993dd0cfd1e",
@@ -832,6 +889,11 @@
     ]
   },
   "hardware_source_sha256": {
+    "hardware/simulation/speos/v7_camera_analyzer_malus_validation_v1.json": "356499c7f62901fcf4229316f033a80039d9bd4e68c97cadcb2c0d78073b23ba",
+    "hardware/simulation/speos/v7_tt03_camera_geometry_gt_validation_v1.json": "4921ad1e1299da3f7d6ccf243a2a77d6e5fdac86cb6efc46b4956a8380061e67",
+    "hardware/simulation/speos/v7_tt03_camera_polarization_matrix_config_v1.json": "1a772245a04093ac0083a4d41bb9ba7898f32fc87592f96de1a907e7b600fc8b",
+    "hardware/simulation/speos/v7_mode_a_l0_matrix_engineering_summary_v1.json": "a2544a9fd96a5f1907fd7d9c92c53956281242e1eccea1b87f161ee2e64aac11",
+    "hardware/simulation/speos/v7_tt03_camera_polarization_matrix_validation_v1.json": "5e224d18a575ba53bd75b0df470d9c32c44dc398787eb49874039b7de599783c",
     "hardware/cad/polycamera_concept_v7_manifest.json": "20f3b09679ada4aa29b0758c80528c9510c6bb6accc23a85fd87010517b00475",
     "hardware/coordinate_convention.md": "74598c769d975f12d2b33671ab6423068ff4c97a5d76da555f4da904b28f00b7",
     "hardware/turntable/integration_and_acceptance.md": "7d71b3f03e88005e869c291190fe4ee93dee5792fd54bb8d85e0957c720c57c1",
@@ -849,7 +911,10 @@
     "hardware/simulation/speos/optical_baseline_v1.json": "1f4fdf12007a8cfd408976f9a7c77e80b42dfa9f7ebee2531326534b45bd454f",
     "hardware/simulation/speos/mode_b_descattering_construction_v1.json": "744126d480e03194016d641d5e0b45d561784749245ecf518dd993910526c7ff",
     "hardware/bom/polycamera_v7_draft_bom.csv": "51a593f633c3212cc44ee133d9c333239eb8a57d8085f10ac1f5e4215eaa6c54",
-    "hardware/turntable/README.md": "b5d28eb5d0eb30dce65148e05fd9a09531032c6ef680abae20e88da7b9639dc0"
+    "hardware/turntable/README.md": "b5d28eb5d0eb30dce65148e05fd9a09531032c6ef680abae20e88da7b9639dc0",
+    "hardware/simulation/preview_dofp_topview.py": "dc78942757ca615d6a0cb774ea2bdfb0e65c7f8e550660b61de0d554c42c9fa7",
+    "hardware/simulation/dofp_rgb_control.py": "ecbb1cb42a571944ab83e4054e66d5a092f91778e919b015a9f65911724b3352",
+    "hardware/simulation/export_dofp_groups.py": "08cac40c89d01cb4ea8e0d0504601cd563977d31a9139cb20b3f6b926a5383c5"
   },
   "protected_input_revision": "1aa6895e861a30096cfb92c9b04bd4a8c5171279",
   "protected_input_sha256": {
@@ -859,7 +924,7 @@
     "紧凑偏振三维开题报告-v2.docx": "cc5fd557143170c984b21b4f48bd5d601fd0fc408e5e6ff9e09dd9aa6952fc9e",
     "紧凑偏振三维开题报告-v2.pdf": "1efbe5163767f795a72f937cd1d6fa4869d0c0d34f5a1040b7468b01ae27a263"
   },
-  "validator_sha256": "6763ed5d34ebc272eee2dd58a6c44da8d512226b87bb84867d1dce32fd7ad567",
+  "validator_sha256": "d590b0e10401ef28b153889448195f6f9dfec18da9f66ca93a40b0e09f92dec8",
   "literature_source_sha256": {
     "demo/pre_unit/images/03-dino-sfp-architecture.webp": "f24351ea52d003f9d3d448c64357db1f08de2af01d909f330e2e47236eb90fc9",
     "demo/pre_unit/images/03-general-restoration-priors.webp": "8cad5398122331d49fb790f89f7fc75c7c2bcfacfa3e5c3ca88f6a6038ddb116",
@@ -877,7 +942,12 @@
   "supplementary_evidence_sha256": {
     "polar_representation/evidence/multitask_shared_encoder_summary_v3.json": "227c9fe37bb26a0a21d0521db3adc77b29a1eca9ccc48480607f8b2fecca2869",
     "polar_representation/evidence/dinov3_sfp_release_audit_v1.json": "d7782f5931c9e2d766020a7a9bf8e70532e9e7af44f30383cad8fbd09fc37f0d",
-    "polar_representation/P19_MULTITASK_SHARED_ENCODER.md": "5a7759d85ce511a8d81a73611dfc4c53cd18229449aa76ebcc905b5c03267205"
+    "polar_representation/P19_MULTITASK_SHARED_ENCODER.md": "5a7759d85ce511a8d81a73611dfc4c53cd18229449aa76ebcc905b5c03267205",
+    "polar_representation/configs/controlled_dofp_pilot.json": "f90359d61a5a13a7496414cb9cdd2af901c1f0ae79f56b1fb47323c64983522b",
+    "polar_representation/src/polrep/controlled_surface.py": "b95d1cb5c3bc4ad3c67aa59d009fbded34a7b768cb2819c1ecd3372aa4a0b6d2",
+    "polar_representation/scripts/prepare_dofp_backbone.py": "26e018af4b96da10fc3b47e951dc86a28bd2b60b2f4e24aec34c518520210e04",
+    "polar_representation/scripts/run_controlled_surface.py": "4843f9d2b0cada7895954604932b35bbd24e00e014483c98c2f952755e41c4f8",
+    "polar_representation/scripts/audit_controlled_surface.py": "f97a5e24e1fec72a676935202fc7142e4f4e5a1403703fdb6d058785996f927f"
   },
   "normal_evidence_sha256": {
     "normal_optimization_summary_v1.json": "b3556172bfc220475fe75174271a7b3b09fd0917a814f5654ce53e6ce990b3c3",
@@ -912,28 +982,62 @@
       "lighting_levels"
     ]
   },
+  "background_revision": {
+    "merged_v7_sha256": "9e59e38adce3b2102c4b6cb42843b50749c881f3016aa6395e135f7eef707da0",
+    "background_sha256": "95353ccbfec0b16a0291058bbccb30324e469069acaba5db1d11d1509593a449",
+    "new_references": {
+      "1": "Calli B, Walsman A, Singh A, et al. Benchmarking in manipulation research: The YCB object and model set and benchmarking protocols[EB/OL]. arXiv:1502.03143, 2015.",
+      "2": "Sajjan S, Moore M, Pan M, et al. Clear Grasp: 3D shape estimation of transparent objects for manipulation[C]//IEEE International Conference on Robotics and Automation. 2020: 3634-3642. DOI: 10.1109/ICRA40945.2020.9197518.",
+      "3": "Schlarp J, Csencsics E, Schitter G. Scanning laser triangulation sensor geometry maintaining imaging condition[J]. IFAC-PapersOnLine, 2019, 52(15): 301-306. DOI: 10.1016/j.ifacol.2019.11.691.",
+      "6": "Ihrke I, Kutulakos K N, Lensch H P A, et al. Transparent and specular object reconstruction[J]. Computer Graphics Forum, 2010, 29(8): 2400-2426. DOI: 10.1111/j.1467-8659.2010.01753.x.",
+      "7": "Ramirez P Z, Costanzino A, Tosi F, et al. Booster: A benchmark for depth from images of specular and transparent surfaces[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2024, 46(1): 85-102. DOI: 10.1109/TPAMI.2023.3323858.",
+      "19": "Miyazaki D, Kagesawa M, Ikeuchi K. Transparent surface modeling from a pair of polarization images[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2004, 26(1): 73-82. DOI: 10.1109/TPAMI.2004.1261080."
+    }
+  },
+  "research_plan_revision": {
+    "base_sha256": "3ca90e4c88ea577a75e58b175ac1eade988f168abad65ca3e4f01a5bba3d9a70",
+    "new_references": {
+      "28": "Ma W C, Hawkins T, Peers P, et al. Rapid acquisition of specular and diffuse normal maps from polarized spherical gradient illumination[C]//Eurographics Symposium on Rendering. 2007: 183-194."
+    }
+  },
+  "integrated_review": {
+    "base_source": "开题报告_v3_研究方案修订版.md",
+    "base_sha256": "328730481289dd7937da888ebcfbb1fa304992e9ac925701feffdc96895e9f83",
+    "unchanged_through_chapter": 3
+  },
+  "illumination_revision": {
+    "base_source": "开题报告_v3_统稿审阅版.md",
+    "base_sha256": "5998a98faf18ddc89cc7331d937f527f2eded3e520f63f69524434ba2c46a689",
+    "preview": "Mitsuba 3.9.1, grey CPFA proxy, no ring source",
+    "assembly": "Speos v7 oblique geometry, TT03 N-BK7 dual source"
+  },
+  "controlled_pilot": {
+    "base": "开题报告_v3_照明与融合版.md",
+    "base_sha256": "c36dfdbb00af635587e6e578719774969b1874d7fc4299af2dcb547417ccced1",
+    "scope": "Exploratory synthetic prototype; Windows optics, WSL neural training. Not preregistered real hardware proof."
+  },
   "artifacts": {
-    "pdf_total_pages": 51,
+    "pdf_total_pages": 68,
     "body_starts_on_pdf_page": 4,
-    "body_page_count": 48,
-    "toc_entries_and_page_targets_verified": 53,
-    "complete_pdf_captions_verified": 79,
+    "body_page_count": 65,
+    "toc_entries_and_page_targets_verified": 63,
+    "complete_pdf_captions_verified": 104,
     "cover_text_and_tables_preserved": true,
     "page_formats": [
       "decimal",
       "upperRoman",
       "decimal"
     ],
-    "native_word_equations": 67,
-    "embedded_figure_relationships_verified": 37,
-    "repeated_header_tables": 42,
-    "three_line_tables": 42,
-    "figure_table_count": 79,
-    "figure_table_per_total_pdf_page": 1.5490196078431373,
+    "native_word_equations": 74,
+    "embedded_figure_relationships_verified": 45,
+    "repeated_header_tables": 59,
+    "three_line_tables": 59,
+    "figure_table_count": 104,
+    "figure_table_per_total_pdf_page": 1.5294117647058822,
     "visual_density_upper_bound_met": true,
-    "docx_sha256": "53c4173a96285d5470bcc01250511197d5adf5d37afb5f997493e48049b11fa9",
-    "pdf_sha256": "b395dadc38873a598a3c8c5c799592b9d3aeedcbdbba170023958ec5362feda1",
-    "docx_bytes": 11467953,
-    "pdf_bytes": 5187294
+    "docx_sha256": "7704766c76f59eb7b7ea0e28862e28eb57566a432b9804616ee6d941dd39fbd1",
+    "pdf_sha256": "7bb79dd23d0f028e8146ba3a787eaab81e3fa3db1607d721eeb830146fe5f728",
+    "docx_bytes": 14288223,
+    "pdf_bytes": 4587545
   }
 }

@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolyCamera | 同视角表面重建</title>
+<style>
+*{box-sizing:border-box} body{background:#f2f5f8;color:#19334a;font:16px/1.6 'Microsoft YaHei',sans-serif;margin:auto;padding:2.5vw;max-width:1680px}
+h1{font-size:clamp(24px,3vw,42px);margin:0;color:#421653}h2{font-size:19px;margin:0}p{margin:.5em 0}section{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-block:24px}
+article{padding:16px;border-radius:14px;background:white;border-top:5px solid #20598d}article:last-child{border-color:#007560}canvas{width:100%;aspect-ratio:1;cursor:grab;touch-action:none}button,select{font:inherit;color:inherit;padding:6px 10px;border:1px solid #b6cbd8;border-radius:6px;background:white}button{cursor:pointer}button:hover{background:#e2eff3}nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}b{color:#185f79}footer{color:#45637b}.scale{display:inline-block;width:185px;height:14px;background:linear-gradient(90deg,#1c4382,#1a8db0,#39b78b,#eec645,#da5a2e)}@media(max-width:850px){section{grid-template-columns:1fr}canvas{max-height:55vh;aspect-ratio:auto;height:50vh}}
+</style><body>
+<h1>同一工件，三种表面</h1><p>左侧为光线首次碰到的表面，中间与右侧为网络预测。拖动任一幅图同步旋转，滚轮缩放。</p>
+<nav><select id="object" aria-label="工件"><option>台阶</option><option>亚克力球</option><option>空玻璃杯</option></select><select id="lamp" aria-label="光源"><option>普通光</option><option selected>线偏振光 45°</option></select><select id="method" aria-label="右侧模型"><option value="qu_L">DoFP 双分支＋灯态</option><option value="J_L">DoFP 仅强度＋灯态</option><option value="qu_blind">DoFP 双分支，未知灯态</option><option value="qu_stack">DoFP 早期拼接</option><option value="qu_full">双分支＋物理与配对监督</option></select><button id="reset">复位</button><button id="save">下载右侧点云 PLY</button></nav>
+<section><article><h2>几何真值</h2><canvas></canvas><b></b></article><article><h2>普通 RGB ＋ 灯态</h2><canvas></canvas><b></b></article><article><h2></h2><canvas></canvas><b></b></article></section>
+<p>台面高度：0 mm <span class="scale"></span> 80 mm　·　显示范围外的颜色取端点。</p>
+<footer>固定展示样件和训练种子 601，单帧输入，右侧面光源、倾角 45°、1× 功率。高度 MAE 按真值前景计算，显示则采用各自预测的前景。相机只看到的表面不包含背面。三个展示样件不计入独立测试平均值。</footer>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), obj=$('object'),lamp=$('lamp'),model=$('method'), panels=[...document.querySelectorAll('article')];
+let angle=.59,elev=.67,zoom=1,drag;
+const state=()=>data[obj.selectedIndex].states[lamp.selectedIndex];
+function color(z){const a=[[28,67,130],[26,141,176],[57,183,139],[238,198,69],[218,90,46]],u=Math.min(3.999,Math.max(0,z/20)),i=Math.floor(u);return 'rgb('+a[i].map((v,k)=>Math.round(v+(a[i+1][k]-v)*(u-i))).join(',')+')'}
+function draw(){const views=state();panels[2].querySelector('h2').textContent=model.selectedOptions[0].text;
+panels.forEach((p,i)=>{const d=views[['reference','RGB_L',model.value][i]], c=p.querySelector('canvas'),g=c.getContext('2d'),ratio=Math.min(2,devicePixelRatio);c.width=c.clientWidth*ratio;c.height=c.clientHeight*ratio;
+const scale=zoom*Math.min(c.width,c.height)/139,sa=Math.sin(angle),ca=Math.cos(angle),se=Math.sin(elev),ce=Math.cos(elev);
+const proj=([x,y,z])=>[c.width/2+scale*(ca*x-sa*y),c.height/2-scale*(se*(sa*x+ca*y)+ce*(z-35)),se*z-ce*(sa*x+ca*y),z];
+g.strokeStyle='#dae4ec';g.lineWidth=ratio;for(let a=-50;a<=50;a+=10){for(const q of [[[a,-50,0],[a,50,0]],[[-50,a,0],[50,a,0]]]){g.beginPath();g.moveTo(...proj(q[0]).slice(0,2));g.lineTo(...proj(q[1]).slice(0,2));g.stroke()}}
+for(const [x,y,depth,h] of d.points.map(proj).sort((a,b)=>a[2]-b[2])){g.fillStyle=color(h);g.beginPath();g.arc(x,y,Math.max(1,scale*.92),0,2*Math.PI);g.fill()}
+p.querySelector('b').textContent=i?'高度 MAE '+d.error.toFixed(2)+' mm':'第一交点 · '+d.points.length+' 点';});}
+document.querySelectorAll('canvas').forEach(c=>{c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.009;elev=Math.max(-1.5,Math.min(1.57,elev+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];draw()};c.onpointerup=c.onpointercancel=()=>drag=null;c.onwheel=e=>{e.preventDefault();zoom=Math.min(4,Math.max(.5,zoom*Math.exp(-.001*e.deltaY)));draw()}});
+$('reset').onclick=()=>{angle=.59;elev=.67;zoom=1;draw()};$('save').onclick=()=>{const pts=state()[model.value].points,link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['ply\nformat ascii 1.0\ncomment units mm\nelement vertex '+pts.length+'\nproperty float x\nproperty float y\nproperty float z\nend_header\n'+pts.map(p=>p.join(' ')).join('\n')+'\n']));link.download=data[obj.selectedIndex].name+'_'+lamp.selectedIndex+'_'+model.value+'.ply';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+obj.onchange=lamp.onchange=model.onchange=window.onresize=draw;draw();
+</script></body></html>

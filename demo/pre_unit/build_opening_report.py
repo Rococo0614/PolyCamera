@@ -628,6 +628,10 @@ def finalize_report_layout(
         for paragraph in body.findall(W + "p"):
             properties = paragraph_properties(paragraph)
             set_property(properties, "wordWrap", val="1")
+            if re.match(r"^[图表]\d+-\d+\s", word_text(paragraph)):
+                set_property(properties, "keepLines")
+                if word_text(paragraph).startswith("表"):
+                    set_property(properties, "keepNext")
             if re.match(r"^\[\d+\]\s", word_text(paragraph)):
                 set_property(properties, "keepLines")
                 indent = set_property(properties, "ind", left="400", hanging="400")
@@ -639,6 +643,7 @@ def finalize_report_layout(
                 set_property(properties, "keepLines")
             if paragraph.find(".//{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}inline") is not None:
                 set_property(properties, "spacing", before="0", after="0", line="240", lineRule="auto")
+                set_property(properties, "keepNext")
 
         # Keep an equation's introductory sentence with its displayed expression.
         blocks = list(body)

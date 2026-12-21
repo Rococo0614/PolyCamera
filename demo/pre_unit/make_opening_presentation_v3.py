@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import tempfile
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
 
 from build_opening_report import temporary_parent
+from make_illumination_bridge import measurements
 from opening_normal_evidence import format_stat, load_normal_evidence
 
 
@@ -21,8 +23,10 @@ ROOT = Path(__file__).resolve().parent
 IMAGE_DIR = ROOT / "images" / "opening_v3"
 PROJECT_ROOT = ROOT.parent.parent
 VIDEO_DIR = PROJECT_ROOT / "hardware" / "videos"
+SPEOS = PROJECT_ROOT / "hardware/simulation/speos"
 DEFAULT_TEMPLATE = ROOT / "PPT模板.pptx"
-DEFAULT_OUTPUT = ROOT / "单曝光紧凑可控照明偏振成像与共享技术研究_开题汇报_细化版.pptx"
+DEFAULT_OUTPUT = ROOT / "开题汇报_15页_照明与融合版.pptx"
+SLIDE_COUNT = 15  # Includes the cover and closing slide.
 
 FONT = "Microsoft YaHei"
 
@@ -171,9 +175,9 @@ def add_header(slide, number: int, section: str, title: str, takeaway: str) -> N
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = WHITE
     add_rule(slide, 0, 0, SLIDE_W, 0.08, PURPLE)
-    add_text(slide, 0.5, 0.18, 1.78, 0.4, f"{number:02d}  {section}", size=18, bold=True, color=PURPLE)
-    add_text(slide, 2.28, 0.13, 9.98, 0.52, title, size=28, bold=True, color=INK)
-    add_text(slide, 12.35, 0.18, 0.48, 0.35, f"{number:02d}", size=18, bold=True, color=MUTED, align=PP_ALIGN.RIGHT)
+    add_text(slide, 0.5, 0.18, 1.78, 0.4, section, size=18, bold=True, color=PURPLE)
+    add_text(slide, 2.05, 0.13, 9.62, 0.52, title, size=28, bold=True, color=INK)
+    add_text(slide, 11.68, 0.18, 1.15, 0.35, f"{number:02d} / {SLIDE_COUNT}", size=18, bold=True, color=MUTED, align=PP_ALIGN.RIGHT, margin=0)
     add_rule(slide, 0.5, 0.77, 12.33, 0.012, LINE)
     add_box(slide, 0.55, 0.94, 12.23, 0.57, fill=PURPLE_LIGHT, line=None)
     add_rule(slide, 0.55, 0.94, 0.07, 0.57, PURPLE)
@@ -592,35 +596,23 @@ def slide_device(prs: Presentation, layout, crops: Crops) -> None:
         slide,
         4,
         "装置设计",
-        "选材围绕单曝光、两类照明与可重复姿态",
-        "DoFP相机采偏振；环灯做SNR基线，偏振斜灯检验源偏振增益，转台复现八姿态。",
+        "从装置建模出发，固定视角比较不同照明",
+        "v7 近距模型采用 45° 斜视。固定转台和相机，逐灯记录功率、照射方向与偏振轴。",
     )
-    hardware = IMAGE_DIR / "hardware_selection.png"
-    ring_crop = crops.crop(hardware, (0.51, 0.04, 1.0, 0.43), "device-ring-light")
-
-    device_cards = [
-        (1.72, "DoFP相机｜PHX050S-QC", BLUE, IMAGE_DIR / "phoenix_polarized_product.jpg", "2448×2048 / 12 bit\nIMX250MYR DoFP"),
-        (3.32, "近轴环灯｜LDR2-90SW2", GREEN, ring_crop, "强度 / SNR基线\n标准环灯无偏振片"),
-        (4.92, "偏振斜灯候选｜TSPOT4-POL", ORANGE, IMAGE_DIR / "tspot4_product.jpg", "2头原型试点\n4灯位 / 4通道预留"),
-    ]
-    for index, (y, title, accent, image, note) in enumerate(device_cards):
-        add_box(slide, 0.55, y, 4.02, 1.43, fill=WHITE, line=LINE)
-        add_text(slide, 0.74, y + 0.09, 3.64, 0.32, title, size=18, bold=True, color=accent, margin=0)
-        add_picture_contain(slide, image, 0.72, y + 0.45, 1.08, 0.84)
-        add_text(slide, 1.87, y + 0.49, 2.48, 0.62, note, size=18, bold=True, color=INK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.TOP)
-        if index == 1:
-            add_text(slide, 1.87, y + 1.12, 2.48, 0.22, "CAD示意 / 附件选配", size=18, color=GREEN, align=PP_ALIGN.CENTER, margin=0)
-        elif index == 2:
-            add_text(slide, 1.87, y + 1.12, 2.48, 0.22, "配光 / Stokes待测", size=18, color=ORANGE, align=PP_ALIGN.CENTER, margin=0)
-
-    add_box(slide, 4.82, 1.72, 7.96, 4.92, fill=WHITE, line=LINE)
-    add_panel_title(slide, 5.05, 1.84, 7.5, "V7组件讲解视频｜相机、环灯、偏振斜灯与转台", color=PURPLE)
-    movie = VIDEO_DIR / "polycamera_concept_v7_mode_a_component_walkthrough.mp4"
-    poster = VIDEO_DIR / "polycamera_concept_v7_mode_a_component_walkthrough.poster.png"
-    add_movie_with_poster(slide, movie, poster, 5.08, 2.26, 7.44, 4.18)
-    add_box(slide, 8.18, 4.02, 1.24, 0.56, fill=PURPLE_DARK, line=WHITE)
-    add_text(slide, 8.24, 4.13, 1.12, 0.3, "▶ 48 s", size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER, margin=0)
-    add_footer(slide, "相机/斜灯为厂商图；环灯/视频为CAD概念。Stokes、热稳定与整机精度待验收。")
+    add_movie_with_poster(slide, IMAGE_DIR / 'v7_upright.mp4', IMAGE_DIR / 'v7_upright.png',
+                          0.53, 1.71, 8.96, 5.04)
+    add_status_card(slide, 9.56, 1.78, 3.2, 1.5, '相机｜视角固定',
+                    'PHX050S-QC\n同帧四方向采样', accent=BLUE, fill=BLUE_LIGHT)
+    add_status_card(slide, 9.56, 3.48, 3.2, 1.5, '转台｜改变姿态',
+                    'TT 是转台工位编号\nTT00 = 0°，步长45°', accent=GREEN, fill=GREEN_LIGHT)
+    add_status_card(slide, 9.56, 5.18, 3.2, 1.5, '照明｜独立斜灯',
+                    '标准环灯无偏振片\n偏振对照使用斜灯', accent=PURPLE, fill=PURPLE_LIGHT)
+    add_footer(slide, '点击左侧装置图播放 24 秒演示｜按 v7 网格正放显示，紫色球与虚线示意样件和观察方向。')
+    slide.notes_slide.notes_text_frame.text = (
+        "v7模式A固定相机θ=45°、φ=45°。Zaber X-RST120AK-DE50将样件分度到TT00至TT07，"
+        "每站运动结束、无警告并经实测稳定等待后，每个灯态各拍一帧。八个姿态不能当成同一视点的八个灯态。\n"
+        "环灯只做强度与信噪比基线。斜灯先表征两头，另两头待评估。L1和L2须保持光源几何一致，不能用环灯与斜灯直接相减。"
+    )
 
 
 def slide_method(prs: Presentation, layout) -> None:
@@ -715,16 +707,16 @@ def slide_representation(prs: Presentation, layout, crops: Crops) -> None:
     slide = new_slide(prs, layout)
     add_header(
         slide,
-        7,
-        "结果①",
-        "q/u在合成开发集优于raw4，valid未形成稳定增益",
-        "连续有符号q/u是当前合成分布的更好起点，但该结论不能外推为真实DoFP增益。",
+        9,
+        "输入对照",
+        "同一帧偏振观测，哪种表示更适合预测法向？",
+        "合成开发集：四方向强度改为归一化 q/u 后，法向平均角误差降低 2.706°。",
     )
     qualitative = crops.crop(IMAGE_DIR / "repr_qualitative.png", (0.0, 0.0, 1.0, 0.5), "repr-qualitative-top")
     add_box(slide, 0.55, 1.72, 8.0, 1.87, fill=WHITE, line=LINE)
     add_picture_contain(slide, qualitative, 0.68, 1.82, 7.74, 1.67)
-    add_metric_card(slide, 8.83, 1.72, 3.95, 1.27, "q/u 相对 raw4", "−2.706°", "3 / 3 seed改善", accent=GREEN, fill=GREEN_LIGHT, value_size=30)
-    add_metric_card(slide, 8.83, 3.12, 3.95, 1.27, "q/u + valid 相对 q/u", "+0.113°", "固定valid未形成稳定增量", accent=RED, fill=RED_LIGHT, value_size=30)
+    add_metric_card(slide, 8.83, 1.72, 3.95, 1.27, "q/u 相对四方向强度", "−2.706°", "三个随机种子均改善", accent=GREEN, fill=GREEN_LIGHT, value_size=30)
+    add_metric_card(slide, 8.83, 3.12, 3.95, 1.27, "再加入固定有效标记", "+0.113°", "平均误差略有上升", accent=RED, fill=RED_LIGHT, value_size=30)
 
     add_box(slide, 0.55, 3.84, 8.0, 2.84, fill=WHITE, line=LINE)
     add_picture_contain(slide, IMAGE_DIR / "repr_metrics.png", 0.68, 3.95, 7.74, 2.62)
@@ -734,12 +726,12 @@ def slide_representation(prs: Presentation, layout, crops: Crops) -> None:
         4.52,
         3.95,
         2.16,
-        "64组×7扰动｜样本边界",
-        "q/u相对raw4均3/3改善\n固定合成开发样本\n非正式test / 非实机",
+        "64组样本，7种扰动",
+        "各条件下 q/u 均优于 raw4。\n模糊和错位仍会使\n法向估计明显退化。",
         accent=ORANGE,
         fill=ORANGE_LIGHT,
     )
-    add_footer(slide, "固定SfPUEL development样本展示GT与各输入表示；3000步、3 seeds，均值±标准差仅作描述统计。")
+    add_footer(slide, "报告表4-7｜SfPUEL合成开发集，每组训练3000步。上图为单一样本，下图为整体统计。")
 
 
 def slide_normal(prs: Presentation, layout, evidence: tuple[dict, dict, dict]) -> None:
@@ -747,11 +739,11 @@ def slide_normal(prs: Presentation, layout, evidence: tuple[dict, dict, dict]) -
     current = quality["selected"]["qu_refine"]
     slide = new_slide(prs, layout)
     add_header(
-        slide, 8, "最新法向", "局部Q/U细化：小幅增益与紧凑部署",
-        "18/18正式run完成；19.432°开发集MAE，整体与边界均3/3配对seed改善。",
+        slide, 10, "局部细化", "同容量下，偏振引导的法向细化能改善多少？",
+        "主干均使用偏振输入。只将细化器的引导信息从 RGB 换成 Q/U，平均角误差再降 0.084°。",
     )
     add_box(slide, 0.55, 1.72, 8.0, 2.16, fill=WHITE, line=LINE)
-    add_panel_title(slide, 0.75, 1.85, 7.6, "本次部署：legacy Q/U＋不门控局部细化")
+    add_panel_title(slide, 0.75, 1.85, 7.6, "已有模型：MiT-B0 与不门控 Q/U 细化")
     nodes = [
         (0.76, 1.66, "四幅RGB\nappearance\n有符号Q/U", BLUE, BLUE_LIGHT),
         (2.64, 1.73, "MiT-B0\n冻结主干\n12ch适配", PURPLE, PURPLE_LIGHT),
@@ -766,7 +758,7 @@ def slide_normal(prs: Presentation, layout, evidence: tuple[dict, dict, dict]) -
     add_text(slide, 0.76, 3.55, 7.57, 0.3, "四尺度32 / 64 / 160 / 256；教师和投影器仅训练", size=18, color=MUTED, margin=0)
 
     add_box(slide, 0.55, 4.05, 8.0, 2.64, fill=WHITE, line=LINE)
-    add_panel_title(slide, 0.75, 4.18, 7.6, "同seed配对ΔMAE：负值更好")
+    add_panel_title(slide, 0.75, 4.18, 7.6, "配对法向误差差值（负值表示改善）")
     pairs = [
         ("qu_refine_minus_baseline", "Q/U − 基线"),
         ("qu_minus_rgb_guidance", "Q/U − 同容量RGB"),
@@ -789,7 +781,7 @@ def slide_normal(prs: Presentation, layout, evidence: tuple[dict, dict, dict]) -
     add_metric_card(slide, 8.83, 1.72, 3.95, 1.65, "整体 group-macro MAE ↓", f"{current['metrics']['mean']['mean']:.3f}°", "基线19.518° → 19.432°\n3/3配对seed改善", accent=GREEN, fill=GREEN_LIGHT, value_size=32)
     add_metric_card(slide, 8.83, 3.54, 3.95, 1.65, "完整法向部署", "5.090M · 3.87 ms", "含冻结backbone；校准另计\n细化+1,972参数 / +0.2533 ms", accent=BLUE, fill=BLUE_LIGHT, value_size=25)
     add_status_card(slide, 8.83, 5.36, 3.95, 1.33, "保留负结果", "门控相对Q/U +0.025°\n蒸馏仅2/3改善；增量有限", accent=RED, fill=RED_LIGHT)
-    add_footer(slide, "SfPUEL synthetic development；3000步×3 seeds，完整512²；已用于checkpoint选择。")
+    add_footer(slide, "报告表4-9至4-11｜合成开发集已用于选权重。时延只含模型推理，未计入采集与积分。")
     slide.notes_slide.notes_text_frame.text = (
         "来源：images/opening_v3/normal_optimization_summary_v1.json 与 normal_interleaved_latency_v1.json。\n"
         "实际模型：legacy C5_qu MiT-B0编码器、原64宽法向头、不门控局部Q/U细化；不是共享物理gate结构。\n"
@@ -805,8 +797,8 @@ def slide_external_normal(prs: Presentation, layout, evidence: tuple[dict, dict,
     parameters = quality["selected"]["qu_refine"]["parameters"]["normal_path_parameters"]
     slide = new_slide(prs, layout)
     add_header(
-        slide, 9, "外部参照", "参数优势已核验，质量与时延待统一验证",
-        "完整参数更少、本机推理快速；外部论文MAE是文献参照，统一质量与同硬件时延待补。",
+        slide, 11, "外部参照", "参数量已核验，精度和时延需同条件复测",
+        "当前法向模型含 509 万参数。下方误差来自不同数据集，后续将用同一批对象和设备比较。",
     )
     add_box(slide, 0.55, 1.72, 8.0, 2.98, fill=WHITE, line=LINE)
     add_panel_title(slide, 0.75, 1.85, 7.6, "完整参数：包含冻结backbone")
@@ -844,8 +836,8 @@ def slide_lighting_levels(prs: Presentation, layout, evidence: tuple[dict, dict,
     current_mae = quality["selected"]["qu_refine"]["metrics"]["mean"]["mean"]
     slide = new_slide(prs, layout)
     add_header(
-        slide, 10, "照明方案", "用L0/L1/L2区分可控照明与入射偏振增量",
-        "紧凑软件提供起点；下一阶段通过可标定观测增加几何信息，并由新独立test验证。",
+        slide, 5, "照明对照", "同一视角下，怎样区分补光和入射偏振的作用？",
+        "拟分别调节功率、照射方向与光源偏振轴。每次比较只改变一个因素。",
     )
     levels = [
         (0.55, "L0｜被动环境光", "环境光", "被动条件基线", BLUE, BLUE_LIGHT),
@@ -863,15 +855,16 @@ def slide_lighting_levels(prs: Presentation, layout, evidence: tuple[dict, dict,
         add_text(slide, x + 0.16, 3.64, 3.57, 0.35, purpose, size=18, bold=True, color=accent, align=PP_ALIGN.CENTER, margin=0)
 
     add_box(slide, 0.55, 4.43, 12.23, 0.63, fill=PURPLE_LIGHT, line=None)
-    add_text(slide, 0.78, 4.52, 11.77, 0.42, "核心配对：L2 − L1；同照明下再比较 S₀ 与偏振模型的相对收益", size=21, bold=True, color=PURPLE_DARK, align=PP_ALIGN.CENTER, margin=0)
-    add_status_card(slide, 0.55, 5.3, 8.0, 1.39, "L1/L2匹配条件与物理审计", "同光谱 / 光源几何 / 到物体辐射预算 / 曝光 / 观测次数\n标定入射Stokes；DeepSfP先验修改与多状态融合明确标为适配", accent=BLUE, fill=BLUE_LIGHT)
-    add_metric_card(slide, 8.83, 5.3, 3.95, 1.39, "10° MAE｜研究目标", f"仍需下降{100 * (current_mae - 10) / current_mae:.2f}%", "19.432° → 10°；尚未达到", accent=ORANGE, fill=ORANGE_LIGHT, value_size=25)
+    add_text(slide, 0.78, 4.52, 11.77, 0.42, "偏振收益 G = 强度模型误差 − 偏振模型误差　｜　比较 G(L2) 与 G(L1)", size=20, bold=True, color=PURPLE_DARK, align=PP_ALIGN.CENTER, margin=0)
+    add_status_card(slide, 0.55, 5.3, 8.0, 1.39, "L1 / L2 保持一致的条件", "光谱、灯位、物面辐射预算、曝光和观测次数\n逐灯标定偏振片透过率与入射 Stokes 分量", accent=BLUE, fill=BLUE_LIGHT)
+    add_status_card(slide, 8.83, 5.3, 3.95, 1.39, "判断依据", "同一物体的法向误差\n与可用表面覆盖率", accent=GREEN, fill=GREEN_LIGHT)
     add_footer(slide, "K=1是一个照明状态的一次曝光；四分析器不是四照明状态，法向改善仍需独立尺度评价。")
     slide.notes_slide.notes_text_frame.text = (
         "拟执行设计，非已完成受控照明精度结果。L0环境光被动偏振；L1受控非偏振入射；L2同源几何受控偏振入射。\n"
         "L1/L2固定光谱、光源位置/方向、到达物体辐射预算、曝光和观测次数；标定偏振片透过率及实际入射Stokes，记录环境光、有效强度、饱和与低信号。\n"
         "K=1是一个照明状态的一次捕获；四分析器属于同帧观测。多状态扩展记录真实K、总采集和推理成本。\n"
         "DeepSfP先验的非偏振入射与反射假设须在L2审计，修改先验/训练/多状态融合明确标为适配。\n"
+        "表3-9的五组对照仍待执行。每个灯态下用NC与PC区分中性输入和真实测量，用PC与PA比较学习门控与物理门控，IC与IA检查强度回退。\n"
         f"10°是研究目标，当前仍差{current_mae - 10:.6f}°；在新对象身份分组、灯参数和checkpoint规则冻结后的独立test判断。实物三维精度需独立扫描与真实尺度验证。"
     )
 
@@ -880,7 +873,7 @@ def slide_shared(prs: Presentation, layout, crops: Crops) -> None:
     slide = new_slide(prs, layout)
     add_header(
         slide,
-        11,
+        13,
         "结果②",
         "同一结构能接入三任务，但不能据此宣称共享成功",
         "恢复PSNR有小幅上升，几何、清晰保真和执行成本却共同否定“整体更优”。",
@@ -906,10 +899,10 @@ def slide_physics(prs: Presentation, layout, crops: Crops) -> None:
     slide = new_slide(prs, layout)
     add_header(
         slide,
-        12,
-        "结果③",
-        "物理残差显著下降，但最终任务质量反而下降",
-        "物理规则可执行、可微和可审计；当前附加损失的最终质量Gate没有通过。",
+        13,
+        "损失消融",
+        "测量残差下降，法向误差却增加了 6.330°",
+        "历史仿真中，测量拟合与几何精度变化方向相反。跨灯态法向约束还需单独检验。",
     )
     add_box(slide, 0.55, 1.72, 7.7, 2.94, fill=WHITE, line=LINE)
     add_picture_contain(slide, IMAGE_DIR / "physics_quality.png", 0.7, 1.84, 7.4, 2.7)
@@ -926,7 +919,7 @@ def slide_physics(prs: Presentation, layout, crops: Crops) -> None:
         4.92,
         3.7,
         1.73,
-        "最终质量 Gate",
+        "法向 MAE / 散射 PSNR",
         "+6.330° / −0.428 dB",
         "两任务均0 / 3 seed改善\n残差 ≠ 最终质量",
         accent=RED,
@@ -965,66 +958,109 @@ def slide_diagnostics(prs: Presentation, layout, crops: Crops) -> None:
     add_footer(slide, "来源：报告表4-9、4-10、4-14；三图均为限定条件下的合成诊断。")
 
 
-def slide_hardware(prs: Presentation, layout, crops: Crops) -> None:
+def slide_field_screen(prs: Presentation, layout, crops: Crops) -> None:
+    summary = json.loads((SPEOS / "v7_mode_a_l0_matrix_engineering_summary_v1.json").read_text(encoding="utf-8"))
+    screen = summary["field_and_occlusion_screen"]
+    poses = screen["pose_results"]
+    if len(poses) != 8 or summary["case_coverage"]["numerical_pass_case_count"] != 80:
+        raise ValueError("Unexpected v7 field screen coverage")
     slide = new_slide(prs, layout)
-    add_header(
-        slide,
-        10,
-        "成熟度",
-        "当前完成的是软件与概念装配，不是已验收成像系统",
-        "接口、历史软件证据、选型和CAD可审计；实机、完整光学场景与正式迁移仍未闭环。",
+    add_header(slide, 6, '视场仿真', '① 转动样件：哪些角度能拍全台阶？',
+               '固定相机和环灯，转台每次转 45°。TT00 至 TT07 是同一台转台的八个角度。')
+    add_picture_contain(slide, IMAGE_DIR/'v7_field_comparison.png', 0.49, 1.62, 12.35, 4.16)
+    add_status_card(slide, 0.55, 5.86, 5.93, 1.02, '哑光球体 Ø80 mm｜8 / 8 达标',
+                    '球体绕中心转动，投影轮廓基本不变。', accent=BLUE, fill=BLUE_LIGHT)
+    add_status_card(slide, 6.7, 5.86, 6.08, 1.02, '哑光台阶 90 × 50 × 40 mm｜2 / 8 达标',
+                    '仅 135° 和 315° 四边均留足 5% 余量。', accent=GREEN, fill=GREEN_LIGHT)
+    add_footer(slide, '表4-3｜按针孔模型重绘台阶投影。橙框为5%余量线，负值表示超出画面；未画夹具和遮挡。')
+    slide.notes_slide.notes_text_frame.text = (
+        "要比较L1和L2，先确认两次测量能看到同一片表面。仿真代号L0指工程初筛，与照明L0环境光无关。\n"
+        "16例视场初筛均为20%哑光塑料、固定环灯。球体全过，台阶仅TT03和TT07通过。TT01另有约24.58%的投影遮挡，图中仅画名义投影。\n"
+        "另64例比较两种目标、八个角度、哑光塑料与光滑N-BK7玻璃、环灯与双斜灯。按555 nm、每灯态1 W归一化。以上两组都没有扫描光源偏振轴。"
     )
-    add_box(slide, 0.55, 1.72, 7.9, 2.48, fill=WHITE, line=LINE)
-    add_picture_contain(slide, IMAGE_DIR / "hardware_cad.png", 0.67, 1.82, 7.66, 2.25)
-    add_box(slide, 0.75, 3.65, 3.18, 0.38, fill=PURPLE_LIGHT, line=None)
-    add_text(slide, 0.83, 3.68, 3.02, 0.3, "CAD概念图｜非实物照片", size=18, bold=True, color=PURPLE, align=PP_ALIGN.CENTER)
 
-    add_box(slide, 8.72, 1.72, 4.06, 4.96, fill=PANEL, line=LINE)
-    add_text(slide, 8.95, 1.86, 3.6, 0.35, "已完成 / 可审计", size=20, bold=True, color=GREEN)
-    add_text(slide, 8.95, 2.23, 3.6, 1.15, "104 / 105项CPU测试通过\n1项CUDA测试跳过\nCAD / STEP与接口状态可追溯", size=18, color=INK, valign=MSO_ANCHOR.TOP)
-    add_rule(slide, 8.95, 3.48, 3.6, 0.02, LINE)
-    add_text(slide, 8.95, 3.66, 3.6, 0.35, "未闭环 / 未通过", size=20, bold=True, color=RED)
-    add_text(slide, 8.95, 4.05, 3.6, 2.25, "48项CAD重叠仍待清理\n23 mm镜头的G0 / G3未通过\n整机≤0.05°尚未带载验收\n3个完整Speos场景均not_run", size=18, color=INK, valign=MSO_ANCHOR.TOP)
 
-    hardware = IMAGE_DIR / "hardware_selection.png"
-    thumbs = [
-        ("相机｜2448×2048", (0.0, 0.04, 0.49, 0.43), "hardware-camera"),
-        ("环灯｜强度基线", (0.51, 0.04, 1.0, 0.43), "hardware-light"),
-        ("转台｜0.01°目录值", (0.2, 0.49, 0.8, 1.0), "hardware-stage"),
-    ]
-    for index, (label, box, key) in enumerate(thumbs):
-        x = 0.55 + index * 2.64
-        add_box(slide, x, 4.45, 2.38, 2.23, fill=WHITE, line=LINE)
-        crop = crops.crop(hardware, box, key)
-        add_picture_contain(slide, crop, x + 0.08, 4.54, 2.22, 1.52)
-        add_text(slide, x + 0.12, 6.08, 2.14, 0.46, label, size=18, bold=True, color=INK, align=PP_ALIGN.CENTER, margin=0.01)
-    add_footer(slide, "边界：硬件图均为CAD/视频渲染；本轮未运行SolidWorks、完整Speos或实机验收。")
+def slide_speos_matrix(prs: Presentation, layout) -> None:
+    audit = json.loads((SPEOS / "v7_tt03_camera_polarization_matrix_validation_v1.json").read_text(encoding="utf-8"))
+    q = audit["quantitative_validation"]
+    if audit["status"] != "passed" or audit["failures"] or not all(q["acceptance_gates"].values()):
+        raise ValueError("TT03 independent validation failed")
+    dolp = q["source_summed_integrated_linear_dolp"]
+    slide = new_slide(prs, layout)
+    add_header(slide, 5, '光学仿真', 'Speos：两灯交换偏振轴后，检偏响应改变',
+               '玻璃球固定在 TT03（转台 135°），两盏斜灯位置不变。对比第 2 行与第 4 行。')
+    add_picture_contain(slide, IMAGE_DIR/'v7_glass_comparison.png', 0.5,1.68,8.98,5.16)
+    add_status_card(slide,9.62,1.84,3.18,1.48,'看行：灯 A 与灯 B',
+                    '两灯的位置不换，\n只交换偏振轴角度。',accent=BLUE,fill=BLUE_LIGHT)
+    add_status_card(slide,9.62,3.48,3.18,1.48,'看列：相机检偏角',
+                    '同一组照明下，\n分别求四个方向。',accent=PURPLE,fill=PURPLE_LIGHT)
+    add_metric_card(slide,9.62,5.12,3.18,1.55,'第2行与第4行',
+                    f'{dolp[1]:.1%} → {dolp[3]:.1%}','整球积分线偏振度',accent=GREEN,fill=GREEN_LIGHT,value_size=22)
+    add_footer(slide, '报告图4-3｜各方向独立求解，含无检偏参考共20次。下一步用单灯分别考察三个变量。')
+    slide.notes_slide.notes_text_frame.text = (
+        "TT03是135°样件姿态。500 nm下固定光滑N-BK7玻璃球与灯位，按光源编号读每一行。对比第二行与第四行，交换两灯偏振角后，90°通道明显变亮。\n"
+        "每行含NONE及四检偏状态。规范0°、45°、90°、135°依次映射DA090、DA045、DA000、DA135。NONE移除相机检偏器，不能充当非偏振入射L1。\n"
+        "图积分与原生通量最大相对差2.06×10⁻¹⁵。前三组只作诊断；第四组强通道最大差0.1959%，弱DA090差4.9204%，积分DoLP差0.0002323，物理性违规比例差0.0068206。\n"
+        "积分重复性不能保证逐像素可靠。通道未覆盖微阵列、串扰、QE/CFA、噪声、MTF和去马赛克。仿真几何标签用于核对投影；法向收益仍需独立扫描和新对象验证。"
+    )
+
+
+def slide_illumination_evidence(prs, layout):
+    data = measurements()['diagnostics']
+    step = data['step']
+    slide = new_slide(prs, layout)
+    add_header(slide, 6, '单灯对照', '光功率改变亮度，灯位改变高光和阴影',
+               '正顶视单灯模型：每两列只改变一个因素。相机、样件与曝光固定，未使用环形偏振光。')
+    add_picture_contain(slide, IMAGE_DIR/'dofp_power_direction.png', 0.58, 1.6, 9.0, 5.22)
+    for i, (head, body, ink, fill) in enumerate([
+        ('功率 0.5 → 2 倍',
+         f"台阶亮度中位数\n{step['half']['roi_median_intensity_dn']:.1f} → {step['double']['roi_median_intensity_dn']:.1f} DN", BLUE, BLUE_LIGHT),
+        ('方位 0° → 90°', '球面方形高光\n从右侧移到上方', GREEN, GREEN_LIGHT),
+        ('倾角 30° → 60°',
+         f"台阶亮度中位数\n{step['tilt30']['roi_median_intensity_dn']:.1f} → {step['tilt60']['roi_median_intensity_dn']:.1f} DN", PURPLE, PURPLE_LIGHT),
+    ]):
+        add_status_card(slide, 9.68, 1.83 + i*1.64, 3.1, 1.48, head, body, accent=ink, fill=fill)
+    add_footer(slide, '报告图3-3｜Mitsuba 单色 DoFP 模拟。倾角从竖直方向量起；功率组在交错采样前线性缩放。')
+
+    slide = new_slide(prs, layout)
+    add_header(slide, 7, '方向差异', '平均亮度几乎相同，两个检偏通道却明暗互换',
+               '只把光源偏振轴从 45° 转到 135°。比较同一位置的四方向均值和两路检偏强度。')
+    add_picture_contain(slide, IMAGE_DIR/'dofp_axis_swap.png', 0.55, 1.67, 9.08, 5.05)
+    a,b = (data['sphere'][key]['patch_mean_and_analyzer_dn'] for key in ('pol45','pol135'))
+    add_status_card(slide, 9.75, 1.82, 3.06, 1.46, '球面高光｜均值',
+                    f'{a[0]:.1f} → {b[0]:.1f} DN\n相差约 {abs(a[0]-b[0])/a[0]:.1%}', accent=BLUE, fill=BLUE_LIGHT)
+    add_status_card(slide, 9.75, 3.46, 3.06, 1.46, '45° 检偏通道',
+                    f'{a[2]:.1f} → {b[2]:.1f} DN\n由亮变暗', accent=PURPLE, fill=PURPLE_LIGHT)
+    add_status_card(slide, 9.75, 5.10, 3.06, 1.46, '135° 检偏通道',
+                    f'{a[4]:.1f} → {b[4]:.1f} DN\n由暗变亮', accent=GREEN, fill=GREEN_LIGHT)
+    add_footer(slide, '报告图3-4、表3-4｜Mitsuba 局部示例。若只保留平均强度，就会丢掉方向差的正负信息。')
 
 
 def slide_plan(prs: Presentation, layout) -> None:
     slide = new_slide(prs, layout)
     add_header(
         slide,
-        13,
+        14,
         "研究规划",
-        "从紧凑软件起点走向受控采集与真实几何",
-        "先补统一外部基线，再完成装置、标定与L0/L1/L2；有限恢复扩展后置。",
+        "先固定实验方案，再用新物体评价重建质量",
+        "法向平均角误差约10°是研究目标。实机还需验证表面精度、有效覆盖率和持续帧率。",
     )
     add_box(slide, 0.55, 1.72, 8.35, 3.65, fill=WHITE, line=LINE)
-    add_picture_contain(slide, IMAGE_DIR / "gantt.png", 0.72, 1.85, 8.0, 3.37)
+    add_picture_contain(slide, IMAGE_DIR / "geometry_schedule.png", 0.72, 1.85, 8.0, 3.37)
 
     plan_rows = [
-        (1.72, "M0—4", "统一外部对比；标定与L0/L1/L2 pilot", BLUE, BLUE_LIGHT),
-        (2.95, "M4—10", "独立test与照明归因；真实尺度几何", PURPLE, PURPLE_LIGHT),
-        (4.18, "M10—14", "主线成立后：有限恢复与冻结读取", GREEN, GREEN_LIGHT),
-        (5.41, "M14—18", "投稿、学位论文与答辩准备", ORANGE, ORANGE_LIGHT),
+        (1.72, "M0—4", "视场复筛、逐灯标定\n同视角配对试采", BLUE, BLUE_LIGHT),
+        (2.95, "M4—9", "确定照明与模型\n固定训练和评价方案", GREEN, GREEN_LIGHT),
+        (4.18, "M9—14", "独立物体测试\n扫描剖面与时延评价", PURPLE, PURPLE_LIGHT),
+        (5.41, "M14—18", "关键结果复核\n投稿与答辩准备", ORANGE, ORANGE_LIGHT),
     ]
     for y, label, text, accent, fill in plan_rows:
         add_status_card(slide, 9.17, y, 3.61, 1.15, label, text, accent=accent, fill=fill)
 
     add_box(slide, 0.55, 5.63, 8.35, 1.1, fill=PURPLE_LIGHT, line=None)
-    add_text(slide, 0.82, 5.8, 1.12, 0.7, "阶段\nGate", size=19, bold=True, color=PURPLE, margin=0)
-    add_text(slide, 1.92, 5.72, 6.72, 0.76, "先通过装置/标定与真实几何质量门槛；负结果保留并用于收缩后续范围。", size=20, bold=True, color=PURPLE_DARK, valign=MSO_ANCHOR.TOP)
+    add_text(slide, 0.82, 5.8, 1.12, 0.7, "最终\n交付", size=19, bold=True, color=PURPLE, margin=0)
+    add_text(slide, 1.92, 5.72, 6.72, 0.76, "可标定照明装置、单帧轻量融合模型\n与独立参考下的三维形貌评价流程", size=20, bold=True, color=PURPLE_DARK, valign=MSO_ANCHOR.TOP)
+    slide.notes_slide.notes_text_frame.text = "先解决六个阶梯姿态的视场问题，并补齐DeepSfP和DSINE统一对照。逐灯标定、转台带载和RAW验收后再确定试采规模。独立test和扫描参考支持几何主线后，再做有限恢复与冻结迁移。"
     add_footer(slide, "计划窗口：M0=2026.12，M18=2028.6；时间表是拟执行窗口，不是成果承诺。")
 
 
@@ -1040,12 +1076,121 @@ def slide_thanks(prs: Presentation, layout) -> None:
     add_text(slide, 2.28, 5.7, 8.77, 0.3, "答辩人：姜睿｜指导教师：周倩 教授", size=18, color=CYAN, align=PP_ALIGN.CENTER)
 
 
+def illustrated_slide(prs, layout, section, title, takeaway, figure, cards, footer):
+    slide = new_slide(prs, layout)
+    add_header(slide, len(prs.slides), section, title, takeaway)
+    add_picture_contain(slide, IMAGE_DIR / figure, 0.58, 1.66, 12.17, 3.48)
+    accents = ((BLUE, BLUE_LIGHT), (GREEN, GREEN_LIGHT), (PURPLE, PURPLE_LIGHT))
+    for index, ((label, detail), (color, fill)) in enumerate(zip(cards, accents, strict=True)):
+        add_status_card(slide, 0.55 + index * 4.15, 5.27, 3.92, 1.49,
+                        label, detail, accent=color, fill=fill)
+    add_footer(slide, footer)
+
+
+def slide_related_work(prs, layout):
+    slide = new_slide(prs, layout)
+    add_header(slide, 3, '研究路线', '从获取偏振信息到恢复可见表面',
+               '固定视角改变照明，高光和偏振响应随之变化，而同一表面点的真实法向保持不变。')
+    rows = [
+        ('照明设计', 'Ma 等｜球面梯度照明', '借助多种照明图案分离反射分量',
+         '调节功率、方向与偏振轴，\n选择适于单曝光的灯态。', BLUE, BLUE_LIGHT),
+        ('先验融合', 'DINOv3-SfP / PPFT', '预训练分支；PPFT另用深度图',
+         '保留三通道视觉输入，\n用轻量分支补充局部朝向。', GREEN, GREEN_LIGHT),
+        ('物理引导', 'DeepSfP / 法向积分', '反射模型提供候选，积分恢复表面',
+         '跨灯态约束对应点法向，\n用独立剖面检验重建高度。', PURPLE, PURPLE_LIGHT),
+    ]
+    for x, label in [(0.72, '研究方向'), (3.05, '已有方法与输入条件'), (8.15, '本课题的研究方案')]:
+        add_panel_title(slide, x, 1.81, 4.38, label)
+    for i, (label, method, detail, question, accent, fill) in enumerate(rows):
+        y = 2.35 + 1.48 * i
+        add_box(slide, 0.55, y, 12.23, 1.31, fill=fill, line=None)
+        add_text(slide, 0.72, y+0.34, 2.0, 0.61, label, size=22, color=accent, bold=True)
+        add_text(slide, 3.05, y+0.12, 4.96, 0.46, method, size=20, color=accent, bold=True)
+        add_text(slide, 3.05, y+0.61, 4.96, 0.48, detail, size=18)
+        add_text(slide, 8.15, y+0.11, 4.5, 1.08, question, size=19)
+    add_footer(slide, '报告第二章｜偏振梯度照明[28]、DINOv3-SfP[24]、PPFT[38]、DeepSfP[14]、法向积分[52–55]。')
+
+
+def slide_paired_geometry(prs, layout):
+    slide = new_slide(prs, layout)
+    add_header(slide, 12, '物理引导', '训练时改变照明，重建时只拍一帧',
+               '历史实验中，测量残差下降而法向误差上升。新方案将分别检验光强拟合和几何一致性。')
+    add_picture_contain(slide, IMAGE_DIR / 'paired_normal_training.png', 0.55, 1.82, 8.12, 3.04)
+    add_status_card(slide, 8.88, 1.8, 3.9, 1.42, '历史仿真｜测量残差',
+                    '中间偏振量的拟合误差\n95.284 → 10.940', accent=BLUE, fill=BLUE_LIGHT)
+    add_status_card(slide, 8.88, 3.38, 3.9, 1.48, '同一实验｜法向误差',
+                    '20.623° → 26.953°\n平均角误差增加 6.330°', accent=RED, fill=RED_LIGHT)
+    for index, (label, detail, color, fill) in enumerate([
+        ('① 同帧光强', '由 Stokes 分量重算\n四个检偏方向的光强', BLUE, BLUE_LIGHT),
+        ('② 跨灯态法向', '仅约束可靠对应点\n保留独立法向监督', GREEN, GREEN_LIGHT),
+        ('③ 表面几何', '连续区域约束深度梯度\n台阶与遮挡处断开连接', PURPLE, PURPLE_LIGHT),
+    ]):
+        add_status_card(slide, 0.55 + index*4.15, 5.22, 3.92, 1.48,
+                        label, detail, accent=color, fill=fill)
+    add_footer(slide, '左图：报告图3-10，拟执行的配对训练。右侧：表4-15、4-16，历史实验未使用跨灯态监督。')
+
+
+def slide_step_test(prs, layout):
+    slide = new_slide(prs, layout)
+    add_header(slide, 13, '三维评价', '法向相近的两个平面，高度差仍可能估错',
+               '合成台阶：固定50 mm高度、5°法向噪声与三个无噪声锚点，单独比较积分方法。')
+    add_panel_title(slide, 0.6, 1.84, 7.6, '估计高度（mm）｜竖线为真实高度 50 mm')
+    x0, unit = 3.55, 0.056
+    for i, (name, value) in enumerate([('透视最小二乘',54.12), ('已知边界加权',56.92),
+                                        ('中心射线控制',52.14), ('BiNI',65.72)]):
+        y = 2.54 + i * 0.8
+        color = GREEN if i == 2 else BLUE
+        add_text(slide, 0.65, y, 2.8, 0.48, name, size=19, bold=True)
+        add_rule(slide, x0, y+0.09, unit*value, 0.3, color)
+        add_text(slide, 7.38, y, 1.23, 0.48, f'{value:.2f}', size=20, color=color, bold=True)
+    add_rule(slide, x0+50*unit, 2.32, 0.035, 3.2, RED)
+    add_status_card(slide, 8.83, 1.83, 3.95, 1.71, '局部误差下降',
+                    '加入已知边界后，边缘RMSE\n10.05 → 9.52 mm', accent=BLUE, fill=BLUE_LIGHT)
+    add_status_card(slide, 8.83, 3.75, 3.95, 1.71, '高度偏差反而增大',
+                    '台阶高度绝对误差\n4.12 → 6.92 mm', accent=RED, fill=RED_LIGHT)
+    add_box(slide, 0.55, 5.83, 12.23, 0.82, fill=PURPLE_LIGHT, line=None)
+    add_text(slide, 0.73, 5.89, 11.87, 0.68, '实机验证：球面测法向，平面测漂移，台阶测高度与断层保持。',
+             size=21, bold=True, color=PURPLE_DARK, align=PP_ALIGN.CENTER)
+    add_footer(slide, '报告表4-18｜合成积分控制。无真实尺度锚的连通区域只报告相对形状。')
+
+
+def attach_talk(prs):
+    talks = [
+        '我的研究关注百毫米级物体的单目形貌恢复。今天主要回答三个问题：如何布光，怎样把偏振信息送进轻量网络，以及怎样检验重建出来的形状是否可靠。',
+        '抓透明杯时，即使识别出杯口，深度相机也可能返回杯后的桌面。左图说明典型操作对象的尺度，右图来自另一项RGB-D研究ClearGrasp。修正深度后，平行夹爪的成功率从12%提高到72%，吸盘从64%提高到86%。这些数据说明了几何信息的实际价值。',
+        '线激光和双目能提供尺度，但高反、透明表面容易缺线或误匹配。偏振梯度照明利用多种图案，PPFT还使用深度传感器。我们希望在单次曝光下补充几何信息。先用固定模型比较灯态，再用同一帧比较偏振融合方法，最后在相同训练预算下检验物理约束。',
+        '先从机械总装确定相机和灯的位置。蓝色组件是相机和标准环灯，绿色台面带动样件旋转。视场筛选是为了避免边缘被裁掉。真正比较照明条件时，锁住转台，让同一个表面点落在同一像素附近。',
+        'Speos双斜灯实验中，第二行灯A为45度、灯B为135度，第四行正好交换。积分线偏振度由6.1%变为97.0%。这说明每盏灯的位置与偏振轴需要一起记录。为了分清各因素的影响，下面换到单光源、正顶视的独立模拟。',
+        'Mitsuba单灯预览用低反射四级台阶、实心亚克力球和直立空玻璃杯。先看每一行最左两格，仅增加光功率会提高亮度。中间两格改变方位，高光位置移动。右边两格改变相对竖直方向的倾角，台阶阴影明显变化。这里没有使用环形偏振光，也没有做实机噪声标定。',
+        '现在固定功率和入射方向，只旋转光源偏振片。看第二行：球面高光的平均强度几乎一样，两个方向的亮暗却交换。台阶和杯沿也有同样的趋势。改变灯态并没有改变物体形状，因此要同时保留偏振响应和灯态条件。这里验证了观测差异，重建增益还需要独立参考。',
+        '上一页是单色模拟。实机拟从同一帧彩色DoFP数据逐色带恢复强度，形成三通道RGB，沿用预训练主干的归一化。另一路编码有符号的q、u和可信度。灯位、功率与偏振轴单独输入。分别比较仅RGB、RGB加灯态和再加同帧偏振观测，并用表3-11的中性分支控制新增容量。实际照明对照需在同一灯位匹配光谱、物面功率和曝光。',
+        '先看输入表示。网络结构和训练步数相同，改用有符号的归一化分量后，三组种子的误差都下降了。追加固定有效标记并未继续改善，因此可信度如何进入模型仍需对照。',
+        '接下来换一个问题：在主干已经使用偏振输入的条件下，局部修正还能否获益？与同容量RGB细化相比，不门控Q/U细化改善约0.084度。这个差值与上一页的2.706度来自不同对照，不能相加。',
+        '这页可以直接比较的是完整参数量。三组误差来自不同数据集和汇总方式。统一精度和时延要在同一批对象、同一有效区域和同一设备上重测。',
+        '右侧是已完成的历史仿真。测量残差明显下降，法向误差却增加了6.330度。为此，下一步固定相机和样件，只改变光源偏振轴。每帧通过同一个网络，独立估计Stokes分量并重算四个检偏方向的光强。允许反射偏振状态变化，只约束可靠对应点的法向一致。保留独立扫描监督，避免两次预测得到同一个错误答案。推理时只需当前帧。',
+        '台阶的两个平面可以有相同的法向，却处在不同高度。加入边界权重后，局部边缘误差下降，台阶高度反而更不准。我要同时检查剖面、点到面误差和覆盖率，并用标准件测量扫描本身的误差。',
+        'M9前固定照明配置、模型和评价规则，再开放独立测试。系统性能从曝光开始计时，到输出完整表面为止。只有精度、有效覆盖率和速度共同达到要求，才能讨论连续作业。',
+        '归纳起来，本课题用可控照明提供额外观测，用轻量分支提取几何信息，并用独立参考检验物理约束的价值。感谢各位老师。',
+    ]
+    for slide, talk in zip(prs.slides, talks, strict=True):
+        frame = slide.notes_slide.notes_text_frame
+        detail = frame.text.strip()
+        frame.text = talk + ('\n\n补充说明：\n' + detail if detail else '')
+
+
 def validate_deck(prs: Presentation) -> list[str]:
     errors: list[str] = []
-    if len(prs.slides) != 15:
-        errors.append(f"expected 15 slides, found {len(prs.slides)}")
+    if len(prs.slides) != SLIDE_COUNT:
+        errors.append(f"expected {SLIDE_COUNT} slides, found {len(prs.slides)}")
 
     for slide_index, slide in enumerate(prs.slides, start=1):
+        if not slide.has_notes_slide or not slide.notes_slide.notes_text_frame.text.strip():
+            errors.append(f"slide {slide_index}: missing speaker notes")
+        if 1 < slide_index < SLIDE_COUNT and not any(
+            shape.has_text_frame and shape.text == f"{slide_index:02d} / {SLIDE_COUNT}"
+            for shape in slide.shapes
+        ):
+            errors.append(f"slide {slide_index}: page number does not match deck order")
         for shape in slide.shapes:
             if shape.left < 0 or shape.top < 0 or shape.left + shape.width > prs.slide_width or shape.top + shape.height > prs.slide_height:
                 errors.append(f"slide {slide_index}: shape outside slide: {shape.name}")
@@ -1077,34 +1222,21 @@ def build(template: Path, output: Path) -> None:
     if not template.exists():
         raise FileNotFoundError(f"Template not found: {template}")
     required = [
-        "hardware_cad.png",
-        "literature_2026.png",
-        "measurement.png",
-        "network.png",
+        "background_scale_grasp.png",
+        "dofp_rgb_bridge.png",
+        "dofp_power_direction.png",
+        "dofp_axis_swap.png",
+        "paired_normal_training.png",
+        "v7_glass_comparison.png",
+        "v7_upright.png",
+        "v7_upright.mp4",
         "repr_metrics.png",
-        "robustness.png",
-        "k1_primary.png",
-        "physics_quality.png",
-        "hardware_selection.png",
-        "gantt.png",
-        "phoenix_polarized_product.jpg",
-        "tspot4_product.jpg",
+        "geometry_schedule.png",
         "repr_qualitative.png",
-        "k1_normals.png",
-        "k1_dehaze.png",
-        "k1_underwater.png",
-        "physics_dehaze.png",
     ]
     missing = [name for name in required if not (IMAGE_DIR / name).exists()]
     if missing:
         raise FileNotFoundError(f"Missing slide assets: {', '.join(missing)}")
-    video_required = [
-        "polycamera_concept_v7_mode_a_component_walkthrough.mp4",
-        "polycamera_concept_v7_mode_a_component_walkthrough.poster.png",
-    ]
-    missing_video = [name for name in video_required if not (VIDEO_DIR / name).exists()]
-    if missing_video:
-        raise FileNotFoundError(f"Missing video assets: {', '.join(missing_video)}")
 
     prs = Presentation(str(template))
     remove_all_slides(prs)
@@ -1122,20 +1254,32 @@ def build(template: Path, output: Path) -> None:
     crops = Crops()
     try:
         slide_cover(prs, layout, crops)
-        slide_motivation(prs, layout, crops)
-        slide_literature(prs, layout, crops)
-        slide_architecture(prs, layout)
+        illustrated_slide(prs, layout, '选题背景', '抓取透明杯，识别轮廓之后还需要什么？',
+            '夹爪需要杯壁的位置，吸盘还需要接触面的朝向。透过杯壁测到的背景深度会误导抓取。',
+            'background_scale_grasp.png', [
+                ('工作范围', '约350 mm工作距离\n120 mm级目标为设计起点'),
+                ('希望恢复', '局部法向、台阶高度\n与相机可见的表面'),
+                ('应用约束', '有限安装空间\n运动中尽量减少曝光次数')],
+            '左：YCB物体集[1]。右：ClearGrasp的RGB-D实验[2]，两图来自不同研究。')
+        slide_related_work(prs, layout)
         slide_device(prs, layout, crops)
-        slide_method(prs, layout)
-        slide_physics_intro(prs, layout)
+        slide_speos_matrix(prs, layout)
+        slide_illumination_evidence(prs, layout)
+        illustrated_slide(prs, layout, '融合方案', '保留 RGB 预训练主干，另一路接收方向差异',
+            '拟从同一帧提取外观和偏振特征。用灯态解释响应变化，再检验偏振能否改善表面形貌。',
+            'dofp_rgb_bridge.png', [
+                ('对照 1｜RGB', '逐色带恢复强度\n保留轮廓和形状先验'),
+                ('对照 2｜RGB ＋ 灯态', '加入功率、方向和轴角\n测量已知照明条件的作用'),
+                ('对照 3｜再加偏振', '补充同帧 q、u 与可信度\n核对法向和深度误差')],
+            '报告图3-7、表3-11｜拟先用MiT-B0筛选，再在DINO候选主干上复核。')
         slide_representation(prs, layout, crops)
         slide_normal(prs, layout, evidence)
         slide_external_normal(prs, layout, evidence)
-        slide_lighting_levels(prs, layout, evidence)
-        slide_shared(prs, layout, crops)
-        slide_physics(prs, layout, crops)
+        slide_paired_geometry(prs, layout)
+        slide_step_test(prs, layout)
         slide_plan(prs, layout)
         slide_thanks(prs, layout)
+        attach_talk(prs)
 
         errors = validate_deck(prs)
         if errors:
@@ -1152,7 +1296,7 @@ def build(template: Path, output: Path) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build the 15-slide v3 opening-report presentation.")
+    parser = argparse.ArgumentParser(description=f"Build the {SLIDE_COUNT}-slide v3 opening-report presentation.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     return parser.parse_args()

@@ -1,0 +1,810 @@
+{
+  "protocol": {
+    "protocol": "controlled_dofp_geometry_pilot_v1",
+    "scope": "Exploratory single-frame first-interface surface reconstruction on three synthetic shape families. No generalization to real objects or new families is implied.",
+    "split_seed": 260120,
+    "split_per_family": {
+      "fit": 12,
+      "dev": 2,
+      "test": 4,
+      "demo": 1
+    },
+    "light_positions": {
+      "right": [
+        0,
+        45
+      ],
+      "upper": [
+        90,
+        45
+      ],
+      "steep": [
+        0,
+        30
+      ],
+      "grazing": [
+        0,
+        60
+      ]
+    },
+    "source_axes": {
+      "U": null,
+      "P45": 45,
+      "P135": 135
+    },
+    "power": [
+      0.5,
+      1,
+      2
+    ],
+    "spp": 128,
+    "sensor_wh": [
+      192,
+      160
+    ],
+    "output_wh": [
+      96,
+      80
+    ],
+    "training_seeds": [
+      601,
+      602,
+      603
+    ],
+    "steps": 500,
+    "batch_pairs": 8,
+    "lr": 0.002,
+    "backbone": "nvidia/mit-b0",
+    "revision": "80983a413c30d36a39c20203974ae7807835e2b4",
+    "sha256": "4af8348c2a802bf76115d34797ff5ce1d9f110bb8593c22d9b66d8bd7fa227fc",
+    "arms": [
+      "RGB",
+      "RGB_L",
+      "J_L",
+      "raw_L",
+      "qu_blind",
+      "qu_L",
+      "qu_add",
+      "qu_stack",
+      "qu_nohead",
+      "qu_phys",
+      "qu_pair",
+      "qu_full",
+      "qu_shuffle",
+      "qu_noprior"
+    ],
+    "group_arms": [
+      "RGB_L",
+      "qu_blind",
+      "qu_L"
+    ],
+    "group_protocol": "Separate static K=4 control, each of four directions once, one exposure per direction at fixed power. Ordinary or alternating 45/135 (both orders). Same total input frames per update, fewer targets per update. Mean-pool the conditioned features before decoding.",
+    "loss": {
+      "height": 5,
+      "mask": 0.35,
+      "normal": 0.8,
+      "edge": 0.15,
+      "measurement": 0.1,
+      "tangent": 0.05,
+      "pair": 0.25
+    },
+    "primary_comparison": "RGB_L vs qu_L on identical objects and light states. J_L vs qu_L isolates added directions on CPFA. qu_blind and qu_shuffle test lamp information. qu_full is a fixed secondary model, not selected on test scores.",
+    "primary": "Object-macro height MAE in mm on a common first-interface mask. All states of each geometry kept together. Fixed last checkpoint. Secondary normal MAE, step/rim error, silhouette IoU.",
+    "display": "Fixed seed 601, base view, P45 and U, unit power. The original 3 objects are demo only and kept out of the 12 test objects.",
+    "no_inputs": [
+      "object_id",
+      "mask",
+      "depth",
+      "normals",
+      "family",
+      "CAD",
+      "second_frame_at_inference"
+    ]
+  },
+  "platform": "6.18.58.1-microsoft-standard-WSL2",
+  "torch": "2.10.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "prior_parameters": 3319392,
+  "input_sha256": "e20001d63c1c441655d859f03504e67de0a9c27315ef65afad18f32ea468bcc9",
+  "splits": {
+    "fit": [
+      "fit_step_00",
+      "fit_step_01",
+      "fit_step_02",
+      "fit_step_03",
+      "fit_step_04",
+      "fit_step_05",
+      "fit_step_06",
+      "fit_step_07",
+      "fit_step_08",
+      "fit_step_09",
+      "fit_step_10",
+      "fit_step_11",
+      "fit_sphere_00",
+      "fit_sphere_01",
+      "fit_sphere_02",
+      "fit_sphere_03",
+      "fit_sphere_04",
+      "fit_sphere_05",
+      "fit_sphere_06",
+      "fit_sphere_07",
+      "fit_sphere_08",
+      "fit_sphere_09",
+      "fit_sphere_10",
+      "fit_sphere_11",
+      "fit_cup_00",
+      "fit_cup_01",
+      "fit_cup_02",
+      "fit_cup_03",
+      "fit_cup_04",
+      "fit_cup_05",
+      "fit_cup_06",
+      "fit_cup_07",
+      "fit_cup_08",
+      "fit_cup_09",
+      "fit_cup_10",
+      "fit_cup_11"
+    ],
+    "dev": [
+      "dev_step_00",
+      "dev_step_01",
+      "dev_sphere_00",
+      "dev_sphere_01",
+      "dev_cup_00",
+      "dev_cup_01"
+    ],
+    "test": [
+      "test_step_00",
+      "test_step_01",
+      "test_step_02",
+      "test_step_03",
+      "test_sphere_00",
+      "test_sphere_01",
+      "test_sphere_02",
+      "test_sphere_03",
+      "test_cup_00",
+      "test_cup_01",
+      "test_cup_02",
+      "test_cup_03"
+    ],
+    "demo": [
+      "demo_step_00",
+      "demo_sphere_00",
+      "demo_cup_00"
+    ]
+  },
+  "lights": [
+    [
+      0,
+      45,
+      null,
+      0.5
+    ],
+    [
+      0,
+      45,
+      null,
+      1
+    ],
+    [
+      0,
+      45,
+      null,
+      2
+    ],
+    [
+      0,
+      45,
+      45,
+      0.5
+    ],
+    [
+      0,
+      45,
+      45,
+      1
+    ],
+    [
+      0,
+      45,
+      45,
+      2
+    ],
+    [
+      0,
+      45,
+      135,
+      0.5
+    ],
+    [
+      0,
+      45,
+      135,
+      1
+    ],
+    [
+      0,
+      45,
+      135,
+      2
+    ],
+    [
+      90,
+      45,
+      null,
+      0.5
+    ],
+    [
+      90,
+      45,
+      null,
+      1
+    ],
+    [
+      90,
+      45,
+      null,
+      2
+    ],
+    [
+      90,
+      45,
+      45,
+      0.5
+    ],
+    [
+      90,
+      45,
+      45,
+      1
+    ],
+    [
+      90,
+      45,
+      45,
+      2
+    ],
+    [
+      90,
+      45,
+      135,
+      0.5
+    ],
+    [
+      90,
+      45,
+      135,
+      1
+    ],
+    [
+      90,
+      45,
+      135,
+      2
+    ],
+    [
+      0,
+      30,
+      null,
+      0.5
+    ],
+    [
+      0,
+      30,
+      null,
+      1
+    ],
+    [
+      0,
+      30,
+      null,
+      2
+    ],
+    [
+      0,
+      30,
+      45,
+      0.5
+    ],
+    [
+      0,
+      30,
+      45,
+      1
+    ],
+    [
+      0,
+      30,
+      45,
+      2
+    ],
+    [
+      0,
+      30,
+      135,
+      0.5
+    ],
+    [
+      0,
+      30,
+      135,
+      1
+    ],
+    [
+      0,
+      30,
+      135,
+      2
+    ],
+    [
+      0,
+      60,
+      null,
+      0.5
+    ],
+    [
+      0,
+      60,
+      null,
+      1
+    ],
+    [
+      0,
+      60,
+      null,
+      2
+    ],
+    [
+      0,
+      60,
+      45,
+      0.5
+    ],
+    [
+      0,
+      60,
+      45,
+      1
+    ],
+    [
+      0,
+      60,
+      45,
+      2
+    ],
+    [
+      0,
+      60,
+      135,
+      0.5
+    ],
+    [
+      0,
+      60,
+      135,
+      1
+    ],
+    [
+      0,
+      60,
+      135,
+      2
+    ]
+  ],
+  "metrics": [
+    "height_mae_mm",
+    "edge_height_mae_mm",
+    "normal_mae_deg",
+    "iou"
+  ],
+  "records": [
+    {
+      "seed": 601,
+      "arm": "RGB",
+      "trainable": 206255,
+      "weights_sha256": "d9303c2255bd6518bcf3ebd8957826fbdab6d1a5698f247bdcc957a8eefa4e54",
+      "scores_sha256": "704e2c196955b695be6531690c4f2038b7f9d2bf6d7da14885d7c6df1e0e095c",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "RGB_L",
+      "trainable": 206255,
+      "weights_sha256": "2ed0c89314f4ae04f0afcdc8277c1d3bb82632da17c5d0c145e69335f9a55ace",
+      "scores_sha256": "c9aa16c5bc1a4c230b8a3fd8227456744f10ea8707ad004f94cb0e0078f3e2c9",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "J_L",
+      "trainable": 206255,
+      "weights_sha256": "087c264dd5942e76a058d2d091a7ddbd4725d1013078212ff58015a81cc5dfa3",
+      "scores_sha256": "6c6bd6b332eb6773574088d2bbe6dd1cd9bcc82e2c2493562a50e8f320d924e3",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "raw_L",
+      "trainable": 206255,
+      "weights_sha256": "7fb85a67e08ffb5b3d15f68bee302322a2f664e02d4aa635d2406d9d30a9a46c",
+      "scores_sha256": "8d3862c5e94121ef31d684d5373719817b52d648c40086f68086fcf763e3bc91",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_blind",
+      "trainable": 206255,
+      "weights_sha256": "e8b111e9fe56656e45afa1f0947801f81a1503dd6c7b81d7c00daad9e88a7283",
+      "scores_sha256": "5a870e6a578ed139c39b4545e9d6d7bcab649dc7ca144c21d08121bcbc0974d0",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_L",
+      "trainable": 206255,
+      "weights_sha256": "fa1843065e0afa105778fd27e5fa5773e172b73803af78eba83a6d4a9ddeaf34",
+      "scores_sha256": "c64e5b61236284e091940bd92738387554d5ba3b9328b8788b167571479a0157",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_add",
+      "trainable": 206255,
+      "weights_sha256": "2f6cfa80841356445f2ddf4148d3672b43cd80e560e251ba44180f33a8b14df3",
+      "scores_sha256": "71a6af4da01a7165cc6c909156730099d9d5fc0b6ed37040abdb7bce5227be2a",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_stack",
+      "trainable": 213043,
+      "weights_sha256": "138acaf38a39ad426730960202cc013ec0aa07572125c6c8194d775c040a43fa",
+      "scores_sha256": "f5f62e30f4ea6b53aaaec6548e2d287460dc6c2ff1f2c8de029b3d8b2fc35587",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_nohead",
+      "trainable": 206255,
+      "weights_sha256": "0996d2493e62e20489500dee1a2385653611a2910d4dc1aa1a6f222b99ff7425",
+      "scores_sha256": "f680c7364b2bbfac5d63a071a90856dcd9a1d0342950ec59ebf0ecfc8c929686",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_phys",
+      "trainable": 206255,
+      "weights_sha256": "5d80896db39678b065a5384c98b735a409427c42a758319d48e3c1e8f26c416a",
+      "scores_sha256": "648463c8a579a6c145cd43fc74d0a10360fef862c9e4033fcdb58aeddd2909af",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_pair",
+      "trainable": 206255,
+      "weights_sha256": "9dfbd5a81eef4fbcaf35de57889b6622b05973202d9757f03274f14df5cb87e7",
+      "scores_sha256": "d7c3d3cf7204bb03fcab0038c0faa21b2a9ff228fe872427f5c31ac459a9fd8e",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_full",
+      "trainable": 206255,
+      "weights_sha256": "df7e7578d2bf313f2d2bd0fd126c3d334b4ca8fcd4b22ba344caab30516ea2bc",
+      "scores_sha256": "79c0788d97dbf7c5c75b1972d415c2fd82cfb35531d788aac6f73789629d80ba",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_shuffle",
+      "trainable": 206255,
+      "weights_sha256": "928d000c3d3e1b668aa4dfc3b4b517392828bc51327ee6b962874f5bce75b96c",
+      "scores_sha256": "78825c2d1a0bf34cbe793dd9f6f7f793eae10f3abe154f2400a4fa98f10855bb",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "qu_noprior",
+      "trainable": 206255,
+      "weights_sha256": "e25de6d275b1b0575bfcabaf43a7ee7a23a083939b3893e4b18b35423f0a6a6f",
+      "scores_sha256": "7fa884c970b995cc1b3aba257e6af052f8ae01ea310ee89d21be9690e78cead5",
+      "schedule_sha256": "60747a41a30aaf37b0350a523bc6107fe3dd1d8548e7609a0a2f0a878cbbb232"
+    },
+    {
+      "seed": 601,
+      "arm": "K4_RGB_L",
+      "trainable": 206255,
+      "weights_sha256": "4f2163860912e804634af4c64f2c6995f8f47f1777561481e015c51208d1a9d9",
+      "scores_sha256": "29f721668b27457760d89e660bca7ba309642dd10f769d8bd26a52732b732366",
+      "schedule_sha256": "1945d8fc587fe243d5472cd40c3119e69d8e2d97bddaf45bb4a037325626eef5"
+    },
+    {
+      "seed": 601,
+      "arm": "K4_qu_blind",
+      "trainable": 206255,
+      "weights_sha256": "563b2b1d83e6d3a74c6a29627c83ff9d3cf4bc41848bf38d688c7e30d38a4c6a",
+      "scores_sha256": "84393034bf670c793f3d9285eddfc02855e9b908ef5c9145986e6ada12370b41",
+      "schedule_sha256": "1945d8fc587fe243d5472cd40c3119e69d8e2d97bddaf45bb4a037325626eef5"
+    },
+    {
+      "seed": 601,
+      "arm": "K4_qu_L",
+      "trainable": 206255,
+      "weights_sha256": "d5593a9d89677bed5e85d420296b2a9845ab4f62382ad6dcac2e9673ad6db9ce",
+      "scores_sha256": "ecd08a755439ca8dc4843a0930731c3a4fbe3390530fc4d79de9acba04869d82",
+      "schedule_sha256": "1945d8fc587fe243d5472cd40c3119e69d8e2d97bddaf45bb4a037325626eef5"
+    },
+    {
+      "seed": 602,
+      "arm": "RGB",
+      "trainable": 206255,
+      "weights_sha256": "cf56ce371b5f8dcde708e6325ac260e417a58fb306b13c16355370a1e1f1c7da",
+      "scores_sha256": "c11a204e537e5ffc640fa4ae18170f63802104e32a94ddd37a8db70bd713e948",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "RGB_L",
+      "trainable": 206255,
+      "weights_sha256": "ec71e0585b4d734187626c2beb19936df0b047a2dba69bbbcb9e6916525b0661",
+      "scores_sha256": "29ac3a35571e87b9ba08c4a283c8c9c9fcc4ac27b1221afc586e4e3964ad2ad2",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "J_L",
+      "trainable": 206255,
+      "weights_sha256": "ce14ad79f6d497b983b2f6c046795416b5c18a7823188cf42e2a03cbced84acb",
+      "scores_sha256": "f8417c68ce453df68d2b47082720768798cce00b51577619babe8d17f9cf5ce4",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "raw_L",
+      "trainable": 206255,
+      "weights_sha256": "5316ca8c198ac0b1fd206d7cb8f83e8323452ea1df4257530f44062081178b5c",
+      "scores_sha256": "cc632b5ccb5780bd04903171ee328739ca9bd6b3280f01bd8ae7b8a5ec82cf3e",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_blind",
+      "trainable": 206255,
+      "weights_sha256": "1ccb165f7cfae55fb1ad2235054e8fd01c2ef38f1b075260537753814464a634",
+      "scores_sha256": "8207400e4f4531ab992a23673beea23d5a0e1f20c38ed4796c6a391527014c0f",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_L",
+      "trainable": 206255,
+      "weights_sha256": "6eaadea1e0f920975895a8922a521c6c91758144f1f92182100b40a0608372a7",
+      "scores_sha256": "10db1e7fc0319464133121c7d50dfac582a9246fff90a7c49a5fe9849e448d73",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_add",
+      "trainable": 206255,
+      "weights_sha256": "9f70314522b069f87dfa04640433dbaafa2d81839576e123b1462b42c53f1e73",
+      "scores_sha256": "cc33a6075a48e46d2f0a8b7caab1f6ad8f57c8b24efaede31a6d0915fd0f660d",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_stack",
+      "trainable": 213043,
+      "weights_sha256": "107d1c6090db35e376469c9d18f970b8a7851d2838ae437b54a4f134e5beeffb",
+      "scores_sha256": "aee28dcb7c269e04e4d9558aeb113fcdb44938dece8164199cd1f867126b417a",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_nohead",
+      "trainable": 206255,
+      "weights_sha256": "337ef0710eb32cf0c98fa820c8dde210996c03cf4c8e5742357c0441626d02da",
+      "scores_sha256": "d9d4c7705aa7e9eeb28ecdb3662fbf26cdd286b5ac8f0443c8632953b374120f",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_phys",
+      "trainable": 206255,
+      "weights_sha256": "1d4594458a15e5bc0d048d25696c450805cdab8e64037f19576aac58d3588570",
+      "scores_sha256": "4cdaaec7e027f6276a78d022761e5bed749f252021e34a2b835384f7505c52f5",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_pair",
+      "trainable": 206255,
+      "weights_sha256": "3cefa33c82beea1aa6b0485356af6258afdc978d20ead1b6e35b72fa4279c701",
+      "scores_sha256": "79a8efda32609de952662e6e4aca9df5e0de0571d6e26f26dd2396810e344709",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_full",
+      "trainable": 206255,
+      "weights_sha256": "8e134dcffcb28e7cd4cd9eb6feee768b04ea2d9b82173b51236968c3c72bf871",
+      "scores_sha256": "90fa38399474a662b08a03620eb81292f665625577011b308beb42490f714455",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_shuffle",
+      "trainable": 206255,
+      "weights_sha256": "377f68eedbd60bc340e6ffc767476f1f04938ee8568057e3e39c9bf6eaf07da4",
+      "scores_sha256": "441dfa7df762bf75f7907363cd02add48283dd472dc89be24d5a7e343cf7f2dd",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "qu_noprior",
+      "trainable": 206255,
+      "weights_sha256": "b95896554a743d8ebf9827533a853020d37097d256631d7ab380d078ce9ccc1d",
+      "scores_sha256": "69d77c12440061e8e6933ae8d9fc2b56a8c1629b45a183772baedcdd923c6329",
+      "schedule_sha256": "8d60147b9cf712d152c69aae4d67d3b68100496bc44dae2e287b14b99425aabd"
+    },
+    {
+      "seed": 602,
+      "arm": "K4_RGB_L",
+      "trainable": 206255,
+      "weights_sha256": "097c13faf4e16d70d48d2e609b3aae74c7b9c7652a9ea86a2c9da5bcedd7d56d",
+      "scores_sha256": "be37a85d40faf707e620e71c3e4823f8b8676724c5cdb675851583a46c94626d",
+      "schedule_sha256": "5c43d13958257a04cd5d9bfcb7dc69966a77b199dad8aa498183cfda101c6b41"
+    },
+    {
+      "seed": 602,
+      "arm": "K4_qu_blind",
+      "trainable": 206255,
+      "weights_sha256": "3461e97592b5e2a7bf247df535457f767d8118346750f86514391b4e9a797401",
+      "scores_sha256": "7796cf0a0b3607dbb48be3e6dbbc8126fed9fc5fb0bd97ab38d0737ca8dbae2b",
+      "schedule_sha256": "5c43d13958257a04cd5d9bfcb7dc69966a77b199dad8aa498183cfda101c6b41"
+    },
+    {
+      "seed": 602,
+      "arm": "K4_qu_L",
+      "trainable": 206255,
+      "weights_sha256": "8a0c7dccf41dfb46d0da7fcf7e2dab0011f18fb820bc0772d013248c8641badf",
+      "scores_sha256": "a768f571ef5500e93dbce3f6f175e9d74d862a2aee6c7a2452399a828bdd303a",
+      "schedule_sha256": "5c43d13958257a04cd5d9bfcb7dc69966a77b199dad8aa498183cfda101c6b41"
+    },
+    {
+      "seed": 603,
+      "arm": "RGB",
+      "trainable": 206255,
+      "weights_sha256": "0b546045fd058addeb0e9f5018f39c6c9ecc94333ca044cf9fd70b7edf9bf4a2",
+      "scores_sha256": "1c4a6f081d900061f941c4cacd569b58a2d56de39638f9db70994a8211075cb0",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "RGB_L",
+      "trainable": 206255,
+      "weights_sha256": "5c9012a2e09a9d417dfdb743f1a5ddb4db2658bb7fae241595edf8a22b91a3eb",
+      "scores_sha256": "4f69722180bce00797ff70775bc13985a460ee1fd0c7e4c999be303140ced5ff",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "J_L",
+      "trainable": 206255,
+      "weights_sha256": "c7d949068b30adc7a890f669f58eb4b8b20edaa278e2bfcb0d45b4ad651f4a18",
+      "scores_sha256": "b2b3d1ca62bd60e0867c4d5dde0ed55592872d8d007e2a10f837b1a844fabbca",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "raw_L",
+      "trainable": 206255,
+      "weights_sha256": "4d1715dbcd0dc274dbd67ba1feb4c8a410e26fbc1d157229aedcb8a633121490",
+      "scores_sha256": "c617ed035682a2502414c64b641397db8f89d57aa5e493b1604c6ef6cb663f23",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_blind",
+      "trainable": 206255,
+      "weights_sha256": "55663a5cc2957b71a8cb8d132c23a80890d912fa8b406016bdc4296e81b49745",
+      "scores_sha256": "509a48f110fea2e9b00c86a72e5a662735fe5008e579ba1efece3f6ae713de5f",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_L",
+      "trainable": 206255,
+      "weights_sha256": "9d56fc7da4cfed9aa154195fc32dc13bb91477d4595dae7c4420ec62c9176785",
+      "scores_sha256": "0c2ed05a54459762ba9b5329057cc567a5383f622627411c99b16804a071412e",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_add",
+      "trainable": 206255,
+      "weights_sha256": "88e2df01add72e113981248ecf696d0bf20db15b5c39f186f8555ddbd09c4f92",
+      "scores_sha256": "763bc1e909261d10ec79330f15c79bbf72980cf9e5b6b6e2581f9bc11e0c94ae",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_stack",
+      "trainable": 213043,
+      "weights_sha256": "9bca6b7a24046fec8852642fdb8b4ed1d1c631dab235f2febc8470face491959",
+      "scores_sha256": "2340081cf736591e5e795bdd63acaa0f464e0b128578778bd819328daee91d8f",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_nohead",
+      "trainable": 206255,
+      "weights_sha256": "d5b287f03df6f4719a1308a3a3a633a0e1b9ac913e229e82bb5c37694d695815",
+      "scores_sha256": "632a50bcc102100b42cd9f444c640e1e1f20d348f747c7de667c766be8d51b27",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_phys",
+      "trainable": 206255,
+      "weights_sha256": "7bf32f1f2deff42e9160aad05b84ce9eb7656ae088020c21a5274710f958ce78",
+      "scores_sha256": "db0263f4d7596dbcde01a557fd815360de1064dc56efee4b8aa221eddccac78b",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_pair",
+      "trainable": 206255,
+      "weights_sha256": "6ea219228be4bf824aa7af694c31b266a4e67745f07d49b1ce014760be5d7e01",
+      "scores_sha256": "641c4de7639215cf230e11bf120f27719926f4308988fd7a8c7cbf1c792eb809",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_full",
+      "trainable": 206255,
+      "weights_sha256": "0fe11980f2845eef7d8cfc4b689e08deeabb3677c69afb9d92e4ee047c2d4167",
+      "scores_sha256": "eb0b6aa7c42dd14f6d1c9f1e8e8a6caf22895cd4ef15e7b6621c35d7e2cfe802",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_shuffle",
+      "trainable": 206255,
+      "weights_sha256": "9217412a2af24c70431e688fedb43a11168d2ad9196873b100c4080a896e5ee4",
+      "scores_sha256": "98dac4684b6d5af023fe2033f7a5838b840a11551574029453df037c43ac8bf4",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "qu_noprior",
+      "trainable": 206255,
+      "weights_sha256": "4fa9606cf0046157edb75308c4ea0ba8a9329cc8a83c18aa568a3858e4d514c1",
+      "scores_sha256": "bd3b1e03ad7ca9cb3427d3a9fa1dfd95662c1d64054c7b8841f361c542629f33",
+      "schedule_sha256": "e368f7dccfb02b71e44cd57a2acbc5610d8df316597b27ca9eb3d127ced4d7ce"
+    },
+    {
+      "seed": 603,
+      "arm": "K4_RGB_L",
+      "trainable": 206255,
+      "weights_sha256": "686849bafb55b803fd35df2537b82ec3ef33cec6e4269e0e231a4db265a51570",
+      "scores_sha256": "37deec96ed9ab15f173a8423354438c22a5b6228e4c33c841d79b0fb51eac5a4",
+      "schedule_sha256": "67ae467c163879d8480a079064e877a3a3f04c7e1da91c658f3d519af690fb37"
+    },
+    {
+      "seed": 603,
+      "arm": "K4_qu_blind",
+      "trainable": 206255,
+      "weights_sha256": "36176c1974cdda7f1c84d3dda570ef9abe80e48e2897fd3eb25e732d25e79c2a",
+      "scores_sha256": "0fa2e6ba1fc340d67b7ba602d9e0db6363af084f6b07e448c14a6490589deb7b",
+      "schedule_sha256": "67ae467c163879d8480a079064e877a3a3f04c7e1da91c658f3d519af690fb37"
+    },
+    {
+      "seed": 603,
+      "arm": "K4_qu_L",
+      "trainable": 206255,
+      "weights_sha256": "1af03834f89255b307ba3d99770bc8c6b47f36dffc6b683345979c48f5992f5c",
+      "scores_sha256": "6a187095920c88070f39d505a68f45e200e71e7c205e2e717d4f49457906df41",
+      "schedule_sha256": "67ae467c163879d8480a079064e877a3a3f04c7e1da91c658f3d519af690fb37"
+    }
+  ]
+}

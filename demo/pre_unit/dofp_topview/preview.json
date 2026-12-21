@@ -1,0 +1,465 @@
+{
+  "renderer": "3.9.1",
+  "variant": "cuda_ad_mono_polarized",
+  "spp": 512,
+  "seeds": [
+    7100,
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110,
+    7111,
+    7112,
+    7113,
+    7114,
+    7115,
+    7116,
+    7117,
+    7118,
+    7119,
+    7120,
+    7121,
+    7122,
+    7123,
+    7124,
+    7125,
+    7126,
+    7127,
+    7128,
+    7129,
+    7130,
+    7131
+  ],
+  "size": [
+    612,
+    512
+  ],
+  "turntable_deg": {
+    "base": 0,
+    "half": 0,
+    "double": 0,
+    "az90": 0,
+    "tilt30": 0,
+    "tilt60": 0,
+    "neutral": 0,
+    "pol45": 0,
+    "pol90": 0,
+    "pol135": 0,
+    "tt90": 90
+  },
+  "reused_fields": {
+    "half": "base × 0.5",
+    "double": "base × 2",
+    "tt90 for sphere and cup": "base by axial symmetry"
+  },
+  "axes": [
+    "azimuth_deg",
+    "tilt_from_vertical_deg",
+    "linear_axis_deg_from_s",
+    "power_ratio"
+  ],
+  "conditions": {
+    "base": [
+      0,
+      45,
+      0,
+      1
+    ],
+    "half": [
+      0,
+      45,
+      0,
+      0.5
+    ],
+    "double": [
+      0,
+      45,
+      0,
+      2
+    ],
+    "az90": [
+      90,
+      45,
+      0,
+      1
+    ],
+    "tilt30": [
+      0,
+      30,
+      0,
+      1
+    ],
+    "tilt60": [
+      0,
+      60,
+      0,
+      1
+    ],
+    "neutral": [
+      0,
+      45,
+      null,
+      1
+    ],
+    "pol45": [
+      0,
+      45,
+      45,
+      1
+    ],
+    "pol90": [
+      0,
+      45,
+      90,
+      1
+    ],
+    "pol135": [
+      0,
+      45,
+      135,
+      1
+    ],
+    "tt90": [
+      0,
+      45,
+      0,
+      1
+    ]
+  },
+  "relative_full_scale": 0.16,
+  "bit_depth": 12,
+  "gaussian_sigma_px": 0.85,
+  "angle_order": [
+    0,
+    45,
+    90,
+    135
+  ],
+  "sampling": "polrep.color_dofp generic 4x4, equal monochrome bands, tent",
+  "roi": "step tread interiors / sphere interior / cup rim band; per reference_roi()",
+  "model": {
+    "step": "90 × 50 × 40 mm，四级等高，漫反射分量 5%，另含粗糙表面反射",
+    "sphere": "直径 80 mm，透明 PMMA，折射率 1.49，光滑球面",
+    "cup": "直立、杯口朝上，外径 76 mm，高 80 mm，壁厚 3 mm，底厚 5 mm，折射率 1.52"
+  },
+  "diagnostics": {
+    "step": {
+      "base_S0_half_split_L1_over_mean": 0.011313439346849918,
+      "neutral_vs_half_orthogonal_sum_L1_over_mean": 1.857217648648657e-05,
+      "base": {
+        "roi_valid_fraction": 0.8250717154331613,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 20.07813911889542
+      },
+      "half": {
+        "roi_valid_fraction": 0.7200516351118761,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 10.017173471952884,
+        "common_pixels": 25101,
+        "median_dqu": 0.011175051562504871,
+        "matched_brightness_pixels": 0,
+        "matched_median_dqu": null
+      },
+      "double": {
+        "roi_valid_fraction": 0.8666666666666667,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 40.05731074481075,
+        "common_pixels": 28762,
+        "median_dqu": 0.005316784074053544,
+        "matched_brightness_pixels": 0,
+        "matched_median_dqu": null
+      },
+      "az90": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 25.03362960568843
+      },
+      "tilt30": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 30.500148734707558
+      },
+      "tilt60": {
+        "roi_valid_fraction": 0.46551921973608723,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 5.029627759223348
+      },
+      "neutral": {
+        "roi_valid_fraction": 0.820338496844521,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 19.693394248725134,
+        "common_pixels": 28597,
+        "median_dqu": 0.11065372752811083,
+        "matched_brightness_pixels": 28597,
+        "matched_median_dqu": 0.11065372752811083
+      },
+      "pol45": {
+        "roi_valid_fraction": 0.8199942627653471,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 19.69455129273932,
+        "patch_mean_and_analyzer_dn": [
+          35.15750998896709,
+          34.117150448783484,
+          40.90427699408347,
+          36.1626865870755,
+          29.445925925925913
+        ],
+        "common_pixels": 28585,
+        "median_dqu": 0.15711424085456746,
+        "matched_brightness_pixels": 28585,
+        "matched_median_dqu": 0.15711424085456746
+      },
+      "pol90": {
+        "roi_valid_fraction": 0.8190763052208835,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 19.318200848715556,
+        "common_pixels": 28553,
+        "median_dqu": 0.2232964288772033,
+        "matched_brightness_pixels": 19927,
+        "matched_median_dqu": 0.19529332577459474
+      },
+      "pol135": {
+        "roi_valid_fraction": 0.8195926563396443,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 19.70006977149834,
+        "patch_mean_and_analyzer_dn": [
+          35.166585338622625,
+          34.120655870325336,
+          29.45645502645501,
+          36.18455004442422,
+          40.90468041328593
+        ],
+        "common_pixels": 28571,
+        "median_dqu": 0.1576944361397789,
+        "matched_brightness_pixels": 28565,
+        "matched_median_dqu": 0.15768302029931533
+      },
+      "tt90": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 25.03934783315035
+      }
+    },
+    "sphere": {
+      "base_S0_half_split_L1_over_mean": 0.13652309775352478,
+      "neutral_vs_half_orthogonal_sum_L1_over_mean": 0.0007272178772836924,
+      "base": {
+        "roi_valid_fraction": 0.24754869917636294,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.4451992549156416
+      },
+      "half": {
+        "roi_valid_fraction": 0.14622826513269707,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 0.5582719198790627,
+        "common_pixels": 13422,
+        "median_dqu": 0.004498237760444614,
+        "matched_brightness_pixels": 0,
+        "matched_median_dqu": null
+      },
+      "double": {
+        "roi_valid_fraction": 0.3041029328452521,
+        "roi_saturated_raw_fraction": 0.006645748899638297,
+        "roi_median_intensity_dn": 2.775503887452417,
+        "common_pixels": 19405,
+        "median_dqu": 0.006756039312734453,
+        "matched_brightness_pixels": 0,
+        "matched_median_dqu": null
+      },
+      "az90": {
+        "roi_valid_fraction": 0.24696038697869002,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.4638366671454905
+      },
+      "tilt30": {
+        "roi_valid_fraction": 0.5975399834401011,
+        "roi_saturated_raw_fraction": 5.4473351636379484e-05,
+        "roi_median_intensity_dn": 15.557333948536678
+      },
+      "tilt60": {
+        "roi_valid_fraction": 0.21624831132609929,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.4245081152118968
+      },
+      "neutral": {
+        "roi_valid_fraction": 0.24282041225432519,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.2200023492302903,
+        "common_pixels": 22276,
+        "median_dqu": 0.011258567169534394,
+        "matched_brightness_pixels": 14826,
+        "matched_median_dqu": 0.005118032742213289
+      },
+      "pol45": {
+        "roi_valid_fraction": 0.24351767115527084,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.219941010592271,
+        "patch_mean_and_analyzer_dn": [
+          511.65462566411776,
+          370.7620305751173,
+          1005.7493978955097,
+          648.5829314454812,
+          21.52414274036271
+        ],
+        "common_pixels": 22307,
+        "median_dqu": 0.011809922456686361,
+        "matched_brightness_pixels": 14944,
+        "matched_median_dqu": 0.005338431060239169
+      },
+      "pol90": {
+        "roi_valid_fraction": 0.23696997428857802,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.0005828934137757,
+        "common_pixels": 21721,
+        "median_dqu": 0.024932711856513048,
+        "matched_brightness_pixels": 13202,
+        "matched_median_dqu": 0.007941501769176814
+      },
+      "pol135": {
+        "roi_valid_fraction": 0.24287488560596157,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.2351265933723916,
+        "patch_mean_and_analyzer_dn": [
+          510.60451214398336,
+          371.15957945811846,
+          21.498802505443944,
+          648.3521504331567,
+          1001.4075161792142
+        ],
+        "common_pixels": 22253,
+        "median_dqu": 0.01308977148386439,
+        "matched_brightness_pixels": 14515,
+        "matched_median_dqu": 0.005412328063571131
+      },
+      "tt90": {
+        "roi_valid_fraction": 0.24754869917636294,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 1.4451992549156416
+      }
+    },
+    "cup": {
+      "base_S0_half_split_L1_over_mean": 0.2898843586444855,
+      "neutral_vs_half_orthogonal_sum_L1_over_mean": 0.003414869774132967,
+      "base": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 40.45812801616373
+      },
+      "half": {
+        "roi_valid_fraction": 0.9812269656019657,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 20.22308066388949,
+        "common_pixels": 25559,
+        "median_dqu": 0.003808487926839851,
+        "matched_brightness_pixels": 0,
+        "matched_median_dqu": null
+      },
+      "double": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 80.92567393410356,
+        "common_pixels": 26048,
+        "median_dqu": 0.0019749314995421924,
+        "matched_brightness_pixels": 0,
+        "matched_median_dqu": null
+      },
+      "az90": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 40.35365217668264
+      },
+      "tilt30": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 54.018372402379754
+      },
+      "tilt60": {
+        "roi_valid_fraction": 0.9584613022113022,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 28.39113781196239
+      },
+      "neutral": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 41.857691580905865,
+        "common_pixels": 26048,
+        "median_dqu": 0.016100989243218955,
+        "matched_brightness_pixels": 15023,
+        "matched_median_dqu": 0.009954330733911252
+      },
+      "pol45": {
+        "roi_valid_fraction": 0.9997312653562653,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 41.87760542251088,
+        "patch_mean_and_analyzer_dn": [
+          106.42538542393453,
+          116.26084189017487,
+          138.10629511419947,
+          139.36903186087474,
+          31.965372830489038
+        ],
+        "common_pixels": 26041,
+        "median_dqu": 0.02508425699635152,
+        "matched_brightness_pixels": 10813,
+        "matched_median_dqu": 0.016427466826683886
+      },
+      "pol90": {
+        "roi_valid_fraction": 0.9999616093366094,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 42.976208581723284,
+        "common_pixels": 26047,
+        "median_dqu": 0.027379147876933775,
+        "matched_brightness_pixels": 9265,
+        "matched_median_dqu": 0.015375221568790941
+      },
+      "pol135": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 41.61058923569428,
+        "patch_mean_and_analyzer_dn": [
+          106.21552318343203,
+          115.99778373689217,
+          31.410193177164018,
+          139.12920647559238,
+          138.32490934407951
+        ],
+        "common_pixels": 26048,
+        "median_dqu": 0.02472663621649822,
+        "matched_brightness_pixels": 11074,
+        "matched_median_dqu": 0.01701195009862911
+      },
+      "tt90": {
+        "roi_valid_fraction": 1.0,
+        "roi_saturated_raw_fraction": 0.0,
+        "roi_median_intensity_dn": 40.45812801616373
+      }
+    }
+  },
+  "patch_xy_halfwidth_name": {
+    "step": [
+      454,
+      256,
+      15,
+      "最高一级踏面"
+    ],
+    "sphere": [
+      381,
+      256,
+      8,
+      "右侧方形高光"
+    ],
+    "cup": [
+      486,
+      256,
+      4,
+      "右侧杯沿"
+    ]
+  },
+  "partial": "equal radiance incoherent mixture of neutral and base before the sensor"
+}

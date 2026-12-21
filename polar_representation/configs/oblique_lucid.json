@@ -1,0 +1,13 @@
+{
+  "protocol":"oblique_lucid_v1",
+  "native_wh":[2448,2048],"score_wh":[612,512],"scales":[[192,160],[1224,1024],[2448,2048]],
+  "camera":{"theta":45,"phi":45,"radius_mm":350,"centre":[0,0,40],"width_mm":180,"reference_width_mm":139.28},
+  "lamp":{"size_mm":120,"radius_mm":290,"positions":[[0,45],[90,45],[0,30],[0,60]],"axes":[null,45,135],"gain":[0.5,1,2]},
+  "spp":64,"render_seed":2400000,"psf_sigma":0.85,
+  "seeds":[601,602,603],"batch":4,"steps":500,"lr":0.002,
+  "single":["RGB","RGB_L","J_L","raw_L","qu_blind","qu_L","qu_add","qu_stack","qu_nohead","qu_phys","qu_pair","qu_full","qu_shuffle","qu_noprior"],
+  "multi":["RGB_L","qu_blind","qu_L"],
+  "scaling":["rgb","rgb_grad","intensity","polar","null"],
+  "ablations":["neutral","attn_off","optical","tangent","phase","physics_only","attn_physics","qu_shuffled","bayer_J","bayer_qu","bayer_native_qu","oracle_outline"],
+  "scores":"Equal objects, three seeds and paired within families; normal MAE and height MAE on all first visible interfaces including missed pixels. Each object one split across lamps. No best-of-test selection."
+}

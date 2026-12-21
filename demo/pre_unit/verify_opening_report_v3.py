@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -28,8 +29,9 @@ TEMP = Path(os.environ.get("POLYCAMERA_REPORT_TEMP", tempfile.gettempdir())).exp
 OFFLINE = Path(os.environ.get("POLYCAMERA_OFFLINE_ROOT", "/mnt/ssd/polycamera_offline")).expanduser().resolve()
 ARCHIVED_OFFLINE = PurePosixPath("/mnt/ssd/polycamera_offline")
 INPUT_REVISION = "1aa6895e861a30096cfb92c9b04bd4a8c5171279"
+V3_SOURCE_REVISION = "49b8acd63ca71353389f33c47749d18659704e0a"
 HISTORICAL_REVISION = "ee664daf088ec3efd173bc2a40661e63f96d3aa5"
-STEM = "开题报告_v3_完整版"
+STEM = "开题报告_v3_对照实验版"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 WP = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
@@ -61,9 +63,23 @@ def git_blob(name: str, revision: str) -> bytes:
     relative = PurePosixPath(name)
     if relative.is_absolute() or ".." in relative.parts:
         raise ValueError(f"Invalid historical evidence path: {name}")
-    inside(ROOT.joinpath(*relative.parts))
+    if name not in {"demo/pre_unit/" + item for item in ARCHIVED_INPUTS}:
+        inside(ROOT.joinpath(*relative.parts))
     return subprocess.run(["git", "show", f"{revision}:{relative.as_posix()}"],
                           cwd=ROOT, check=True, capture_output=True, timeout=120).stdout
+
+
+ARCHIVED_INPUTS = {"开题报告_v3.docx", "opening_report_v3_chapter1.md", "opening_report_v3_body.md",
+                   "紧凑偏振三维开题报告-v2.md", "紧凑偏振三维开题报告-v2.docx", "紧凑偏振三维开题报告-v2.pdf"}
+
+
+def report_input(name: str) -> bytes:
+    # The literature branch removed redundant editions after publishing the full v3.
+    path = REPORT / name
+    if name in ARCHIVED_INPUTS and not path.exists():
+        return git_blob("demo/pre_unit/" + name, V3_SOURCE_REVISION)
+    data = inside(path, REPORT).read_bytes()
+    return data.replace(b"\r\n", b"\n") if path.suffix in TEXT_HASH_SUFFIXES else data
 
 
 def checkpoint_location(recorded: str) -> Path:
@@ -147,7 +163,7 @@ def captions(text: str, prefix: str) -> list[tuple[int, int]]:
 
 
 def snapshot_inputs(manifest: dict) -> dict:
-    current = {name: digest(REPORT / name) for name in INPUTS}
+    current = {name: sha256(report_input(name)).hexdigest() for name in INPUTS}
     revision = manifest.get("protected_input_revision", INPUT_REVISION)
     expected = {name: sha256(git_blob("demo/pre_unit/" + name, revision)).hexdigest() for name in INPUTS}
     assert current == expected, "An original input changed after the pre-integration commit"
@@ -158,7 +174,7 @@ def snapshot_inputs(manifest: dict) -> dict:
 
 def first_chapter_check(markdown: str, manifest: dict) -> dict:
     record = manifest["first_chapter"]
-    source = inside(REPORT / record["source"], REPORT).read_text(encoding="utf-8")
+    source = report_input(record["source"]).decode("utf-8")
     original = source.split("# 选题背景、意义\n", 1)[1]
     actual = markdown.split("# 选题背景、意义\n", 1)[1].split("# 国内外研究动态综述\n", 1)[0]
 
@@ -166,7 +182,22 @@ def first_chapter_check(markdown: str, manifest: dict) -> dict:
         text = re.sub(r"\[[\d,\s-]+\]", "", text)
         return compact(text)
 
-    assert prose(actual) == prose(original), "The assembled first chapter differs from its editable source"
+    if "background_revision" in manifest:
+        background, actual = actual.split("## 选题及意义\n", 1)
+        original = original.split("## 选题及意义\n", 1)[1]
+        assert sha256(background.lstrip().encode()).hexdigest() == manifest["background_revision"]["background_sha256"]
+        if "significance_sha256" in record:
+            assert sha256(actual.strip().encode()).hexdigest() == record["significance_sha256"]
+            directions = re.findall(r"^\*\*（[一二三]）(.+?)。\*\*", actual, re.M)
+            assert directions == record["research_directions"]
+            return {
+                "source": STEM + ".md",
+                "background_preserved": True,
+                "significance_verified": True,
+                "research_direction_order": directions,
+            }
+        assert actual.strip() == original.strip(), "The significance section changed during the background revision"
+    assert prose(actual) == prose(original), "The preserved chapter text differs from its editable source"
     mapping = {int(old): new for old, new in manifest["reference_mapping_old_to_new"].items()}
     source_citations = re.findall(r"\[([\d,\s-]+)\]", original)
     actual_citations = re.findall(r"\[([\d,\s-]+)\]", actual)
@@ -189,8 +220,8 @@ def source_checks() -> tuple[dict, list[str], dict]:
     inputs = snapshot_inputs(manifest)
     markdown = inside(REPORT / (STEM + ".md")).read_text(encoding="utf-8")
     first = manifest["first_chapter"]
-    assert digest(REPORT / first["source"]) == first["source_sha256"]
-    assert digest(REPORT / first["archived_input"]) == first["archived_input_sha256"]
+    assert sha256(report_input(first["source"])).hexdigest() == first["source_sha256"]
+    assert sha256(report_input(first["archived_input"])).hexdigest() == first["archived_input_sha256"]
     assert digest(REPORT / (STEM + ".md")) == manifest["markdown_sha256"]
     headings = re.findall(r"^# (.+)$", markdown, re.M)
     assert headings == CHAPTERS + ["参考文献 {.unnumbered}"], headings
@@ -205,12 +236,19 @@ def source_checks() -> tuple[dict, list[str], dict]:
             if number not in first_seen:
                 first_seen.append(number)
     assert first_seen == list(references), first_seen
-    previous = inside(REPORT / "紧凑偏振三维开题报告-v2.md").read_text(encoding="utf-8")
+    previous = report_input("紧凑偏振三维开题报告-v2.md").decode("utf-8")
     old_entries = {int(number): entry for number, entry in re.findall(r"^\[(\d+)\]\s+(.+)$", previous, re.M)}
-    assert set(references.values()) == set(old_entries.values())
+    additions = {**manifest["background_revision"]["new_references"],
+                 **manifest["research_plan_revision"]["new_references"]}
+    assert set(references.values()) == set(old_entries.values()) | set(additions.values())
+    for number, entry in additions.items():
+        assert references[int(number)] == entry
     for old, new in manifest["reference_mapping_old_to_new"].items():
         assert references[new] == old_entries[int(old)]
     figure_numbers, table_numbers = captions(body, "图"), captions(body, "表")
+    for prefix, labels in (("图", figure_numbers), ("表", table_numbers)):
+        for chapter, number in re.findall(rf"{prefix}(\d+)-(\d+)", body):
+            assert (int(chapter), int(number)) in labels, f"Missing {prefix}{chapter}-{number}"
     images = re.findall(r"!\[[^\]]*\]\((images/opening_v3/[^)]+\.png)\)", body)
     assert len(images) == len(set(images)) == len(figure_numbers) == manifest["figure_count"]
     assert len(table_numbers) == manifest["table_count"]
@@ -229,7 +267,8 @@ def source_checks() -> tuple[dict, list[str], dict]:
         ("normal_evidence_sha256", ASSETS),
     ):
         for name, expected in manifest[field].items():
-            assert digest(parent / name) == expected, (field, name)
+            actual = sha256(report_input(name)).hexdigest() if parent == REPORT else digest(parent / name)
+            assert actual == expected, (field, name)
     revision = manifest["historical_implementation_revision"]
     assert revision == HISTORICAL_REVISION
     for family in manifest["verified_inference_implementation"].values():
@@ -333,8 +372,11 @@ def roman(number: int) -> str:
 
 
 def artifact_checks(source: dict, all_headings: list[str], manifest: dict, render: bool) -> dict:
-    docx, pdf = inside(REPORT / (STEM + ".docx")), inside(REPORT / (STEM + ".pdf"))
-    with ZipFile(docx) as archive, ZipFile(inside(REPORT / "开题报告_v3.docx")) as original:
+    stem = manifest.get("artifact_stem", STEM)
+    if stem not in (STEM, STEM + "_v7审阅"):
+        raise ValueError(f"Unexpected v3 artifact stem: {stem}")
+    docx, pdf = inside(REPORT / (stem + ".docx"), REPORT), inside(REPORT / (stem + ".pdf"), REPORT)
+    with ZipFile(docx) as archive, ZipFile(BytesIO(report_input("开题报告_v3.docx"))) as original:
         assert archive.testzip() is None
         for name in archive.namelist():
             if name.endswith((".xml", ".rels")):
@@ -416,8 +458,8 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
         assert "目录将在Word或LibreOffice中更新" not in word_text(document)
         assert "此处填写报告题目" not in word_text(document)
 
-    info = subprocess.run([find_pdf_tool("pdfinfo"), str(pdf)], check=True, capture_output=True, text=True).stdout
-    expected_pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
+    info = subprocess.run([find_pdf_tool("pdfinfo"), str(pdf)], check=True, capture_output=True).stdout
+    expected_pages = int(re.search(rb"^Pages:\s+(\d+)", info, re.M).group(1))
     output = TEMP / "pre_unit_v3_pdf.txt"
     subprocess.run([find_pdf_tool("pdftotext"), "-layout", str(pdf), str(output)], check=True)
     pages = output.read_text(encoding="utf-8").split("\f")
@@ -444,8 +486,9 @@ def artifact_checks(source: dict, all_headings: list[str], manifest: dict, rende
     for label, number in toc_entries:
         assert compact(label) in compact(pages[body_start + number - 1]), (label, number)
     pdf_body = "\n".join(pages[body_start:])
-    for value in ("19.431524", "5,089,819", "3.8713", "0.086516", "10,932,171", "72,564,759"):
-        assert value in compact(paragraphs) and value in compact(pdf_body), ("Normal result missing from an export", value)
+    for value in ("19.431524", "5,089,819", "3.8713", "0.086516", "10,932,171", "72,564,759",
+                  "TT03", "0.1959%", "4.9204%", "0.0068206", "98,016", "10/16"):
+        assert value in compact(word_text(body)) and value in compact(pdf_body), ("Result missing from an export", value)
     # PDF text extraction inserts spaces between CJK labels and Latin digits.
     # Match complete captions, including inline equation text, rather than
     # accidentally counting narrative references that start with a figure ID.

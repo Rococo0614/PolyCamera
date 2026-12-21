@@ -1,6 +1,56 @@
 # 开题报告构建与发布记录
 
-## 当前v3完整版（2026-12-17）
+## 当前对照实验版（2026-12-20）
+
+编辑 `开题报告_v3_对照实验版.md`。按 E1—E6 组织实验设计与实施结果。光学数据、WSL网络实验和离线展示的生成步骤见 `dofp_geometry/README.md`。以下命令在仓库根目录执行。
+
+```powershell
+$template = 'demo/pre_unit/硕士生选题报告样稿-202111修订(2025).docx'
+python demo/pre_unit/build_opening_report.py --markdown 'demo/pre_unit/开题报告_v3_对照实验版.md' --reference $template --preserve-cover $template --docx 'demo/pre_unit/开题报告_v3_对照实验版.docx' --pdf 'demo/pre_unit/开题报告_v3_对照实验版.pdf' --office-backend word
+python demo/pre_unit/verify_opening_report_v3.py --artifacts
+python demo/pre_unit/make_pilot_deck.py
+```
+
+`--artifacts` 核对当前发布快照。重新导出Word后须更新相关源文件哈希、移除过期的 `artifacts`，再以 `--artifacts --record` 登记新的二进制对。
+
+## 历史照明与融合版（2026-12-20）
+
+当前源文件为 `开题报告_v3_照明与融合版.md`。图3-2来自 `make_upright_views.py`。图3-3、图3-4和图3-7使用 `python demo/pre_unit/make_illumination_bridge.py` 生成，需要本地 `cache/dofp_topview/*_raw12.npz`，详见 `dofp_topview/README.md`。报告和PPT可直接使用现成图，不依赖本机GPU重跑。
+
+```powershell
+$template = 'demo/pre_unit/硕士生选题报告样稿-202111修订(2025).docx'
+python demo/pre_unit/build_opening_report.py --markdown 'demo/pre_unit/开题报告_v3_照明与融合版.md' --reference $template --preserve-cover $template --docx 'demo/pre_unit/开题报告_v3_照明与融合版.docx' --pdf 'demo/pre_unit/开题报告_v3_照明与融合版.pdf' --office-backend word
+python demo/pre_unit/verify_opening_report_v3.py --artifacts
+python demo/pre_unit/make_opening_presentation_v3.py
+```
+
+## 历史统稿审阅版（2026-12-19）
+
+源文件与两份输出均以 `开题报告_v3_统稿审阅版` 为文件名。图1-1使用 `python demo/pre_unit/make_background_figure.py` 重绘。图2-1、2-2、2-4、3-1、3-5和3-8使用 `python demo/pre_unit/make_research_figures.py` 生成（Pillow，默认微软雅黑，可用 `--font` 和 `--bold` 指定字体）。图5-1与 `开题汇报_15页.pptx` 第14页共用 `python demo/pre_unit/make_opening_schedule.py` 输出的进度图。清单 `integrated_review` 记录上一版源文件哈希。更新正文时同步更新清单中的源哈希，发布步骤见下。
+
+```powershell
+$template = 'demo/pre_unit/硕士生选题报告样稿-202111修订(2025).docx'
+python demo/pre_unit/build_opening_report.py --markdown 'demo/pre_unit/开题报告_v3_统稿审阅版.md' --reference $template --preserve-cover $template --docx 'demo/pre_unit/开题报告_v3_统稿审阅版.docx' --pdf 'demo/pre_unit/开题报告_v3_统稿审阅版.pdf' --office-backend word
+python demo/pre_unit/verify_opening_report_v3.py --artifacts
+python demo/pre_unit/make_opening_presentation_v3.py
+```
+
+## 历史 v3＋v7 合并审阅（2026-12-19）
+
+以 literature 分支的`开题报告_v3_完整版.md`为当前可编辑源。审阅文件加`_v7审阅`后缀，见`images/opening_v3/manifest.json`的`artifact_stem`。历史分章稿已在原分支清理，验收器从`49b8acd`读取缺失的归档输入。下方旧版分章重组命令仅供历史环境使用。
+
+在仓库根目录运行以下命令。现存样稿与原v3封面输入的Git blob均为`e3296137aeb4a813d07564df8becf2842753c269`，可直接用同一文件作为样式和封面输入。
+
+```powershell
+$template = 'demo/pre_unit/硕士生选题报告样稿-202111修订(2025).docx'
+python demo/pre_unit/build_opening_report.py --markdown 'demo/pre_unit/开题报告_v3_完整版.md' --reference $template --preserve-cover $template --docx 'demo/pre_unit/开题报告_v3_完整版_v7审阅.docx' --pdf 'demo/pre_unit/开题报告_v3_完整版_v7审阅.pdf' --office-backend word
+python demo/pre_unit/verify_opening_report_v3.py --artifacts
+python demo/pre_unit/make_opening_presentation_v3.py --output 'demo/pre_unit/单曝光紧凑可控照明偏振成像与共享技术研究_开题汇报_细化版_v7审阅.pptx'
+```
+
+报告验收需完整Git历史。重绘图4-22时另需本地冻结NPZ，运行`python demo/pre_unit/make_speos_polarization_matrix_figure.py`。重新发布前核对源哈希、移除过期`artifacts`并执行`verify_opening_report_v3.py --artifacts --record`，记录新一对制品。
+
+## 历史v3完整版（2026-12-17）
 
 当前报告为`开题报告_v3_完整版.{md,docx,pdf}`。原始`开题报告_v3.docx`和
 `硕士生选题报告样稿-202111修订(2025).docx`作为受保护输入保留；完整版复制原封面，第一章由
