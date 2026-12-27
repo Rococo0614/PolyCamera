@@ -1,0 +1,24 @@
+Validated 100 disk locations, focal=175 mm, frame center=[ 87.5         87.5        163.74368671].
+C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\generic\general_methods.py:113: UserWarning: Preview unsupported without 'ansys-tools-visualization_interface' installed. You can install this using `pip install ansys-speos-core[graphics]`.
+  warnings.warn(GRAPHICS_ERROR)
+Python 3.13.13 | Windows | PySpeos 0.10.0
+LAUNCH: separate local SpeosRPC server, port 65231
+Channel connected: dns:///localhost:65231
+Writing to C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\results\20261225_232401_186734
+LED001 Radiance.xmp
+LED002 Radiance.xmp
+Run interrupted. Check Speos job status and logs.
+CRITICAL -  -  logger - handle_exception - Uncaught exception
+Traceback (most recent call last):
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 184, in <module>
+    args.last = args.first
+    ^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 180, in main
+    from pc_session import arguments
+        ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 138, in run
+    build_sphere(project, args.levels)
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 96, in save_maps
+    if sim.job_link.get_state().state != ProtoJob.State.FINISHED:
+RuntimeError: Speos job did not finish, state = 3. See Speos log.

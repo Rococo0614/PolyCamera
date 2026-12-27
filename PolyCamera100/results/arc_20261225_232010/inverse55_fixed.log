@@ -1,0 +1,40 @@
+Validated 100 disk locations, focal=175 mm, frame center=[ 87.5         87.5        163.74368671].
+C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\generic\general_methods.py:113: UserWarning: Preview unsupported without 'ansys-tools-visualization_interface' installed. You can install this using `pip install ansys-speos-core[graphics]`.
+  warnings.warn(GRAPHICS_ERROR)
+Python 3.13.13 | Windows | PySpeos 0.10.0
+LAUNCH: separate local SpeosRPC server, port 63791
+Channel connected: dns:///localhost:63791
+Run interrupted. Check Speos job status and logs.
+CRITICAL -  -  logger - handle_exception - Uncaught exception
+Traceback (most recent call last):
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 180, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 176, in main
+    run(args, lights)
+    ~~~^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 113, in run
+    project.commit()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\project.py", line 1512, in commit
+    self.scene_link.set(data=scene_data)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\scene.py", line 101, in set
+    self._stub.update(self, data)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\scene.py", line 309, in update
+    CrudStub.update(self, messages.Update_Request(guid=ref.key, scene=data))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\crud.py", line 46, in update
+    self._stubMngr.Update(request)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\grpc\_channel.py", line 1168, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\grpc\_channel.py", line 999, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.INVALID_ARGUMENT
+	details = "{"ErrorName":"OPTSimuInverseWithMonochromaticSource","ErrorCategory":"OPTInputError","ErrorSeverity":0,"ErrorRequest":"Configuration not supported","ErrorDiagnostic":"A monochromatic source (LED) is used with an inverse simulation (OneDisk).","ErrorAdvice":"Change the spectrum type of the monochromatic source or perform a direct simulation.","ErrorFile":"C:\\ANSYSDev\\Agent\\_work\\1\\s\\SpeosOne\\Speos\\Optis.Libs\\LibCAD2\\Source\\OptSimuInverse.cpp","ErrorLine":4604}"
+	debug_error_string = "INVALID_ARGUMENT:{"ErrorName":"OPTSimuInverseWithMonochromaticSource","ErrorCategory":"OPTInputError","ErrorSeverity":0,"ErrorRequest":"Configuration not supported","ErrorDiagnostic":"A monochromatic source (LED) is used with an inverse simulation (OneDisk).","ErrorAdvice":"Change the spectrum type of the monochromatic source or perform a direct simulation.","ErrorFile":"C:\\ANSYSDev\\Agent\\_work\\1\\s\\SpeosOne\\Speos\\Optis.Libs\\LibCAD2\\Source\\OptSimuInverse.cpp","ErrorLine":4604}"
+>

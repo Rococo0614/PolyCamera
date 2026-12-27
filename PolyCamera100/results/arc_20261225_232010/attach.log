@@ -1,0 +1,32 @@
+C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\generic\general_methods.py:113: UserWarning: Preview unsupported without 'ansys-tools-visualization_interface' installed. You can install this using `pip install ansys-speos-core[graphics]`.
+  warnings.warn(GRAPHICS_ERROR)
+Python 3.13.13 | Windows | PySpeos 0.10.0
+ATTACH: local SpeosRPC Windows WNUA 50098
+连接未建立。核对 SpeosRPC_Server 和端口。Windows 服务需从 Windows Python 连接。若只开了桌面软件，可用 START.cmd 的 L 模式启动单独服务。
+CRITICAL -  -  logger - handle_exception - Uncaught exception
+Traceback (most recent call last):
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\speos\pc_session.py", line 89, in <module>
+    with session(p.parse_args()) as service:
+         ~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\miniconda3\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\speos\pc_session.py", line 51, in session
+    server=Speos(channel=ch,timeout=args.timeout)
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\speos.py", line 103, in __init__
+    self._client = SpeosClient(
+                   ~~~~~~~~~~~^
+        version=version,
+        ^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        speos_install_path=speos_install_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\client.py", line 221, in __init__
+    wait_until_healthy(self._channel, timeout)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\client.py", line 129, in wait_until_healthy
+    raise TimeoutError(
+        f"Channel health check to target '{target_str}' timed out after {timeout} seconds."
+    )
+TimeoutError: Channel health check to target 'dns:///localhost:50098' timed out after 2 seconds.

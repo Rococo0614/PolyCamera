@@ -1,0 +1,393 @@
+{
+  "solver": "Speos 2026 R1 2026.1.0.37094",
+  "date": "2026-12-25",
+  "units": "mm",
+  "center": [
+    0.0,
+    0.0,
+    40.0
+  ],
+  "radius": 40,
+  "camera": [
+    175.0,
+    175.0,
+    287.48737341529164
+  ],
+  "image_right_up_back": [
+    [
+      -0.7071067811865476,
+      0.7071067811865476,
+      0.0
+    ],
+    [
+      -0.5000000000000001,
+      -0.5000000000000001,
+      0.7071067811865476
+    ],
+    [
+      0.5,
+      0.5,
+      0.7071067811865476
+    ]
+  ],
+  "fx_px": 4760,
+  "principal_px": [
+    1223.5,
+    1023.5
+  ],
+  "image_size": [
+    2448,
+    2048
+  ],
+  "refractive_index": 1.49,
+  "absorption": 0,
+  "dispersion": false,
+  "medium_index": 1,
+  "wavelength_nm": 550,
+  "max_impact": 12,
+  "tolerance_mm": 0.0001,
+  "source_table": "arc100.csv",
+  "sensor_bins": [
+    32,
+    32
+  ],
+  "forward_cone_rad": 4e-05,
+  "forward_pupil_side_mm": 2,
+  "reverse_span_px": 3,
+  "reverse_detector_side_mm": 1,
+  "reverse_circle_diameter_mm": 1,
+  "mesh": {
+    "7": {
+      "vertices": 65538,
+      "faces": 131072,
+      "edges": 196608,
+      "closed_oriented": true,
+      "euler": 2
+    },
+    "8": {
+      "vertices": 262146,
+      "faces": 524288,
+      "edges": 786432,
+      "closed_oriented": true,
+      "euler": 2
+    }
+  },
+  "direct": {
+    "direct55_host": {
+      "engine": "CPU",
+      "level": 7,
+      "ray_stop": 8192,
+      "completed": 1,
+      "stokes_W": [
+        0.041595718658447266,
+        0.0016789917993545532,
+        -0.01986232678222656,
+        -0.000873304241657257
+      ],
+      "rho": 0.4792119221459727,
+      "ray_export": "missing in first RPC copy, subsequently reacquired in direct100"
+    },
+    "direct100": {
+      "engine": "CPU",
+      "level": 7,
+      "ray_stop": 8192,
+      "completed": 100
+    },
+    "direct8": {
+      "engine": "CPU",
+      "level": 8,
+      "ray_stop": 8192,
+      "completed": 3
+    },
+    "paired_test": {
+      "engine": "CPU",
+      "level": 7,
+      "ray_stop": 16384,
+      "completed": 3
+    },
+    "paired100": {
+      "engine": "CPU",
+      "level": 8,
+      "ray_stop": 16384,
+      "completed": 100
+    },
+    "matched": {
+      "engine": "CPU",
+      "level": 8,
+      "ray_stop": 16384,
+      "completed": 3
+    },
+    "reverse55": {
+      "engine": "CPU",
+      "level": 7,
+      "ray_stop": 65536,
+      "completed": 1
+    },
+    "reverse": {
+      "engine": "CPU",
+      "level": 7,
+      "ray_stop": 65536,
+      "completed": 93
+    },
+    "reverse_retry": {
+      "engine": "CPU",
+      "level": 8,
+      "ray_stop": 65536,
+      "completed": 8
+    },
+    "air_pairs": {
+      "engine": "CPU",
+      "level": 0,
+      "ray_stop": 16384,
+      "completed": 3
+    },
+    "air_reverse": {
+      "engine": "CPU",
+      "level": 0,
+      "ray_stop": 65536,
+      "completed": 2
+    }
+  },
+  "inverse": {
+    "full55": {
+      "folder": "inverse/results/20261225_232252_468322",
+      "settings": {
+        "first": 55,
+        "last": 55,
+        "diameter_mm": 1.0,
+        "passes": 16,
+        "levels": 7,
+        "crop": false,
+        "frame": [
+          87.5,
+          87.5,
+          163.74368670764582,
+          -0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          -0.5000000000000001,
+          -0.5000000000000001,
+          0.7071067811865476,
+          0.5,
+          0.5,
+          0.7071067811865476
+        ],
+        "observer": [
+          175.0,
+          175.0,
+          287.48737341529164
+        ],
+        "pitch_mm": 0.03676470588235294,
+        "wavelength_nm": 550.0,
+        "sampled_nm": [
+          549.0,
+          550.0,
+          551.0
+        ],
+        "spectrum": [
+          0,
+          1,
+          0
+        ],
+        "export": false
+      },
+      "completed": 1,
+      "actual_engine": "CPU"
+    },
+    "cpu128": {
+      "folder": "inverse/results/20261225_232401_186734",
+      "settings": {
+        "first": 1,
+        "last": 100,
+        "diameter_mm": 1.0,
+        "passes": 128,
+        "levels": 7,
+        "crop": true,
+        "frame": [
+          87.5,
+          87.5,
+          163.74368670764582,
+          -0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          -0.5000000000000001,
+          -0.5000000000000001,
+          0.7071067811865476,
+          0.5,
+          0.5,
+          0.7071067811865476
+        ],
+        "observer": [
+          175.0,
+          175.0,
+          287.48737341529164
+        ],
+        "pitch_mm": 0.03676470588235294,
+        "wavelength_nm": 550.0,
+        "sampled_nm": [
+          549.0,
+          550.0,
+          551.0
+        ],
+        "spectrum": [
+          0,
+          1,
+          0
+        ],
+        "export": false
+      },
+      "completed": 2,
+      "actual_engine": "CPU"
+    },
+    "gpu55": {
+      "folder": "inverse/results/20261225_232503_132683",
+      "settings": {
+        "first": 55,
+        "last": 55,
+        "diameter_mm": 1.0,
+        "passes": 128,
+        "levels": 7,
+        "crop": true,
+        "frame": [
+          87.5,
+          87.5,
+          163.74368670764582,
+          -0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          -0.5000000000000001,
+          -0.5000000000000001,
+          0.7071067811865476,
+          0.5,
+          0.5,
+          0.7071067811865476
+        ],
+        "observer": [
+          175.0,
+          175.0,
+          287.48737341529164
+        ],
+        "pitch_mm": 0.03676470588235294,
+        "wavelength_nm": 550.0,
+        "sampled_nm": [
+          549.0,
+          550.0,
+          551.0
+        ],
+        "spectrum": [
+          0,
+          1,
+          0
+        ],
+        "engine": "GPU",
+        "export": false
+      },
+      "completed": 1,
+      "actual_engine": "GPU"
+    },
+    "scan": {
+      "folder": "inverse/results/20261225_232603_354043",
+      "settings": {
+        "first": 1,
+        "last": 100,
+        "diameter_mm": 1.0,
+        "passes": 128,
+        "levels": 7,
+        "crop": true,
+        "frame": [
+          87.5,
+          87.5,
+          163.74368670764582,
+          -0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          -0.5000000000000001,
+          -0.5000000000000001,
+          0.7071067811865476,
+          0.5,
+          0.5,
+          0.7071067811865476
+        ],
+        "observer": [
+          175.0,
+          175.0,
+          287.48737341529164
+        ],
+        "pitch_mm": 0.03676470588235294,
+        "wavelength_nm": 550.0,
+        "sampled_nm": [
+          549.0,
+          550.0,
+          551.0
+        ],
+        "spectrum": [
+          0,
+          1,
+          0
+        ],
+        "engine": "GPU",
+        "export": false
+      },
+      "completed": 100,
+      "actual_engine": "GPU"
+    },
+    "retry": {
+      "folder": "inverse/results/20261225_233439_485035",
+      "settings": {
+        "first": 1,
+        "last": 100,
+        "ids": [
+          1,
+          6,
+          11,
+          25,
+          49,
+          50,
+          55,
+          56,
+          92,
+          100
+        ],
+        "diameter_mm": 1.0,
+        "passes": 1024,
+        "levels": 8,
+        "crop": true,
+        "frame": [
+          87.5,
+          87.5,
+          163.74368670764582,
+          -0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          -0.5000000000000001,
+          -0.5000000000000001,
+          0.7071067811865476,
+          0.5,
+          0.5,
+          0.7071067811865476
+        ],
+        "observer": [
+          175.0,
+          175.0,
+          287.48737341529164
+        ],
+        "pitch_mm": 0.03676470588235294,
+        "wavelength_nm": 550.0,
+        "sampled_nm": [
+          549.0,
+          550.0,
+          551.0
+        ],
+        "spectrum": [
+          0,
+          1,
+          0
+        ],
+        "engine": "GPU",
+        "export": false
+      },
+      "completed": 10,
+      "actual_engine": "GPU"
+    }
+  }
+}

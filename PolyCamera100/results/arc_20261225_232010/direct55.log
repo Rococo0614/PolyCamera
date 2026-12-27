@@ -1,0 +1,50 @@
+C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\generic\general_methods.py:113: UserWarning: Preview unsupported without 'ansys-tools-visualization_interface' installed. You can install this using `pip install ansys-speos-core[graphics]`.
+  warnings.warn(GRAPHICS_ERROR)
+LEDs: 1  rays, sphere hits, ideal aperture hits (geometry only): [8192, 8192, 8192]
+Python 3.13.13 | Windows | PySpeos 0.10.0
+LAUNCH: separate local SpeosRPC server, port 53350
+CRITICAL -  -  logger - handle_exception - Uncaught exception
+Traceback (most recent call last):
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\speos\targeted.py", line 250, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\speos\targeted.py", line 246, in main
+    solve(args,cases)
+    ~~~~~^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\speos\targeted.py", line 165, in solve
+    with new_project(args) as (server,project):
+         ~~~~~~~~~~~^^^^^^
+  File "C:\Users\Jru06\miniconda3\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\speos\pc_session.py", line 67, in new_project
+    with session(args) as server:
+         ~~~~~~~^^^^^^
+  File "C:\Users\Jru06\miniconda3\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\speos\pc_session.py", line 44, in session
+    server=launcher.launch_local_speos_rpc_server(version=args.version,port=port,
+             speos_rpc_path=rpc,client_message_size=MAX_BYTES)
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\launcher.py", line 298, in launch_local_speos_rpc_server
+    return Speos(
+        channel=default_local_channel(port=port, message_size=client_message_size),
+    ...<2 lines>...
+        speos_install_path=speos_rpc_path,
+    )
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\speos.py", line 103, in __init__
+    self._client = SpeosClient(
+                   ~~~~~~~~~~~^
+        version=version,
+        ^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        speos_install_path=speos_install_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\client.py", line 221, in __init__
+    wait_until_healthy(self._channel, timeout)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\client.py", line 129, in wait_until_healthy
+    raise TimeoutError(
+        f"Channel health check to target '{target_str}' timed out after {timeout} seconds."
+    )
+TimeoutError: Channel health check to target 'dns:///localhost:53350' timed out after 60 seconds.

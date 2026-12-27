@@ -1,0 +1,97 @@
+{
+  "units": "mm, degrees, pixels",
+  "calibration": "design pinhole, no calibrated serial intrinsics or pupil offset found",
+  "center": [
+    0,
+    0,
+    40
+  ],
+  "radius": 40,
+  "camera_distance": 350,
+  "Z": [
+    0.5,
+    0.5,
+    0.7071067811865476
+  ],
+  "X": [
+    -0.7071067811865476,
+    0.7071067811865476,
+    0
+  ],
+  "width": 2448,
+  "height": 2048,
+  "f": 4760,
+  "shell": 290,
+  "index": 1.49,
+  "wavelength_nm": 550,
+  "diameters": [
+    0.5,
+    1,
+    2
+  ],
+  "subsamples": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "holes": [
+    20,
+    40,
+    60
+  ],
+  "screen": [
+    240,
+    160
+  ],
+  "screen_depth": 8,
+  "clearance": 2,
+  "floor": 0,
+  "distance_candidates": [290,200],
+  "catalog_horizontal_field_mm":139.28,
+  "trial_beta": [
+    20,
+    40,
+    60,
+    80
+  ],
+  "phi_step": 30,
+  "axial_offset": 60,
+  "mesh_segments": [
+    256,
+    512
+  ],
+  "epsilon_mm": 0.0006,
+  "flat_R_H_fillet": [
+    40,
+    8,
+    1.5
+  ],
+  "cylinder_R_H_fillet": [
+    32,
+    80,
+    2
+  ],
+  "dimple_depth_scale": [
+    16,
+    9
+  ],
+  "free_R_amp_wavenumber": [
+    34,
+    5.8,
+    10
+  ],
+  "pit_deg": 18,
+  "steep_deg": 55,
+  "sigma_dolp": 0.001,
+  "sigma_px": 0.1,
+  "normal_deg": 5,
+  "brewster_band_deg": 3,
+  "range_limit": 1,
+  "v7": "nominal CAD shifted +40 mm world Z. Opaque frame and accessories, optical window at lens front. No serial calibration.",
+  "fallback_mount": {
+    "lens_radius_mm": 24,
+    "table_radius_mm": 80
+  }
+}

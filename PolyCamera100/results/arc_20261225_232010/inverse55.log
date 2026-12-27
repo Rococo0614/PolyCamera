@@ -1,0 +1,46 @@
+Validated 100 disk locations, focal=175 mm, frame center=[ 87.5         87.5        163.74368671].
+C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\generic\general_methods.py:113: UserWarning: Preview unsupported without 'ansys-tools-visualization_interface' installed. You can install this using `pip install ansys-speos-core[graphics]`.
+  warnings.warn(GRAPHICS_ERROR)
+Python 3.13.13 | Windows | PySpeos 0.10.0
+LAUNCH: separate local SpeosRPC server, port 62310
+Channel connected: dns:///localhost:62310
+Run interrupted. Check Speos job status and logs.
+CRITICAL -  -  logger - handle_exception - Uncaught exception
+Traceback (most recent call last):
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 177, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 173, in main
+    run(args, lights)
+    ~~~^^^^^^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\PolyCamera100\inverse\image_scan.py", line 110, in run
+    project.commit()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\project.py", line 1504, in commit
+    feature._prepare_commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\source.py", line 980, in _prepare_commit
+    self._commit_template()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\source.py", line 942, in _commit_template
+    self.source_template_link = self._project.client.source_templates().create(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        message=self._source_template
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\source_template.py", line 133, in create
+    resp = CrudStub.create(self, messages.Create_Request(source_template=message))
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\ansys\speos\core\kernel\crud.py", line 38, in create
+    return self._stubMngr.Create(request)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\grpc\_channel.py", line 1168, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "C:\Users\Jru06\Desktop\PolyCamera\.venv-speos261\Lib\site-packages\grpc\_channel.py", line 999, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.INVALID_ARGUMENT
+	details = "{"ErrorName":"IncorrectGuid","ErrorCategory":"SpeosDataError","ErrorSeverity":0,"ErrorRequest":"Incorrect guid.","ErrorDiagnostic":"The guid provided as 'intensity guid' is not present in database : ''.","ErrorAdvice":"Please verify the guid.","ErrorFile":"C:\\ANSYSDev\\Agent\\_work\\1\\s\\SpeosOne\\SpeosRPC\\sources\\SpeosAPI\\kernel_new_API\\Source\\v1\\sources\\IntensityTemplatesManager.cpp","ErrorLine":15}"
+	debug_error_string = "INVALID_ARGUMENT:{"ErrorName":"IncorrectGuid","ErrorCategory":"SpeosDataError","ErrorSeverity":0,"ErrorRequest":"Incorrect guid.","ErrorDiagnostic":"The guid provided as 'intensity guid' is not present in database : ''.","ErrorAdvice":"Please verify the guid.","ErrorFile":"C:\\ANSYSDev\\Agent\\_work\\1\\s\\SpeosOne\\SpeosRPC\\sources\\SpeosAPI\\kernel_new_API\\Source\\v1\\sources\\IntensityTemplatesManager.cpp","ErrorLine":15}"
+>

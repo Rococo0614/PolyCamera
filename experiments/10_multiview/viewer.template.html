@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>透明兔子 · 水平环扫</title>
+<style>
+:root{color-scheme:light;--ink:#122d3b;--mut:#4b626c;--mist:#eef4f5;--paper:white;--rule:#d6e2e4;--teal:#006862;--tray:#102535}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+main{margin:auto;max-width:1240px;padding:25px 30px 50px}
+h1,h2,p{margin:0}h1{font-weight:650;letter-spacing:.03em;font-size:clamp(22px,3vw,31px)}
+small,.quiet{color:var(--mut);font-size:14px}header,.tools,.line,.keys,.labels,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,.bar{justify-content:space-between}header{padding-bottom:16px}a{color:var(--teal);text-underline-offset:4px}header a{margin-left:15px}
+section{border:1px solid var(--rule);border-radius:17px;overflow:hidden;background:var(--paper)}
+.tools,.bar,.keys{padding:14px 18px}.tools{gap:24px;border-bottom:1px solid var(--rule)}
+label{display:flex;align-items:center;gap:9px;font-weight:500}
+select,button{font:inherit;line-height:1.25;color:inherit;background:var(--paper);border:1px solid #b8c9cf;border-radius:7px;padding:7px 10px;cursor:pointer}
+button[aria-pressed=true]{background:#dbf2ee;border-color:#00877f;color:#075c59}
+input{accent-color:var(--teal)}.columns{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#435665}
+figure{margin:0;background:var(--tray);position:relative;color:#ecf5f6;padding:0;min-width:0}
+figcaption{position:absolute;left:18px;top:13px;right:18px;pointer-events:none;display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
+figcaption b{font-weight:500;font-size:16px}figcaption span{font-size:13px;color:#bdd2db;font-variant-numeric:tabular-nums}
+canvas{touch-action:pan-y;display:block;width:100%;height:clamp(360px,47vw,555px);cursor:ew-resize}
+.bar{border-bottom:1px solid var(--rule)}.bar label{flex:auto;min-width:180px}.bar input{flex:1;min-width:60px}
+output{font-variant-numeric:tabular-nums;min-width:4em}#legend{font-size:14px;gap:18px}.keys span{display:inline-flex;align-items:center;gap:7px}.keys em{width:12px;height:12px;border-radius:50%}
+#note{color:var(--mut);font-size:14px;padding:0 18px 17px}
+.foot{margin-top:15px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.foot p{flex:1;min-width:220px;color:var(--mut);font-size:14px}.foot strong{color:var(--ink)}
+.foot img{width:270px;max-width:100%;display:block;border-radius:6px}
+@media(max-width:780px){.columns{grid-template-columns:1fr}main{padding:15px 10px}.tools{gap:10px}.tools,.keys,.bar{padding:12px}header a{margin:0 15px 0 0}canvas{height:370px}.keys{row-gap:4px}figcaption{left:12px;right:12px}.foot{gap:10px}}
+</style>
+<main>
+<header><div><h1>透明兔子 · 水平环扫</h1><p class="quiet">偏振测距　/　俯仰 0°　/　每隔 30° 拍 10 帧　/　每帧 30 个光点</p></div>
+<nav><a href="clouds/anchors.ply">测点 PLY</a><a href="clouds/surface.ply">面片 PLY</a><a href="scores/first_hit.csv">各角度误差</a></nav></header>
+<section>
+<div class="tools">
+<label>采集方向<select id="set">
+<option value="12">整圈 · 12 个方向</option><option value="6">每隔 60° · 6 个方向</option><option value="4">每隔 90° · 4 个方向</option>
+</select></label>
+<label>颜色<select id="mode"><option value="depth">立体明暗</option><option value="error">前表面误差</option><option value="angle">来源方向</option></select></label>
+<label><input type="checkbox" id="raw">显示筛选前的测点</label>
+</div>
+<div class="columns">
+<figure><figcaption><b id="tag">保留的高光测点</b><span id="left"></span></figcaption><canvas id="ac" aria-label="左侧为直接反演的三维测点"></canvas></figure>
+<figure><figcaption><b>局部切平面</b><span id="right"></span></figcaption><canvas id="pc" aria-label="右侧为三灯支持区域的面片顶点"></canvas></figure>
+</div>
+<div class="bar"><label>查看方位 <input id="yaw" type="range" min="0" max="359" value="15"><output id="angle">15°</output></label>
+<div class="line"><button data-a="0">0°</button><button data-a="90">90°</button><button data-a="180">180°</button><button data-a="270">270°</button></div>
+<small>左右拖动，同步旋转</small>
+</div>
+<div class="keys" id="legend"></div>
+<p id="note" aria-live="polite"></p>
+</section>
+<div class="foot">
+<img src="data:image/png;base64,@@PRIOR@@" alt="起始角的原有强度图与缓存的相对逆深度">
+<p><strong>旧结果仅作对照</strong>　左图为 0° 的棋盘背景强度图，右图为先前保存的 Depth Anything V2 相对逆深度，亮色代表模型认为更近。本轮没有用到网络输出。两个三维视图共用毫米尺度，按已知转角叠放，保留缺口和越界。未拟合上盖或底面。</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=s=>new Int16Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const a=read('@@ANCHOR@@'),p=read('@@SURFACE@@');
+const hues=['#55c5ff','#528ee2','#a695e9','#d885db','#ff869e','#fa9b57','#f5d26a','#c3da55','#66c992','#4fdbce','#89d5f2','#bad2ff'];
+const err=['#5fdfca','#ffb75d','#fa6576','#c094ff'];
+let list=[],yaw=15;
+for(let i=0;i<12;i++)$('set').add(new Option('单角度 · '+(30*i)+'°','s'+i));
+const color=(hex,s)=>[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*s));
+const shades=['#85d5e6','#8cdfbf',...hues,...err].map(h=>Array.from({length:81},(_,i)=>color(h,.34+.66*i/80)));
+function select(){
+ const v=$('set').value,raw=$('raw').checked;
+ list=v[0]==='s'?[+v.slice(1)]:Array.from({length:+v},(_,i)=>12*i/+v);
+ for(const [d,key] of [[a,'left'],[p,'right']]){
+  const ids=[];let ng=0,nv=0;
+  for(let i=0;i<d.length;i+=6)if(list.includes(d[i+3])&&(d[i+5]||raw)){ids.push(i);ng+=d[i+4]===0;nv+=d[i+4]===3}
+  d.ids=ids; $(key).textContent=ids.length.toLocaleString()+(d===a?' 点':' 个顶点')+($('mode').value==='error'?' · '+(100*ng/ids.length).toFixed(1)+'% 达标':'');
+ }
+ $('tag').textContent=raw?'筛选前的高光测点':'保留的高光测点';
+ const m=$('mode').value;
+ let keys=m==='error'?err.map((h,i)=>[h,['≤ 1 mm','1 至 5 mm','> 5 mm','视线未碰到物体'][i]]):m==='angle'?list.map(i=>[hues[i],i*30+'°']):[];
+ $('legend').innerHTML=keys.length?keys.map(([h,t])=>'<span><em style="background:'+h+'"></em>'+t+'</span>').join(''):'同一观察方向下，靠近观察者的部分更亮。空白处保留原样。';
+ $('note').textContent=m==='error'?'用仿真模型事后核对每个点在原采集视角的斜距。达标指与首个交点相差不超过 1 mm，分母包含未命中。':m==='angle'?'颜色表示原始采集角度。相邻颜色交界处可以检查面片的重叠和断裂。':'每个面片位置由至少 3 盏灯的切平面支持。不同角度之间没有补洞、缝合或平滑。';
+ draw();
+}
+function plot(canvas,d,raw){
+ const ratio=Math.min(2,window.devicePixelRatio||1),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
+ if(!(w*h))return;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(w,h),pix=im.data;
+ const buf=new Float32Array(w*h);buf.fill(-1e6);
+ const t=yaw*Math.PI/180,co=Math.cos(t),si=Math.sin(t),mode=$('mode').value;
+ const size=raw?@@RAW@@:@@FIT@@,scale=Math.min(w*.94/size,(h-74*ratio)/(raw?size:85)),rad=Math.max(d===a?1.25*ratio:1.06,.22*scale)*(d===a?1.16:1);
+ const r=Math.ceil(rad),r2=rad*rad;
+ for(const i of d.ids){
+  let x=d[i]/100,y=d[i+1]/100,z=d[i+2]/100;
+  const q=x*si+z*co,u=Math.round(w/2+(x*co-z*si)*scale),v=Math.round(h*.52-(y-1.5)*scale);
+  const k=mode==='error'?14+d[i+4]:mode==='angle'?2+d[i+3]:+(d===p);
+  const c=shades[k][Math.max(0,Math.min(80,Math.round(40+q*(mode==='depth'?1.35:.56)+(mode==='depth'?0:17))))];
+  for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+   if(dx*dx+dy*dy>r2||u+dx<0||u+dx>=w||v+dy<0||v+dy>=h)continue;
+   const j=(v+dy)*w+u+dx;if(buf[j]>=q)continue;
+   buf[j]=q;const b=4*j;pix[b]=c[0];pix[b+1]=c[1];pix[b+2]=c[2];pix[b+3]=255;
+  }
+ }
+ ctx.putImageData(im,0,0);
+ ctx.fillStyle='#c8dae4';ctx.font=12*ratio+'px system-ui';
+ const start=18*ratio,len=scale*(raw?20:10);
+ ctx.fillRect(start,h-18*ratio,len,1.5*ratio);
+ ctx.fillText((raw?'20':'10')+' mm',start,h-25*ratio);
+}
+function draw(){
+ $('yaw').value=yaw;$('angle').textContent=yaw+'°';
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.dataset.a)===yaw);
+ plot($('ac'),a,$('raw').checked);plot($('pc'),p,$('raw').checked)
+}
+for(const key of ['set','mode','raw'])$(key).onchange=select;
+$('yaw').oninput=e=>{yaw=+e.target.value;draw()};
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{yaw=+b.dataset.a;draw()};
+for(const c of document.querySelectorAll('canvas')){
+ let origin,ang;
+ c.onpointerdown=e=>{origin=e.clientX;ang=yaw;c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){yaw=(Math.round(ang+(origin-e.clientX)*.6)%360+360)%360;draw()}};
+}
+window.addEventListener('resize',draw);select();
+</script></html>
