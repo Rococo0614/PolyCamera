@@ -1,5 +1,9 @@
 # 透明球逐灯偏振测距实验
 
+2026-12-28 新增[20 个实心透明样件的 14 机位仿真与误差传递](experiments/11_solids/README.md)。12 个水平方位加斜上 45° 和正上方各一次。74,818 个保留高光中，94.4% 的斜距误差在 1 mm 内。排除近似接触底区后，20 个场景等权的 GT 毫米覆盖率从水平一圈的 56.8% 提高到 63.2%，双向平均表面距离从 1.746 降至 1.440 mm。使用原生 Speos Stokes 图、已知位姿和原切平面规则，未用神经网络。[旋转并点选回查](experiments/11_solids/viewer.html) · [从两像素到三维点](experiments/11_solids/spot.html) · [平板前后反射重叠](experiments/11_solids/plate.png)。
+
+2026-12-28 新增[整件表面距离与斜上、正上、斜下补拍](experiments/10_multiview/supplement/README.md)。无遮挡仿真中三次补拍让双向等权平均距离从 0.746 mm 降为 0.591 mm，P95 从 2.619 mm 降为 2.218 mm。[三维对照](experiments/10_multiview/supplement/viewer.html) · [V7 承载板会挡住斜下机位](experiments/10_multiview/supplement/obstruction.png)。
+
 2026-12-27 新增[透明兔子水平环扫重建](experiments/10_multiview/README.md)。相机与灯板保持同高平视，12 个方向共 120 帧，按已知角度叠合。4,692 个保留点中 95.4% 的斜距误差在 1 mm 内，切平面顶点中为 63.3%。[旋转查看](experiments/10_multiview/viewer.html) · [水平截面](experiments/10_multiview/figures/section.png)。顶底未封闭，未使用网络。
 
 2026-12-26 新增 [RGB 引导下一批灯位的单屏实验](experiments/09_light_choice/README.md)。在 6 帧等预算下，新增 RGB 分歧权重使平均 P95 从 8.84 变为 8.80 mm，固定点阵为 7.94 mm。详见[灯位与重建误差图](experiments/09_light_choice/examples.png)及[相关论文](experiments/09_light_choice/literature.md)。

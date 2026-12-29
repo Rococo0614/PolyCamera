@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>透明兔子 | 补拍前后的整件误差</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;color:#143244;background:#edf3f5;margin:0}main{max-width:1200px;margin:auto;padding:22px 24px}h1,h2,p{margin:0}h1{font-size:27px}h2{font-size:17px;font-weight:600}a{color:#046c69;text-underline-offset:4px}header,.row,.modes,.nav,.legend,.drag{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.row,.nav{justify-content:space-between}header{margin-bottom:18px}.nav{gap:20px}small,.muted{font-size:14px;color:#526978}.sheet{background:white;border:1px solid #d5e0e4;border-radius:15px;overflow:hidden}.row{padding:14px 18px}.modes{gap:6px}button,select{font:inherit;color:inherit;padding:6px 12px;border-radius:7px;background:white;border:1px solid #b3c7ce;cursor:pointer}button[aria-pressed=true]{color:#006260;background:#e1f4f0;border-color:#168578}label{display:flex;align-items:center;gap:8px}select{max-width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#425c6a}article{background:#102635;color:#e9f2f6;padding-top:14px;min-width:0}article h2,article p{margin:0 19px}article p{color:#b6d1d9;font-size:14px;font-variant-numeric:tabular-nums}article b{font-size:20px;color:white;font-weight:500;margin-right:10px}canvas{display:block;width:100%;height:clamp(325px,41vw,474px);cursor:grab;touch-action:none}.drag{padding:12px 18px;gap:18px;border-bottom:1px solid #e1eaed}.drag label{flex:auto}output{min-width:40px;font-variant-numeric:tabular-nums}input{flex:1;min-width:80px;accent-color:#087a77}.legend{gap:15px;font-size:14px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:50%}#note{padding:0 18px 15px;color:#435e6c;font-size:14px}footer{padding-top:12px;color:#415c6b;font-size:14px}.em{font-weight:600;color:#007069}
+@media(max-width:760px){main{padding:12px}h1{font-size:22px}.pair{grid-template-columns:1fr}.row{padding:12px}article b{font-size:17px}.nav{gap:10px}.modes button{padding:6px 8px;font-size:14px}canvas{height:320px}select{font-size:14px}.drag{gap:9px}article h2,article p{margin:0 12px}.legend{gap:10px}}
+</style></head>
+<body><main>
+<header><div><h1>透明兔子 · 补拍前后的整件误差</h1><p class="muted">无支架遮挡的光学仿真。V7 承载板会遮住斜下 45° 的 97.2% 物体像素。<a href="obstruction.png">查看遮挡</a></p></div>
+<nav class="nav"><a href="above/viewer.html">仅看顶部与周身</a><a href="surface14.ply">14 视角 PLY</a><a href="surface15.ply">15 视角 PLY</a><a href="metrics.csv">整件统计</a><a href="../viewer.html">原始环扫</a></nav></header>
+<div class="sheet">
+<div class="row">
+<div class="modes"><button data-m="0" aria-pressed="true">GT 看缺口</button><button data-m="1">面片看偏差</button><button data-m="2">看补拍来源</button></div>
+<label>右侧显示<select id="stage"><option value="1">13 机位 · 加斜上 45°</option><option value="2">14 机位 · 再加正上</option><option value="3" selected>15 机位 · 再加斜下 45°</option></select></label>
+</div>
+<div class="pair">
+<article><h2>水平一圈 · 12 个机位</h2><p id="a" aria-live="polite"></p><canvas id="one" aria-label="原始水平一圈"></canvas></article>
+<article><h2 id="title"></h2><p id="b" aria-live="polite"></p><canvas id="two" aria-label="加入补拍机位后"></canvas></article>
+</div>
+<div class="drag"><label>方位<input id="az" type="range" min="-180" max="180" value="-28"><output id="azText"></output></label>
+<label>俯仰<input id="el" type="range" min="-90" max="90" value="-55"><output id="elText"></output></label>
+<div class="modes"><button data-e="55">从上看</button><button data-e="0">平视</button><button data-e="-55">从下看</button></div></div>
+<div class="row"><div id="key" class="legend"></div><small>拖动任一模型可同步转动</small></div>
+<p id="note"></p></div>
+<footer><span class="em">整件统计含顶底。</span> 平均值与 P95 按表面积统计，单位为 mm。P95 表示 95% 的采样面积距离不超过该值。两边均保留原始错误面片，未做补洞、平滑或二次配准。</footer>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+const read=s=>new Int16Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const gt=read('%%GT%%'),out=read('%%OUT%%'),metrics=%%METRICS%%;
+let mode=0,az=-28,el=-55,stage=3;
+const gap=['#53dac3','#ffb450','#fc675e'],src=['#7eacc1','#f1aa3b','#76e2b0','#bf93ff'];
+function stats(i){
+ const d=metrics[i][mode===0?0:1];
+ return '平均 <b>'+d[0]+'</b>P95 <b>'+d[1]+'</b>1 mm 内 <b>'+d[2]+'%</b>';
+}
+function update(){
+ stage=+$('stage').value;
+ for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',+b.dataset.m===mode);
+ $('a').innerHTML=stats(0);$('b').innerHTML=stats(stage);
+ $('title').textContent='水平环扫 + '+['','斜上','斜上、正上','斜上、正上、斜下'][stage]+' · '+(stage+12)+' 个机位';
+ const keys=mode===2?src.slice(0,stage+1):gap;
+ $('key').innerHTML=keys.map((c,i)=>'<span><i style="background:'+c+'"></i>'+(mode===2?['水平一圈','斜上 45°','正上','斜下 45°']:['≤ 1 mm','1 至 3 mm','> 3 mm'])[i]+'</span>').join('');
+ $('note').textContent=['形状是同一件仿真原型。颜色表示 GT 各处到最近重建面片的距离，红色区域仍然缺少贴近原型的重建面。','显示实际重建面片的各个顶点。颜色表示顶点到 GT 的最近距离，统计量按三角面面积计算。','显示实际面片顶点的采集来源。颜色标示机位，上方统计仍为重建面到 GT 的距离。'][mode];
+ draw();
+}
+const make=hex=>Array.from({length:64},(_,j)=>[1,3,5].map(k=>Math.round(parseInt(hex.substring(k,k+2),16)*(.48+j*.52/63))));
+const colors=gap.map(make),sources=src.map(make);
+function paint(canvas,step){
+ const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
+ if(w===0||h===0)return;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(w,h),pixels=im.data,buffer=new Float32Array(w*h);
+ buffer.fill(-100);
+ const a=az*Math.PI/180,e=el*Math.PI/180,sa=Math.sin(a),ca=Math.cos(a),se=Math.sin(e),ce=Math.cos(e);
+ const d=mode===0?gt:out,scale=Math.min(w/90,h/90),r=Math.max(1.05,.235*scale),R=Math.ceil(r);
+ for(let i=0;i<d.length;i+=5){
+  if(mode!==0&&d[i+3]>step)continue;
+  const x=d[i]/100,y=d[i+1]/100-2,z=d[i+2]/100-3;
+  const xx=ca*x-sa*z,zz=sa*x+ca*z,yy=ce*y-se*zz,depth=se*y+ce*zz;
+  const u=Math.round(w/2+scale*xx),v=Math.round(h/2-scale*yy);
+  let k=mode===0?((d[i+3]>>(step*2))&3):d[i+4];
+  let light=Math.max(0,Math.min(63,Math.round(33+depth*.95+yy*.22-xx*.2)));
+  if(mode===0){
+   const nx=(d[i+4]&31)/15-1,ny=((d[i+4]>>5)&31)/15-1,nz=((d[i+4]>>10)&31)/15-1;
+   const nz1=sa*nx+ca*nz;
+   light=Math.max(0,Math.min(63,Math.round(19+43*(.87*(se*ny+ce*nz1)+.32*(ce*ny-se*nz1)-.3*(ca*nx-sa*nz)))));
+  }
+  const color=(mode===2?sources[d[i+3]]:colors[k])[light];
+  for(let j=-R;j<=R;j++)for(let l=-R;l<=R;l++){
+   if(j*j+l*l>r*r||v+j<0||u+l<0||v+j>=h||u+l>=w)continue;
+   const s=(v+j)*w+u+l;if(depth<=buffer[s])continue;
+   buffer[s]=depth;
+   pixels[4*s]=color[0];pixels[4*s+1]=color[1];pixels[4*s+2]=color[2];pixels[4*s+3]=255;
+  }
+ }
+ ctx.putImageData(im,0,0);
+ ctx.font=12*dpr+'px system-ui';ctx.fillStyle='#cee1e7';ctx.fillText('10 mm',16*dpr,h-25*dpr);ctx.fillRect(16*dpr,h-18*dpr,10*scale,1.6*dpr);
+}
+function draw(){
+ $('az').value=az;$('el').value=el;$('azText').textContent=az+'°';$('elText').textContent=el+'°';
+ for(const b of document.querySelectorAll('[data-e]'))b.setAttribute('aria-pressed',+b.dataset.e===el);
+ paint($('one'),0);paint($('two'),stage)
+}
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{mode=+b.dataset.m;update()};
+for(const b of document.querySelectorAll('[data-e]'))b.onclick=()=>{el=+b.dataset.e;draw()};
+$('stage').onchange=update;
+$('az').oninput=()=>{az=+$('az').value;draw()};
+$('el').oninput=()=>{el=+$('el').value;draw()};
+for(const c of document.querySelectorAll('canvas')){
+ let x,y,a,t;
+ c.onpointerdown=ev=>{x=ev.clientX;y=ev.clientY;a=az;t=el;c.setPointerCapture(ev.pointerId)};
+ c.onpointermove=ev=>{if(c.hasPointerCapture(ev.pointerId)){
+  az=((Math.round(a+(x-ev.clientX)*.6)+180)%360+360)%360-180;
+  el=Math.max(-90,Math.min(90,Math.round(t+(ev.clientY-y)*.6)));draw()
+ }};
+}
+window.addEventListener('resize',draw);update()
+</script></body></html>

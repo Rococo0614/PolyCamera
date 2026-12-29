@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>透明实心件 · 从高光到表面</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f8;--paper:#fff;--fg:#173747;--muted:#526573;--line:#d9e3e7;--link:#006c79;--c0:#128679;--c1:#e2a124;--c2:#ce5148;--c3:#b2bcc3;--pick:#9b38bd}
+@media(prefers-color-scheme:dark){:root{--bg:#101b22;--paper:#162630;--fg:#e7f1f4;--muted:#b4c9d1;--line:#304752;--link:#81deda;--c0:#38c5ae;--c1:#f8bf5e;--c2:#fc7a6d;--c3:#71808e;--pick:#df96ff}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.65 "Microsoft YaHei",system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1600px;margin:auto;padding:24px 3vw 36px}
+header,nav,.legend,.toolbar,.stats,footer,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,2.1vw,30px);line-height:1.35;letter-spacing:.02em}h2{font-size:17px}
+p,small{color:var(--muted)}small{font-size:13px}
+header p{margin-top:4px}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+select,button{background:var(--paper);color:var(--fg);font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:7px}
+button[aria-pressed=true]{background:var(--fg);color:var(--paper)}
+.toolbar{margin:20px 0 14px}nav,.legend{justify-content:flex-start;gap:8px}
+label{display:inline-flex;align-items:center;gap:7px}
+select{font-size:15px}
+.pane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+article,.details{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+article>div{padding:13px 16px 0}article>p{padding:0 16px 12px;font-size:13px;line-height:1.55}
+canvas{display:block;width:100%;aspect-ratio:1.09;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.legend{margin-top:10px;gap:7px 17px;font-size:13px}.legend span{display:flex;align-items:center;gap:6px}
+i{height:11px;width:11px;border-radius:50%;display:inline-block}
+.stats{justify-content:flex-start;gap:5px 29px;margin-top:13px}
+.stats strong{font-size:18px;font-weight:600;margin-left:6px}
+.details{padding:14px 17px;margin:14px 0}
+#note{margin-top:4px;overflow-wrap:anywhere}#report{font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:13px}
+#alert{color:var(--c2)}.links{gap:6px 15px}
+@media(max-width:920px){.pane{grid-template-columns:1fr 1fr}.pane>article:last-child{grid-column:1/-1}.pane>article:last-child canvas{max-width:460px;margin:auto}}
+@media(max-width:650px){main{padding:16px 12px}.pane{grid-template-columns:1fr}h2{font-size:16px}button,select{min-height:44px}.stats{gap:0 12px}.stats strong{font-size:16px}nav{gap:6px}button{padding:5px 8px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>从高光到表面</h1><p>实心透明件 · 折射率 1.49 · 每个机位 10 帧，每帧 30 盏灯</p></div>
+<div class="links"><a href="spot.html">跟算一处高光</a><a href="summary.csv">导出全部样件指标</a></div></header>
+<div class="toolbar">
+<label>样件<select id="cases"></select></label>
+<nav aria-label="视角组合"><button data-stage="0">水平 12</button><button data-stage="1">加 45°</button><button data-stage="2">再加正上方</button></nav>
+<label>中图<select id="mode"><option>实际三角面片</option><option>网格斜距误差</option><option>外推距离</option></select></label>
+<nav aria-label="观察方向"><button id="front">正面</button><button id="up">俯视</button><button id="home">初始视图</button></nav>
+</div>
+<p id="alert" role="status"></p>
+<div class="pane">
+<article><div><h2>保留高光 · 斜距误差</h2><small id="astat"></small></div><canvas id="a" aria-label="高光三维实测位置与斜距绝对误差"></canvas><p id="adetail"></p></article>
+<article><div><h2 id="mtitle">重建面片 · 未补洞</h2><small id="mstat"></small></div><canvas id="m" aria-label="重建的三角面片或网格点误差"></canvas><p id="mdetail"></p></article>
+<article><div><h2>GT 表面 · 到重建面的距离</h2><small id="gstat"></small></div><canvas id="g" aria-label="参考表面上每个采样点到最近重建三角形的距离"></canvas><p id="gdetail"></p></article>
+</div>
+<div class="legend"><span><i style="background:var(--c0)"></i>≤ 1 mm</span><span><i style="background:var(--c1)"></i>1–3 mm</span><span><i style="background:var(--c2)"></i>＞ 3 mm</span><span><i style="background:var(--c3)"></i>射线未命中或 GT 底区</span><span><i style="background:var(--pick)"></i>选中关联</span><span id="units"></span></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="details"><div id="report" aria-live="polite"></div><p id="note"></p></div>
+<p>拖动任一视图同步旋转，滚轮缩放。点左图的高光，查看它决定了哪些网格深度。点中图的面片可反查所选三角形上邻近顶点的高光、灯号与误差。紫色标记可透过前景显示。</p>
+<p>左图按相机到高光的斜距评分，中图按各视角的原始三角形显示，右图按参考面面积采样。双向统计各取一半权重，排除与最低处相连的朝下底区。角度切换只改变显示和统计，下载保留完整 14 个机位。</p>
+<footer><div class="links"><a id="anchor">高光点云 PLY</a><a id="surface">重建面片 PLY</a><a id="csv">高光明细</a><a id="views">机位统计</a><a id="scores">表面评价</a></div><span id="angle"></span></footer>
+</main>
+<script>
+'use strict';
+const choices=[["plate", "平板"], ["tiltplate", "倾斜平板"], ["step", "三级台阶"], ["tiltstep", "倾斜台阶"], ["jump2", "高台阶"], ["cylinder", "圆柱"], ["sphere", "球"], ["egg", "偏轴椭球"], ["ring", "圆环"], ["ring2", "斜置窄环"], ["free", "自由曲面"], ["turnedfree", "转姿自由面"], ["ripple", "波纹板"], ["ripple2", "转姿波纹板"], ["fish", "小鱼"], ["turnfish", "转姿小鱼"], ["bunny", "小兔"], ["bunny2", "转姿小兔"], ["heart", "心形体"], ["gourd", "葫芦"]], $=k=>document.getElementById(k), canv=['a','m','g'].map($);
+const stButtons=Array.from(document.querySelectorAll('[data-stage]'));
+const css=getComputedStyle(document.documentElement), color=v=>css.getPropertyValue('--'+v).trim();
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), palette=[0,1,2,3].map(i=>rgb(color('c'+i)));
+const fmt=(v,k=2)=>Number.isFinite(v)?v.toFixed(k):'—',pct=v=>Number.isFinite(v)?fmt(100*v,1)+'%':'—',num=n=>n.toLocaleString('en-US');
+let D=null,S=2,mode=0,spin=-.42,elev=.49,zoom=1,highlight=-1,chosen=-1,cache=[],drag=null,scheduled=false;
+function decode(s,cl){
+ const text=atob(s),bytes=new Uint8Array(text.length);
+ for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i);
+ return new cl(bytes.buffer)
+}
+function openCase(d){
+ if(d.key!==$('cases').value)return;
+ for(const key of ['anchors','mesh','gt','edges'])d[key]=decode(d[key],Int16Array);
+ d.normal=decode(d.normal,Int8Array);d.coverage=decode(d.coverage,Uint8Array);
+ d.errors=decode(d.errors,Float32Array);d.winners=decode(d.winners,Uint16Array);d.radii=decode(d.radii,Uint16Array);
+ D=d;highlight=chosen=-1;zoom=1;$('alert').textContent='';
+ if(firstLoad&&d.key===goal&&Number.isInteger(initialGrid)&&initialGrid>=0&&initialGrid<d.groups[S].p){
+  chosen=initialGrid;highlight=D.winners[chosen];spin=elev=0
+ }
+ firstLoad=false;
+ for(const [id,name] of Object.entries({anchor:'anchors.ply',surface:'surface.ply',csv:'anchors.csv',views:'views.csv',scores:'surface.csv'}))$(id).href='results/'+d.key+'/'+name;
+ update()
+}
+function request(){
+ const key=$('cases').value;
+ $('alert').textContent='正在读取样件…';
+ const tag=document.createElement('script');
+ tag.src='assets/'+key+'.js';tag.onerror=()=>{$('alert').textContent='样件读取失败，请将 assets 目录与页面放在一起。'};
+ tag.onload=()=>tag.remove();document.head.appendChild(tag)
+}
+function displayText(){
+ let b=D.groups[S];
+ stButtons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===S)));
+ $('astat').textContent=num(b.a)+' 个测点 · '+pct(b.rate)+' 在 1 mm 内';
+ $('adetail').textContent='绝对误差中位数 '+fmt(b.med,3)+' mm，P95 '+fmt(b.p95,3)+' mm';
+ $('mtitle').textContent=['重建面片 · 未补洞','网格点 · 斜距误差','网格点 · 距源高光的像素距离'][mode];
+ $('mstat').textContent=b.usable+' / '+(12+S)+' 个机位成面 · '+num(mode?b.p:b.t)+(mode?' 个网格点':' 个三角形');
+ $('mdetail').textContent=mode===0?'面片面积有 '+pct(b.precision)+' 离 GT 不超过 1 mm':mode===1?num(b.miss)+' 条网格射线未命中物体':'按图像平面上到中位数所取高光的距离着色';
+ $('units').textContent=mode===2?'中图单独按像素分色，绿 ≤ 20，黄 20–40，红 ＞ 40':'';
+ $('gstat').textContent='距面片 ≤ 1 mm 的 GT 面积占 '+pct(b.cover);
+ $('gdetail').textContent='朝上区域覆盖 '+pct(b.up)+'，按法线与竖直夹角小于 45° 划分';
+ $('stats').innerHTML='<span>'+D.title+' · '+(12+S)+' 视角</span><span>双向平均距离<strong>'+fmt(b.mean,3)+' mm</strong></span><span>双向 P95<strong>'+fmt(b.both,3)+' mm</strong></span>';
+ const o=D.obs[highlight];
+ if(!o){
+   $('report').textContent='从中图点选一个位置，查看它的深度来自哪里。';
+   $('note').textContent='每个网格点由多个灯号共同支持。紫色关联只追踪加权中位数最终取值的高光。';return
+ }
+ const [i,az,el,f,id,alt,k,u,v,rho,alpha,d,z,e,other,uses]=o;
+ $('report').textContent='方位 '+az+'°，仰角 '+el+'°，第 '+f+' 帧 · '+id+' 号灯 · 像素 ('+fmt(u)+', '+fmt(v)+') · 斜距 '+fmt(d,3)+' mm · 轴向深度 '+fmt(z,3)+' mm · 斜距偏差 '+fmt(e,3)+' mm';
+ $('note').textContent='DoLP '+fmt(rho,5)+'，AoLP '+fmt(alpha,2)+'°。'+k+' 盏灯通过偏振方向检验。'+(id===alt?'最小角残差也选此灯。':'若只取可行灯中角残差最小的 '+alt+' 号，斜距偏差为 '+fmt(other,3)+' mm。')+'该点为 '+uses+' 个网格位置提供中位数取值。'+(chosen<0?'':'选中网格点距源高光 '+fmt(D.radii[chosen]/10,1)+' px，'+(Number.isFinite(D.errors[chosen])?'斜距偏差为 '+fmt(D.errors[chosen],3)+' mm。':'该射线未命中 GT。'))
+}
+function update(){if(D){displayText();draw(false)}}
+function level(e,a=1,b=3){return !Number.isFinite(e)?3:Math.abs(e)<=a?0:Math.abs(e)<=b?1:2}
+function render(which,quick){
+ const c=canv[which],ctx=c.getContext('2d'),res=quick ? .8 : Math.min(1.6,window.devicePixelRatio||1),w=Math.round(c.clientWidth*res),h=Math.round(c.clientHeight*res);
+ if(!w||!h)return;
+ c.width=w;c.height=h;
+ const px=ctx.createImageData(w,h),rgba=px.data,zbuf=new Float32Array(w*h).fill(-Infinity),id=new Int32Array(w*h).fill(-1);
+ const b=D.groups[S],p=[D.anchors,D.mesh,D.gt][which],n=[b.a,b.p,p.length/3][which],a=Math.cos(spin),l=Math.sin(spin),f=Math.cos(elev),r=Math.sin(elev),m=.456*Math.min(w,h)/D.radius*zoom;
+ const [cx,cy,cz]=D.center,xs=new Float32Array(n),ys=new Float32Array(n),zs=new Float32Array(n);
+ for(let i=0;i<n;i++){
+  const x=p[3*i]/100-cx,y=p[3*i+1]/100-cy,z=p[3*i+2]/100-cz,t=x*l+z*a;
+  xs[i]=w*.5+m*(x*a-z*l);ys[i]=h*.5-m*(y*f-t*r);zs[i]=m*(t*f+y*r)
+ }
+ function put(k,z,j,col,lit){
+  if(z<=zbuf[k])return;
+  id[k]=j;zbuf[k]=z;
+  const u=k*4;rgba[u]=col[0]*lit;rgba[u+1]=col[1]*lit;rgba[u+2]=col[2]*lit;rgba[u+3]=255
+ }
+ if(which===1&&mode===0&&!quick){
+  const mat=[56,148,176],edges=D.edges;
+  for(let ii=0;ii<n*2;ii++){
+   if(!edges[ii])continue;
+   let i=ii>>1,j=i+edges[ii],k=i+(ii%2?-1:1);
+   const x=xs[i],y=ys[i],z=zs[i],u=xs[j]-x,v=ys[j]-y,t=zs[j]-z,U=xs[k]-x,V=ys[k]-y,T=zs[k]-z;
+   const nx=v*T-t*V,ny=t*U-u*T,nz=u*V-v*U;
+   if(Math.abs(nz)<1e-7)continue;
+   const light=(-.36*nx-.47*ny+.81*nz)*Math.sign(nz)/Math.sqrt(nx*nx+ny*ny+nz*nz);
+   const lit=(.54+.53*Math.max(0,light))*Math.max(.62,Math.min(1.2,.95+.63*z/h/zoom));
+   const x0=Math.max(0,Math.ceil(Math.min(x,x+u,x+U))),x1=Math.min(w-1,Math.floor(Math.max(x,x+u,x+U))),y0=Math.max(0,Math.ceil(Math.min(y,y+v,y+V))),y1=Math.min(h-1,Math.floor(Math.max(y,y+v,y+V)));
+   for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){
+    let A=((xx-x)*V-(yy-y)*U)/nz,B=((yy-y)*u-(xx-x)*v)/nz;
+    if(A>=-1e-5&&B>=-1e-5&&A+B<=1.00001)put(xx+yy*w,z+A*t+B*T,A>1-A-B&&A>B?j:B>1-A-B?k:i,mat,lit)
+   }
+  }
+ }else{
+  const step=quick&&which?Math.max(1,Math.floor(n/65000)):1;
+  const radius=which===0?Math.max(1,Math.round(1.7*res)):quick?1:Math.max(1,Math.min(4,Math.round(w*zoom/320)));
+  for(let i=0;i<n;i+=step){
+   const x=Math.round(xs[i]),y=Math.round(ys[i]),z=zs[i];
+   if(x<0||x>=w||y<0||y>=h)continue;
+   let lit=Math.max(.54,Math.min(1.2,.87+.65*z/h/zoom)),col;
+   if(which===0)col=palette[level(D.obs[i][13])];
+   else if(which===1)col=mode===1?palette[level(D.errors[i])]:mode===2?palette[level(D.radii[i]/10,20,40)]:[62,157,181];
+   else{
+    col=palette[D.coverage[S*n+i]];
+    const nx=D.normal[3*i],ny=D.normal[3*i+1],nz=D.normal[3*i+2],t=nx*l+nz*a;
+    lit=.64+.43*Math.max(0,(-.36*(nx*a-nz*l)+.47*(ny*f-t*r)+.81*(t*f+ny*r))/126)
+   }
+   for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+    if(dx*dx+dy*dy>radius*radius+.5||x+dx<0||x+dx>=w||y+dy<0||y+dy>=h)continue;
+    put(x+dx+w*(y+dy),z,i,col,lit)
+   }
+  }
+ }
+ ctx.putImageData(px,0,0);cache[which]={id,w,h};
+ if(highlight>=0&&which!==2){
+  ctx.strokeStyle=color('pick');ctx.fillStyle=color('pick');ctx.lineWidth=2*res;
+  if(which===1)for(let i=0;i<n;i++)if(D.winners[i]===highlight)ctx.fillRect(xs[i]-res,ys[i]-res,2.2*res,2.2*res);
+  const whichPoint=which===0?highlight:chosen;
+  if(whichPoint>=0){ctx.beginPath();ctx.arc(xs[whichPoint],ys[whichPoint],7*res,0,Math.PI*2);ctx.stroke()}
+ }
+}
+function draw(quick){
+ if(!D)return;
+ for(let k=0;k<3;k++)render(k,quick);
+ $('angle').textContent='观察方位 '+fmt(spin*180/Math.PI,0)+'° · 仰角 '+fmt(elev*180/Math.PI,0)+'° · '+fmt(zoom,1)+'×'
+}
+function choose(k,ev){
+ if(k===2||!cache[k])return;
+ const {id,w,h}=cache[k],rect=canv[k].getBoundingClientRect();
+ const u=Math.floor((ev.clientX-rect.left)*w/rect.width),v=Math.floor((ev.clientY-rect.top)*h/rect.height);
+ let best=100,hit=-1;
+ for(let y=Math.max(0,v-8);y<=Math.min(v+8,h-1);y++)for(let x=Math.max(0,u-8);x<=Math.min(u+8,w-1);x++){
+  const d=(x-u)**2+(y-v)**2;if(d<best&&id[x+y*w]>=0){hit=id[x+y*w];best=d}
+ }
+ chosen=k===1?hit:-1;highlight=chosen>=0?D.winners[chosen]:hit;update()
+}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw(!!drag)})}}
+canv.forEach((c,k)=>{
+ c.onpointerdown=e=>{if(!D)return;c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,spin,elev,false]};
+ c.onpointermove=e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];if(Math.hypot(x,y)<3&&!drag[4])return;drag[4]=true;spin=drag[2]-.012*x;elev=Math.max(-1.57,Math.min(1.57,drag[3]+.012*y));schedule()};
+ c.onpointerup=e=>{if(!drag)return;const tap=!drag[4];drag=null;if(tap)choose(k,e);else draw(false)};
+ c.onpointercancel=()=>{drag=null;schedule()};
+ c.onwheel=e=>{e.preventDefault();zoom=Math.min(5,Math.max(.3,zoom*Math.exp(-.001*e.deltaY)));schedule()}
+});
+$('mode').onchange=()=>{mode=$('mode').selectedIndex;update()};
+stButtons.forEach((el,k)=>el.onclick=()=>{S=k;highlight=chosen=-1;update()});
+$('home').onclick=()=>{zoom=1;spin=-.42;elev=.49;highlight=chosen=-1;update()};
+$('front').onclick=()=>{spin=elev=0;draw(false)};
+$('up').onclick=()=>{spin=0;elev=Math.PI/2;draw(false)};
+window.addEventListener('resize',schedule);
+for(const [key,title] of choices)$('cases').add(new Option(title,key));
+const address=location.hash.slice(1).split('/'),goal=address[0],initialGrid=Number(address[1]);
+let firstLoad=true;
+$('cases').value=choices.some(([key])=>key===goal)?goal:'bunny2';
+$('cases').onchange=request;
+request();
+</script>
+</body>
+</html>

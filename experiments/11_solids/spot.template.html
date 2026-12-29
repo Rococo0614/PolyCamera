@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个高光，为什么会有两个距离？</title>
+<style>
+:root{--ink:#163249;--mute:#50697b;--edge:#dbe4e8;--teal:#007766;--red:#b54c28;--bg:#f1f5f7}
+*{box-sizing:border-box}body{font:15px/1.62 "Microsoft YaHei",system-ui,sans-serif;margin:0;color:var(--ink);background:var(--bg)}main{max-width:1160px;margin:auto;padding:24px 20px 50px}
+h1,h2,p{margin:0}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:17px}h1{font-size:clamp(22px,3vw,28px)}h2{font-size:18px;font-weight:600;margin-bottom:6px}
+a{color:var(--teal);text-underline-offset:3px}nav{display:flex;gap:18px;flex-wrap:wrap}
+section,.two{border:1px solid var(--edge);background:white;border-radius:15px;margin-bottom:14px}
+section,article{padding:16px 21px}.two{display:grid;grid-template-columns:40% 60%}article{min-width:0}article+article{border-left:1px solid var(--edge)}.sub,small,footer{color:var(--mute);font-size:14px}strong{font-weight:600;color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 35px}.controls{margin-top:12px}.selector{display:flex;align-items:center;gap:8px}
+button{font-size:14px;background:white;color:var(--ink);border:1px solid #b0c2cb;border-radius:7px;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{border-color:var(--teal);background:#dbf3ed;color:#005b4d}
+label{display:grid;gap:4px}label span{display:flex;justify-content:space-between}input{width:100%;accent-color:var(--teal);margin:6px 0}output,td,.vals{font-variant-numeric:tabular-nums}output{color:var(--teal);font-weight:600}
+svg{display:block;width:100%;height:auto}.frame{max-width:430px;margin:8px auto 0}.vals{padding:9px 13px;line-height:1.8;font-size:14px;background:#f1f7f8;border-radius:7px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:13px 0;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid var(--edge)}th{color:var(--mute);font-weight:500}td:first-child,th:first-child{text-align:left}.tint{background:#eaf6f3}.call{font-size:15px;margin-top:7px}.tip{border-left:3px solid var(--teal);padding-left:13px;margin-top:16px}
+.bad{color:var(--red)}.summary{color:var(--ink);font-size:15px}#patch{margin-top:10px}#patch strong{font-size:21px}
+@media(max-width:800px){.two,.grid{grid-template-columns:1fr}main{padding:13px 10px}article,section{padding:14px}article+article{border:0;border-top:1px solid var(--edge)}table{font-size:12px}td,th{padding:7px 2px}button{min-height:40px}.controls{gap:9px}}
+</style></head>
+<body><main>
+<header><div><h1>同一个高光，为什么会有两个距离？</h1><p class="sub">Speos 原生观测　/　转姿兔子　/　水平 0°　/　第 2 帧　/　30 盏灯同时开启</p></div><nav><a href="spot.csv">两像素读数</a><a href="example_patch.csv">切平面投票</a><a href="mechanism.md">公式与代码</a></nav></header>
+<section>
+<div class="row"><h2>1　两个相邻像素合成一个高光</h2><button id="reset">恢复原始读数</button></div>
+<p class="sub">原始像素 (1273, 619) 和 (1273, 620) 的亮度为 98.093 和 95.121。按亮度加权取中心，先合并各 Stokes 分量，再求偏振度和方向。</p>
+<div class="grid controls">
+<label><span>水平定位偏差 <output id="pixel"></output></span><input id="du" type="range" min="-1" max="1" step=".1" value="0"></label>
+<label><span>线偏振度变化 <output id="degree"></output></span><input id="dr" type="range" min="-.005" max=".005" step=".0001" value="0"></label></div>
+<div class="vals" id="read"></div>
+</section>
+<div class="two">
+<article><h2>2　偏振方向给出候选灯</h2>
+<p class="sub">虚线为入射面与灯板的交线，灰点是其他亮灯。中心孔半径 32 mm，灯板为 240 × 160 mm。</p>
+<div class="frame"><svg id="panel" viewBox="0 0 400 260" role="img" aria-label="灯板上满足偏振方向的两盏灯"></svg></div>
+<p class="sub">两盏灯都在 2° 容差内。偏振方向只能缩小搜索范围。</p>
+</article>
+<article><h2>3　候选深度和法向反过来帮助选灯</h2>
+<p class="sub">比较每个假设与邻近候选的切平面残差和法向夹角。至少 2 个单一灯号候选支持，并且只有一个假设通过，才保留该高光。</p>
+<table><thead><tr><th>灯号</th><th>角差</th><th>斜距 d</th><th>深度 Z</th><th>支持数</th><th>判定</th></tr></thead><tbody id="choices"></tbody></table>
+<svg id="axis" viewBox="0 0 540 111" role="img" aria-label="两种距离与真实斜距的比较"></svg>
+<p id="decision" class="call" aria-live="polite"></p>
+<p class="sub">虚线为事后核对的 GT 斜距。只改变该亮点，其余测点不动，GT 不参与选灯。</p>
+</article></div>
+<section>
+<div class="row"><h2>4　这个测点会怎样影响周围的深度？</h2><div class="selector"><small>模拟送入切平面</small><button data-l="41">41 号</button><button data-l="60" aria-pressed="true">60 号</button></div></div>
+<div class="grid">
+<div><p class="sub">取邻近像素 (1261.5, 617.5)，固定其他 9 个切平面。把选定的假设也送入加权中位数，观察其影响。这个演示允许试选被拒绝的灯号。</p><p id="patch"></p></div>
+<div><svg id="votes" viewBox="0 0 490 118" role="img" aria-label="切平面对邻近像素的深度预测"></svg><p class="sub">灰点为其他 9 个预测，绿色为所选假设，竖线为加权中位数。超出范围的预测标在左边缘。</p></div>
+</div>
+<p class="tip">原始观测中，60 号点参与了 522 个网格位置的支持，其中 58 个位置取到了它的切平面预测。这些网格位置共享同一条高光证据。</p>
+</section>
+<footer>仅演示固定邻域内的灵敏度。更换灯号后保持其余 9 个预测不变，没有重新生成图像或重跑全场筛点。标定焦距 4760 px，折射率 1.49，默认取布儒斯特角以下的解。<br>原始 60 号灯的测距误差为 −0.057 mm。查看它在三维表面上影响的 <a href="viewer.html#bunny2/2976">近处网格点</a> 和 <a href="viewer.html#bunny2/3590">远处网格点</a>，或打开 <a href="spot_region.csv">全部 58 条记录</a>。</footer>
+</main>
+<script>
+const data=@@DATA@@,$=s=>document.getElementById(s);
+const dot=(a,b)=>a.reduce((s,q,i)=>s+q*b[i],0),mul=(a,x)=>a.map(q=>q*x),sub=(a,b)=>a.map((q,i)=>q-b[i]),norm=a=>Math.sqrt(dot(a,a)),unit=a=>mul(a,1/norm(a));
+const rad=Math.PI/180,ink='#19384a',teal='#007767',rust='#b74722',grey='#9bb1bd';
+const line=(x,y,u,v,c,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const label=(x,y,t,c=ink,a='middle',size=14)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="'+size+'">'+t+'</text>';
+function fres(t){
+ const n=1.49,w=Math.sqrt(n*n-Math.sin(t)**2),c=Math.cos(t);
+ const s=((c-w)/(c+w))**2,p=((n*n*c-w)/(n*n*c+w))**2;
+ return (s-p)/(s+p)
+}
+function solve(rho){
+ let lo=0,hi=Math.atan(1.49);
+ for(let i=0;i<48;i++){let mid=(lo+hi)/2;if(fres(mid)<rho)lo=mid;else hi=mid}
+ return (lo+hi)/2
+}
+const ray=(x,y)=>[(x-1223.5)/4760,(1023.5-y)/4760,1];
+let selected=60;
+function update(){
+ const du=+$('du').value,dr=+$('dr').value,x=data.px[0]+du,y=data.px[1],rho=data.rho+dr,t=solve(rho);
+ const v=unit(ray(x,y)),h=[v[0],v[1],v[2]+1],et=[Math.cos(data.ao*rad),Math.sin(data.ao*rad),0];
+ const e=sub(et,mul(h,2*dot(et,h)/dot(h,h)));
+ $('pixel').textContent=du.toFixed(1)+' px';$('degree').textContent=dr.toFixed(4);
+ $('read').textContent='质心 ('+x.toFixed(2)+', '+y.toFixed(2)+')　·　AoLP '+data.ao.toFixed(3)+'°　·　DoLP '+rho.toFixed(6)+'　·　入射角 '+(t/rad).toFixed(3)+'°';
+ let board='<rect x="9" y="3" width="382" height="254" rx="9" fill="#e7eff2"/>'+circle(200,130,50.8,'white');
+ const liner=u=>130+1.59*(e[0]*u+250*e[2])/e[1];
+ board+=line(200-1.59*105,liner(-105),200+1.59*105,liner(105),ink,1.3,'5 4');
+ let opts=[];
+ data.lamps.forEach((L,k)=>{
+  const id=k+31,a=dot(L,v),b=norm(sub(L,mul(v,a))),gap=Math.asin(Math.min(1,Math.abs(dot(L,e))/b))/rad;
+  const u=200+1.59*L[0],w=130-1.59*L[1],c=id===41?rust:teal;
+  board+=circle(u,w,gap<=2?5.8:3.3,gap<=2?c:'#859ba7');
+  if(gap>2)return;
+  board+=label(u+(id===41?-23:22),w+(id===41?-12:20),id+' 号',c,'middle',15);
+  const d=a+b/Math.tan(2*t),p=mul(v,d),n=unit(sub(unit(sub(L,p)),v));
+  let count=0;
+  for(const s of data.seed){
+   const dxy=Math.hypot(x-s[0],y-s[1]),nj=s.slice(6,9),dp=sub(p,s.slice(3,6));
+   if(dxy>4&&dxy<=140&&s[2]!==id&&Math.abs(dot(dp,n)+dot(dp,nj))<2&&dot(n,nj)>Math.cos(30*rad))count++;
+  }
+  opts.push({id,gap,d,z:p[2],p,n,count,pass:count>=2&&p[2]>250,c});
+ });
+ $('panel').innerHTML=board;
+ $('choices').innerHTML=opts.map(o=>'<tr class="'+(o.pass?'tint':'')+'"><td>'+o.id+' 号</td><td>'+o.gap.toFixed(3)+'°</td><td>'+o.d.toFixed(3)+'</td><td>'+o.z.toFixed(3)+'</td><td>'+o.count+'</td><td>'+(o.pass?'通过':'拒绝')+'</td></tr>').join('');
+ const pos=d=>42+(d-290)*10;
+ let axis=line(42,62,492,62,grey)+line(pos(data.gt_range),7,pos(data.gt_range),72,ink,1.5,'4 3');
+ for(let d=290;d<=335;d+=5)axis+=line(pos(d),62,pos(d),69,grey)+label(pos(d),86,d,ink,'middle',12);
+ for(const o of opts)axis+=circle(pos(o.d),62,6,o.c)+label(pos(o.d),48,o.id+' 号',o.c);
+ $('axis').innerHTML=axis+label(pos(data.gt_range)-8,18,'原始 GT 329.992 mm',ink,'end')+label(492,105,'斜距（mm）',ink,'end',12);
+ const pass=opts.filter(o=>o.pass);
+ $('decision').innerHTML=pass.length===1?'<strong>保留 '+pass[0].id+' 号的解释。</strong> 本次斜距与原始 GT 相差 '+Math.abs(pass[0].d-data.gt_range).toFixed(3)+' mm。':'没有唯一通过的候选，暂不输出测点。';
+ const cur=opts.find(o=>o.id===selected);
+ if(!cur){$('patch').textContent='该假设已不符合角度范围。';$('votes').innerHTML='';return;}
+ const pred=dot(cur.n,cur.p)/Math.min(-.15,dot(cur.n,ray(...data.pixel)));
+ const votes=data.patch.map(r=>({z:r[0]===60?pred:r[2],weight:1/(64+r[1]**2),on:r[0]===60})).sort((a,b)=>a.z-b.z);
+ let half=votes.reduce((s,o)=>s+o.weight,0)/2;const result=votes.find(o=>(half-=o.weight)<=0).z;
+ $('patch').innerHTML='该假设预测 '+pred.toFixed(3)+' mm<br>合并后的轴向深度 <strong>'+result.toFixed(3)+' mm</strong>';
+ const gx=z=>Math.max(22,Math.min(470,22+(z-325)*56));
+ let vs=line(22,90,470,90,grey)+line(gx(result),9,gx(result),92,ink,2);
+ for(let z=325;z<=333;z+=2)vs+=label(gx(z),109,z,ink,'middle',12);
+ votes.forEach((o,i)=>{vs+=circle(gx(o.z),15+7*i,o.on?5.7:3.7,o.on?teal:'#8196a2')});
+ $('votes').innerHTML=vs+label(gx(pred)+((pred<329)?10:-10),36,pred.toFixed(3),teal,pred<329?'start':'end');
+ for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',+b.dataset.l===selected);
+ return {opts,result}
+}
+for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>{selected=+b.dataset.l;update()};
+$('du').oninput=$('dr').oninput=update;
+$('reset').onclick=()=>{$('du').value=0;$('dr').value=0;selected=60;update()};
+update();
+</script></body></html>

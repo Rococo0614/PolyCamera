@@ -1,5 +1,9 @@
 # 透明兔子水平环扫 · 只用现有偏振测距和局部切平面
 
+最新结果　[排除脚底后，顶部与周身的三维对照](supplement/above/viewer.html) · [分区误差](supplement/above/README.md)。水平一圈加斜上和正上，双向等权平均距离 0.533 mm，P95 为 1.964 mm。
+
+2026-12-28 更新　[整件三维平均误差、P95 与三个机位补拍](supplement/README.md) · [同步旋转对照](supplement/viewer.html) · [V7 承载板遮挡](supplement/obstruction.png)。水平 12 视角的面片到 GT 平均距离为 0.687 mm，P95 为 2.150 mm，下文仍按原采集视线报告斜距误差。
+
 2026-12-27　[可旋转的三维对照](viewer.html)　·　[保留测点 PLY](clouds/anchors.ply)　·　[面片 PLY](clouds/surface.ply)　·　[逐点坐标](anchors.csv)　·　[逐方向误差](scores/first_hit.csv)　·　[原生帧记录](jobs.csv)
 
 **平视一圈能把耳朵、头、身体和脚拼到同一个坐标系。** 测点沿高度成带状，耳根、下巴、脚面之间仍有缺口。切平面能把主体连起来，部分区域会伸出轮廓，右边还多出一块悬空面。这里保留这些现象。顶底暂不评价、不加平盖，没有生成封闭实体。

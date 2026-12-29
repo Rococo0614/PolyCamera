@@ -1,6 +1,17 @@
 # PolyCamera：双模式可控照明偏振计算成像
 
-## 当前协同主线
+## 透明物体表面三维重建 · 导师汇报
+
+本轮用稀疏编码照明和偏振相机测量已知折射率的实心透明物体。汇报先介绍单个高光的测距原理，再展示多视角重建结果。
+
+- [最新版汇报 PPT](demo/开题答辩第二回文件/答辩ppt/Dec31.pptx) 共 29 页，第 14 页给出从线偏振度到反射角、斜距及三维坐标的推导。导师汇报目录内另存了 27 页早期稿。
+- [开题报告初稿](demo/开题答辩第二回文件/答辩word/开题报告_基于稀疏编码照明的透明物体表面三维重建_初稿.docx) · [研究综述与文献对照](literature/)
+- [透明球逐灯测距](RESULTS.md) · [兔子多视角对照](experiments/10_multiview/supplement/above/README.md) · [20 个样件的 14 机位结果](experiments/11_solids/README.md) · [单点测距示例](experiments/11_solids/mechanism.md)
+- [PC08 机械设计与尺寸](hardware/cad/PC08/PC08_review.pdf) · [装配模型与零件图](hardware/cad/PC08/) · [LED 灯板逐帧点亮演示](hardware/cad/PC08/led-panel-control.html)
+
+下载仓库后，在浏览器中打开 [三维对照页面](experiments/11_solids/viewer.html)，保留同目录下的 `assets` 文件夹。Speos 原始光线、XMP 和独立 PLY 文件保存在实验工作站。
+
+## 前期双模式平台与共享偏振骨架
 
 > **同一可标定机械平台支持斜向偏振三维与球顶远距去散射，并以共享偏振骨架连接不同任务头。**
 

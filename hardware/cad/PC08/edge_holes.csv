@@ -1,0 +1,6 @@
+part,face,count_per_part,axis,center_first_mm,center_second_mm,pilot_diameter_mm,drill_depth_mm,thread,remarks
+A02,Z0,6,+Z,"Y = -425 / -310 / -185 / -65 / 65 / 125",6 from side face,5,23,M6,Coordinates shared by left and right plates
+A03,both ends,4,+X or -X,"local Z = -13 / +13",10 from face,5,23,M6,Two holes per end
+B01L,s = 104,2,+s,"v = -20 / +20",6 from side face,3.3,17,M4,Panel fixing
+B01R,s = 104,2,+s,"v = -20 / +20",6 from side face,3.3,17,M4,Panel fixing
+B02,both ends,4,+X or -X,"s = 321 / 408",6.5 from face,4.2,20,M5,Two holes per end
